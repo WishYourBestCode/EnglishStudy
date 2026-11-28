@@ -1,0 +1,2140 @@
+{
+  "source": "assets/ielts/ielts-study-guide.pdf",
+  "page_count": 189,
+  "page_numbers": "All page numbers are 1-based physical PDF pages; printed footer/TOC page labels are generally PDF page + 1.",
+  "coordinates": "All page numbers are 1-based physical PDF pages, not printed labels. Clip coordinates are PDF points in original 612 x 792 pt pages, origin top-left. Each span.pages is an array of {page,clip?}. Missing clip means preserve full page; mixed boundary pages are cropped to separate Reading, Writing, Listening and Speaking. Source page footer/logo is preserved on full pages.",
+  "note": "Reading and Writing often share a physical page. Reading passages and question tables must be preserved along with pictures. Source model and candidate sample answers contain typos; candidate samples retain examiner comments. Source-reported bands describe these supplied samples only.",
+  "source_sections": [
+    {
+      "name": "Cover / contents",
+      "pages": [
+        1,
+        5
+      ]
+    },
+    {
+      "name": "Introduction / format / marking advice",
+      "pages": [
+        6,
+        12
+      ]
+    },
+    {
+      "name": "Academic Test 1 (all four skills)",
+      "pages": [
+        13,
+        32
+      ]
+    },
+    {
+      "name": "Academic Test 2 (all four skills)",
+      "pages": [
+        33,
+        55
+      ]
+    },
+    {
+      "name": "Academic Test 3 (all four skills)",
+      "pages": [
+        56,
+        77
+      ]
+    },
+    {
+      "name": "Academic Test 4 (all four skills)",
+      "pages": [
+        78,
+        100
+      ]
+    },
+    {
+      "name": "General Training Test A",
+      "pages": [
+        101,
+        114
+      ]
+    },
+    {
+      "name": "General Training Test B",
+      "pages": [
+        115,
+        130
+      ]
+    },
+    {
+      "name": "Listening transcripts",
+      "pages": [
+        131,
+        157
+      ]
+    },
+    {
+      "name": "Answer keys for Listening and Reading",
+      "pages": [
+        158,
+        176
+      ]
+    },
+    {
+      "name": "Writing model/sample answers and examiner comments",
+      "pages": [
+        177,
+        189
+      ]
+    }
+  ],
+  "tests": [
+    {
+      "id": "academic-1",
+      "label": "Academic Test 1",
+      "module": "Academic",
+      "reading": {
+        "page_range": [
+          18,
+          29
+        ],
+        "pages": [
+          {
+            "page": 18,
+            "clip": [
+              0,
+              418,
+              612,
+              792
+            ]
+          },
+          {
+            "page": 19
+          },
+          {
+            "page": 20
+          },
+          {
+            "page": 21
+          },
+          {
+            "page": 22
+          },
+          {
+            "page": 23
+          },
+          {
+            "page": 24
+          },
+          {
+            "page": 25
+          },
+          {
+            "page": 26
+          },
+          {
+            "page": 27
+          },
+          {
+            "page": 28
+          },
+          {
+            "page": 29
+          }
+        ]
+      },
+      "reading_parts": [
+        {
+          "part": 1,
+          "title": "A chronicle of Time Keeping",
+          "question_range": [
+            1,
+            13
+          ],
+          "span": {
+            "page_range": [
+              18,
+              22
+            ],
+            "pages": [
+              {
+                "page": 18,
+                "clip": [
+                  0,
+                  418,
+                  612,
+                  792
+                ]
+              },
+              {
+                "page": 19
+              },
+              {
+                "page": 20
+              },
+              {
+                "page": 21
+              },
+              {
+                "page": 22
+              }
+            ]
+          }
+        },
+        {
+          "part": 2,
+          "title": "Air Traffic Control in the USA",
+          "question_range": [
+            14,
+            26
+          ],
+          "span": {
+            "page_range": [
+              23,
+              26
+            ],
+            "pages": [
+              {
+                "page": 23
+              },
+              {
+                "page": 24
+              },
+              {
+                "page": 25
+              },
+              {
+                "page": 26,
+                "clip": [
+                  0,
+                  0,
+                  612,
+                  346
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "part": 3,
+          "title": "Telepathy",
+          "question_range": [
+            27,
+            40
+          ],
+          "span": {
+            "page_range": [
+              26,
+              29
+            ],
+            "pages": [
+              {
+                "page": 26,
+                "clip": [
+                  0,
+                  346,
+                  612,
+                  792
+                ]
+              },
+              {
+                "page": 27
+              },
+              {
+                "page": 28
+              },
+              {
+                "page": 29
+              }
+            ]
+          }
+        }
+      ],
+      "reading_answers": {
+        "page_range": [
+          160,
+          161
+        ],
+        "pages": [
+          {
+            "page": 160
+          },
+          {
+            "page": 161
+          }
+        ]
+      },
+      "reading_images": [
+        {
+          "page": 19,
+          "content": "Clock photograph"
+        },
+        {
+          "page": 22,
+          "content": "Clock mechanism diagram, Questions 9–13"
+        },
+        {
+          "page": 26,
+          "content": "Telepathy title image"
+        },
+        {
+          "page": 29,
+          "content": "Ganzfeld/Autoganzfeld experiment table, Questions 31–40"
+        }
+      ],
+      "writing": {
+        "page_range": [
+          30,
+          31
+        ],
+        "pages": [
+          {
+            "page": 30
+          },
+          {
+            "page": 31,
+            "clip": [
+              0,
+              0,
+              612,
+              567
+            ]
+          }
+        ]
+      },
+      "writing_tasks": [
+        {
+          "task": 1,
+          "title": "Land degradation: pie chart and regional table",
+          "prompt": {
+            "page_range": [
+              30,
+              31
+            ],
+            "pages": [
+              {
+                "page": 30
+              },
+              {
+                "page": 31,
+                "clip": [
+                  0,
+                  0,
+                  612,
+                  311
+                ]
+              }
+            ]
+          },
+          "sample": {
+            "page_range": [
+              177,
+              177
+            ],
+            "pages": [
+              {
+                "page": 177,
+                "clip": [
+                  0,
+                  166.5,
+                  612,
+                  559.1
+                ]
+              }
+            ]
+          },
+          "sample_type": "Model answer"
+        },
+        {
+          "task": 2,
+          "title": "Parents or schools teaching good citizenship",
+          "prompt": {
+            "page_range": [
+              31,
+              31
+            ],
+            "pages": [
+              {
+                "page": 31,
+                "clip": [
+                  0,
+                  311,
+                  612,
+                  567
+                ]
+              }
+            ]
+          },
+          "sample": {
+            "page_range": [
+              177,
+              178
+            ],
+            "pages": [
+              {
+                "page": 177,
+                "clip": [
+                  0,
+                  559.1,
+                  612,
+                  792
+                ]
+              },
+              {
+                "page": 178,
+                "clip": [
+                  0,
+                  0,
+                  612,
+                  472.8
+                ]
+              }
+            ]
+          },
+          "sample_type": "Model answer"
+        }
+      ],
+      "writing_images": [
+        {
+          "page": 30,
+          "content": "Worldwide land degradation pie chart"
+        },
+        {
+          "page": 31,
+          "content": "Regional land degradation table and Oceania footnote"
+        }
+      ]
+    },
+    {
+      "id": "academic-2",
+      "label": "Academic Test 2",
+      "module": "Academic",
+      "reading": {
+        "page_range": [
+          41,
+          52
+        ],
+        "pages": [
+          {
+            "page": 41,
+            "clip": [
+              0,
+              261,
+              612,
+              792
+            ]
+          },
+          {
+            "page": 42
+          },
+          {
+            "page": 43
+          },
+          {
+            "page": 44
+          },
+          {
+            "page": 45
+          },
+          {
+            "page": 46
+          },
+          {
+            "page": 47
+          },
+          {
+            "page": 48
+          },
+          {
+            "page": 49
+          },
+          {
+            "page": 50
+          },
+          {
+            "page": 51
+          },
+          {
+            "page": 52,
+            "clip": [
+              0,
+              0,
+              612,
+              591
+            ]
+          }
+        ]
+      },
+      "reading_parts": [
+        {
+          "part": 1,
+          "title": "Sheet glass manufacture: the float process",
+          "question_range": [
+            1,
+            13
+          ],
+          "span": {
+            "page_range": [
+              41,
+              44
+            ],
+            "pages": [
+              {
+                "page": 41,
+                "clip": [
+                  0,
+                  261,
+                  612,
+                  792
+                ]
+              },
+              {
+                "page": 42
+              },
+              {
+                "page": 43
+              },
+              {
+                "page": 44,
+                "clip": [
+                  0,
+                  0,
+                  612,
+                  507.7
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "part": 2,
+          "title": "The Little Ice Age",
+          "question_range": [
+            14,
+            26
+          ],
+          "span": {
+            "page_range": [
+              44,
+              48
+            ],
+            "pages": [
+              {
+                "page": 44,
+                "clip": [
+                  0,
+                  507.7,
+                  612,
+                  792
+                ]
+              },
+              {
+                "page": 45
+              },
+              {
+                "page": 46
+              },
+              {
+                "page": 47
+              },
+              {
+                "page": 48,
+                "clip": [
+                  0,
+                  0,
+                  612,
+                  550.3
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "part": 3,
+          "title": "The meaning and power of smell",
+          "question_range": [
+            27,
+            40
+          ],
+          "span": {
+            "page_range": [
+              48,
+              52
+            ],
+            "pages": [
+              {
+                "page": 48,
+                "clip": [
+                  0,
+                  550.3,
+                  612,
+                  792
+                ]
+              },
+              {
+                "page": 49
+              },
+              {
+                "page": 50
+              },
+              {
+                "page": 51
+              },
+              {
+                "page": 52,
+                "clip": [
+                  0,
+                  0,
+                  612,
+                  591
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "reading_answers": {
+        "page_range": [
+          163,
+          165
+        ],
+        "pages": [
+          {
+            "page": 163,
+            "clip": [
+              0,
+              571.2,
+              612,
+              792
+            ]
+          },
+          {
+            "page": 164
+          },
+          {
+            "page": 165,
+            "clip": [
+              0,
+              0,
+              612,
+              380.8
+            ]
+          }
+        ]
+      },
+      "reading_images": [
+        {
+          "page": 43,
+          "content": "Methods of flat-glass production table, Questions 1–5"
+        },
+        {
+          "page": 44,
+          "content": "Float-production diagram, Questions 6–8"
+        }
+      ],
+      "writing": {
+        "page_range": [
+          52,
+          54
+        ],
+        "pages": [
+          {
+            "page": 52,
+            "clip": [
+              0,
+              591,
+              612,
+              792
+            ]
+          },
+          {
+            "page": 53
+          },
+          {
+            "page": 54,
+            "clip": [
+              0,
+              0,
+              612,
+              429
+            ]
+          }
+        ]
+      },
+      "writing_tasks": [
+        {
+          "task": 1,
+          "title": "UK school annual spending in 1981, 1991 and 2001",
+          "prompt": {
+            "page_range": [
+              52,
+              53
+            ],
+            "pages": [
+              {
+                "page": 52,
+                "clip": [
+                  0,
+                  591,
+                  612,
+                  792
+                ]
+              },
+              {
+                "page": 53
+              }
+            ]
+          },
+          "sample": {
+            "page_range": [
+              178,
+              179
+            ],
+            "pages": [
+              {
+                "page": 178,
+                "clip": [
+                  0,
+                  472.8,
+                  612,
+                  792
+                ]
+              },
+              {
+                "page": 179,
+                "clip": [
+                  0,
+                  0,
+                  612,
+                  298.2
+                ]
+              }
+            ]
+          },
+          "sample_type": "Model answer"
+        },
+        {
+          "task": 2,
+          "title": "Technology and personal relationships",
+          "prompt": {
+            "page_range": [
+              54,
+              54
+            ],
+            "pages": [
+              {
+                "page": 54,
+                "clip": [
+                  0,
+                  0,
+                  612,
+                  429
+                ]
+              }
+            ]
+          },
+          "sample": {
+            "page_range": [
+              179,
+              180
+            ],
+            "pages": [
+              {
+                "page": 179,
+                "clip": [
+                  0,
+                  298.2,
+                  612,
+                  792
+                ]
+              },
+              {
+                "page": 180,
+                "clip": [
+                  0,
+                  0,
+                  612,
+                  649.7
+                ]
+              }
+            ]
+          },
+          "sample_type": "Candidate sample with examiner comments",
+          "source_reported_sample_band": 5.5
+        }
+      ],
+      "writing_images": [
+        {
+          "page": 53,
+          "content": "Three school-spending pie charts"
+        }
+      ]
+    },
+    {
+      "id": "academic-3",
+      "label": "Academic Test 3",
+      "module": "Academic",
+      "reading": {
+        "page_range": [
+          63,
+          74
+        ],
+        "pages": [
+          {
+            "page": 63
+          },
+          {
+            "page": 64
+          },
+          {
+            "page": 65
+          },
+          {
+            "page": 66
+          },
+          {
+            "page": 67
+          },
+          {
+            "page": 68
+          },
+          {
+            "page": 69
+          },
+          {
+            "page": 70
+          },
+          {
+            "page": 71
+          },
+          {
+            "page": 72
+          },
+          {
+            "page": 73
+          },
+          {
+            "page": 74,
+            "clip": [
+              0,
+              0,
+              612,
+              171
+            ]
+          }
+        ]
+      },
+      "reading_parts": [
+        {
+          "part": 1,
+          "title": "Striking Back at Lightning with Lasers",
+          "question_range": [
+            1,
+            13
+          ],
+          "span": {
+            "page_range": [
+              63,
+              66
+            ],
+            "pages": [
+              {
+                "page": 63
+              },
+              {
+                "page": 64
+              },
+              {
+                "page": 65
+              },
+              {
+                "page": 66
+              }
+            ]
+          }
+        },
+        {
+          "part": 2,
+          "title": "The Nature of Genius",
+          "question_range": [
+            14,
+            26
+          ],
+          "span": {
+            "page_range": [
+              67,
+              70
+            ],
+            "pages": [
+              {
+                "page": 67
+              },
+              {
+                "page": 68
+              },
+              {
+                "page": 69
+              },
+              {
+                "page": 70,
+                "clip": [
+                  0,
+                  0,
+                  612,
+                  282.2
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "part": 3,
+          "title": "How Does the Biological Clock Tick?",
+          "question_range": [
+            27,
+            40
+          ],
+          "span": {
+            "page_range": [
+              70,
+              74
+            ],
+            "pages": [
+              {
+                "page": 70,
+                "clip": [
+                  0,
+                  282.2,
+                  612,
+                  792
+                ]
+              },
+              {
+                "page": 71
+              },
+              {
+                "page": 72
+              },
+              {
+                "page": 73
+              },
+              {
+                "page": 74,
+                "clip": [
+                  0,
+                  0,
+                  612,
+                  171
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "reading_answers": {
+        "page_range": [
+          167,
+          168
+        ],
+        "pages": [
+          {
+            "page": 167,
+            "clip": [
+              0,
+              267.5,
+              612,
+              792
+            ]
+          },
+          {
+            "page": 168
+          }
+        ]
+      },
+      "reading_images": [],
+      "writing": {
+        "page_range": [
+          74,
+          75
+        ],
+        "pages": [
+          {
+            "page": 74,
+            "clip": [
+              0,
+              171,
+              612,
+              792
+            ]
+          },
+          {
+            "page": 75
+          }
+        ]
+      },
+      "writing_tasks": [
+        {
+          "task": 1,
+          "title": "Cement production and concrete production",
+          "prompt": {
+            "page_range": [
+              74,
+              75
+            ],
+            "pages": [
+              {
+                "page": 74,
+                "clip": [
+                  0,
+                  171,
+                  612,
+                  792
+                ]
+              },
+              {
+                "page": 75,
+                "clip": [
+                  0,
+                  0,
+                  612,
+                  430
+                ]
+              }
+            ]
+          },
+          "sample": {
+            "page_range": [
+              180,
+              182
+            ],
+            "pages": [
+              {
+                "page": 180,
+                "clip": [
+                  0,
+                  649.7,
+                  612,
+                  792
+                ]
+              },
+              {
+                "page": 181
+              },
+              {
+                "page": 182,
+                "clip": [
+                  0,
+                  0,
+                  612,
+                  195.9
+                ]
+              }
+            ]
+          },
+          "sample_type": "Candidate sample with examiner comments",
+          "source_reported_sample_band": 6
+        },
+        {
+          "task": 2,
+          "title": "Petrol prices, traffic and pollution",
+          "prompt": {
+            "page_range": [
+              75,
+              75
+            ],
+            "pages": [
+              {
+                "page": 75,
+                "clip": [
+                  0,
+                  430,
+                  612,
+                  792
+                ]
+              }
+            ]
+          },
+          "sample": {
+            "page_range": [
+              182,
+              183
+            ],
+            "pages": [
+              {
+                "page": 182,
+                "clip": [
+                  0,
+                  195.9,
+                  612,
+                  792
+                ]
+              },
+              {
+                "page": 183,
+                "clip": [
+                  0,
+                  0,
+                  612,
+                  171.2
+                ]
+              }
+            ]
+          },
+          "sample_type": "Model answer"
+        }
+      ],
+      "writing_images": [
+        {
+          "page": 75,
+          "content": "Cement-making process and concrete-production diagrams"
+        }
+      ]
+    },
+    {
+      "id": "academic-4",
+      "label": "Academic Test 4",
+      "module": "Academic",
+      "reading": {
+        "page_range": [
+          85,
+          97
+        ],
+        "pages": [
+          {
+            "page": 85,
+            "clip": [
+              0,
+              381,
+              612,
+              792
+            ]
+          },
+          {
+            "page": 86
+          },
+          {
+            "page": 87
+          },
+          {
+            "page": 88
+          },
+          {
+            "page": 89
+          },
+          {
+            "page": 90
+          },
+          {
+            "page": 91
+          },
+          {
+            "page": 92
+          },
+          {
+            "page": 93
+          },
+          {
+            "page": 94
+          },
+          {
+            "page": 95
+          },
+          {
+            "page": 96
+          },
+          {
+            "page": 97,
+            "clip": [
+              0,
+              0,
+              612,
+              390
+            ]
+          }
+        ]
+      },
+      "reading_parts": [
+        {
+          "part": 1,
+          "title": "Land of the Rising Sum",
+          "question_range": [
+            1,
+            13
+          ],
+          "span": {
+            "page_range": [
+              85,
+              90
+            ],
+            "pages": [
+              {
+                "page": 85,
+                "clip": [
+                  0,
+                  381,
+                  612,
+                  792
+                ]
+              },
+              {
+                "page": 86
+              },
+              {
+                "page": 87
+              },
+              {
+                "page": 88
+              },
+              {
+                "page": 89
+              },
+              {
+                "page": 90,
+                "clip": [
+                  0,
+                  0,
+                  612,
+                  282.2
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "part": 2,
+          "title": "Biological control of pests",
+          "question_range": [
+            14,
+            26
+          ],
+          "span": {
+            "page_range": [
+              90,
+              93
+            ],
+            "pages": [
+              {
+                "page": 90,
+                "clip": [
+                  0,
+                  282.2,
+                  612,
+                  792
+                ]
+              },
+              {
+                "page": 91
+              },
+              {
+                "page": 92
+              },
+              {
+                "page": 93,
+                "clip": [
+                  0,
+                  0,
+                  612,
+                  578.6
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "part": 3,
+          "title": "Collecting Ant Specimens",
+          "question_range": [
+            27,
+            40
+          ],
+          "span": {
+            "page_range": [
+              93,
+              97
+            ],
+            "pages": [
+              {
+                "page": 93,
+                "clip": [
+                  0,
+                  578.6,
+                  612,
+                  792
+                ]
+              },
+              {
+                "page": 94
+              },
+              {
+                "page": 95
+              },
+              {
+                "page": 96
+              },
+              {
+                "page": 97,
+                "clip": [
+                  0,
+                  0,
+                  612,
+                  390
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "reading_answers": {
+        "page_range": [
+          170,
+          172
+        ],
+        "pages": [
+          {
+            "page": 170,
+            "clip": [
+              0,
+              663.6,
+              612,
+              792
+            ]
+          },
+          {
+            "page": 171
+          },
+          {
+            "page": 172
+          }
+        ]
+      },
+      "reading_images": [
+        {
+          "page": 94,
+          "content": "Ant photograph"
+        },
+        {
+          "page": 97,
+          "content": "Ant-collection diagram, Questions 37–40; MUST include top of page 97 in Reading"
+        }
+      ],
+      "writing": {
+        "page_range": [
+          97,
+          98
+        ],
+        "pages": [
+          {
+            "page": 97,
+            "clip": [
+              0,
+              390,
+              612,
+              792
+            ]
+          },
+          {
+            "page": 98,
+            "clip": [
+              0,
+              0,
+              612,
+              583
+            ]
+          }
+        ]
+      },
+      "writing_tasks": [
+        {
+          "task": 1,
+          "title": "UK goods transported by four modes, 1974–2002",
+          "prompt": {
+            "page_range": [
+              97,
+              98
+            ],
+            "pages": [
+              {
+                "page": 97,
+                "clip": [
+                  0,
+                  390,
+                  612,
+                  792
+                ]
+              },
+              {
+                "page": 98,
+                "clip": [
+                  0,
+                  0,
+                  612,
+                  385.1
+                ]
+              }
+            ]
+          },
+          "sample": {
+            "page_range": [
+              183,
+              184
+            ],
+            "pages": [
+              {
+                "page": 183,
+                "clip": [
+                  0,
+                  171.2,
+                  612,
+                  792
+                ]
+              },
+              {
+                "page": 184,
+                "clip": [
+                  0,
+                  0,
+                  612,
+                  292.8
+                ]
+              }
+            ]
+          },
+          "sample_type": "Candidate sample with examiner comments",
+          "source_reported_sample_band": 8
+        },
+        {
+          "task": 2,
+          "title": "Increasing weight and declining health and fitness",
+          "prompt": {
+            "page_range": [
+              98,
+              98
+            ],
+            "pages": [
+              {
+                "page": 98,
+                "clip": [
+                  0,
+                  385.1,
+                  612,
+                  583
+                ]
+              }
+            ]
+          },
+          "sample": {
+            "page_range": [
+              184,
+              185
+            ],
+            "pages": [
+              {
+                "page": 184,
+                "clip": [
+                  0,
+                  292.8,
+                  612,
+                  792
+                ]
+              },
+              {
+                "page": 185,
+                "clip": [
+                  0,
+                  0,
+                  612,
+                  668.5
+                ]
+              }
+            ]
+          },
+          "sample_type": "Candidate sample with examiner comments",
+          "source_reported_sample_band": 6.5
+        }
+      ],
+      "writing_images": [
+        {
+          "page": 98,
+          "content": "UK goods transport line graph"
+        }
+      ]
+    },
+    {
+      "id": "general-a",
+      "label": "General Training Test A",
+      "module": "General Training",
+      "reading": {
+        "page_range": [
+          101,
+          113
+        ],
+        "pages": [
+          {
+            "page": 101
+          },
+          {
+            "page": 102
+          },
+          {
+            "page": 103
+          },
+          {
+            "page": 104
+          },
+          {
+            "page": 105
+          },
+          {
+            "page": 106
+          },
+          {
+            "page": 107
+          },
+          {
+            "page": 108
+          },
+          {
+            "page": 109
+          },
+          {
+            "page": 110
+          },
+          {
+            "page": 111
+          },
+          {
+            "page": 112
+          },
+          {
+            "page": 113,
+            "clip": [
+              0,
+              0,
+              612,
+              590
+            ]
+          }
+        ]
+      },
+      "reading_parts": [
+        {
+          "part": 1,
+          "title": "Holiday Plus; Sydney Travel College",
+          "question_range": [
+            1,
+            14
+          ],
+          "span": {
+            "page_range": [
+              101,
+              105
+            ],
+            "pages": [
+              {
+                "page": 101
+              },
+              {
+                "page": 102
+              },
+              {
+                "page": 103
+              },
+              {
+                "page": 104
+              },
+              {
+                "page": 105,
+                "clip": [
+                  0,
+                  0,
+                  612,
+                  393.4
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "part": 2,
+          "title": "Security and workplace rules; Is Everyone Entitled to Paid Holidays?",
+          "question_range": [
+            15,
+            27
+          ],
+          "span": {
+            "page_range": [
+              105,
+              109
+            ],
+            "pages": [
+              {
+                "page": 105,
+                "clip": [
+                  0,
+                  393.4,
+                  612,
+                  792
+                ]
+              },
+              {
+                "page": 106
+              },
+              {
+                "page": 107
+              },
+              {
+                "page": 108
+              },
+              {
+                "page": 109,
+                "clip": [
+                  0,
+                  0,
+                  612,
+                  171.1
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "part": 3,
+          "title": "Snake Oil",
+          "question_range": [
+            28,
+            40
+          ],
+          "span": {
+            "page_range": [
+              109,
+              113
+            ],
+            "pages": [
+              {
+                "page": 109,
+                "clip": [
+                  0,
+                  171.1,
+                  612,
+                  792
+                ]
+              },
+              {
+                "page": 110
+              },
+              {
+                "page": 111
+              },
+              {
+                "page": 112
+              },
+              {
+                "page": 113,
+                "clip": [
+                  0,
+                  0,
+                  612,
+                  590
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "reading_answers": {
+        "page_range": [
+          173,
+          174
+        ],
+        "pages": [
+          {
+            "page": 173
+          },
+          {
+            "page": 174
+          }
+        ]
+      },
+      "reading_images": [
+        {
+          "page": 102,
+          "content": "Holiday Plus table; entire source needed for Questions 1–6"
+        },
+        {
+          "page": 106,
+          "content": "Security: entire workplace rules passage is a raster image, essential for Questions 15–20"
+        },
+        {
+          "page": 111,
+          "content": "Snake oil illustration"
+        }
+      ],
+      "writing": {
+        "page_range": [
+          113,
+          114
+        ],
+        "pages": [
+          {
+            "page": 113,
+            "clip": [
+              0,
+              590,
+              612,
+              792
+            ]
+          },
+          {
+            "page": 114
+          }
+        ]
+      },
+      "writing_tasks": [
+        {
+          "task": 1,
+          "title": "Letter to a friend about moving house",
+          "prompt": {
+            "page_range": [
+              113,
+              114
+            ],
+            "pages": [
+              {
+                "page": 113,
+                "clip": [
+                  0,
+                  590,
+                  612,
+                  792
+                ]
+              },
+              {
+                "page": 114,
+                "clip": [
+                  0,
+                  0,
+                  612,
+                  404.2
+                ]
+              }
+            ]
+          },
+          "sample": {
+            "page_range": [
+              185,
+              186
+            ],
+            "pages": [
+              {
+                "page": 185,
+                "clip": [
+                  0,
+                  668.5,
+                  612,
+                  792
+                ]
+              },
+              {
+                "page": 186,
+                "clip": [
+                  0,
+                  0,
+                  612,
+                  504.5
+                ]
+              }
+            ]
+          },
+          "sample_type": "Model answer"
+        },
+        {
+          "task": 2,
+          "title": "Why more people travel and the benefits of travel",
+          "prompt": {
+            "page_range": [
+              114,
+              114
+            ],
+            "pages": [
+              {
+                "page": 114,
+                "clip": [
+                  0,
+                  404.2,
+                  612,
+                  792
+                ]
+              }
+            ]
+          },
+          "sample": {
+            "page_range": [
+              186,
+              187
+            ],
+            "pages": [
+              {
+                "page": 186,
+                "clip": [
+                  0,
+                  504.5,
+                  612,
+                  792
+                ]
+              },
+              {
+                "page": 187,
+                "clip": [
+                  0,
+                  0,
+                  612,
+                  578.8
+                ]
+              }
+            ]
+          },
+          "sample_type": "Candidate sample with examiner comments",
+          "source_reported_sample_band": 7
+        }
+      ],
+      "writing_images": []
+    },
+    {
+      "id": "general-b",
+      "label": "General Training Test B",
+      "module": "General Training",
+      "reading": {
+        "page_range": [
+          115,
+          129
+        ],
+        "pages": [
+          {
+            "page": 115
+          },
+          {
+            "page": 116
+          },
+          {
+            "page": 117
+          },
+          {
+            "page": 118
+          },
+          {
+            "page": 119
+          },
+          {
+            "page": 120
+          },
+          {
+            "page": 121
+          },
+          {
+            "page": 122
+          },
+          {
+            "page": 123
+          },
+          {
+            "page": 124
+          },
+          {
+            "page": 125
+          },
+          {
+            "page": 126
+          },
+          {
+            "page": 127
+          },
+          {
+            "page": 128
+          },
+          {
+            "page": 129,
+            "clip": [
+              0,
+              0,
+              612,
+              282
+            ]
+          }
+        ]
+      },
+      "reading_parts": [
+        {
+          "part": 1,
+          "title": "Consumer advice on buying shoes; Lost Cards",
+          "question_range": [
+            1,
+            14
+          ],
+          "span": {
+            "page_range": [
+              115,
+              120
+            ],
+            "pages": [
+              {
+                "page": 115
+              },
+              {
+                "page": 116
+              },
+              {
+                "page": 117
+              },
+              {
+                "page": 118
+              },
+              {
+                "page": 119
+              },
+              {
+                "page": 120,
+                "clip": [
+                  0,
+                  0,
+                  612,
+                  202.9
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "part": 2,
+          "title": "Recycling at work; How to answer any interview question",
+          "question_range": [
+            15,
+            27
+          ],
+          "span": {
+            "page_range": [
+              120,
+              124
+            ],
+            "pages": [
+              {
+                "page": 120,
+                "clip": [
+                  0,
+                  202.9,
+                  612,
+                  792
+                ]
+              },
+              {
+                "page": 121
+              },
+              {
+                "page": 122
+              },
+              {
+                "page": 123
+              },
+              {
+                "page": 124,
+                "clip": [
+                  0,
+                  0,
+                  612,
+                  516.1
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "part": 3,
+          "title": "Talking Point",
+          "question_range": [
+            28,
+            40
+          ],
+          "span": {
+            "page_range": [
+              124,
+              129
+            ],
+            "pages": [
+              {
+                "page": 124,
+                "clip": [
+                  0,
+                  516.1,
+                  612,
+                  792
+                ]
+              },
+              {
+                "page": 125
+              },
+              {
+                "page": 126
+              },
+              {
+                "page": 127
+              },
+              {
+                "page": 128
+              },
+              {
+                "page": 129,
+                "clip": [
+                  0,
+                  0,
+                  612,
+                  282
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "reading_answers": {
+        "page_range": [
+          175,
+          176
+        ],
+        "pages": [
+          {
+            "page": 175
+          },
+          {
+            "page": 176
+          }
+        ]
+      },
+      "reading_images": [
+        {
+          "page": 120,
+          "content": "Recycling illustration"
+        },
+        {
+          "page": 123,
+          "content": "Interview photograph"
+        }
+      ],
+      "writing": {
+        "page_range": [
+          129,
+          130
+        ],
+        "pages": [
+          {
+            "page": 129,
+            "clip": [
+              0,
+              282,
+              612,
+              792
+            ]
+          },
+          {
+            "page": 130
+          }
+        ]
+      },
+      "writing_tasks": [
+        {
+          "task": 1,
+          "title": "Complaint letter about faulty kitchen equipment",
+          "prompt": {
+            "page_range": [
+              129,
+              130
+            ],
+            "pages": [
+              {
+                "page": 129,
+                "clip": [
+                  0,
+                  282,
+                  612,
+                  792
+                ]
+              },
+              {
+                "page": 130,
+                "clip": [
+                  0,
+                  0,
+                  612,
+                  123.6
+                ]
+              }
+            ]
+          },
+          "sample": {
+            "page_range": [
+              187,
+              188
+            ],
+            "pages": [
+              {
+                "page": 187,
+                "clip": [
+                  0,
+                  578.8,
+                  612,
+                  792
+                ]
+              },
+              {
+                "page": 188,
+                "clip": [
+                  0,
+                  0,
+                  612,
+                  538.3
+                ]
+              }
+            ]
+          },
+          "sample_type": "Candidate sample with examiner comments",
+          "source_reported_sample_band": 4.5
+        },
+        {
+          "task": 2,
+          "title": "Separate schools for boys and girls or mixed schools",
+          "prompt": {
+            "page_range": [
+              130,
+              130
+            ],
+            "pages": [
+              {
+                "page": 130,
+                "clip": [
+                  0,
+                  123.6,
+                  612,
+                  792
+                ]
+              }
+            ]
+          },
+          "sample": {
+            "page_range": [
+              188,
+              189
+            ],
+            "pages": [
+              {
+                "page": 188,
+                "clip": [
+                  0,
+                  538.3,
+                  612,
+                  792
+                ]
+              },
+              {
+                "page": 189
+              }
+            ]
+          },
+          "sample_type": "Model answer"
+        }
+      ],
+      "writing_images": []
+    }
+  ]
+}

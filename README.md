@@ -1,6 +1,14 @@
 # EnglishStudy
 
-Open `index.html` for the study library. It includes eleven lessons across IELTS writing, grammar, vocabulary, speaking, reading, and listening. Listen to the workshop voicemail, check your quiz answers, or save a writing draft in your browser. The included pages work when opened from an extracted folder.
+Open `index.html` for the study library. The homepage highlights eight study resources, including separate IELTS Reading and Writing practice, workplace English, vocabulary, essay typing, and IT support commands. Additional subject lessons remain in `lessons/`. The included pages work when opened from an extracted folder with their companion assets.
+
+## IELTS Reading and Writing study guide
+
+- `ielts-reading.html`: six complete Reading tests (four Academic and two General Training), 240 answer fields, browser-saved progress, and answer checking against the uploaded guide's keys.
+- `ielts-writing.html`: twelve Writing tasks with original prompts and charts, word counts, separately saved drafts, and source model/candidate answers. Writing is not automatically graded.
+- The two practice pages are linked separately from the homepage. Each test has its own source PDF download; Reading downloads include the answer key and Writing downloads include the supplied responses.
+- The complete uploaded source is preserved as `assets/ielts/ielts-study-guide.pdf`. Original diagrams and mixed Reading/Writing page boundaries are retained through source images. `assets/ielts/source-map.json` records the physical source pages and crop coordinates, and `reading-answers.json` records accepted answers and source-specific checking rules.
+- Drafts and Reading answers stay in the browser where they were entered. Use the Writing download control to keep a separate copy. The source material is a study guide, and a raw Reading practice score is not an official IELTS band score.
 
 ## Publish on GitHub Pages
 

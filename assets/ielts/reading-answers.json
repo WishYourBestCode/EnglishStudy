@@ -1,0 +1,4214 @@
+{
+  "version": 1,
+  "source": {
+    "file": "IELTS.pdf",
+    "description": "User-provided Testking IELTS study guide",
+    "pageConvention": "1-based physical PDF pages; printed page labels differ"
+  },
+  "checkingNotes": [
+    "Answers are transcribed from the answer keys in the uploaded PDF, not an official IELTS band conversion.",
+    "Compare case-insensitively, trim outer whitespace, collapse repeated spaces, and normalize curly apostrophes and Unicode hyphens.",
+    "For multi-slot groups, match distinct response slots against distinct answer sets; repeated answers cannot earn duplicate marks.",
+    "Single-slot multi-item questions earn one mark only when every required item is present and no extra item is submitted.",
+    "For text answers, respect each question's stated word limit; hyphenated words count as one word. A separate number is permitted only where allowNumber is true.",
+    "Do not infer additional synonyms, plural forms, abbreviations, or IELTS band scores."
+  ],
+  "tests": [
+    {
+      "id": "academic-1",
+      "label": "Academic Test 1",
+      "mode": "Academic",
+      "sourceAnswerPages": [
+        160,
+        161
+      ],
+      "sections": [
+        {
+          "first": 1,
+          "last": 13,
+          "title": "A chronicle of Time Keeping"
+        },
+        {
+          "first": 14,
+          "last": 26,
+          "title": "Air Traffic Control in the USA"
+        },
+        {
+          "first": 27,
+          "last": 40,
+          "title": "Telepathy"
+        }
+      ],
+      "questions": [
+        {
+          "number": 1,
+          "kind": "letter",
+          "accepted": [
+            "D"
+          ],
+          "displayAnswer": "D",
+          "sourcePage": 160,
+          "instruction": "Write one letter, A–H.",
+          "choices": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F",
+            "G",
+            "H"
+          ]
+        },
+        {
+          "number": 2,
+          "kind": "letter",
+          "accepted": [
+            "B"
+          ],
+          "displayAnswer": "B",
+          "sourcePage": 160,
+          "instruction": "Write one letter, A–H.",
+          "choices": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F",
+            "G",
+            "H"
+          ]
+        },
+        {
+          "number": 3,
+          "kind": "letter",
+          "accepted": [
+            "F"
+          ],
+          "displayAnswer": "F",
+          "sourcePage": 160,
+          "instruction": "Write one letter, A–H.",
+          "choices": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F",
+            "G",
+            "H"
+          ]
+        },
+        {
+          "number": 4,
+          "kind": "letter",
+          "accepted": [
+            "E"
+          ],
+          "displayAnswer": "E",
+          "sourcePage": 160,
+          "instruction": "Write one letter, A–H.",
+          "choices": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F",
+            "G",
+            "H"
+          ]
+        },
+        {
+          "number": 5,
+          "kind": "letter",
+          "accepted": [
+            "B"
+          ],
+          "displayAnswer": "B",
+          "sourcePage": 160,
+          "instruction": "Write one letter, A–F.",
+          "choices": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F"
+          ]
+        },
+        {
+          "number": 6,
+          "kind": "letter",
+          "accepted": [
+            "F"
+          ],
+          "displayAnswer": "F",
+          "sourcePage": 160,
+          "instruction": "Write one letter, A–F.",
+          "choices": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F"
+          ]
+        },
+        {
+          "number": 7,
+          "kind": "letter",
+          "accepted": [
+            "D"
+          ],
+          "displayAnswer": "D",
+          "sourcePage": 160,
+          "instruction": "Write one letter, A–F.",
+          "choices": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F"
+          ]
+        },
+        {
+          "number": 8,
+          "kind": "letter",
+          "accepted": [
+            "A"
+          ],
+          "displayAnswer": "A",
+          "sourcePage": 160,
+          "instruction": "Write one letter, A–F.",
+          "choices": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F"
+          ]
+        },
+        {
+          "number": 9,
+          "kind": "text",
+          "accepted": [
+            "anchor",
+            "ship's anchor",
+            "an anchor",
+            "the anchor"
+          ],
+          "displayAnswer": "anchor / ship's anchor / an anchor / the anchor",
+          "sourcePage": 160,
+          "instruction": "NO MORE THAN TWO WORDS from the passage.",
+          "wordLimit": 2,
+          "sourceAnswer": "(ship's) anchor / (an/the) anchor"
+        },
+        {
+          "number": 10,
+          "kind": "text",
+          "accepted": [
+            "wheel",
+            "escape wheel"
+          ],
+          "displayAnswer": "wheel / escape wheel",
+          "sourcePage": 160,
+          "instruction": "NO MORE THAN TWO WORDS from the passage.",
+          "wordLimit": 2,
+          "sourceAnswer": "(escape) wheel"
+        },
+        {
+          "number": 11,
+          "kind": "text",
+          "accepted": [
+            "tooth"
+          ],
+          "displayAnswer": "tooth",
+          "sourcePage": 160,
+          "instruction": "NO MORE THAN TWO WORDS from the passage.",
+          "wordLimit": 2
+        },
+        {
+          "number": 12,
+          "kind": "text",
+          "accepted": [
+            "pendulum",
+            "long pendulum"
+          ],
+          "displayAnswer": "pendulum / long pendulum",
+          "sourcePage": 160,
+          "instruction": "NO MORE THAN TWO WORDS from the passage.",
+          "wordLimit": 2,
+          "sourceAnswer": "(long) pendulum"
+        },
+        {
+          "number": 13,
+          "kind": "text",
+          "accepted": [
+            "second"
+          ],
+          "displayAnswer": "second",
+          "sourcePage": 160,
+          "instruction": "NO MORE THAN TWO WORDS from the passage.",
+          "wordLimit": 2
+        },
+        {
+          "number": 14,
+          "kind": "roman",
+          "accepted": [
+            "ii"
+          ],
+          "displayAnswer": "ii",
+          "sourcePage": 160,
+          "instruction": "Write a heading number, i–x.",
+          "choices": [
+            "i",
+            "ii",
+            "iii",
+            "iv",
+            "v",
+            "vi",
+            "vii",
+            "viii",
+            "ix",
+            "x"
+          ]
+        },
+        {
+          "number": 15,
+          "kind": "roman",
+          "accepted": [
+            "iii"
+          ],
+          "displayAnswer": "iii",
+          "sourcePage": 160,
+          "instruction": "Write a heading number, i–x.",
+          "choices": [
+            "i",
+            "ii",
+            "iii",
+            "iv",
+            "v",
+            "vi",
+            "vii",
+            "viii",
+            "ix",
+            "x"
+          ]
+        },
+        {
+          "number": 16,
+          "kind": "roman",
+          "accepted": [
+            "v"
+          ],
+          "displayAnswer": "v",
+          "sourcePage": 160,
+          "instruction": "Write a heading number, i–x.",
+          "choices": [
+            "i",
+            "ii",
+            "iii",
+            "iv",
+            "v",
+            "vi",
+            "vii",
+            "viii",
+            "ix",
+            "x"
+          ]
+        },
+        {
+          "number": 17,
+          "kind": "roman",
+          "accepted": [
+            "iv"
+          ],
+          "displayAnswer": "iv",
+          "sourcePage": 160,
+          "instruction": "Write a heading number, i–x.",
+          "choices": [
+            "i",
+            "ii",
+            "iii",
+            "iv",
+            "v",
+            "vi",
+            "vii",
+            "viii",
+            "ix",
+            "x"
+          ]
+        },
+        {
+          "number": 18,
+          "kind": "roman",
+          "accepted": [
+            "viii"
+          ],
+          "displayAnswer": "viii",
+          "sourcePage": 160,
+          "instruction": "Write a heading number, i–x.",
+          "choices": [
+            "i",
+            "ii",
+            "iii",
+            "iv",
+            "v",
+            "vi",
+            "vii",
+            "viii",
+            "ix",
+            "x"
+          ]
+        },
+        {
+          "number": 19,
+          "kind": "roman",
+          "accepted": [
+            "vii"
+          ],
+          "displayAnswer": "vii",
+          "sourcePage": 160,
+          "instruction": "Write a heading number, i–x.",
+          "choices": [
+            "i",
+            "ii",
+            "iii",
+            "iv",
+            "v",
+            "vi",
+            "vii",
+            "viii",
+            "ix",
+            "x"
+          ]
+        },
+        {
+          "number": 20,
+          "kind": "tfng",
+          "accepted": [
+            "FALSE"
+          ],
+          "displayAnswer": "FALSE",
+          "sourcePage": 160,
+          "instruction": "Write TRUE, FALSE or NOT GIVEN.",
+          "choices": [
+            "TRUE",
+            "FALSE",
+            "NOT GIVEN"
+          ]
+        },
+        {
+          "number": 21,
+          "kind": "tfng",
+          "accepted": [
+            "FALSE"
+          ],
+          "displayAnswer": "FALSE",
+          "sourcePage": 160,
+          "instruction": "Write TRUE, FALSE or NOT GIVEN.",
+          "choices": [
+            "TRUE",
+            "FALSE",
+            "NOT GIVEN"
+          ]
+        },
+        {
+          "number": 22,
+          "kind": "tfng",
+          "accepted": [
+            "NOT GIVEN"
+          ],
+          "displayAnswer": "NOT GIVEN",
+          "sourcePage": 160,
+          "instruction": "Write TRUE, FALSE or NOT GIVEN.",
+          "choices": [
+            "TRUE",
+            "FALSE",
+            "NOT GIVEN"
+          ]
+        },
+        {
+          "number": 23,
+          "kind": "tfng",
+          "accepted": [
+            "TRUE"
+          ],
+          "displayAnswer": "TRUE",
+          "sourcePage": 160,
+          "instruction": "Write TRUE, FALSE or NOT GIVEN.",
+          "choices": [
+            "TRUE",
+            "FALSE",
+            "NOT GIVEN"
+          ]
+        },
+        {
+          "number": 24,
+          "kind": "tfng",
+          "accepted": [
+            "TRUE"
+          ],
+          "displayAnswer": "TRUE",
+          "sourcePage": 160,
+          "instruction": "Write TRUE, FALSE or NOT GIVEN.",
+          "choices": [
+            "TRUE",
+            "FALSE",
+            "NOT GIVEN"
+          ]
+        },
+        {
+          "number": 25,
+          "kind": "tfng",
+          "accepted": [
+            "FALSE"
+          ],
+          "displayAnswer": "FALSE",
+          "sourcePage": 160,
+          "instruction": "Write TRUE, FALSE or NOT GIVEN.",
+          "choices": [
+            "TRUE",
+            "FALSE",
+            "NOT GIVEN"
+          ]
+        },
+        {
+          "number": 26,
+          "kind": "tfng",
+          "accepted": [
+            "TRUE"
+          ],
+          "displayAnswer": "TRUE",
+          "sourcePage": 160,
+          "instruction": "Write TRUE, FALSE or NOT GIVEN.",
+          "choices": [
+            "TRUE",
+            "FALSE",
+            "NOT GIVEN"
+          ]
+        },
+        {
+          "number": 27,
+          "kind": "letter",
+          "accepted": [
+            "E"
+          ],
+          "displayAnswer": "E",
+          "sourcePage": 160,
+          "instruction": "Write one letter, A–G.",
+          "choices": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F",
+            "G"
+          ]
+        },
+        {
+          "number": 28,
+          "kind": "letter",
+          "accepted": [
+            "B"
+          ],
+          "displayAnswer": "B",
+          "sourcePage": 160,
+          "instruction": "Write one letter, A–G.",
+          "choices": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F",
+            "G"
+          ]
+        },
+        {
+          "number": 29,
+          "kind": "letter",
+          "accepted": [
+            "A"
+          ],
+          "displayAnswer": "A",
+          "sourcePage": 161,
+          "instruction": "Write one letter, A–G.",
+          "choices": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F",
+            "G"
+          ]
+        },
+        {
+          "number": 30,
+          "kind": "letter",
+          "accepted": [
+            "F"
+          ],
+          "displayAnswer": "F",
+          "sourcePage": 161,
+          "instruction": "Write one letter, A–G.",
+          "choices": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F",
+            "G"
+          ]
+        },
+        {
+          "number": 31,
+          "kind": "text",
+          "accepted": [
+            "sender"
+          ],
+          "displayAnswer": "sender",
+          "sourcePage": 161,
+          "instruction": "NO MORE THAN THREE WORDS from the passage.",
+          "wordLimit": 3
+        },
+        {
+          "number": 32,
+          "kind": "text",
+          "accepted": [
+            "picture",
+            "image"
+          ],
+          "displayAnswer": "picture / image",
+          "sourcePage": 161,
+          "instruction": "NO MORE THAN THREE WORDS from the passage.",
+          "wordLimit": 3,
+          "sourceAnswer": "picture/image"
+        },
+        {
+          "number": 33,
+          "kind": "text",
+          "accepted": [
+            "receiver"
+          ],
+          "displayAnswer": "receiver",
+          "sourcePage": 161,
+          "instruction": "NO MORE THAN THREE WORDS from the passage.",
+          "wordLimit": 3
+        },
+        {
+          "number": 34,
+          "kind": "text",
+          "accepted": [
+            "sensory leakage",
+            "fraud",
+            "outright fraud"
+          ],
+          "displayAnswer": "sensory leakage + (outright) fraud, in either order",
+          "sourcePage": 161,
+          "instruction": "NO MORE THAN THREE WORDS from the passage.",
+          "wordLimit": 3,
+          "groupId": "academic-1-34-35"
+        },
+        {
+          "number": 35,
+          "kind": "text",
+          "accepted": [
+            "sensory leakage",
+            "fraud",
+            "outright fraud"
+          ],
+          "displayAnswer": "sensory leakage + (outright) fraud, in either order",
+          "sourcePage": 161,
+          "instruction": "NO MORE THAN THREE WORDS from the passage.",
+          "wordLimit": 3,
+          "groupId": "academic-1-34-35"
+        },
+        {
+          "number": 36,
+          "kind": "text",
+          "accepted": [
+            "computers"
+          ],
+          "displayAnswer": "computers",
+          "sourcePage": 161,
+          "instruction": "NO MORE THAN THREE WORDS from the passage.",
+          "wordLimit": 3
+        },
+        {
+          "number": 37,
+          "kind": "text",
+          "accepted": [
+            "human involvement"
+          ],
+          "displayAnswer": "human involvement",
+          "sourcePage": 161,
+          "instruction": "NO MORE THAN THREE WORDS from the passage.",
+          "wordLimit": 3
+        },
+        {
+          "number": 38,
+          "kind": "text",
+          "accepted": [
+            "meta-analysis"
+          ],
+          "displayAnswer": "meta-analysis",
+          "sourcePage": 161,
+          "instruction": "NO MORE THAN THREE WORDS from the passage.",
+          "wordLimit": 3
+        },
+        {
+          "number": 39,
+          "kind": "text",
+          "accepted": [
+            "lack of consistency"
+          ],
+          "displayAnswer": "lack of consistency",
+          "sourcePage": 161,
+          "instruction": "NO MORE THAN THREE WORDS from the passage.",
+          "wordLimit": 3
+        },
+        {
+          "number": 40,
+          "kind": "text",
+          "accepted": [
+            "big enough",
+            "large enough"
+          ],
+          "displayAnswer": "big enough / large enough",
+          "sourcePage": 161,
+          "instruction": "NO MORE THAN THREE WORDS from the passage.",
+          "wordLimit": 3,
+          "sourceAnswer": "big/large enough"
+        }
+      ],
+      "groups": [
+        {
+          "id": "academic-1-34-35",
+          "numbers": [
+            34,
+            35
+          ],
+          "answerSets": [
+            [
+              "sensory leakage"
+            ],
+            [
+              "fraud",
+              "outright fraud"
+            ]
+          ],
+          "orderIndependent": true,
+          "displayAnswer": "sensory leakage + (outright) fraud, in either order"
+        }
+      ]
+    },
+    {
+      "id": "academic-2",
+      "label": "Academic Test 2",
+      "mode": "Academic",
+      "sourceAnswerPages": [
+        163,
+        164,
+        165
+      ],
+      "sections": [
+        {
+          "first": 1,
+          "last": 13,
+          "title": "Sheet glass manufacture: the float process"
+        },
+        {
+          "first": 14,
+          "last": 26,
+          "title": "The Little Ice Age"
+        },
+        {
+          "first": 27,
+          "last": 40,
+          "title": "The meaning and power of smell"
+        }
+      ],
+      "questions": [
+        {
+          "number": 1,
+          "kind": "text",
+          "accepted": [
+            "spinning"
+          ],
+          "displayAnswer": "spinning",
+          "sourcePage": 163,
+          "instruction": "NO MORE THAN TWO WORDS from the passage.",
+          "wordLimit": 2
+        },
+        {
+          "number": 2,
+          "kind": "text",
+          "accepted": [
+            "unblemished",
+            "perfectly unblemished"
+          ],
+          "displayAnswer": "unblemished / perfectly unblemished",
+          "sourcePage": 163,
+          "instruction": "NO MORE THAN TWO WORDS from the passage.",
+          "wordLimit": 2
+        },
+        {
+          "number": 3,
+          "kind": "text",
+          "accepted": [
+            "labour-intensive",
+            "labor-intensive",
+            "labour intensive",
+            "labor intensive"
+          ],
+          "displayAnswer": "labour-intensive / labor-intensive / labour intensive / labor intensive",
+          "sourcePage": 163,
+          "instruction": "NO MORE THAN TWO WORDS from the passage.",
+          "wordLimit": 2,
+          "sourceAnswer": "labour/labor-intensive",
+          "sourceNote": "The key supplies labour/labor-intensive; the passage on PDF page 41 prints labor intensive. Both spellings and the passage's spaced form are retained."
+        },
+        {
+          "number": 4,
+          "kind": "text",
+          "accepted": [
+            "thickness"
+          ],
+          "displayAnswer": "thickness",
+          "sourcePage": 163,
+          "instruction": "NO MORE THAN TWO WORDS from the passage.",
+          "wordLimit": 2
+        },
+        {
+          "number": 5,
+          "kind": "text",
+          "accepted": [
+            "marked"
+          ],
+          "displayAnswer": "marked",
+          "sourcePage": 163,
+          "instruction": "NO MORE THAN TWO WORDS from the passage.",
+          "wordLimit": 2
+        },
+        {
+          "number": 6,
+          "kind": "text",
+          "accepted": [
+            "glass",
+            "molten glass"
+          ],
+          "displayAnswer": "glass / molten glass",
+          "sourcePage": 164,
+          "instruction": "NO MORE THAN TWO WORDS from the passage.",
+          "wordLimit": 2
+        },
+        {
+          "number": 7,
+          "kind": "text",
+          "accepted": [
+            "tin",
+            "molten tin",
+            "metal",
+            "molten metal"
+          ],
+          "displayAnswer": "tin / molten tin / metal / molten metal",
+          "sourcePage": 164,
+          "instruction": "NO MORE THAN TWO WORDS from the passage.",
+          "wordLimit": 2,
+          "sourceAnswer": "(molten) tin/metal"
+        },
+        {
+          "number": 8,
+          "kind": "text",
+          "accepted": [
+            "rollers"
+          ],
+          "displayAnswer": "rollers",
+          "sourcePage": 164,
+          "instruction": "NO MORE THAN TWO WORDS from the passage.",
+          "wordLimit": 2
+        },
+        {
+          "number": 9,
+          "kind": "tfng",
+          "accepted": [
+            "TRUE"
+          ],
+          "displayAnswer": "TRUE",
+          "sourcePage": 164,
+          "instruction": "Write TRUE, FALSE or NOT GIVEN.",
+          "choices": [
+            "TRUE",
+            "FALSE",
+            "NOT GIVEN"
+          ]
+        },
+        {
+          "number": 10,
+          "kind": "tfng",
+          "accepted": [
+            "NOT GIVEN"
+          ],
+          "displayAnswer": "NOT GIVEN",
+          "sourcePage": 164,
+          "instruction": "Write TRUE, FALSE or NOT GIVEN.",
+          "choices": [
+            "TRUE",
+            "FALSE",
+            "NOT GIVEN"
+          ]
+        },
+        {
+          "number": 11,
+          "kind": "tfng",
+          "accepted": [
+            "FALSE"
+          ],
+          "displayAnswer": "FALSE",
+          "sourcePage": 164,
+          "instruction": "Write TRUE, FALSE or NOT GIVEN.",
+          "choices": [
+            "TRUE",
+            "FALSE",
+            "NOT GIVEN"
+          ]
+        },
+        {
+          "number": 12,
+          "kind": "tfng",
+          "accepted": [
+            "TRUE"
+          ],
+          "displayAnswer": "TRUE",
+          "sourcePage": 164,
+          "instruction": "Write TRUE, FALSE or NOT GIVEN.",
+          "choices": [
+            "TRUE",
+            "FALSE",
+            "NOT GIVEN"
+          ]
+        },
+        {
+          "number": 13,
+          "kind": "tfng",
+          "accepted": [
+            "TRUE"
+          ],
+          "displayAnswer": "TRUE",
+          "sourcePage": 164,
+          "instruction": "Write TRUE, FALSE or NOT GIVEN.",
+          "choices": [
+            "TRUE",
+            "FALSE",
+            "NOT GIVEN"
+          ]
+        },
+        {
+          "number": 14,
+          "kind": "roman",
+          "accepted": [
+            "ii"
+          ],
+          "displayAnswer": "ii",
+          "sourcePage": 164,
+          "instruction": "Write a heading number, i–ix.",
+          "choices": [
+            "i",
+            "ii",
+            "iii",
+            "iv",
+            "v",
+            "vi",
+            "vii",
+            "viii",
+            "ix"
+          ]
+        },
+        {
+          "number": 15,
+          "kind": "roman",
+          "accepted": [
+            "vii"
+          ],
+          "displayAnswer": "vii",
+          "sourcePage": 164,
+          "instruction": "Write a heading number, i–ix.",
+          "choices": [
+            "i",
+            "ii",
+            "iii",
+            "iv",
+            "v",
+            "vi",
+            "vii",
+            "viii",
+            "ix"
+          ]
+        },
+        {
+          "number": 16,
+          "kind": "roman",
+          "accepted": [
+            "ix"
+          ],
+          "displayAnswer": "ix",
+          "sourcePage": 164,
+          "instruction": "Write a heading number, i–ix.",
+          "choices": [
+            "i",
+            "ii",
+            "iii",
+            "iv",
+            "v",
+            "vi",
+            "vii",
+            "viii",
+            "ix"
+          ]
+        },
+        {
+          "number": 17,
+          "kind": "roman",
+          "accepted": [
+            "iv"
+          ],
+          "displayAnswer": "iv",
+          "sourcePage": 164,
+          "instruction": "Write a heading number, i–ix.",
+          "choices": [
+            "i",
+            "ii",
+            "iii",
+            "iv",
+            "v",
+            "vi",
+            "vii",
+            "viii",
+            "ix"
+          ]
+        },
+        {
+          "number": 18,
+          "kind": "letter",
+          "accepted": [
+            "C",
+            "B"
+          ],
+          "displayAnswer": "C + B, in either order",
+          "sourcePage": 164,
+          "instruction": "Write one letter, A–I.",
+          "choices": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F",
+            "G",
+            "H",
+            "I"
+          ],
+          "groupId": "academic-2-18-19"
+        },
+        {
+          "number": 19,
+          "kind": "letter",
+          "accepted": [
+            "C",
+            "B"
+          ],
+          "displayAnswer": "C + B, in either order",
+          "sourcePage": 164,
+          "instruction": "Write one letter, A–I.",
+          "choices": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F",
+            "G",
+            "H",
+            "I"
+          ],
+          "groupId": "academic-2-18-19"
+        },
+        {
+          "number": 20,
+          "kind": "letter",
+          "accepted": [
+            "A"
+          ],
+          "displayAnswer": "A",
+          "sourcePage": 164,
+          "instruction": "Write one letter, A–I.",
+          "choices": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F",
+            "G",
+            "H",
+            "I"
+          ]
+        },
+        {
+          "number": 21,
+          "kind": "letter",
+          "accepted": [
+            "H"
+          ],
+          "displayAnswer": "H",
+          "sourcePage": 164,
+          "instruction": "Write one letter, A–I.",
+          "choices": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F",
+            "G",
+            "H",
+            "I"
+          ]
+        },
+        {
+          "number": 22,
+          "kind": "letter",
+          "accepted": [
+            "G"
+          ],
+          "displayAnswer": "G",
+          "sourcePage": 164,
+          "instruction": "Write one letter, A–I.",
+          "choices": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F",
+            "G",
+            "H",
+            "I"
+          ]
+        },
+        {
+          "number": 23,
+          "kind": "letter",
+          "accepted": [
+            "C"
+          ],
+          "displayAnswer": "C",
+          "sourcePage": 164,
+          "instruction": "Write one letter, A, B or C.",
+          "choices": [
+            "A",
+            "B",
+            "C"
+          ]
+        },
+        {
+          "number": 24,
+          "kind": "letter",
+          "accepted": [
+            "C"
+          ],
+          "displayAnswer": "C",
+          "sourcePage": 164,
+          "instruction": "Write one letter, A, B or C.",
+          "choices": [
+            "A",
+            "B",
+            "C"
+          ]
+        },
+        {
+          "number": 25,
+          "kind": "letter",
+          "accepted": [
+            "A"
+          ],
+          "displayAnswer": "A",
+          "sourcePage": 164,
+          "instruction": "Write one letter, A, B or C.",
+          "choices": [
+            "A",
+            "B",
+            "C"
+          ]
+        },
+        {
+          "number": 26,
+          "kind": "letter",
+          "accepted": [
+            "B"
+          ],
+          "displayAnswer": "B",
+          "sourcePage": 164,
+          "instruction": "Write one letter, A, B or C.",
+          "choices": [
+            "A",
+            "B",
+            "C"
+          ]
+        },
+        {
+          "number": 27,
+          "kind": "roman",
+          "accepted": [
+            "viii"
+          ],
+          "displayAnswer": "viii",
+          "sourcePage": 164,
+          "instruction": "Write a heading number, i–viii.",
+          "choices": [
+            "i",
+            "ii",
+            "iii",
+            "iv",
+            "v",
+            "vi",
+            "vii",
+            "viii"
+          ]
+        },
+        {
+          "number": 28,
+          "kind": "roman",
+          "accepted": [
+            "ii"
+          ],
+          "displayAnswer": "ii",
+          "sourcePage": 164,
+          "instruction": "Write a heading number, i–viii.",
+          "choices": [
+            "i",
+            "ii",
+            "iii",
+            "iv",
+            "v",
+            "vi",
+            "vii",
+            "viii"
+          ]
+        },
+        {
+          "number": 29,
+          "kind": "roman",
+          "accepted": [
+            "vi"
+          ],
+          "displayAnswer": "vi",
+          "sourcePage": 164,
+          "instruction": "Write a heading number, i–viii.",
+          "choices": [
+            "i",
+            "ii",
+            "iii",
+            "iv",
+            "v",
+            "vi",
+            "vii",
+            "viii"
+          ]
+        },
+        {
+          "number": 30,
+          "kind": "roman",
+          "accepted": [
+            "i"
+          ],
+          "displayAnswer": "i",
+          "sourcePage": 164,
+          "instruction": "Write a heading number, i–viii.",
+          "choices": [
+            "i",
+            "ii",
+            "iii",
+            "iv",
+            "v",
+            "vi",
+            "vii",
+            "viii"
+          ]
+        },
+        {
+          "number": 31,
+          "kind": "roman",
+          "accepted": [
+            "iii"
+          ],
+          "displayAnswer": "iii",
+          "sourcePage": 164,
+          "instruction": "Write a heading number, i–viii.",
+          "choices": [
+            "i",
+            "ii",
+            "iii",
+            "iv",
+            "v",
+            "vi",
+            "vii",
+            "viii"
+          ]
+        },
+        {
+          "number": 32,
+          "kind": "roman",
+          "accepted": [
+            "v"
+          ],
+          "displayAnswer": "v",
+          "sourcePage": 164,
+          "instruction": "Write a heading number, i–viii.",
+          "choices": [
+            "i",
+            "ii",
+            "iii",
+            "iv",
+            "v",
+            "vi",
+            "vii",
+            "viii"
+          ]
+        },
+        {
+          "number": 33,
+          "kind": "letter",
+          "accepted": [
+            "C"
+          ],
+          "displayAnswer": "C",
+          "sourcePage": 164,
+          "instruction": "Write one letter, A, B, C or D.",
+          "choices": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ]
+        },
+        {
+          "number": 34,
+          "kind": "letter",
+          "accepted": [
+            "A"
+          ],
+          "displayAnswer": "A",
+          "sourcePage": 164,
+          "instruction": "Write one letter, A, B, C or D.",
+          "choices": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ]
+        },
+        {
+          "number": 35,
+          "kind": "letter",
+          "accepted": [
+            "C"
+          ],
+          "displayAnswer": "C",
+          "sourcePage": 164,
+          "instruction": "Write one letter, A, B, C or D.",
+          "choices": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ]
+        },
+        {
+          "number": 36,
+          "kind": "letter",
+          "accepted": [
+            "D"
+          ],
+          "displayAnswer": "D",
+          "sourcePage": 164,
+          "instruction": "Write one letter, A, B, C or D.",
+          "choices": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ]
+        },
+        {
+          "number": 37,
+          "kind": "text",
+          "accepted": [
+            "clothing"
+          ],
+          "displayAnswer": "clothing",
+          "sourcePage": 164,
+          "instruction": "ONE WORD ONLY from the passage.",
+          "wordLimit": 1
+        },
+        {
+          "number": 38,
+          "kind": "text",
+          "accepted": [
+            "vocabulary"
+          ],
+          "displayAnswer": "vocabulary",
+          "sourcePage": 165,
+          "instruction": "ONE WORD ONLY from the passage.",
+          "wordLimit": 1
+        },
+        {
+          "number": 39,
+          "kind": "text",
+          "accepted": [
+            "chemicals"
+          ],
+          "displayAnswer": "chemicals",
+          "sourcePage": 165,
+          "instruction": "ONE WORD ONLY from the passage.",
+          "wordLimit": 1
+        },
+        {
+          "number": 40,
+          "kind": "text",
+          "accepted": [
+            "cultures"
+          ],
+          "displayAnswer": "cultures",
+          "sourcePage": 165,
+          "instruction": "ONE WORD ONLY from the passage.",
+          "wordLimit": 1
+        }
+      ],
+      "groups": [
+        {
+          "id": "academic-2-18-19",
+          "numbers": [
+            18,
+            19
+          ],
+          "answerSets": [
+            [
+              "C"
+            ],
+            [
+              "B"
+            ]
+          ],
+          "orderIndependent": true,
+          "displayAnswer": "C + B, in either order"
+        }
+      ]
+    },
+    {
+      "id": "academic-3",
+      "label": "Academic Test 3",
+      "mode": "Academic",
+      "sourceAnswerPages": [
+        167,
+        168
+      ],
+      "sections": [
+        {
+          "first": 1,
+          "last": 13,
+          "title": "Striking Back at Lightning with Lasers"
+        },
+        {
+          "first": 14,
+          "last": 26,
+          "title": "The Nature of Genius"
+        },
+        {
+          "first": 27,
+          "last": 40,
+          "title": "How Does the Biological Clock Tick?"
+        }
+      ],
+      "questions": [
+        {
+          "number": 1,
+          "kind": "letter",
+          "accepted": [
+            "D"
+          ],
+          "displayAnswer": "D",
+          "sourcePage": 167,
+          "instruction": "Write one letter, A, B, C or D.",
+          "choices": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ]
+        },
+        {
+          "number": 2,
+          "kind": "letter",
+          "accepted": [
+            "A"
+          ],
+          "displayAnswer": "A",
+          "sourcePage": 167,
+          "instruction": "Write one letter, A, B, C or D.",
+          "choices": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ]
+        },
+        {
+          "number": 3,
+          "kind": "letter",
+          "accepted": [
+            "A"
+          ],
+          "displayAnswer": "A",
+          "sourcePage": 167,
+          "instruction": "Write one letter, A, B, C or D.",
+          "choices": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ]
+        },
+        {
+          "number": 4,
+          "kind": "text",
+          "accepted": [
+            "power companies"
+          ],
+          "displayAnswer": "power companies",
+          "sourcePage": 167,
+          "instruction": "NO MORE THAN TWO WORDS from the passage.",
+          "wordLimit": 2
+        },
+        {
+          "number": 5,
+          "kind": "text",
+          "accepted": [
+            "safely"
+          ],
+          "displayAnswer": "safely",
+          "sourcePage": 167,
+          "instruction": "NO MORE THAN TWO WORDS from the passage.",
+          "wordLimit": 2
+        },
+        {
+          "number": 6,
+          "kind": "text",
+          "accepted": [
+            "size"
+          ],
+          "displayAnswer": "size",
+          "sourcePage": 167,
+          "instruction": "NO MORE THAN TWO WORDS from the passage.",
+          "wordLimit": 2
+        },
+        {
+          "number": 7,
+          "kind": "letter",
+          "accepted": [
+            "B"
+          ],
+          "displayAnswer": "B",
+          "sourcePage": 167,
+          "instruction": "Write one letter, A–I.",
+          "choices": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F",
+            "G",
+            "H",
+            "I"
+          ]
+        },
+        {
+          "number": 8,
+          "kind": "letter",
+          "accepted": [
+            "C"
+          ],
+          "displayAnswer": "C",
+          "sourcePage": 167,
+          "instruction": "Write one letter, A–I.",
+          "choices": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F",
+            "G",
+            "H",
+            "I"
+          ]
+        },
+        {
+          "number": 9,
+          "kind": "letter",
+          "accepted": [
+            "G"
+          ],
+          "displayAnswer": "G",
+          "sourcePage": 167,
+          "instruction": "Write one letter, A–I.",
+          "choices": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F",
+            "G",
+            "H",
+            "I"
+          ]
+        },
+        {
+          "number": 10,
+          "kind": "letter",
+          "accepted": [
+            "D"
+          ],
+          "displayAnswer": "D",
+          "sourcePage": 167,
+          "instruction": "Write one letter, A–I.",
+          "choices": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F",
+            "G",
+            "H",
+            "I"
+          ]
+        },
+        {
+          "number": 11,
+          "kind": "ynng",
+          "accepted": [
+            "NO"
+          ],
+          "displayAnswer": "NO",
+          "sourcePage": 167,
+          "instruction": "Write YES, NO or NOT GIVEN.",
+          "choices": [
+            "YES",
+            "NO",
+            "NOT GIVEN"
+          ]
+        },
+        {
+          "number": 12,
+          "kind": "ynng",
+          "accepted": [
+            "YES"
+          ],
+          "displayAnswer": "YES",
+          "sourcePage": 167,
+          "instruction": "Write YES, NO or NOT GIVEN.",
+          "choices": [
+            "YES",
+            "NO",
+            "NOT GIVEN"
+          ]
+        },
+        {
+          "number": 13,
+          "kind": "ynng",
+          "accepted": [
+            "NOT GIVEN"
+          ],
+          "displayAnswer": "NOT GIVEN",
+          "sourcePage": 167,
+          "instruction": "Write YES, NO or NOT GIVEN.",
+          "choices": [
+            "YES",
+            "NO",
+            "NOT GIVEN"
+          ]
+        },
+        {
+          "number": 14,
+          "kind": "letter",
+          "accepted": [
+            "B",
+            "C",
+            "F",
+            "H",
+            "J"
+          ],
+          "displayAnswer": "B + C + F + H + J, in any order",
+          "sourcePage": 167,
+          "instruction": "Choose FIVE letters, A–K; one letter in each box, in any order.",
+          "choices": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F",
+            "G",
+            "H",
+            "I",
+            "J",
+            "K"
+          ],
+          "groupId": "academic-3-14-18"
+        },
+        {
+          "number": 15,
+          "kind": "letter",
+          "accepted": [
+            "B",
+            "C",
+            "F",
+            "H",
+            "J"
+          ],
+          "displayAnswer": "B + C + F + H + J, in any order",
+          "sourcePage": 167,
+          "instruction": "Choose FIVE letters, A–K; one letter in each box, in any order.",
+          "choices": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F",
+            "G",
+            "H",
+            "I",
+            "J",
+            "K"
+          ],
+          "groupId": "academic-3-14-18"
+        },
+        {
+          "number": 16,
+          "kind": "letter",
+          "accepted": [
+            "B",
+            "C",
+            "F",
+            "H",
+            "J"
+          ],
+          "displayAnswer": "B + C + F + H + J, in any order",
+          "sourcePage": 167,
+          "instruction": "Choose FIVE letters, A–K; one letter in each box, in any order.",
+          "choices": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F",
+            "G",
+            "H",
+            "I",
+            "J",
+            "K"
+          ],
+          "groupId": "academic-3-14-18"
+        },
+        {
+          "number": 17,
+          "kind": "letter",
+          "accepted": [
+            "B",
+            "C",
+            "F",
+            "H",
+            "J"
+          ],
+          "displayAnswer": "B + C + F + H + J, in any order",
+          "sourcePage": 167,
+          "instruction": "Choose FIVE letters, A–K; one letter in each box, in any order.",
+          "choices": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F",
+            "G",
+            "H",
+            "I",
+            "J",
+            "K"
+          ],
+          "groupId": "academic-3-14-18"
+        },
+        {
+          "number": 18,
+          "kind": "letter",
+          "accepted": [
+            "B",
+            "C",
+            "F",
+            "H",
+            "J"
+          ],
+          "displayAnswer": "B + C + F + H + J, in any order",
+          "sourcePage": 167,
+          "instruction": "Choose FIVE letters, A–K; one letter in each box, in any order.",
+          "choices": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F",
+            "G",
+            "H",
+            "I",
+            "J",
+            "K"
+          ],
+          "groupId": "academic-3-14-18"
+        },
+        {
+          "number": 19,
+          "kind": "tfng",
+          "accepted": [
+            "TRUE"
+          ],
+          "displayAnswer": "TRUE",
+          "sourcePage": 167,
+          "instruction": "Write TRUE, FALSE or NOT GIVEN.",
+          "choices": [
+            "TRUE",
+            "FALSE",
+            "NOT GIVEN"
+          ]
+        },
+        {
+          "number": 20,
+          "kind": "tfng",
+          "accepted": [
+            "TRUE"
+          ],
+          "displayAnswer": "TRUE",
+          "sourcePage": 168,
+          "instruction": "Write TRUE, FALSE or NOT GIVEN.",
+          "choices": [
+            "TRUE",
+            "FALSE",
+            "NOT GIVEN"
+          ]
+        },
+        {
+          "number": 21,
+          "kind": "tfng",
+          "accepted": [
+            "FALSE"
+          ],
+          "displayAnswer": "FALSE",
+          "sourcePage": 168,
+          "instruction": "Write TRUE, FALSE or NOT GIVEN.",
+          "choices": [
+            "TRUE",
+            "FALSE",
+            "NOT GIVEN"
+          ]
+        },
+        {
+          "number": 22,
+          "kind": "tfng",
+          "accepted": [
+            "TRUE"
+          ],
+          "displayAnswer": "TRUE",
+          "sourcePage": 168,
+          "instruction": "Write TRUE, FALSE or NOT GIVEN.",
+          "choices": [
+            "TRUE",
+            "FALSE",
+            "NOT GIVEN"
+          ]
+        },
+        {
+          "number": 23,
+          "kind": "tfng",
+          "accepted": [
+            "TRUE"
+          ],
+          "displayAnswer": "TRUE",
+          "sourcePage": 168,
+          "instruction": "Write TRUE, FALSE or NOT GIVEN.",
+          "choices": [
+            "TRUE",
+            "FALSE",
+            "NOT GIVEN"
+          ]
+        },
+        {
+          "number": 24,
+          "kind": "tfng",
+          "accepted": [
+            "NOT GIVEN"
+          ],
+          "displayAnswer": "NOT GIVEN",
+          "sourcePage": 168,
+          "instruction": "Write TRUE, FALSE or NOT GIVEN.",
+          "choices": [
+            "TRUE",
+            "FALSE",
+            "NOT GIVEN"
+          ]
+        },
+        {
+          "number": 25,
+          "kind": "tfng",
+          "accepted": [
+            "TRUE"
+          ],
+          "displayAnswer": "TRUE",
+          "sourcePage": 168,
+          "instruction": "Write TRUE, FALSE or NOT GIVEN.",
+          "choices": [
+            "TRUE",
+            "FALSE",
+            "NOT GIVEN"
+          ]
+        },
+        {
+          "number": 26,
+          "kind": "tfng",
+          "accepted": [
+            "NOT GIVEN"
+          ],
+          "displayAnswer": "NOT GIVEN",
+          "sourcePage": 168,
+          "instruction": "Write TRUE, FALSE or NOT GIVEN.",
+          "choices": [
+            "TRUE",
+            "FALSE",
+            "NOT GIVEN"
+          ]
+        },
+        {
+          "number": 27,
+          "kind": "roman",
+          "accepted": [
+            "ix"
+          ],
+          "displayAnswer": "ix",
+          "sourcePage": 168,
+          "instruction": "Write a heading number, i–x.",
+          "choices": [
+            "i",
+            "ii",
+            "iii",
+            "iv",
+            "v",
+            "vi",
+            "vii",
+            "viii",
+            "ix",
+            "x"
+          ]
+        },
+        {
+          "number": 28,
+          "kind": "roman",
+          "accepted": [
+            "ii"
+          ],
+          "displayAnswer": "ii",
+          "sourcePage": 168,
+          "instruction": "Write a heading number, i–x.",
+          "choices": [
+            "i",
+            "ii",
+            "iii",
+            "iv",
+            "v",
+            "vi",
+            "vii",
+            "viii",
+            "ix",
+            "x"
+          ]
+        },
+        {
+          "number": 29,
+          "kind": "roman",
+          "accepted": [
+            "vii"
+          ],
+          "displayAnswer": "vii",
+          "sourcePage": 168,
+          "instruction": "Write a heading number, i–x.",
+          "choices": [
+            "i",
+            "ii",
+            "iii",
+            "iv",
+            "v",
+            "vi",
+            "vii",
+            "viii",
+            "ix",
+            "x"
+          ]
+        },
+        {
+          "number": 30,
+          "kind": "roman",
+          "accepted": [
+            "i"
+          ],
+          "displayAnswer": "i",
+          "sourcePage": 168,
+          "instruction": "Write a heading number, i–x.",
+          "choices": [
+            "i",
+            "ii",
+            "iii",
+            "iv",
+            "v",
+            "vi",
+            "vii",
+            "viii",
+            "ix",
+            "x"
+          ]
+        },
+        {
+          "number": 31,
+          "kind": "roman",
+          "accepted": [
+            "viii"
+          ],
+          "displayAnswer": "viii",
+          "sourcePage": 168,
+          "instruction": "Write a heading number, i–x.",
+          "choices": [
+            "i",
+            "ii",
+            "iii",
+            "iv",
+            "v",
+            "vi",
+            "vii",
+            "viii",
+            "ix",
+            "x"
+          ]
+        },
+        {
+          "number": 32,
+          "kind": "roman",
+          "accepted": [
+            "iv"
+          ],
+          "displayAnswer": "iv",
+          "sourcePage": 168,
+          "instruction": "Write a heading number, i–x.",
+          "choices": [
+            "i",
+            "ii",
+            "iii",
+            "iv",
+            "v",
+            "vi",
+            "vii",
+            "viii",
+            "ix",
+            "x"
+          ]
+        },
+        {
+          "number": 33,
+          "kind": "text",
+          "accepted": [
+            "physical chemistry",
+            "thermodynamics"
+          ],
+          "displayAnswer": "physical chemistry + thermodynamics, in either order",
+          "sourcePage": 168,
+          "instruction": "NO MORE THAN TWO WORDS from the passage.",
+          "wordLimit": 2,
+          "groupId": "academic-3-33-34"
+        },
+        {
+          "number": 34,
+          "kind": "text",
+          "accepted": [
+            "physical chemistry",
+            "thermodynamics"
+          ],
+          "displayAnswer": "physical chemistry + thermodynamics, in either order",
+          "sourcePage": 168,
+          "instruction": "NO MORE THAN TWO WORDS from the passage.",
+          "wordLimit": 2,
+          "groupId": "academic-3-33-34"
+        },
+        {
+          "number": 35,
+          "kind": "text",
+          "accepted": [
+            "adapt"
+          ],
+          "displayAnswer": "adapt",
+          "sourcePage": 168,
+          "instruction": "NO MORE THAN TWO WORDS from the passage.",
+          "wordLimit": 2
+        },
+        {
+          "number": 36,
+          "kind": "text",
+          "accepted": [
+            "immortality"
+          ],
+          "displayAnswer": "immortality",
+          "sourcePage": 168,
+          "instruction": "NO MORE THAN TWO WORDS from the passage.",
+          "wordLimit": 2
+        },
+        {
+          "number": 37,
+          "kind": "ynng",
+          "accepted": [
+            "NO"
+          ],
+          "displayAnswer": "NO",
+          "sourcePage": 168,
+          "instruction": "Write YES, NO or NOT GIVEN.",
+          "choices": [
+            "YES",
+            "NO",
+            "NOT GIVEN"
+          ]
+        },
+        {
+          "number": 38,
+          "kind": "ynng",
+          "accepted": [
+            "YES"
+          ],
+          "displayAnswer": "YES",
+          "sourcePage": 168,
+          "instruction": "Write YES, NO or NOT GIVEN.",
+          "choices": [
+            "YES",
+            "NO",
+            "NOT GIVEN"
+          ]
+        },
+        {
+          "number": 39,
+          "kind": "ynng",
+          "accepted": [
+            "NOT GIVEN"
+          ],
+          "displayAnswer": "NOT GIVEN",
+          "sourcePage": 168,
+          "instruction": "Write YES, NO or NOT GIVEN.",
+          "choices": [
+            "YES",
+            "NO",
+            "NOT GIVEN"
+          ]
+        },
+        {
+          "number": 40,
+          "kind": "ynng",
+          "accepted": [
+            "YES"
+          ],
+          "displayAnswer": "YES",
+          "sourcePage": 168,
+          "instruction": "Write YES, NO or NOT GIVEN.",
+          "choices": [
+            "YES",
+            "NO",
+            "NOT GIVEN"
+          ]
+        }
+      ],
+      "groups": [
+        {
+          "id": "academic-3-14-18",
+          "numbers": [
+            14,
+            15,
+            16,
+            17,
+            18
+          ],
+          "answerSets": [
+            [
+              "B"
+            ],
+            [
+              "C"
+            ],
+            [
+              "F"
+            ],
+            [
+              "H"
+            ],
+            [
+              "J"
+            ]
+          ],
+          "orderIndependent": true,
+          "displayAnswer": "B + C + F + H + J, in any order"
+        },
+        {
+          "id": "academic-3-33-34",
+          "numbers": [
+            33,
+            34
+          ],
+          "answerSets": [
+            [
+              "physical chemistry"
+            ],
+            [
+              "thermodynamics"
+            ]
+          ],
+          "orderIndependent": true,
+          "displayAnswer": "physical chemistry + thermodynamics, in either order"
+        }
+      ]
+    },
+    {
+      "id": "academic-4",
+      "label": "Academic Test 4",
+      "mode": "Academic",
+      "sourceAnswerPages": [
+        170,
+        171,
+        172
+      ],
+      "sections": [
+        {
+          "first": 1,
+          "last": 13,
+          "title": "Land of the Rising Sum"
+        },
+        {
+          "first": 14,
+          "last": 26,
+          "title": "Biological control of pests"
+        },
+        {
+          "first": 27,
+          "last": 40,
+          "title": "Collecting Ant Specimens"
+        }
+      ],
+      "questions": [
+        {
+          "number": 1,
+          "kind": "roman",
+          "accepted": [
+            "vii"
+          ],
+          "displayAnswer": "vii",
+          "sourcePage": 171,
+          "instruction": "Write a heading number, i–ix.",
+          "choices": [
+            "i",
+            "ii",
+            "iii",
+            "iv",
+            "v",
+            "vi",
+            "vii",
+            "viii",
+            "ix"
+          ]
+        },
+        {
+          "number": 2,
+          "kind": "roman",
+          "accepted": [
+            "i"
+          ],
+          "displayAnswer": "i",
+          "sourcePage": 171,
+          "instruction": "Write a heading number, i–ix.",
+          "choices": [
+            "i",
+            "ii",
+            "iii",
+            "iv",
+            "v",
+            "vi",
+            "vii",
+            "viii",
+            "ix"
+          ]
+        },
+        {
+          "number": 3,
+          "kind": "roman",
+          "accepted": [
+            "v"
+          ],
+          "displayAnswer": "v",
+          "sourcePage": 171,
+          "instruction": "Write a heading number, i–ix.",
+          "choices": [
+            "i",
+            "ii",
+            "iii",
+            "iv",
+            "v",
+            "vi",
+            "vii",
+            "viii",
+            "ix"
+          ]
+        },
+        {
+          "number": 4,
+          "kind": "roman",
+          "accepted": [
+            "ii"
+          ],
+          "displayAnswer": "ii",
+          "sourcePage": 171,
+          "instruction": "Write a heading number, i–ix.",
+          "choices": [
+            "i",
+            "ii",
+            "iii",
+            "iv",
+            "v",
+            "vi",
+            "vii",
+            "viii",
+            "ix"
+          ]
+        },
+        {
+          "number": 5,
+          "kind": "roman",
+          "accepted": [
+            "viii"
+          ],
+          "displayAnswer": "viii",
+          "sourcePage": 171,
+          "instruction": "Write a heading number, i–ix.",
+          "choices": [
+            "i",
+            "ii",
+            "iii",
+            "iv",
+            "v",
+            "vi",
+            "vii",
+            "viii",
+            "ix"
+          ]
+        },
+        {
+          "number": 6,
+          "kind": "ynng",
+          "accepted": [
+            "YES"
+          ],
+          "displayAnswer": "YES",
+          "sourcePage": 171,
+          "instruction": "Write YES, NO or NOT GIVEN.",
+          "choices": [
+            "YES",
+            "NO",
+            "NOT GIVEN"
+          ]
+        },
+        {
+          "number": 7,
+          "kind": "ynng",
+          "accepted": [
+            "NO"
+          ],
+          "displayAnswer": "NO",
+          "sourcePage": 171,
+          "instruction": "Write YES, NO or NOT GIVEN.",
+          "choices": [
+            "YES",
+            "NO",
+            "NOT GIVEN"
+          ]
+        },
+        {
+          "number": 8,
+          "kind": "ynng",
+          "accepted": [
+            "NOT GIVEN"
+          ],
+          "displayAnswer": "NOT GIVEN",
+          "sourcePage": 171,
+          "instruction": "Write YES, NO or NOT GIVEN.",
+          "choices": [
+            "YES",
+            "NO",
+            "NOT GIVEN"
+          ]
+        },
+        {
+          "number": 9,
+          "kind": "ynng",
+          "accepted": [
+            "NO"
+          ],
+          "displayAnswer": "NO",
+          "sourcePage": 171,
+          "instruction": "Write YES, NO or NOT GIVEN.",
+          "choices": [
+            "YES",
+            "NO",
+            "NOT GIVEN"
+          ]
+        },
+        {
+          "number": 10,
+          "kind": "letter",
+          "accepted": [
+            "B"
+          ],
+          "displayAnswer": "B",
+          "sourcePage": 171,
+          "instruction": "Write one letter, A, B, C or D.",
+          "choices": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ]
+        },
+        {
+          "number": 11,
+          "kind": "letter",
+          "accepted": [
+            "C"
+          ],
+          "displayAnswer": "C",
+          "sourcePage": 171,
+          "instruction": "Write one letter, A, B, C or D.",
+          "choices": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ]
+        },
+        {
+          "number": 12,
+          "kind": "letter",
+          "accepted": [
+            "A"
+          ],
+          "displayAnswer": "A",
+          "sourcePage": 171,
+          "instruction": "Write one letter, A, B, C or D.",
+          "choices": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ]
+        },
+        {
+          "number": 13,
+          "kind": "letter",
+          "accepted": [
+            "C"
+          ],
+          "displayAnswer": "C",
+          "sourcePage": 171,
+          "instruction": "Write one letter, A, B, C or D.",
+          "choices": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ]
+        },
+        {
+          "number": 14,
+          "kind": "letter",
+          "accepted": [
+            "B"
+          ],
+          "displayAnswer": "B",
+          "sourcePage": 171,
+          "instruction": "Write one letter, A, B, C or D.",
+          "choices": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ]
+        },
+        {
+          "number": 15,
+          "kind": "letter",
+          "accepted": [
+            "A"
+          ],
+          "displayAnswer": "A",
+          "sourcePage": 171,
+          "instruction": "Write one letter, A, B, C or D.",
+          "choices": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ]
+        },
+        {
+          "number": 16,
+          "kind": "letter",
+          "accepted": [
+            "D"
+          ],
+          "displayAnswer": "D",
+          "sourcePage": 171,
+          "instruction": "Write one letter, A, B, C or D.",
+          "choices": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ]
+        },
+        {
+          "number": 17,
+          "kind": "letter",
+          "accepted": [
+            "D"
+          ],
+          "displayAnswer": "D",
+          "sourcePage": 171,
+          "instruction": "Write one letter, A, B, C or D.",
+          "choices": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ]
+        },
+        {
+          "number": 18,
+          "kind": "ynng",
+          "accepted": [
+            "NOT GIVEN"
+          ],
+          "displayAnswer": "NOT GIVEN",
+          "sourcePage": 171,
+          "instruction": "Write YES, NO or NOT GIVEN.",
+          "choices": [
+            "YES",
+            "NO",
+            "NOT GIVEN"
+          ]
+        },
+        {
+          "number": 19,
+          "kind": "ynng",
+          "accepted": [
+            "YES"
+          ],
+          "displayAnswer": "YES",
+          "sourcePage": 171,
+          "instruction": "Write YES, NO or NOT GIVEN.",
+          "choices": [
+            "YES",
+            "NO",
+            "NOT GIVEN"
+          ]
+        },
+        {
+          "number": 20,
+          "kind": "ynng",
+          "accepted": [
+            "NO"
+          ],
+          "displayAnswer": "NO",
+          "sourcePage": 171,
+          "instruction": "Write YES, NO or NOT GIVEN.",
+          "choices": [
+            "YES",
+            "NO",
+            "NOT GIVEN"
+          ]
+        },
+        {
+          "number": 21,
+          "kind": "ynng",
+          "accepted": [
+            "YES"
+          ],
+          "displayAnswer": "YES",
+          "sourcePage": 171,
+          "instruction": "Write YES, NO or NOT GIVEN.",
+          "choices": [
+            "YES",
+            "NO",
+            "NOT GIVEN"
+          ]
+        },
+        {
+          "number": 22,
+          "kind": "letter",
+          "accepted": [
+            "D"
+          ],
+          "displayAnswer": "D",
+          "sourcePage": 171,
+          "instruction": "Write one letter, A–I.",
+          "choices": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F",
+            "G",
+            "H",
+            "I"
+          ]
+        },
+        {
+          "number": 23,
+          "kind": "letter",
+          "accepted": [
+            "H"
+          ],
+          "displayAnswer": "H",
+          "sourcePage": 171,
+          "instruction": "Write one letter, A–I.",
+          "choices": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F",
+            "G",
+            "H",
+            "I"
+          ]
+        },
+        {
+          "number": 24,
+          "kind": "letter",
+          "accepted": [
+            "C"
+          ],
+          "displayAnswer": "C",
+          "sourcePage": 171,
+          "instruction": "Write one letter, A–I.",
+          "choices": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F",
+            "G",
+            "H",
+            "I"
+          ]
+        },
+        {
+          "number": 25,
+          "kind": "letter",
+          "accepted": [
+            "E"
+          ],
+          "displayAnswer": "E",
+          "sourcePage": 171,
+          "instruction": "Write one letter, A–I.",
+          "choices": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F",
+            "G",
+            "H",
+            "I"
+          ]
+        },
+        {
+          "number": 26,
+          "kind": "letter",
+          "accepted": [
+            "B"
+          ],
+          "displayAnswer": "B",
+          "sourcePage": 171,
+          "instruction": "Write one letter, A–I.",
+          "choices": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F",
+            "G",
+            "H",
+            "I"
+          ]
+        },
+        {
+          "number": 27,
+          "kind": "tfng",
+          "accepted": [
+            "TRUE"
+          ],
+          "displayAnswer": "TRUE",
+          "sourcePage": 171,
+          "instruction": "Write TRUE, FALSE or NOT GIVEN.",
+          "choices": [
+            "TRUE",
+            "FALSE",
+            "NOT GIVEN"
+          ]
+        },
+        {
+          "number": 28,
+          "kind": "tfng",
+          "accepted": [
+            "NOT GIVEN"
+          ],
+          "displayAnswer": "NOT GIVEN",
+          "sourcePage": 171,
+          "instruction": "Write TRUE, FALSE or NOT GIVEN.",
+          "choices": [
+            "TRUE",
+            "FALSE",
+            "NOT GIVEN"
+          ]
+        },
+        {
+          "number": 29,
+          "kind": "tfng",
+          "accepted": [
+            "TRUE"
+          ],
+          "displayAnswer": "TRUE",
+          "sourcePage": 171,
+          "instruction": "Write TRUE, FALSE or NOT GIVEN.",
+          "choices": [
+            "TRUE",
+            "FALSE",
+            "NOT GIVEN"
+          ]
+        },
+        {
+          "number": 30,
+          "kind": "tfng",
+          "accepted": [
+            "FALSE"
+          ],
+          "displayAnswer": "FALSE",
+          "sourcePage": 171,
+          "instruction": "Write TRUE, FALSE or NOT GIVEN.",
+          "choices": [
+            "TRUE",
+            "FALSE",
+            "NOT GIVEN"
+          ]
+        },
+        {
+          "number": 31,
+          "kind": "letter",
+          "accepted": [
+            "A"
+          ],
+          "displayAnswer": "A",
+          "sourcePage": 171,
+          "instruction": "Write one letter, A, B, C or D.",
+          "choices": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ]
+        },
+        {
+          "number": 32,
+          "kind": "letter",
+          "accepted": [
+            "C"
+          ],
+          "displayAnswer": "C",
+          "sourcePage": 171,
+          "instruction": "Write one letter, A, B, C or D.",
+          "choices": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ]
+        },
+        {
+          "number": 33,
+          "kind": "letter",
+          "accepted": [
+            "B"
+          ],
+          "displayAnswer": "B",
+          "sourcePage": 171,
+          "instruction": "Write one letter, A, B, C or D.",
+          "choices": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ]
+        },
+        {
+          "number": 34,
+          "kind": "letter",
+          "accepted": [
+            "D"
+          ],
+          "displayAnswer": "D",
+          "sourcePage": 172,
+          "instruction": "Write one letter, A, B, C or D.",
+          "choices": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ]
+        },
+        {
+          "number": 35,
+          "kind": "letter",
+          "accepted": [
+            "A"
+          ],
+          "displayAnswer": "A",
+          "sourcePage": 172,
+          "instruction": "Write one letter, A, B, C or D.",
+          "choices": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ]
+        },
+        {
+          "number": 36,
+          "kind": "letter",
+          "accepted": [
+            "D"
+          ],
+          "displayAnswer": "D",
+          "sourcePage": 172,
+          "instruction": "Write one letter, A, B, C or D.",
+          "choices": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ]
+        },
+        {
+          "number": 37,
+          "kind": "text",
+          "accepted": [
+            "heat"
+          ],
+          "displayAnswer": "heat",
+          "sourcePage": 172,
+          "instruction": "NO MORE THAN TWO WORDS from the passage.",
+          "wordLimit": 2
+        },
+        {
+          "number": 38,
+          "kind": "text",
+          "accepted": [
+            "leaf litter"
+          ],
+          "displayAnswer": "leaf litter",
+          "sourcePage": 172,
+          "instruction": "NO MORE THAN TWO WORDS from the passage.",
+          "wordLimit": 2
+        },
+        {
+          "number": 39,
+          "kind": "text",
+          "accepted": [
+            "screen"
+          ],
+          "displayAnswer": "screen",
+          "sourcePage": 172,
+          "instruction": "NO MORE THAN TWO WORDS from the passage.",
+          "wordLimit": 2
+        },
+        {
+          "number": 40,
+          "kind": "text",
+          "accepted": [
+            "alcohol"
+          ],
+          "displayAnswer": "alcohol",
+          "sourcePage": 172,
+          "instruction": "NO MORE THAN TWO WORDS from the passage.",
+          "wordLimit": 2
+        }
+      ],
+      "groups": []
+    },
+    {
+      "id": "general-a",
+      "label": "General Training Test A",
+      "mode": "General Training",
+      "sourceAnswerPages": [
+        173,
+        174
+      ],
+      "sections": [
+        {
+          "first": 1,
+          "last": 14,
+          "title": "Holiday information and travel insurance"
+        },
+        {
+          "first": 15,
+          "last": 27,
+          "title": "Workplace security and paid holidays"
+        },
+        {
+          "first": 28,
+          "last": 40,
+          "title": "Snake Oil"
+        }
+      ],
+      "questions": [
+        {
+          "number": 1,
+          "kind": "letter",
+          "accepted": [
+            "C"
+          ],
+          "displayAnswer": "C",
+          "sourcePage": 173,
+          "instruction": "Write one letter, A, B or C.",
+          "choices": [
+            "A",
+            "B",
+            "C"
+          ]
+        },
+        {
+          "number": 2,
+          "kind": "letter",
+          "accepted": [
+            "B"
+          ],
+          "displayAnswer": "B",
+          "sourcePage": 173,
+          "instruction": "Write one letter, A, B or C.",
+          "choices": [
+            "A",
+            "B",
+            "C"
+          ]
+        },
+        {
+          "number": 3,
+          "kind": "letter",
+          "accepted": [
+            "A"
+          ],
+          "displayAnswer": "A",
+          "sourcePage": 173,
+          "instruction": "Write one letter, A, B or C.",
+          "choices": [
+            "A",
+            "B",
+            "C"
+          ]
+        },
+        {
+          "number": 4,
+          "kind": "text",
+          "accepted": [
+            "May",
+            "for May",
+            "in May"
+          ],
+          "displayAnswer": "May / for May / in May",
+          "sourcePage": 173,
+          "instruction": "NO MORE THAN THREE WORDS from the text.",
+          "wordLimit": 3,
+          "sourceAnswer": "(for/in) May"
+        },
+        {
+          "number": 5,
+          "kind": "multi-text",
+          "accepted": [
+            "canoeing and tennis",
+            "tennis and canoeing",
+            "canoeing tennis",
+            "tennis canoeing",
+            "canoeing, tennis",
+            "tennis, canoeing"
+          ],
+          "displayAnswer": "canoeing and tennis (both required)",
+          "sourcePage": 173,
+          "instruction": "NO MORE THAN THREE WORDS from the text.",
+          "wordLimit": 3,
+          "requiredItems": [
+            [
+              "canoeing"
+            ],
+            [
+              "tennis"
+            ]
+          ],
+          "orderIndependent": true
+        },
+        {
+          "number": 6,
+          "kind": "text",
+          "accepted": [
+            "auto",
+            "automobile",
+            "by auto",
+            "by automobile",
+            "self-drive auto",
+            "self-drive automobile",
+            "by self-drive auto",
+            "by self-drive automobile"
+          ],
+          "displayAnswer": "auto / automobile / by auto / by automobile / self-drive auto / self-drive automobile / by self-drive auto / by self-drive automobile",
+          "sourcePage": 173,
+          "instruction": "NO MORE THAN THREE WORDS from the text.",
+          "wordLimit": 3,
+          "sourceAnswer": "(by) (self-drive) auto(mobile)"
+        },
+        {
+          "number": 7,
+          "kind": "letter",
+          "accepted": [
+            "A"
+          ],
+          "displayAnswer": "A",
+          "sourcePage": 173,
+          "instruction": "Write one letter, A, B, C or D.",
+          "choices": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ]
+        },
+        {
+          "number": 8,
+          "kind": "letter",
+          "accepted": [
+            "B"
+          ],
+          "displayAnswer": "B",
+          "sourcePage": 173,
+          "instruction": "Write one letter, A, B, C or D.",
+          "choices": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ]
+        },
+        {
+          "number": 9,
+          "kind": "letter",
+          "accepted": [
+            "D"
+          ],
+          "displayAnswer": "D",
+          "sourcePage": 173,
+          "instruction": "Write one letter, A, B, C or D.",
+          "choices": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ]
+        },
+        {
+          "number": 10,
+          "kind": "letter",
+          "accepted": [
+            "D"
+          ],
+          "displayAnswer": "D",
+          "sourcePage": 173,
+          "instruction": "Write one letter, A, B, C or D.",
+          "choices": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ]
+        },
+        {
+          "number": 11,
+          "kind": "letter",
+          "accepted": [
+            "C"
+          ],
+          "displayAnswer": "C",
+          "sourcePage": 173,
+          "instruction": "Write one letter, A, B, C or D.",
+          "choices": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ]
+        },
+        {
+          "number": 12,
+          "kind": "letter",
+          "accepted": [
+            "B"
+          ],
+          "displayAnswer": "B",
+          "sourcePage": 173,
+          "instruction": "Write one letter, A, B, C or D.",
+          "choices": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ]
+        },
+        {
+          "number": 13,
+          "kind": "letter",
+          "accepted": [
+            "D"
+          ],
+          "displayAnswer": "D",
+          "sourcePage": 173,
+          "instruction": "Write one letter, A, B, C or D.",
+          "choices": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ]
+        },
+        {
+          "number": 14,
+          "kind": "letter",
+          "accepted": [
+            "C"
+          ],
+          "displayAnswer": "C",
+          "sourcePage": 173,
+          "instruction": "Write one letter, A, B, C or D.",
+          "choices": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ]
+        },
+        {
+          "number": 15,
+          "kind": "text",
+          "accepted": [
+            "senior"
+          ],
+          "displayAnswer": "senior",
+          "sourcePage": 173,
+          "instruction": "NO MORE THAN TWO WORDS from the text.",
+          "wordLimit": 2
+        },
+        {
+          "number": 16,
+          "kind": "text",
+          "accepted": [
+            "search",
+            "to search"
+          ],
+          "displayAnswer": "search / to search",
+          "sourcePage": 173,
+          "instruction": "NO MORE THAN TWO WORDS from the text.",
+          "wordLimit": 2,
+          "sourceAnswer": "(to) search"
+        },
+        {
+          "number": 17,
+          "kind": "text",
+          "accepted": [
+            "disciplinary action"
+          ],
+          "displayAnswer": "disciplinary action",
+          "sourcePage": 173,
+          "instruction": "NO MORE THAN TWO WORDS from the text.",
+          "wordLimit": 2
+        },
+        {
+          "number": 18,
+          "kind": "text",
+          "accepted": [
+            "contractors"
+          ],
+          "displayAnswer": "contractors",
+          "sourcePage": 173,
+          "instruction": "NO MORE THAN TWO WORDS from the text.",
+          "wordLimit": 2
+        },
+        {
+          "number": 19,
+          "kind": "text",
+          "accepted": [
+            "outsiders"
+          ],
+          "displayAnswer": "outsiders",
+          "sourcePage": 173,
+          "instruction": "NO MORE THAN TWO WORDS from the text.",
+          "wordLimit": 2
+        },
+        {
+          "number": 20,
+          "kind": "text",
+          "accepted": [
+            "notes",
+            "private notes"
+          ],
+          "displayAnswer": "notes / private notes",
+          "sourcePage": 173,
+          "instruction": "NO MORE THAN TWO WORDS from the text.",
+          "wordLimit": 2,
+          "sourceAnswer": "(private) notes"
+        },
+        {
+          "number": 21,
+          "kind": "text",
+          "accepted": [
+            "2003",
+            "in 2003"
+          ],
+          "displayAnswer": "2003 / in 2003",
+          "sourcePage": 173,
+          "instruction": "NO MORE THAN THREE WORDS AND/OR A NUMBER from the text.",
+          "wordLimit": 3,
+          "allowNumber": true,
+          "sourceAnswer": "(in) 2003"
+        },
+        {
+          "number": 22,
+          "kind": "text",
+          "accepted": [
+            "4 weeks",
+            "4 weeks a year"
+          ],
+          "displayAnswer": "4 weeks / 4 weeks a year",
+          "sourcePage": 173,
+          "instruction": "NO MORE THAN THREE WORDS AND/OR A NUMBER from the text.",
+          "wordLimit": 3,
+          "allowNumber": true,
+          "sourceAnswer": "4 weeks (a year)"
+        },
+        {
+          "number": 23,
+          "kind": "text",
+          "accepted": [
+            "one twelfth"
+          ],
+          "displayAnswer": "one twelfth",
+          "sourcePage": 173,
+          "instruction": "NO MORE THAN THREE WORDS AND/OR A NUMBER from the text.",
+          "wordLimit": 3,
+          "allowNumber": true,
+          "sourceAnswer": "one twelfth (of annual holiday(s))",
+          "sourceNote": "The key prints an optional suffix that exceeds the prompt's three-word limit. The unambiguous two-word answer one twelfth is accepted."
+        },
+        {
+          "number": 24,
+          "kind": "text",
+          "accepted": [
+            "counter-notice",
+            "equal counter-notice"
+          ],
+          "displayAnswer": "counter-notice / equal counter-notice",
+          "sourcePage": 174,
+          "instruction": "NO MORE THAN THREE WORDS AND/OR A NUMBER from the text.",
+          "wordLimit": 3,
+          "allowNumber": true,
+          "sourceAnswer": "(equal) counter-notice"
+        },
+        {
+          "number": 25,
+          "kind": "text",
+          "accepted": [
+            "shutdown",
+            "the shutdown",
+            "annual shutdown",
+            "the annual shutdown",
+            "a shutdown"
+          ],
+          "displayAnswer": "shutdown / the shutdown / annual shutdown / the annual shutdown / a shutdown",
+          "sourcePage": 174,
+          "instruction": "NO MORE THAN THREE WORDS AND/OR A NUMBER from the text.",
+          "wordLimit": 3,
+          "allowNumber": true,
+          "sourceAnswer": "(the) (annual) shutdown/(a) shutdown"
+        },
+        {
+          "number": 26,
+          "kind": "text",
+          "accepted": [
+            "payment",
+            "a payment",
+            "holiday payment",
+            "a holiday payment",
+            "outstanding holiday payment"
+          ],
+          "displayAnswer": "payment / a payment / holiday payment / a holiday payment / outstanding holiday payment",
+          "sourcePage": 174,
+          "instruction": "NO MORE THAN THREE WORDS AND/OR A NUMBER from the text.",
+          "wordLimit": 3,
+          "allowNumber": true,
+          "sourceAnswer": "(a) (holiday) payment/outstanding holiday payment"
+        },
+        {
+          "number": 27,
+          "kind": "text",
+          "accepted": [
+            "collective agreement",
+            "a collective agreement"
+          ],
+          "displayAnswer": "collective agreement / a collective agreement",
+          "sourcePage": 174,
+          "instruction": "NO MORE THAN THREE WORDS AND/OR A NUMBER from the text.",
+          "wordLimit": 3,
+          "allowNumber": true,
+          "sourceAnswer": "(a) collective agreement"
+        },
+        {
+          "number": 28,
+          "kind": "roman",
+          "accepted": [
+            "v"
+          ],
+          "displayAnswer": "v",
+          "sourcePage": 174,
+          "instruction": "Write a heading number, i–xi.",
+          "choices": [
+            "i",
+            "ii",
+            "iii",
+            "iv",
+            "v",
+            "vi",
+            "vii",
+            "viii",
+            "ix",
+            "x",
+            "xi"
+          ]
+        },
+        {
+          "number": 29,
+          "kind": "roman",
+          "accepted": [
+            "vii"
+          ],
+          "displayAnswer": "vii",
+          "sourcePage": 174,
+          "instruction": "Write a heading number, i–xi.",
+          "choices": [
+            "i",
+            "ii",
+            "iii",
+            "iv",
+            "v",
+            "vi",
+            "vii",
+            "viii",
+            "ix",
+            "x",
+            "xi"
+          ]
+        },
+        {
+          "number": 30,
+          "kind": "roman",
+          "accepted": [
+            "ix"
+          ],
+          "displayAnswer": "ix",
+          "sourcePage": 174,
+          "instruction": "Write a heading number, i–xi.",
+          "choices": [
+            "i",
+            "ii",
+            "iii",
+            "iv",
+            "v",
+            "vi",
+            "vii",
+            "viii",
+            "ix",
+            "x",
+            "xi"
+          ]
+        },
+        {
+          "number": 31,
+          "kind": "roman",
+          "accepted": [
+            "x"
+          ],
+          "displayAnswer": "x",
+          "sourcePage": 174,
+          "instruction": "Write a heading number, i–xi.",
+          "choices": [
+            "i",
+            "ii",
+            "iii",
+            "iv",
+            "v",
+            "vi",
+            "vii",
+            "viii",
+            "ix",
+            "x",
+            "xi"
+          ]
+        },
+        {
+          "number": 32,
+          "kind": "roman",
+          "accepted": [
+            "ii"
+          ],
+          "displayAnswer": "ii",
+          "sourcePage": 174,
+          "instruction": "Write a heading number, i–xi.",
+          "choices": [
+            "i",
+            "ii",
+            "iii",
+            "iv",
+            "v",
+            "vi",
+            "vii",
+            "viii",
+            "ix",
+            "x",
+            "xi"
+          ]
+        },
+        {
+          "number": 33,
+          "kind": "roman",
+          "accepted": [
+            "iv"
+          ],
+          "displayAnswer": "iv",
+          "sourcePage": 174,
+          "instruction": "Write a heading number, i–xi.",
+          "choices": [
+            "i",
+            "ii",
+            "iii",
+            "iv",
+            "v",
+            "vi",
+            "vii",
+            "viii",
+            "ix",
+            "x",
+            "xi"
+          ]
+        },
+        {
+          "number": 34,
+          "kind": "tfng",
+          "accepted": [
+            "FALSE"
+          ],
+          "displayAnswer": "FALSE",
+          "sourcePage": 174,
+          "instruction": "Write TRUE, FALSE or NOT GIVEN.",
+          "choices": [
+            "TRUE",
+            "FALSE",
+            "NOT GIVEN"
+          ]
+        },
+        {
+          "number": 35,
+          "kind": "tfng",
+          "accepted": [
+            "NOT GIVEN"
+          ],
+          "displayAnswer": "NOT GIVEN",
+          "sourcePage": 174,
+          "instruction": "Write TRUE, FALSE or NOT GIVEN.",
+          "choices": [
+            "TRUE",
+            "FALSE",
+            "NOT GIVEN"
+          ]
+        },
+        {
+          "number": 36,
+          "kind": "tfng",
+          "accepted": [
+            "TRUE"
+          ],
+          "displayAnswer": "TRUE",
+          "sourcePage": 174,
+          "instruction": "Write TRUE, FALSE or NOT GIVEN.",
+          "choices": [
+            "TRUE",
+            "FALSE",
+            "NOT GIVEN"
+          ]
+        },
+        {
+          "number": 37,
+          "kind": "tfng",
+          "accepted": [
+            "FALSE"
+          ],
+          "displayAnswer": "FALSE",
+          "sourcePage": 174,
+          "instruction": "Write TRUE, FALSE or NOT GIVEN.",
+          "choices": [
+            "TRUE",
+            "FALSE",
+            "NOT GIVEN"
+          ]
+        },
+        {
+          "number": 38,
+          "kind": "tfng",
+          "accepted": [
+            "TRUE"
+          ],
+          "displayAnswer": "TRUE",
+          "sourcePage": 174,
+          "instruction": "Write TRUE, FALSE or NOT GIVEN.",
+          "choices": [
+            "TRUE",
+            "FALSE",
+            "NOT GIVEN"
+          ]
+        },
+        {
+          "number": 39,
+          "kind": "tfng",
+          "accepted": [
+            "NOT GIVEN"
+          ],
+          "displayAnswer": "NOT GIVEN",
+          "sourcePage": 174,
+          "instruction": "Write TRUE, FALSE or NOT GIVEN.",
+          "choices": [
+            "TRUE",
+            "FALSE",
+            "NOT GIVEN"
+          ]
+        },
+        {
+          "number": 40,
+          "kind": "tfng",
+          "accepted": [
+            "TRUE"
+          ],
+          "displayAnswer": "TRUE",
+          "sourcePage": 174,
+          "instruction": "Write TRUE, FALSE or NOT GIVEN.",
+          "choices": [
+            "TRUE",
+            "FALSE",
+            "NOT GIVEN"
+          ]
+        }
+      ],
+      "groups": []
+    },
+    {
+      "id": "general-b",
+      "label": "General Training Test B",
+      "mode": "General Training",
+      "sourceAnswerPages": [
+        175,
+        176
+      ],
+      "sections": [
+        {
+          "first": 1,
+          "last": 14,
+          "title": "Consumer advice on shoes and lost cards"
+        },
+        {
+          "first": 15,
+          "last": 27,
+          "title": "Recycling at work and interview questions"
+        },
+        {
+          "first": 28,
+          "last": 40,
+          "title": "Talking Point"
+        }
+      ],
+      "questions": [
+        {
+          "number": 1,
+          "kind": "tfng",
+          "accepted": [
+            "TRUE"
+          ],
+          "displayAnswer": "TRUE",
+          "sourcePage": 175,
+          "instruction": "Write TRUE, FALSE or NOT GIVEN.",
+          "choices": [
+            "TRUE",
+            "FALSE",
+            "NOT GIVEN"
+          ]
+        },
+        {
+          "number": 2,
+          "kind": "tfng",
+          "accepted": [
+            "FALSE"
+          ],
+          "displayAnswer": "FALSE",
+          "sourcePage": 175,
+          "instruction": "Write TRUE, FALSE or NOT GIVEN.",
+          "choices": [
+            "TRUE",
+            "FALSE",
+            "NOT GIVEN"
+          ]
+        },
+        {
+          "number": 3,
+          "kind": "tfng",
+          "accepted": [
+            "FALSE"
+          ],
+          "displayAnswer": "FALSE",
+          "sourcePage": 175,
+          "instruction": "Write TRUE, FALSE or NOT GIVEN.",
+          "choices": [
+            "TRUE",
+            "FALSE",
+            "NOT GIVEN"
+          ]
+        },
+        {
+          "number": 4,
+          "kind": "tfng",
+          "accepted": [
+            "FALSE"
+          ],
+          "displayAnswer": "FALSE",
+          "sourcePage": 175,
+          "instruction": "Write TRUE, FALSE or NOT GIVEN.",
+          "choices": [
+            "TRUE",
+            "FALSE",
+            "NOT GIVEN"
+          ]
+        },
+        {
+          "number": 5,
+          "kind": "tfng",
+          "accepted": [
+            "NOT GIVEN"
+          ],
+          "displayAnswer": "NOT GIVEN",
+          "sourcePage": 175,
+          "instruction": "Write TRUE, FALSE or NOT GIVEN.",
+          "choices": [
+            "TRUE",
+            "FALSE",
+            "NOT GIVEN"
+          ]
+        },
+        {
+          "number": 6,
+          "kind": "tfng",
+          "accepted": [
+            "TRUE"
+          ],
+          "displayAnswer": "TRUE",
+          "sourcePage": 175,
+          "instruction": "Write TRUE, FALSE or NOT GIVEN.",
+          "choices": [
+            "TRUE",
+            "FALSE",
+            "NOT GIVEN"
+          ]
+        },
+        {
+          "number": 7,
+          "kind": "tfng",
+          "accepted": [
+            "NOT GIVEN"
+          ],
+          "displayAnswer": "NOT GIVEN",
+          "sourcePage": 175,
+          "instruction": "Write TRUE, FALSE or NOT GIVEN.",
+          "choices": [
+            "TRUE",
+            "FALSE",
+            "NOT GIVEN"
+          ]
+        },
+        {
+          "number": 8,
+          "kind": "tfng",
+          "accepted": [
+            "TRUE"
+          ],
+          "displayAnswer": "TRUE",
+          "sourcePage": 175,
+          "instruction": "Write TRUE, FALSE or NOT GIVEN.",
+          "choices": [
+            "TRUE",
+            "FALSE",
+            "NOT GIVEN"
+          ]
+        },
+        {
+          "number": 9,
+          "kind": "letter",
+          "accepted": [
+            "D"
+          ],
+          "displayAnswer": "D",
+          "sourcePage": 175,
+          "instruction": "Write one letter, A, B, C or D.",
+          "choices": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ]
+        },
+        {
+          "number": 10,
+          "kind": "letter",
+          "accepted": [
+            "B"
+          ],
+          "displayAnswer": "B",
+          "sourcePage": 175,
+          "instruction": "Write one letter, A, B, C or D.",
+          "choices": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ]
+        },
+        {
+          "number": 11,
+          "kind": "letter",
+          "accepted": [
+            "B"
+          ],
+          "displayAnswer": "B",
+          "sourcePage": 175,
+          "instruction": "Write one letter, A, B, C or D.",
+          "choices": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ]
+        },
+        {
+          "number": 12,
+          "kind": "letter",
+          "accepted": [
+            "B"
+          ],
+          "displayAnswer": "B",
+          "sourcePage": 175,
+          "instruction": "Write one letter, A, B, C or D.",
+          "choices": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ]
+        },
+        {
+          "number": 13,
+          "kind": "letter",
+          "accepted": [
+            "C"
+          ],
+          "displayAnswer": "C",
+          "sourcePage": 175,
+          "instruction": "Write one letter, A, B, C or D.",
+          "choices": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ]
+        },
+        {
+          "number": 14,
+          "kind": "letter",
+          "accepted": [
+            "C"
+          ],
+          "displayAnswer": "C",
+          "sourcePage": 175,
+          "instruction": "Write one letter, A, B, C or D.",
+          "choices": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ]
+        },
+        {
+          "number": 15,
+          "kind": "text",
+          "accepted": [
+            "audit",
+            "an audit",
+            "waste audit"
+          ],
+          "displayAnswer": "audit / an audit / waste audit",
+          "sourcePage": 175,
+          "instruction": "NO MORE THAN TWO WORDS from the text.",
+          "wordLimit": 2
+        },
+        {
+          "number": 16,
+          "kind": "text",
+          "accepted": [
+            "printers",
+            "duplex printers"
+          ],
+          "displayAnswer": "printers / duplex printers",
+          "sourcePage": 175,
+          "instruction": "NO MORE THAN TWO WORDS from the text.",
+          "wordLimit": 2
+        },
+        {
+          "number": 17,
+          "kind": "text",
+          "accepted": [
+            "posters",
+            "educational posters"
+          ],
+          "displayAnswer": "posters / educational posters",
+          "sourcePage": 175,
+          "instruction": "NO MORE THAN TWO WORDS from the text.",
+          "wordLimit": 2
+        },
+        {
+          "number": 18,
+          "kind": "text",
+          "accepted": [
+            "newsletters",
+            "regular newsletters"
+          ],
+          "displayAnswer": "newsletters / regular newsletters",
+          "sourcePage": 175,
+          "instruction": "NO MORE THAN TWO WORDS from the text.",
+          "wordLimit": 2
+        },
+        {
+          "number": 19,
+          "kind": "text",
+          "accepted": [
+            "notes",
+            "writing notes"
+          ],
+          "displayAnswer": "notes / writing notes",
+          "sourcePage": 175,
+          "instruction": "NO MORE THAN TWO WORDS from the text.",
+          "wordLimit": 2
+        },
+        {
+          "number": 20,
+          "kind": "text",
+          "accepted": [
+            "mugs",
+            "ceramic mugs"
+          ],
+          "displayAnswer": "mugs / ceramic mugs",
+          "sourcePage": 175,
+          "instruction": "NO MORE THAN TWO WORDS from the text.",
+          "wordLimit": 2
+        },
+        {
+          "number": 21,
+          "kind": "text",
+          "accepted": [
+            "charities",
+            "to charities"
+          ],
+          "displayAnswer": "charities / to charities",
+          "sourcePage": 175,
+          "instruction": "NO MORE THAN TWO WORDS from the text.",
+          "wordLimit": 2
+        },
+        {
+          "number": 22,
+          "kind": "text",
+          "accepted": [
+            "politicians",
+            "some politicians"
+          ],
+          "displayAnswer": "politicians / some politicians",
+          "sourcePage": 175,
+          "instruction": "NO MORE THAN TWO WORDS from the text.",
+          "wordLimit": 2
+        },
+        {
+          "number": 23,
+          "kind": "text",
+          "accepted": [
+            "formula"
+          ],
+          "displayAnswer": "formula",
+          "sourcePage": 175,
+          "instruction": "NO MORE THAN TWO WORDS from the text.",
+          "wordLimit": 2
+        },
+        {
+          "number": 24,
+          "kind": "text",
+          "accepted": [
+            "employees",
+            "company employees"
+          ],
+          "displayAnswer": "employees / company employees",
+          "sourcePage": 175,
+          "instruction": "NO MORE THAN TWO WORDS from the text.",
+          "wordLimit": 2
+        },
+        {
+          "number": 25,
+          "kind": "text",
+          "accepted": [
+            "shareholder reports"
+          ],
+          "displayAnswer": "shareholder reports",
+          "sourcePage": 175,
+          "instruction": "NO MORE THAN TWO WORDS from the text.",
+          "wordLimit": 2
+        },
+        {
+          "number": 26,
+          "kind": "text",
+          "accepted": [
+            "lies"
+          ],
+          "displayAnswer": "lies",
+          "sourcePage": 175,
+          "instruction": "NO MORE THAN TWO WORDS from the text.",
+          "wordLimit": 2
+        },
+        {
+          "number": 27,
+          "kind": "text",
+          "accepted": [
+            "benefited",
+            "benefitted"
+          ],
+          "displayAnswer": "benefited / benefitted",
+          "sourcePage": 175,
+          "instruction": "NO MORE THAN TWO WORDS from the text.",
+          "wordLimit": 2
+        },
+        {
+          "number": 28,
+          "kind": "tfng",
+          "accepted": [
+            "TRUE"
+          ],
+          "displayAnswer": "TRUE",
+          "sourcePage": 176,
+          "instruction": "Write TRUE, FALSE or NOT GIVEN.",
+          "choices": [
+            "TRUE",
+            "FALSE",
+            "NOT GIVEN"
+          ]
+        },
+        {
+          "number": 29,
+          "kind": "tfng",
+          "accepted": [
+            "NOT GIVEN"
+          ],
+          "displayAnswer": "NOT GIVEN",
+          "sourcePage": 176,
+          "instruction": "Write TRUE, FALSE or NOT GIVEN.",
+          "choices": [
+            "TRUE",
+            "FALSE",
+            "NOT GIVEN"
+          ]
+        },
+        {
+          "number": 30,
+          "kind": "tfng",
+          "accepted": [
+            "NOT GIVEN"
+          ],
+          "displayAnswer": "NOT GIVEN",
+          "sourcePage": 176,
+          "instruction": "Write TRUE, FALSE or NOT GIVEN.",
+          "choices": [
+            "TRUE",
+            "FALSE",
+            "NOT GIVEN"
+          ]
+        },
+        {
+          "number": 31,
+          "kind": "tfng",
+          "accepted": [
+            "FALSE"
+          ],
+          "displayAnswer": "FALSE",
+          "sourcePage": 176,
+          "instruction": "Write TRUE, FALSE or NOT GIVEN.",
+          "choices": [
+            "TRUE",
+            "FALSE",
+            "NOT GIVEN"
+          ]
+        },
+        {
+          "number": 32,
+          "kind": "letter",
+          "accepted": [
+            "A"
+          ],
+          "displayAnswer": "A",
+          "sourcePage": 176,
+          "instruction": "Write one letter, A–E. Letters may be used more than once.",
+          "choices": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E"
+          ]
+        },
+        {
+          "number": 33,
+          "kind": "letter",
+          "accepted": [
+            "C"
+          ],
+          "displayAnswer": "C",
+          "sourcePage": 176,
+          "instruction": "Write one letter, A–E. Letters may be used more than once.",
+          "choices": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E"
+          ]
+        },
+        {
+          "number": 34,
+          "kind": "letter",
+          "accepted": [
+            "C"
+          ],
+          "displayAnswer": "C",
+          "sourcePage": 176,
+          "instruction": "Write one letter, A–E. Letters may be used more than once.",
+          "choices": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E"
+          ]
+        },
+        {
+          "number": 35,
+          "kind": "letter",
+          "accepted": [
+            "B"
+          ],
+          "displayAnswer": "B",
+          "sourcePage": 176,
+          "instruction": "Write one letter, A–E. Letters may be used more than once.",
+          "choices": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E"
+          ]
+        },
+        {
+          "number": 36,
+          "kind": "letter",
+          "accepted": [
+            "A"
+          ],
+          "displayAnswer": "A",
+          "sourcePage": 176,
+          "instruction": "Write one letter, A–E. Letters may be used more than once.",
+          "choices": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E"
+          ]
+        },
+        {
+          "number": 37,
+          "kind": "letter",
+          "accepted": [
+            "D"
+          ],
+          "displayAnswer": "D",
+          "sourcePage": 176,
+          "instruction": "Write one letter, A–E. Letters may be used more than once.",
+          "choices": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E"
+          ]
+        },
+        {
+          "number": 38,
+          "kind": "letter",
+          "accepted": [
+            "E"
+          ],
+          "displayAnswer": "E",
+          "sourcePage": 176,
+          "instruction": "Write one letter, A–E. Letters may be used more than once.",
+          "choices": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E"
+          ]
+        },
+        {
+          "number": 39,
+          "kind": "multi-letter",
+          "accepted": [
+            "A C",
+            "C A",
+            "A and C",
+            "C and A",
+            "A, C",
+            "C, A",
+            "AC",
+            "CA"
+          ],
+          "displayAnswer": "A and C (both required)",
+          "sourcePage": 176,
+          "instruction": "Choose TWO letters, A–F, in this single box. Both are required for one mark.",
+          "choices": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F"
+          ],
+          "requiredItems": [
+            [
+              "A"
+            ],
+            [
+              "C"
+            ]
+          ],
+          "orderIndependent": true
+        },
+        {
+          "number": 40,
+          "kind": "multi-letter",
+          "accepted": [
+            "B F",
+            "F B",
+            "B and F",
+            "F and B",
+            "B, F",
+            "F, B",
+            "BF",
+            "FB"
+          ],
+          "displayAnswer": "B and F (both required)",
+          "sourcePage": 176,
+          "instruction": "Choose TWO letters, A–F, in this single box. Both are required for one mark.",
+          "choices": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F"
+          ],
+          "requiredItems": [
+            [
+              "B"
+            ],
+            [
+              "F"
+            ]
+          ],
+          "orderIndependent": true
+        }
+      ],
+      "groups": []
+    }
+  ]
+}

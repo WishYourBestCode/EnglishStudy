@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#174f49">
+  <title>IELTS Writing · EnglishStudy</title>
+  <link rel="stylesheet" href="study.css">
+  <link rel="stylesheet" href="assets/ielts/practice.css">
+  <script defer src="assets/ielts/content.js"></script>
+  <script defer src="assets/ielts/practice.js"></script>
+</head>
+<body data-skill="writing">
+  <a class="skip" href="#main">Skip to Writing practice</a>
+  <header class="site-header">
+    <div class="practice-shell masthead">
+      <a class="brand" href="index.html">EnglishStudy</a>
+      <nav class="skill-nav" aria-label="IELTS skills">
+        <a id="other-skill" href="ielts-reading.html">Reading</a>
+        <a href="ielts-writing.html" aria-current="page">Writing</a>
+        <a href="index.html">All lessons</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="practice-shell">
+    <div class="practice-intro">
+      <p class="eyebrow">IELTS practice collection</p>
+      <h1>Writing<span class="dot">.</span></h1>
+      <p class="intro-copy">Choose a prompt, write your response and review the guide’s sample. Task 1 and Task 2 have separate writing spaces for every test.</p>
+    </div>
+    <div class="practice-controls">
+      <label class="test-control" for="test-select">Choose a test <select id="test-select" disabled><option>Loading tests…</option></select></label>
+      <a id="test-pdf" class="resource-link" hidden>Test PDF + samples <span aria-hidden="true">↗</span></a>
+      <a class="resource-link" href="#writing-answer">Go to writing space <span aria-hidden="true">↓</span></a>
+    </div>
+    <details class="practice-help">
+      <summary>How to use Writing practice</summary>
+      <p>Choose Task 1 or Task 2. Read the original prompt and any chart, table or diagram before typing. Your word count updates as you write. Use <strong>Download draft</strong> to keep a text copy.</p>
+      <p>Each task saves separately in this browser when browser storage is available. Drafts do not sync between devices. Open the response panel when you are ready to compare your work. Some responses are candidate samples with examiner comments and contain mistakes; their labels are preserved.</p>
+      <p>Writing is not automatically graded. The word count is a guide for practice and does not determine an IELTS band score. The source scan is the reference for diagrams and layout; the text view may contain extraction errors.</p>
+    </details>
+    <p id="storage-status" class="save-status" role="status"></p>
+    <div id="practice-content"><p class="loading-note">Loading the Writing collection. If this message stays visible, reload the page.</p></div>
+    <noscript><p class="empty-note">Enable JavaScript to use the writing space. The <a href="assets/ielts/ielts-study-guide.pdf">complete source PDF</a> is also available.</p></noscript>
+  </main>
+  <footer class="practice-shell practice-footer"><span>EnglishStudy · IELTS Writing</span><a id="source-pdf" href="assets/ielts/ielts-study-guide.pdf">Complete source PDF</a></footer>
+</body>
+</html>
