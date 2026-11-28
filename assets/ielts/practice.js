@@ -85,6 +85,12 @@
     tools.append(pageLabel, actions);
     const figure = el('figure', 'viewer-figure');
     const scroll = el('div', 'scan-scroll');
+    scroll.tabIndex = 0;
+    scroll.setAttribute('role', 'region');
+    scroll.setAttribute('aria-label', label + ' — scrollable source page');
+    const scrollHint = el('p', 'scroll-hint', 'Scroll inside the page to see all its content. Zoom in to read larger text.');
+    scrollHint.id = id + '-scroll-help';
+    scroll.setAttribute('aria-describedby', scrollHint.id);
     const img = el('img', 'page-scan');
     img.decoding = 'async';
     const error = el('p', 'empty-note', 'This page image could not be loaded. Use “Open image” below or open the test PDF.');
@@ -103,6 +109,8 @@
     text.append(el('summary', '', 'Read page as text'));
     text.append(el('p', '', 'Extracted text for easier reading. Refer to the scan for tables, diagrams and exact formatting.'));
     const transcript = el('pre');
+    transcript.tabIndex = 0;
+    transcript.setAttribute('aria-label', label + ' — scrollable text');
     text.append(transcript);
     function show(index) {
       index = Math.min(Math.max(index, 0), items.length - 1);
@@ -126,7 +134,7 @@
       zoom.textContent = expanded ? 'Fit page' : 'Zoom in';
       zoom.setAttribute('aria-pressed', String(expanded));
     });
-    wrap.append(tools, figure, text);
+    wrap.append(tools, scrollHint, figure, text);
     wrap.showPage = show;
     show(0);
     return wrap;
@@ -195,6 +203,8 @@
     if (data.keyPages && data.keyPages.length) sources.append(sourceDetails('View the original answer key', data.keyPages, 'The guide’s published answer key is shown here. Check the source if an answer needs review.'));
     const answerPanel = el('section', 'panel answer-panel');
     answerPanel.id = 'answers';
+    answerPanel.tabIndex = 0;
+    answerPanel.setAttribute('aria-label', 'Reading answers — scroll to see all 40 questions');
     const count = el('p');
     const head = heading('Your answers', '', '40 questions');
     head.firstChild.append(count);

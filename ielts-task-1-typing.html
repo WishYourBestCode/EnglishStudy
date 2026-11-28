@@ -43,6 +43,11 @@ progress{width:100%;height:10px;accent-color:var(--green)}
 #message{min-height:1.7em;font-weight:600}
 footer{font-size:.8rem;color:#52665f;margin-top:30px}
 @media(max-width:550px){main{padding:20px 16px 40px}.stats{grid-template-columns:repeat(2,1fr)}.panel{padding:16px}.controls select{width:100%}#reference{max-height:280px}th,td{padding:7px 6px;font-size:.9rem}}
+
+.typing-navigation{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:18px;padding-top:18px;border-top:1px solid var(--line)}
+.typing-navigation .hint{flex:1;min-width:140px;text-align:center;margin:0}
+.typing-navigation button{min-height:46px}
+@media(max-width:550px){.typing-navigation .hint{flex-basis:100%;order:-1}.typing-navigation button{flex:1}}
 </style>
 </head>
 <body>
@@ -77,7 +82,8 @@ footer{font-size:.8rem;color:#52665f;margin-top:30px}
 <option value="all">Full model answer</option>
 </select>
 <button id="restart" type="button">Restart</button>
-<button class="primary" id="next" type="button" disabled>Next paragraph →</button>
+<button id="previous" type="button" disabled>← Previous</button>
+<button class="primary" id="next" type="button">Next paragraph →</button>
 </div>
 
 <div class="stats" aria-label="Typing statistics">
@@ -99,6 +105,12 @@ footer{font-size:.8rem;color:#52665f;margin-top:30px}
 <textarea id="typing" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="instructions message" placeholder="Start typing the model answer above…"></textarea>
 <p class="hint" id="instructions">The timer starts with your first character. Use Backspace to correct mistakes. Line breaks and extra spaces are treated as spaces. Pasting is disabled for practice.</p>
 <p id="message" role="status" aria-live="polite">Ready when you are.</p>
+<div class="typing-navigation" role="group" aria-label="Paragraph navigation below typing">
+<button id="previous-bottom" type="button" disabled>← Previous</button>
+<span id="section-position" class="hint" aria-live="polite"></span>
+<button class="primary" id="next-bottom" type="button">Next paragraph →</button>
+</div>
+<p class="hint">You can move on at any time. Your typing is kept separately for each section during this visit. The timer pauses while you are in another section.</p>
 </section>
 
 <footer>Speed is based on five characters per word. Accuracy updates as you correct your typing. This exercise practises typing and does not assess your IELTS band score.</footer>
@@ -113,30 +125,30 @@ const paragraphs = [
 ];
 const get = id => document.getElementById(id);
 const normalize = text => text.replace(/[‘’]/g, "'").replace(/[“”]/g, '"').replace(/\s+/g, ' ').trim();
-let target='', started=null, finished=null, ticker=null, correct=0, spans=[];
+const sections = new Map();
+const modes = Array.from(get('mode').options, option => option.value);
+let target='', started=null, finished=null, ticker=null, correct=0, spans=[], currentMode=null, elapsedBefore=0;
+function elapsedMilliseconds(){
+ return elapsedBefore+(started===null?0:(finished===null?performance.now():finished)-started);
+}
 function updateClock(){
- const seconds=started===null?0:((finished===null?performance.now():finished)-started)/1000;
+ const seconds=elapsedMilliseconds()/1000;
  get('elapsed').textContent=Math.floor(seconds/60)+':'+String(Math.floor(seconds%60)).padStart(2,'0');
  get('wpm').textContent=seconds>0?Math.round((correct/5)/(Math.max(seconds,1)/60)):0;
 }
-function reset(){
- clearInterval(ticker);ticker=null;started=null;finished=null;correct=0;
- const selected=get('mode').value;
- const display=selected==='all'?paragraphs.join(' '):paragraphs[Number(selected)];
- target=normalize(display);
- const fragment=document.createDocumentFragment();
- spans=Array.from(target,character=>{const span=document.createElement('span');span.textContent=character;fragment.append(span);return span;});
- get('reference').replaceChildren(fragment);get('reference').scrollTop=0;
- get('typing').value='';get('typing').disabled=false;
- get('accuracy').textContent='—';get('completion').textContent='0%';get('progress').value=0;
- get('word-count').textContent='· '+target.split(' ').length+' words';
- get('message').textContent='Ready when you are.';get('next').disabled=true;
- if(spans[0])spans[0].className='current';
- updateClock();
+function rememberSection(){
+ if(currentMode!==null)sections.set(currentMode,{text:get('typing').value,elapsed:elapsedMilliseconds()});
 }
-get('typing').addEventListener('input',()=>{
+function updateNavigation(){
+ const index=modes.indexOf(currentMode);
+ const nextLabel=currentMode==='all'?'Back to first paragraph':index===modes.length-2?'Try full answer →':'Next paragraph →';
+ for(const id of ['next','next-bottom']){get(id).textContent=nextLabel;get(id).disabled=false;}
+ for(const id of ['previous','previous-bottom'])get(id).disabled=index===0;
+ get('section-position').textContent=currentMode==='all'?get('mode').selectedOptions[0].textContent:'Paragraph '+(index+1)+' of '+paragraphs.length;
+}
+function renderTyping(startTimer){
  const typed=normalize(get('typing').value);
- if(started===null&&typed.length){started=performance.now();ticker=setInterval(updateClock,250);}
+ if(startTimer&&started===null&&typed.length&&typed!==target){started=performance.now();ticker=setInterval(updateClock,250);}
  correct=0;
  spans.forEach((span,i)=>{
   const matches=i<typed.length&&typed[i]===target[i];if(matches)correct++;
@@ -146,23 +158,50 @@ get('typing').addEventListener('input',()=>{
  const progress=Math.floor(correct/target.length*100);get('completion').textContent=progress+'%';get('progress').value=progress;
  const errors=typed.length-correct;
  get('message').textContent=errors?errors+' mismatched or extra character'+(errors===1?'':'s')+'. Use Backspace to correct.':(typed.length?'Keep going — your text matches so far.':'Ready when you are.');
+ get('typing').disabled=typed===target;
  if(typed===target){
-  finished=performance.now();clearInterval(ticker);get('typing').disabled=true;
-  get('next').disabled=get('mode').value==='all'||Number(get('mode').value)===paragraphs.length-1;
-  get('message').textContent='Complete! Every character matches. Restart or choose another section.';
+  if(started!==null&&finished===null)finished=performance.now();
+  clearInterval(ticker);ticker=null;
+  get('message').textContent='Complete! Every character matches. Use Next to continue or Restart to practise again.';
  }
  updateClock();
- const active=spans[Math.min(typed.length,spans.length-1)];
- if(active){const box=get('reference');const y=active.getBoundingClientRect().top-box.getBoundingClientRect().top;if(y>box.clientHeight-40||y<0)box.scrollTop+=y-60;}
-});
+ if(startTimer){
+  const active=spans[Math.min(typed.length,spans.length-1)];
+  if(active){const box=get('reference');const y=active.getBoundingClientRect().top-box.getBoundingClientRect().top;if(y>box.clientHeight-40||y<0)box.scrollTop+=y-60;}
+ }
+}
+function showSection(selected, restart=false){
+ rememberSection();
+ clearInterval(ticker);ticker=null;started=null;finished=null;correct=0;
+ currentMode=selected;get('mode').value=selected;
+ if(restart)sections.delete(selected);
+ const saved=sections.get(selected)||{text:'',elapsed:0};
+ elapsedBefore=saved.elapsed;
+ const display=selected==='all'?paragraphs.join(' '):paragraphs[Number(selected)];
+ target=normalize(display);
+ const fragment=document.createDocumentFragment();
+ spans=Array.from(display,character=>{const span=document.createElement('span');span.textContent=character;fragment.append(span);return span;});
+ get('reference').replaceChildren(fragment);get('reference').scrollTop=0;
+ get('typing').value=saved.text;
+ get('word-count').textContent='· '+target.split(' ').length+' words';
+ renderTyping(false);
+ updateNavigation();
+}
+function focusPractice(){
+ (get('typing').disabled?get('reference'):get('typing')).focus();
+}
+function navigate(direction){
+ const index=modes.indexOf(currentMode);
+ const next=direction>0?(index+1)%modes.length:Math.max(0,index-1);
+ showSection(modes[next]);focusPractice();
+}
+get('typing').addEventListener('input',()=>renderTyping(true));
 for(const event of ['paste','drop'])get('typing').addEventListener(event,e=>{e.preventDefault();get('message').textContent='Type the text yourself to practise; pasting and dropping text are disabled.';});
-get('restart').addEventListener('click',()=>{reset();get('typing').focus();});
-get('mode').addEventListener('change',reset);
-get('next').addEventListener('click',()=>{
- const n=Number(get('mode').value);
- if(Number.isInteger(n)&&n<paragraphs.length-1){get('mode').value=String(n+1);reset();get('typing').focus();}
-});
-reset();
+get('restart').addEventListener('click',()=>{showSection(currentMode,true);focusPractice();});
+get('mode').addEventListener('change',()=>showSection(get('mode').value));
+for(const id of ['next','next-bottom'])get(id).addEventListener('click',()=>navigate(1));
+for(const id of ['previous','previous-bottom'])get(id).addEventListener('click',()=>navigate(-1));
+showSection(get('mode').value);
 </script>
 </body>
 </html>
