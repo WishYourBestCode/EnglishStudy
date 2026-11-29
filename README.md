@@ -1,6 +1,15 @@
 # EnglishStudy
 
-Open `index.html` for the study library. The homepage highlights nine study resources, including separate IELTS Reading and Writing practice, workplace English, vocabulary, essay typing, and IT support commands. Additional subject lessons remain in `lessons/`. The included pages work when opened from an extracted folder with their companion assets.
+Open `index.html` for the study library. The homepage highlights ten study resources, including separate IELTS Reading and Writing practice, chart sentence quizzes, workplace English, vocabulary, essay typing, and IT support commands. Additional subject lessons remain in `lessons/`. The included pages work when opened from an extracted folder with their companion assets.
+
+## IELTS chart sentences and 500-question quiz
+
+- `ielts-chart-sentences.html`: a visual guide to common Task 1 sentence patterns, including ten starter patterns and examples for ten skills.
+- `assets/chart-sentences/`: styles, a static bank of exactly 500 original multiple-choice questions (50 per topic), and the quiz engine. Keep these files with the HTML page when downloading it.
+- Topics: introductions, overviews, proportions, comparisons, trends, stability/peaks/lows, prepositions, grammar, precise figures, and sentence correction. Practice figures are invented except for the existing land-degradation example.
+- Choose 10, 25, 50, 100, or all available questions, filter by topic and untried questions or saved mistakes, and choose random or numbered order. Each question has four choices, a hint, and an explanation. Chart questions include an accessible data table.
+- Previous/Next controls and a question selector allow navigation. A checked answer is locked for the round. Revealed answers count as checked but earn no credit. A new correct attempt clears a question from saved mistakes.
+- The active round, answer order, progress and mistakes save in this browser under `englishstudy-chart-sentences-v1`. Progress does not sync across browsers or devices. Reset clears only this lesson's saved state. Quiz percentages are practice results, not IELTS band scores.
 
 ## IELTS Reading and Writing study guide
 
