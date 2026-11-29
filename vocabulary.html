@@ -1357,7 +1357,7 @@ function renderReviewSummary(){
   const corrected=reviewQueue.filter(e=>e.status==="correct"&&e.firstResult!=="correct").length;
   document.getElementById("reviewPractice").innerHTML=
     '<h3>Mistake Quiz Complete</h3>'+
-    '<p>You mastered <b>'+totals.mastered+' of '+totals.total+'</b> phrases in this round. '+mistakeBank.size+' phrase'+(mistakeBank.size===1?'':'s')+' remain in your saved mistakes.</p>'+
+    '<p>You mastered <b>'+totals.mastered+' of '+totals.total+'</b> phrases in this round. '+mistakeBank.size+(mistakeBank.size===1?' phrase remains':' phrases remain')+' in your saved mistakes.</p>'+
     '<div class="finish-score">'+
       '<div class="score-box">First-try score<b>'+totals.firstCorrect+'/'+totals.total+' ('+score+'%)</b></div>'+
       '<div class="score-box">Corrected after help<b>'+corrected+'</b></div>'+
