@@ -1,15 +1,16 @@
 # EnglishStudy
 
-Open `index.html` for the study library. The homepage highlights ten study resources, including separate IELTS Reading and Writing practice, chart sentence quizzes, workplace English, vocabulary, essay typing, and IT support commands. Additional subject lessons remain in `lessons/`. The included pages work when opened from an extracted folder with their companion assets.
+Open `index.html` for the study library. The homepage highlights ten study resources, including separate IELTS Reading and Writing practice, chart sentence patterns, workplace English, vocabulary, essay typing, and IT support commands. Additional subject lessons remain in `lessons/`. The included pages work when opened from an extracted folder with their companion assets.
 
-## IELTS chart sentences and 500-question quiz
+## IELTS chart sentence patterns and typing practice
 
-- `ielts-chart-sentences.html`: a visual guide to common Task 1 sentence patterns, including ten starter patterns and examples for ten skills.
-- `assets/chart-sentences/`: styles, a static bank of exactly 500 original multiple-choice questions (50 per topic), and the quiz engine. Keep these files with the HTML page when downloading it.
-- Topics: introductions, overviews, proportions, comparisons, trends, stability/peaks/lows, prepositions, grammar, precise figures, and sentence correction. Practice figures are invented except for the existing land-degradation example.
-- Choose 10, 25, 50, 100, or all available questions, filter by topic and untried questions or saved mistakes, and choose random or numbered order. Each question has four choices, a hint, and an explanation. Chart questions include an accessible data table.
-- Previous/Next controls and a question selector allow navigation. A checked answer is locked for the round. Revealed answers count as checked but earn no credit. A new correct attempt clears a question from saved mistakes.
-- The active round, answer order, progress and mistakes save in this browser under `englishstudy-chart-sentences-v1`. Progress does not sync across browsers or devices. Reset clears only this lesson's saved state. Quiz percentages are practice results, not IELTS band scores.
+- `ielts-chart-sentences.html`: an expanded list of 50 core Task 1 sentence patterns, each beside a complete example and a Practise button. The highlighted wording is the exact target of its exercises. The five requested overview patterns and models are included verbatim.
+- `assets/chart-sentences/`: styles, the 50-pattern data bank with 10 practice sentences per pattern (500 total), and the typing engine. The HTML also contains the complete initial list for reading without JavaScript. Keep the assets beside it for interactive practice.
+- Sections: introductions, overviews, proportions, comparisons, increases, decreases, stability, extremes, numbers, and linking. Illustrative figures are practice data except for the supplied land-degradation example.
+- Two modes: **Fill the phrase** hides the key wording inside a sentence; **Write the sentence** asks the learner to recall the complete model from a cue. These are memory exercises for the listed wording, not free-form writing assessment. Case, ordinary punctuation and extra spaces are ignored.
+- Search or filter the sentence list, hide examples, practise one pattern or a section, and choose 5, 10, 25, 50, or all available sentences. Rounds follow the list order unless shuffled. Previous/Next controls and a sentence selector allow navigation.
+- Corrections remain possible after a mismatch. The first result stays fixed for that round, and a correct first check in a fresh round clears the review exercise. Revealing a model adds it to review. Phrase and full-sentence mistakes are tracked separately.
+- Drafts, rounds and progress save in this browser under `englishstudy-chart-patterns-v2` and do not sync between devices. The previous multiple-choice lesson's browser data uses a different key and is not reinterpreted as typing progress. Reset affects this typing lesson only.
 
 ## IELTS Reading and Writing study guide
 

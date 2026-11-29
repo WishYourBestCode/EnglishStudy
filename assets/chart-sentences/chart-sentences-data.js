@@ -1,504 +1,4556 @@
-// Original IELTS chart-language practice. 500 questions, 50 per topic.
-// Practice datasets are invented except for the supplied land-degradation example.
-window.CHART_SENTENCES_DATA = { version: 1, questions: [
-{"id":"intro-001","topic":"introductions","prompt":"Which introduction accurately describes the information?","context":"A bar chart gives the percentages of adults using buses, cars and bicycles in North City in 2015.","options":["The bar chart compares the percentages of adults using three forms of transport in North City in 2015.","The bar chart compares the numbers of children using transport in North City in 2015.","The bar chart shows changes in adult transport use in North City from 2010 to 2015.","The bar chart compares the prices of three forms of transport in North City in 2015."],"correct":0,"explanation":"The correct introduction preserves the people, measure, place and year: adult percentages, North City and 2015.","hint":"Check what is measured, who or what is compared, and when.","focus":"Preserving the chart’s scope"},
-{"id":"intro-002","topic":"introductions","prompt":"Which introduction accurately describes the information?","context":"A table lists the average monthly rent, in dollars, in four cities in 2020.","options":["The table compares average monthly rents in four countries in 2010.","The table compares average monthly rents in four cities in 2020.","The table compares the number of rented homes in four cities in 2020.","The table shows annual household incomes in four cities in 2020."],"correct":1,"explanation":"Monthly rent is a cost. The source compares four cities in one year, not housing counts or income.","hint":"Check what is measured, who or what is compared, and when.","focus":"Preserving the chart’s scope"},
-{"id":"intro-003","topic":"introductions","prompt":"Which introduction accurately describes the information?","context":"A line graph shows the number of visitors to Lake Museum each year from 2012 to 2022.","options":["The line graph shows annual spending by Lake Museum between 2012 and 2022.","The line graph predicts visitor numbers at Lake Museum from 2022 to 2032.","The line graph shows annual visitor numbers at Lake Museum between 2012 and 2022.","The line graph compares visitor numbers at two museums in 2022."],"correct":2,"explanation":"Annual visitor numbers means the number of visitors each year. The stated period is 2012–2022.","hint":"Check what is measured, who or what is compared, and when.","focus":"Preserving the chart’s scope"},
-{"id":"intro-004","topic":"introductions","prompt":"Which introduction accurately describes the information?","context":"Two pie charts show how a family divided its household budget among six categories in 2000 and 2020.","options":["The pie charts compare the incomes of six families in 2000 and 2020.","The pie charts show the total budget of every household between 2000 and 2020.","The pie charts explain why a family stopped spending money in 2020.","The pie charts compare the shares of a family’s household budget spent on six categories in 2000 and 2020."],"correct":3,"explanation":"The charts show shares of one family’s spending in two years. They do not represent six families or explain motives.","hint":"Check what is measured, who or what is compared, and when.","focus":"Preserving the chart’s scope"},
-{"id":"intro-005","topic":"introductions","prompt":"Which introduction accurately describes the information?","context":"A bar chart presents the average daily time, in minutes, spent on exercise by five age groups in 2018.","options":["The bar chart compares average daily exercise time across five age groups in 2018.","The bar chart compares the number of exercise facilities in five regions in 2018.","The bar chart shows how many people exercised every day from 2010 to 2018.","The bar chart compares total weekly exercise costs for five age groups in 2018."],"correct":0,"explanation":"The measured quantity is average daily time. Neither participant numbers nor costs are shown.","hint":"Check what is measured, who or what is compared, and when.","focus":"Preserving the chart’s scope"},
-{"id":"intro-006","topic":"introductions","prompt":"Complete the sentence: “The pie chart ___ the sources of household energy.”","context":"You are introducing the sources of household energy.","options":["have show","shows","show","showing"],"correct":1,"explanation":"“The pie chart” takes “shows” here. The introduction needs a complete present-tense verb.","hint":"Decide whether the subject is singular or plural.","focus":"Introductory verb agreement"},
-{"id":"intro-007","topic":"introductions","prompt":"Complete the sentence: “The two bar charts ___ employment rates in three regions.”","context":"You are introducing employment rates in three regions.","options":["showing","has showns","show","shows"],"correct":2,"explanation":"“The two bar charts” takes “show” here. The introduction needs a complete present-tense verb.","hint":"Decide whether the subject is singular or plural.","focus":"Introductory verb agreement"},
-{"id":"intro-008","topic":"introductions","prompt":"Complete the sentence: “The table ___ annual ticket prices.”","context":"You are introducing annual ticket prices.","options":["compare","comparing","are compare","compares"],"correct":3,"explanation":"“The table” takes “compares” here. The introduction needs a complete present-tense verb.","hint":"Decide whether the subject is singular or plural.","focus":"Introductory verb agreement"},
-{"id":"intro-009","topic":"introductions","prompt":"Complete the sentence: “The line graphs ___ changes in passenger numbers.”","context":"You are introducing changes in passenger numbers.","options":["illustrate","illustrates","illustrating","is illustrate"],"correct":0,"explanation":"“The line graphs” takes “illustrate” here. The introduction needs a complete present-tense verb.","hint":"Decide whether the subject is singular or plural.","focus":"Introductory verb agreement"},
-{"id":"intro-010","topic":"introductions","prompt":"Complete the sentence: “The diagram and table ___ information about water use.”","context":"You are introducing information about water use.","options":["is provide","provide","provides","providing"],"correct":1,"explanation":"“The diagram and table” takes “provide” here. The introduction needs a complete present-tense verb.","hint":"Decide whether the subject is singular or plural.","focus":"Introductory verb agreement"},
-{"id":"intro-011","topic":"introductions","prompt":"Which introduction keeps the original measure?","context":"A table reports university enrolment as counts: Arts 800; Science 1,200; Business 600.","options":["The table compares the tuition fees for three university departments.","The table compares how long students study in three university departments.","The table compares the number of students enrolled in three university departments.","The table compares the percentage of students enrolled in three university departments."],"correct":2,"explanation":"The entries are counts of students, so “the number of students” matches the measure.","hint":"Look at the unit or symbol attached to the figures.","focus":"Keeping the correct measure","visual":{"type":"bar","title":"University enrolment","unit":"students","points":[{"label":"Arts","value":800},{"label":"Science","value":1200},{"label":"Business","value":600}]}},
-{"id":"intro-012","topic":"introductions","prompt":"Which introduction keeps the original measure?","context":"A chart reports household internet access: East 82%; West 76%; South 65%.","options":["The chart compares the number of internet connections sold in three regions.","The chart compares the cost of household internet access in three regions.","The chart compares the speed of internet connections in three regions.","The chart compares the proportion of households with internet access in three regions."],"correct":3,"explanation":"Percentages show a proportion of households. They do not give the number, price or speed of connections.","hint":"Look at the unit or symbol attached to the figures.","focus":"Keeping the correct measure","visual":{"type":"bar","title":"Household internet access","unit":"%","points":[{"label":"East","value":82},{"label":"West","value":76},{"label":"South","value":65}]}},
-{"id":"intro-013","topic":"introductions","prompt":"Which introduction keeps the original measure?","context":"A table reports average fuel consumption: Model A 5.2 litres per 100 km; Model B 6.8; Model C 7.1.","options":["The table compares the average fuel consumption of three car models.","The table compares the total number of cars sold by three manufacturers.","The table compares the average distance travelled by three drivers.","The table compares the purchase prices of three car models."],"correct":0,"explanation":"Litres per 100 km measures fuel consumption, not vehicle sales, travel distance or purchase price.","hint":"Look at the unit or symbol attached to the figures.","focus":"Keeping the correct measure"},
-{"id":"intro-014","topic":"introductions","prompt":"Which introduction keeps the original measure?","context":"A graph reports average temperatures: March 9°C; April 13°C; May 17°C.","options":["The graph shows average wind speeds over three months.","The graph shows average temperatures over three months.","The graph shows total rainfall over three months.","The graph shows the number of sunny days over three months."],"correct":1,"explanation":"The unit °C identifies temperature. Keep this quantity when paraphrasing.","hint":"Look at the unit or symbol attached to the figures.","focus":"Keeping the correct measure","visual":{"type":"line","title":"Average temperature","unit":"°C","points":[{"label":"March","value":9},{"label":"April","value":13},{"label":"May","value":17}]}},
-{"id":"intro-015","topic":"introductions","prompt":"Which introduction keeps the original measure?","context":"A chart shows the amount of water used by three farms, measured in thousands of litres.","options":["The chart compares the percentage of farms with a water supply.","The chart compares the number of farms in three countries.","The chart compares water use on three farms, in thousands of litres.","The chart compares the number of litres per worker in three factories."],"correct":2,"explanation":"The measure is an amount of water and its scale is thousands of litres. It is not a percentage.","hint":"Look at the unit or symbol attached to the figures.","focus":"Keeping the correct measure"},
-{"id":"intro-016","topic":"introductions","prompt":"Which sentence describes the period accurately and grammatically?","context":"A line graph gives annual electricity generation in Green County from 2005 to 2015.","options":["The line graph shows electricity generation in Green County between 2005 to 2015.","The line graph shows electricity generation in Green County from 2005 and 2015.","The line graph shows electricity generation in Green County during 2005 to.","The line graph shows electricity generation in Green County between 2005 and 2015."],"correct":3,"explanation":"Use “between 2005 and 2015” or “from 2005 to 2015”; do not mix the pairs.","hint":"Check both the dates and how often the data were recorded.","focus":"Describing the time coverage"},
-{"id":"intro-017","topic":"introductions","prompt":"Which sentence describes the period accurately and grammatically?","context":"A table gives accident totals for 2017, 2018 and 2019.","options":["The table shows accident totals over the three-year period from 2017 to 2019.","The table shows accident totals over the three-year period from 2017 and 2019.","The table shows accident totals over the four-year period from 2017 to 2019.","The table shows accident totals in the three years after 2019."],"correct":0,"explanation":"The three annual observations are 2017, 2018 and 2019. “From” pairs with “to”.","hint":"Check both the dates and how often the data were recorded.","focus":"Describing the time coverage"},
-{"id":"intro-018","topic":"introductions","prompt":"Which sentence describes the period accurately and grammatically?","context":"Two charts give figures for 1990 and 2020 only; no intervening years are shown.","options":["The charts provide forecasts for the thirty years after 2020.","The charts compare the figures for 1990 and 2020.","The charts provide annual figures for every year from 1990 to 2020.","The charts show how the figures fluctuated each month between 1990 and 2020."],"correct":1,"explanation":"Two snapshots support a comparison between the two years. They do not show the path between them.","hint":"Check both the dates and how often the data were recorded.","focus":"Describing the time coverage"},
-{"id":"intro-019","topic":"introductions","prompt":"Which sentence describes the period accurately and grammatically?","context":"A table shows results for the years 2001, 2006 and 2011.","options":["The table compares the results over three consecutive years starting in 2001.","The table compares the results in three months of 2011.","The table compares the results in three selected years between 2001 and 2011.","The table compares the results in every year between 2001 and 2011."],"correct":2,"explanation":"The observations are five years apart. “Three selected years” accurately describes the coverage.","hint":"Check both the dates and how often the data were recorded.","focus":"Describing the time coverage"},
-{"id":"intro-020","topic":"introductions","prompt":"Which sentence describes the period accurately and grammatically?","context":"A monthly chart covers January through June 2021.","options":["The chart presents monthly figures for the last six months of 2021.","The chart presents annual figures for six years ending in 2021.","The chart presents weekly figures for January 2021.","The chart presents monthly figures for the first six months of 2021."],"correct":3,"explanation":"January to June is the first half of the year. The data are monthly, not weekly or annual.","hint":"Check both the dates and how often the data were recorded.","focus":"Describing the time coverage"},
-{"id":"intro-021","topic":"introductions","prompt":"Which introduction preserves the groups being compared?","context":"The table compares rail ticket prices in Canada, Japan and France.","options":["The table compares rail ticket prices in three countries.","The table compares rail ticket prices in three Canadian cities.","The table compares rail ticket prices in all European countries.","The table compares the lengths of three rail networks."],"correct":0,"explanation":"The correct sentence keeps the same groups, location, measure and time as the source description.","hint":"A paraphrase can shorten names, but it must keep the same groups.","focus":"Identifying the comparison groups"},
-{"id":"intro-022","topic":"introductions","prompt":"Which introduction preserves the groups being compared?","context":"The bar chart shows library visits in North District and South District in 2019.","options":["The bar chart compares the number of libraries built in two districts.","The bar chart compares library visits in two districts in 2019.","The bar chart compares library visits in two countries in 2019.","The bar chart compares library visits in one district in 2009."],"correct":1,"explanation":"The correct sentence keeps the same groups, location, measure and time as the source description.","hint":"A paraphrase can shorten names, but it must keep the same groups.","focus":"Identifying the comparison groups"},
-{"id":"intro-023","topic":"introductions","prompt":"Which introduction preserves the groups being compared?","context":"The chart gives the proportion of adults with degrees in five cities.","options":["The chart compares the number of universities in five cities.","The chart compares the average ages of graduates in five countries.","The chart compares the percentages of adults with degrees in five cities.","The chart compares the percentages of children with degrees in five cities."],"correct":2,"explanation":"The correct sentence keeps the same groups, location, measure and time as the source description.","hint":"A paraphrase can shorten names, but it must keep the same groups.","focus":"Identifying the comparison groups"},
-{"id":"intro-024","topic":"introductions","prompt":"Which introduction preserves the groups being compared?","context":"The table gives monthly revenue for three branches of one company in June 2020.","options":["The table compares annual profits at three unrelated companies in 2020.","The table compares monthly salaries at three company branches in 2010.","The table compares revenue at every company in one country.","The table compares revenue at three company branches in June 2020."],"correct":3,"explanation":"The correct sentence keeps the same groups, location, measure and time as the source description.","hint":"A paraphrase can shorten names, but it must keep the same groups.","focus":"Identifying the comparison groups"},
-{"id":"intro-025","topic":"introductions","prompt":"Which introduction preserves the groups being compared?","context":"Two graphs show bicycle ownership among men and women in River Town from 2010 to 2020.","options":["The graphs compare bicycle ownership among men and women in River Town between 2010 and 2020.","The graphs compare bicycle sales to children in River Town in 2020.","The graphs compare car ownership among men and women in two towns.","The graphs compare cycling distances in River Town between 2000 and 2010."],"correct":0,"explanation":"The correct sentence keeps the same groups, location, measure and time as the source description.","hint":"A paraphrase can shorten names, but it must keep the same groups.","focus":"Identifying the comparison groups"},
-{"id":"intro-026","topic":"introductions","prompt":"Complete this accurate introduction: “Revenue figures are given in ___.”","context":"Revenue figures are measured in millions of dollars.","options":["hours","millions of dollars","percentages","kilometres"],"correct":1,"explanation":"The stated unit is millions of dollars. An introduction must preserve the unit, including any “per” relationship.","hint":"Keep both the quantity and its scale; “per” means for each unit.","focus":"Introducing units"},
-{"id":"intro-027","topic":"introductions","prompt":"Complete this accurate introduction: “Journey times are given in ___.”","context":"Journey times are measured in minutes.","options":["tonnes","percentages","minutes","dollars"],"correct":2,"explanation":"The stated unit is minutes. An introduction must preserve the unit, including any “per” relationship.","hint":"Keep both the quantity and its scale; “per” means for each unit.","focus":"Introducing units"},
-{"id":"intro-028","topic":"introductions","prompt":"Complete this accurate introduction: “Waste quantities are given in ___.”","context":"Waste quantities are measured in tonnes.","options":["minutes","degrees Celsius","dollars per person","tonnes"],"correct":3,"explanation":"The stated unit is tonnes. An introduction must preserve the unit, including any “per” relationship.","hint":"Keep both the quantity and its scale; “per” means for each unit.","focus":"Introducing units"},
-{"id":"intro-029","topic":"introductions","prompt":"Complete this accurate introduction: “Population densities are given in ___.”","context":"Population densities are measured in people per square kilometre.","options":["people per square kilometre","total people","square kilometres per city","percentage points"],"correct":0,"explanation":"The stated unit is people per square kilometre. An introduction must preserve the unit, including any “per” relationship.","hint":"Keep both the quantity and its scale; “per” means for each unit.","focus":"Introducing units"},
-{"id":"intro-030","topic":"introductions","prompt":"Complete this accurate introduction: “Electricity-use figures are given in ___.”","context":"Electricity-use figures are measured in kilowatt-hours per household.","options":["dollars per kilowatt-hour","kilowatt-hours per household","number of households","litres per minute"],"correct":1,"explanation":"The stated unit is kilowatt-hours per household. An introduction must preserve the unit, including any “per” relationship.","hint":"Keep both the quantity and its scale; “per” means for each unit.","focus":"Introducing units"},
-{"id":"intro-031","topic":"introductions","prompt":"Which phrase keeps the original meaning?","context":"The percentage of workers who travelled to work by bus.","options":["The proportion of employees who worked on buses.","The distance workers travelled by bus.","The proportion of employees who commuted by bus.","The number of buses available to workers."],"correct":2,"explanation":"“Proportion” can paraphrase “percentage”, and commuting means travelling to work.","hint":"Preserve the quantity and what it refers to, even when the vocabulary changes.","focus":"Paraphrasing without changing meaning"},
-{"id":"intro-032","topic":"introductions","prompt":"Which phrase keeps the original meaning?","context":"The average amount of money spent on food each week.","options":["Total annual earnings from food sales.","The average number of food purchases per day.","The percentage of people who bought food.","Average weekly expenditure on food."],"correct":3,"explanation":"Expenditure means money spent. “Weekly” preserves “each week”, and “average” keeps the measure.","hint":"Preserve the quantity and what it refers to, even when the vocabulary changes.","focus":"Paraphrasing without changing meaning"},
-{"id":"intro-033","topic":"introductions","prompt":"Which phrase keeps the original meaning?","context":"The number of overseas students attending a college.","options":["The number of international students enrolled at a college.","The share of college students studying abroad.","The number of countries with colleges.","The number of local students leaving college."],"correct":0,"explanation":"In this context, overseas students are international students attending that college.","hint":"Preserve the quantity and what it refers to, even when the vocabulary changes.","focus":"Paraphrasing without changing meaning"},
-{"id":"intro-034","topic":"introductions","prompt":"Which phrase keeps the original meaning?","context":"The percentage of homes that owned at least one car.","options":["The proportion of cars owned by businesses.","The proportion of households with one or more cars.","The average number of cars per household.","The percentage of households with exactly one car."],"correct":1,"explanation":"“At least one” includes households with two or more cars. It does not mean exactly one.","hint":"Preserve the quantity and what it refers to, even when the vocabulary changes.","focus":"Paraphrasing without changing meaning"},
-{"id":"intro-035","topic":"introductions","prompt":"Which phrase keeps the original meaning?","context":"The total quantity of goods transported by rail.","options":["The average price of rail tickets.","The total distance covered by railway lines.","The total amount of freight carried by train.","The total number of passengers carried by train."],"correct":2,"explanation":"Freight means goods being transported. Passengers, ticket prices and track length are different measures.","hint":"Preserve the quantity and what it refers to, even when the vocabulary changes.","focus":"Paraphrasing without changing meaning"},
-{"id":"intro-036","topic":"introductions","prompt":"Which introduction stays within the information supplied?","context":"A chart shows public transport use in 2010 and 2020. It gives no information about prices or reasons.","options":["The chart explains why lower fares increased public transport use.","The chart proves that everyone preferred buses in 2020.","The chart shows how government policy eliminated car travel.","The chart compares public transport use in 2010 and 2020."],"correct":3,"explanation":"The correct sentence describes the measured information. The other options add reasons, opinions or predictions absent from the chart.","hint":"Describe what the chart measures; do not add an explanation that the source does not provide.","focus":"Keeping introductions factual"},
-{"id":"intro-037","topic":"introductions","prompt":"Which introduction stays within the information supplied?","context":"A table reports four countries’ recycling rates. It does not include education or government policy.","options":["The table compares recycling rates in four countries.","The table shows that education caused recycling rates to improve.","The table explains how four governments solved pollution.","The table proves that recycling was profitable in all four countries."],"correct":0,"explanation":"The correct sentence describes the measured information. The other options add reasons, opinions or predictions absent from the chart.","hint":"Describe what the chart measures; do not add an explanation that the source does not provide.","focus":"Keeping introductions factual"},
-{"id":"intro-038","topic":"introductions","prompt":"Which introduction stays within the information supplied?","context":"A line graph shows hospital visitor numbers from 2015 to 2020. No reasons for changes are supplied.","options":["The line graph shows why medical treatment became cheaper.","The line graph shows hospital visitor numbers between 2015 and 2020.","The line graph explains how poor service reduced hospital visits.","The line graph proves that the population became healthier."],"correct":1,"explanation":"The correct sentence describes the measured information. The other options add reasons, opinions or predictions absent from the chart.","hint":"Describe what the chart measures; do not add an explanation that the source does not provide.","focus":"Keeping introductions factual"},
-{"id":"intro-039","topic":"introductions","prompt":"Which introduction stays within the information supplied?","context":"A pie chart shows the shares of household spending allocated to five categories in one year.","options":["The pie chart explains why families borrowed more money.","The pie chart predicts which prices will rise next year.","The pie chart shows how household spending was divided among five categories.","The pie chart shows which spending choices made households happiest."],"correct":2,"explanation":"The correct sentence describes the measured information. The other options add reasons, opinions or predictions absent from the chart.","hint":"Describe what the chart measures; do not add an explanation that the source does not provide.","focus":"Keeping introductions factual"},
-{"id":"intro-040","topic":"introductions","prompt":"Which introduction stays within the information supplied?","context":"A bar chart gives the number of people visiting three parks on one Sunday. It does not survey their opinions.","options":["The bar chart explains why visitors disliked the smallest park.","The bar chart proves that one park was the most beautiful.","The bar chart shows visitors’ opinions about park safety.","The bar chart compares visitor numbers at three parks on one Sunday."],"correct":3,"explanation":"The correct sentence describes the measured information. The other options add reasons, opinions or predictions absent from the chart.","hint":"Describe what the chart measures; do not add an explanation that the source does not provide.","focus":"Keeping introductions factual"},
-{"id":"intro-041","topic":"introductions","prompt":"Which paraphrase keeps the measure precise?","context":"The chart compares average daily water use per person in three countries.","options":["The chart compares how much water each person used per day, on average, in three countries.","The chart compares the total annual water use of three countries.","The chart compares how many people used water in three countries.","The chart compares average daily rainfall in three countries."],"correct":0,"explanation":"“Per person” and “per day” both matter. National totals and rainfall are different quantities.","hint":"Check whether the source gives a total, an average, or a figure for each person or unit.","focus":"Preserving averages and denominators"},
-{"id":"intro-042","topic":"introductions","prompt":"Which paraphrase keeps the measure precise?","context":"The graph shows the average price per kilogram of apples from 2010 to 2020.","options":["The graph shows the number of apples sold each day in 2020.","The graph shows changes in the average price of a kilogram of apples between 2010 and 2020.","The graph shows the total amount spent on apples between 2010 and 2020.","The graph shows the average weight of apples grown between 2010 and 2020."],"correct":1,"explanation":"The measure is a unit price: money for one kilogram. Total spending also depends on quantity sold.","hint":"Check whether the source gives a total, an average, or a figure for each person or unit.","focus":"Preserving averages and denominators"},
-{"id":"intro-043","topic":"introductions","prompt":"Which paraphrase keeps the measure precise?","context":"The table gives the share of working-age people who were unemployed in 2018.","options":["The table compares the number of job advertisements in 2018.","The table compares average wages among employed people in 2018.","The table compares unemployment figures as percentages of the working-age population in 2018.","The table compares unemployment figures as percentages of all children in 2018."],"correct":2,"explanation":"The stated denominator is the working-age population. Keep the denominator given in the task.","hint":"Check whether the source gives a total, an average, or a figure for each person or unit.","focus":"Preserving averages and denominators"},
-{"id":"intro-044","topic":"introductions","prompt":"Which paraphrase keeps the measure precise?","context":"The bar chart reports average monthly sales per shop, not totals across all shops.","options":["The bar chart compares the total sales of every shop over a year.","The bar chart compares the percentage of shops making a profit.","The bar chart compares average customer spending per visit.","The bar chart compares average monthly sales per shop."],"correct":3,"explanation":"An average per shop is different from a total across shops or an average per customer.","hint":"Check whether the source gives a total, an average, or a figure for each person or unit.","focus":"Preserving averages and denominators"},
-{"id":"intro-045","topic":"introductions","prompt":"Which paraphrase keeps the measure precise?","context":"The table shows the number of books borrowed per library member in 2019.","options":["The table compares the number of books borrowed per member in 2019.","The table compares the total number of library members in 2019.","The table compares the number of books owned by each library in 2019.","The table compares the percentage of library books that were sold in 2019."],"correct":0,"explanation":"“Borrowed per member” is a rate of borrowing. It is not membership size or the library’s collection size.","hint":"Check whether the source gives a total, an average, or a figure for each person or unit.","focus":"Preserving averages and denominators"},
-{"id":"intro-046","topic":"introductions","prompt":"Which introduction correctly represents the status of the data?","context":"A graph contains actual population figures for 2000–2020 and forecasts for 2030–2040.","options":["The graph proves that the population reached its forecast level in 2040.","The graph shows population figures for 2000–2020 and projections for 2030–2040.","The graph gives measured population figures for every year from 2000 to 2040.","The graph shows only population forecasts for 2000–2020."],"correct":1,"explanation":"Actual figures and projections have different status. “Projections” accurately labels the future estimates.","hint":"Look for words such as “forecast”, “estimated” or “projected” in the source.","focus":"Distinguishing forecasts from observations"},
-{"id":"intro-047","topic":"introductions","prompt":"Which introduction correctly represents the status of the data?","context":"A table forecasts electricity demand in five cities for 2045.","options":["The table presents measured electricity output in five cities in 2045.","The table guarantees that five cities will use identical amounts of electricity in 2045.","The table presents projected electricity demand in five cities in 2045.","The table presents electricity demand recorded in five cities in 1945."],"correct":2,"explanation":"The table contains forecasts of demand. “Projected” preserves that uncertainty and the correct quantity.","hint":"Look for words such as “forecast”, “estimated” or “projected” in the source.","focus":"Distinguishing forecasts from observations"},
-{"id":"intro-048","topic":"introductions","prompt":"Which introduction correctly represents the status of the data?","context":"A chart compares current road use with estimates for 2035; the current year is labelled 2025.","options":["The chart compares measured road use in 2025 and 2035.","The chart shows only monthly road use throughout 2035.","The chart compares road-building costs in 2025 and 2035.","The chart compares road use in 2025 with estimates for 2035."],"correct":3,"explanation":"The 2035 values are estimates, while the 2025 values are current observations.","hint":"Look for words such as “forecast”, “estimated” or “projected” in the source.","focus":"Distinguishing forecasts from observations"},
-{"id":"intro-049","topic":"introductions","prompt":"Which introduction correctly represents the status of the data?","context":"The graph is labelled “Projected percentage of workers working remotely, 2030–2050”.","options":["The graph presents projections for the proportion of workers working remotely between 2030 and 2050.","The graph gives the number of remote workers recorded between 1930 and 1950.","The graph compares the salaries of remote workers in 2030.","The graph reports confirmed percentages for every year up to 2050."],"correct":0,"explanation":"The title identifies a projected percentage. Keep both the forecast status and the proportion measure.","hint":"Look for words such as “forecast”, “estimated” or “projected” in the source.","focus":"Distinguishing forecasts from observations"},
-{"id":"intro-050","topic":"introductions","prompt":"Which introduction correctly represents the status of the data?","context":"A table gives estimated future costs of three energy projects. It supplies no actual final costs.","options":["The table proves that all three projects will stay within budget.","The table compares estimated future costs for three energy projects.","The table compares the final costs already paid for three energy projects.","The table compares the actual profits earned by three energy projects."],"correct":1,"explanation":"Estimated costs are forecasts, not final expenditure or evidence that a budget will be met.","hint":"Look for words such as “forecast”, “estimated” or “projected” in the source.","focus":"Distinguishing forecasts from observations"},
-{"id":"overview-001","topic":"overviews","prompt":"Which overview correctly identifies both extremes?","context":"A practice chart shows travel to college at one point in time: Bus 45 %; Car 30 %; Rail 20 %; Walking 5 %.","options":["Overall, bus recorded the highest figure, while walking had the lowest.","Overall, walking recorded the highest figure, while bus had the lowest.","Overall, the figures were identical for all four categories.","Overall, car recorded the highest figure, while rail had the lowest."],"correct":0,"explanation":"Bus has the largest value (45), and Walking has the smallest (5). The chart contains no time trend.","hint":"Find the maximum and minimum; do not infer a rise from a single snapshot.","focus":"Identifying the highest and lowest","visual":{"type":"bar","title":"Travel to college","unit":"%","points":[{"label":"Bus","value":45},{"label":"Car","value":30},{"label":"Rail","value":20},{"label":"Walking","value":5}]}},
-{"id":"overview-002","topic":"overviews","prompt":"Which overview correctly identifies both extremes?","context":"A practice chart shows household spending at one point in time: Housing 40 %; Food 30 %; Transport 20 %; Leisure 10 %.","options":["Overall, food recorded the highest figure, while transport had the lowest.","Overall, housing recorded the highest figure, while leisure had the lowest.","Overall, leisure recorded the highest figure, while housing had the lowest.","Overall, the figures were identical for all four categories."],"correct":1,"explanation":"Housing has the largest value (40), and Leisure has the smallest (10). The chart contains no time trend.","hint":"Find the maximum and minimum; do not infer a rise from a single snapshot.","focus":"Identifying the highest and lowest","visual":{"type":"bar","title":"Household spending","unit":"%","points":[{"label":"Housing","value":40},{"label":"Food","value":30},{"label":"Transport","value":20},{"label":"Leisure","value":10}]}},
-{"id":"overview-003","topic":"overviews","prompt":"Which overview correctly identifies both extremes?","context":"A practice chart shows electricity sources at one point in time: Gas 50 %; Wind 25 %; Solar 15 %; Hydro 10 %.","options":["Overall, the figures were identical for all four categories.","Overall, wind recorded the highest figure, while solar had the lowest.","Overall, gas recorded the highest figure, while hydro had the lowest.","Overall, hydro recorded the highest figure, while gas had the lowest."],"correct":2,"explanation":"Gas has the largest value (50), and Hydro has the smallest (10). The chart contains no time trend.","hint":"Find the maximum and minimum; do not infer a rise from a single snapshot.","focus":"Identifying the highest and lowest","visual":{"type":"bar","title":"Electricity sources","unit":"%","points":[{"label":"Gas","value":50},{"label":"Wind","value":25},{"label":"Solar","value":15},{"label":"Hydro","value":10}]}},
-{"id":"overview-004","topic":"overviews","prompt":"Which overview correctly identifies both extremes?","context":"A practice chart shows museum visitors at one point in time: History 820 visitors; Science 610 visitors; Art 430 visitors; Transport 180 visitors.","options":["Overall, transport recorded the highest figure, while history had the lowest.","Overall, the figures were identical for all four categories.","Overall, science recorded the highest figure, while art had the lowest.","Overall, history recorded the highest figure, while transport had the lowest."],"correct":3,"explanation":"History has the largest value (820), and Transport has the smallest (180). The chart contains no time trend.","hint":"Find the maximum and minimum; do not infer a rise from a single snapshot.","focus":"Identifying the highest and lowest","visual":{"type":"bar","title":"Museum visitors","unit":"visitors","points":[{"label":"History","value":820},{"label":"Science","value":610},{"label":"Art","value":430},{"label":"Transport","value":180}]}},
-{"id":"overview-005","topic":"overviews","prompt":"Which overview correctly identifies both extremes?","context":"A practice chart shows weekly exercise at one point in time: Cycling 150 minutes; Walking 120 minutes; Swimming 90 minutes; Running 60 minutes.","options":["Overall, cycling recorded the highest figure, while running had the lowest.","Overall, running recorded the highest figure, while cycling had the lowest.","Overall, the figures were identical for all four categories.","Overall, walking recorded the highest figure, while swimming had the lowest."],"correct":0,"explanation":"Cycling has the largest value (150), and Running has the smallest (60). The chart contains no time trend.","hint":"Find the maximum and minimum; do not infer a rise from a single snapshot.","focus":"Identifying the highest and lowest","visual":{"type":"bar","title":"Weekly exercise","unit":"minutes","points":[{"label":"Cycling","value":150},{"label":"Walking","value":120},{"label":"Swimming","value":90},{"label":"Running","value":60}]}},
-{"id":"overview-006","topic":"overviews","prompt":"Which overview accurately groups the main categories?","context":"Practice data for holiday transport: Car 50%; Plane 30%; Train 12%; Coach 8%.","options":["Overall, coach alone made up most of the total.","Overall, car and plane together accounted for four-fifths of the total.","Overall, car and plane together accounted for less than half of the total.","Overall, all four categories had roughly equal shares."],"correct":1,"explanation":"The two largest shares total 80%. Four-fifths is 80%, so the grouped description fits the data.","hint":"Add the two large shares and compare the result with the whole.","focus":"Grouping dominant categories","visual":{"type":"bar","title":"Holiday transport","unit":"%","points":[{"label":"Car","value":50},{"label":"Plane","value":30},{"label":"Train","value":12},{"label":"Coach","value":8}]}},
-{"id":"overview-007","topic":"overviews","prompt":"Which overview accurately groups the main categories?","context":"Practice data for study resources: Books 45%; Websites 40%; Videos 10%; Other 5%.","options":["Overall, all four categories had roughly equal shares.","Overall, other alone made up most of the total.","Overall, books and websites together accounted for more than four-fifths of the total.","Overall, books and websites together accounted for less than half of the total."],"correct":2,"explanation":"The two largest shares total 85%. Four-fifths is 80%, so the grouped description fits the data.","hint":"Add the two large shares and compare the result with the whole.","focus":"Grouping dominant categories","visual":{"type":"bar","title":"Study resources","unit":"%","points":[{"label":"Books","value":45},{"label":"Websites","value":40},{"label":"Videos","value":10},{"label":"Other","value":5}]}},
-{"id":"overview-008","topic":"overviews","prompt":"Which overview accurately groups the main categories?","context":"Practice data for local power generation: Wind 44%; Solar 38%; Gas 12%; Hydro 6%.","options":["Overall, wind and solar together accounted for less than half of the total.","Overall, all four categories had roughly equal shares.","Overall, hydro alone made up most of the total.","Overall, wind and solar together accounted for more than four-fifths of the total."],"correct":3,"explanation":"The two largest shares total 82%. Four-fifths is 80%, so the grouped description fits the data.","hint":"Add the two large shares and compare the result with the whole.","focus":"Grouping dominant categories","visual":{"type":"bar","title":"Local power generation","unit":"%","points":[{"label":"Wind","value":44},{"label":"Solar","value":38},{"label":"Gas","value":12},{"label":"Hydro","value":6}]}},
-{"id":"overview-009","topic":"overviews","prompt":"Which overview accurately groups the main categories?","context":"Practice data for farm output: Wheat 48%; Rice 35%; Corn 10%; Other 7%.","options":["Overall, wheat and rice together accounted for more than four-fifths of the total.","Overall, wheat and rice together accounted for less than half of the total.","Overall, all four categories had roughly equal shares.","Overall, other alone made up most of the total."],"correct":0,"explanation":"The two largest shares total 83%. Four-fifths is 80%, so the grouped description fits the data.","hint":"Add the two large shares and compare the result with the whole.","focus":"Grouping dominant categories","visual":{"type":"bar","title":"Farm output","unit":"%","points":[{"label":"Wheat","value":48},{"label":"Rice","value":35},{"label":"Corn","value":10},{"label":"Other","value":7}]}},
-{"id":"overview-010","topic":"overviews","prompt":"Which overview accurately groups the main categories?","context":"Practice data for waste types: Paper 46%; Food 36%; Plastic 11%; Metal 7%.","options":["Overall, metal alone made up most of the total.","Overall, paper and food together accounted for more than four-fifths of the total.","Overall, paper and food together accounted for less than half of the total.","Overall, all four categories had roughly equal shares."],"correct":1,"explanation":"The two largest shares total 82%. Four-fifths is 80%, so the grouped description fits the data.","hint":"Add the two large shares and compare the result with the whole.","focus":"Grouping dominant categories","visual":{"type":"bar","title":"Waste types","unit":"%","points":[{"label":"Paper","value":46},{"label":"Food","value":36},{"label":"Plastic","value":11},{"label":"Metal","value":7}]}},
-{"id":"overview-011","topic":"overviews","prompt":"Which overview describes the full sequence?","context":"Practice data for rail passengers: 2010: 20 thousand passengers; 2012: 30 thousand passengers; 2014: 40 thousand passengers; 2016: 50 thousand passengers.","options":["Overall, the figure remained unchanged.","Overall, the figure rose and then returned to its starting level.","Overall, the figure increased steadily.","Overall, the figure declined steadily."],"correct":2,"explanation":"The sequence is 20, 30, 40, 50. The selected overview accounts for both the direction and the final value.","hint":"Compare the beginning and end, then check whether the path changes direction.","focus":"Summarising the overall direction","visual":{"type":"line","title":"Rail passengers","unit":"thousand passengers","points":[{"label":"2010","value":20},{"label":"2012","value":30},{"label":"2014","value":40},{"label":"2016","value":50}]}},
-{"id":"overview-012","topic":"overviews","prompt":"Which overview describes the full sequence?","context":"Practice data for paper use: 2011: 90 tonnes; 2013: 70 tonnes; 2015: 50 tonnes; 2017: 30 tonnes.","options":["Overall, the figure increased steadily.","Overall, the figure remained unchanged.","Overall, the figure fell and then rose above its starting level.","Overall, the figure fell steadily."],"correct":3,"explanation":"The sequence is 90, 70, 50, 30. The selected overview accounts for both the direction and the final value.","hint":"Compare the beginning and end, then check whether the path changes direction.","focus":"Summarising the overall direction","visual":{"type":"line","title":"Paper use","unit":"tonnes","points":[{"label":"2011","value":90},{"label":"2013","value":70},{"label":"2015","value":50},{"label":"2017","value":30}]}},
-{"id":"overview-013","topic":"overviews","prompt":"Which overview describes the full sequence?","context":"Practice data for gallery attendance: 2015: 200 visitors; 2016: 350 visitors; 2017: 280 visitors; 2018: 450 visitors.","options":["Overall, the figure fluctuated but ended above its starting level.","Overall, the figure rose in every year.","Overall, the figure fell in every year.","Overall, the figure ended at its starting level."],"correct":0,"explanation":"The sequence is 200, 350, 280, 450. The selected overview accounts for both the direction and the final value.","hint":"Compare the beginning and end, then check whether the path changes direction.","focus":"Summarising the overall direction","visual":{"type":"line","title":"Gallery attendance","unit":"visitors","points":[{"label":"2015","value":200},{"label":"2016","value":350},{"label":"2017","value":280},{"label":"2018","value":450}]}},
-{"id":"overview-014","topic":"overviews","prompt":"Which overview describes the full sequence?","context":"Practice data for water storage: 2010: 60 million litres; 2011: 40 million litres; 2012: 20 million litres; 2013: 60 million litres.","options":["Overall, the figure remained constant throughout.","Overall, the figure fell before returning to its initial level.","Overall, the figure increased throughout.","Overall, the figure finished well below its initial level."],"correct":1,"explanation":"The sequence is 60, 40, 20, 60. The selected overview accounts for both the direction and the final value.","hint":"Compare the beginning and end, then check whether the path changes direction.","focus":"Summarising the overall direction","visual":{"type":"line","title":"Water storage","unit":"million litres","points":[{"label":"2010","value":60},{"label":"2011","value":40},{"label":"2012","value":20},{"label":"2013","value":60}]}},
-{"id":"overview-015","topic":"overviews","prompt":"Which overview describes the full sequence?","context":"Practice data for cycle journeys: 2016: 40 thousand journeys; 2017: 40 thousand journeys; 2018: 40 thousand journeys; 2019: 40 thousand journeys.","options":["Overall, the figure declined in every year.","Overall, the figure fluctuated around a rising trend.","Overall, the figure remained unchanged throughout.","Overall, the figure increased sharply throughout."],"correct":2,"explanation":"The sequence is 40, 40, 40, 40. The selected overview accounts for both the direction and the final value.","hint":"Compare the beginning and end, then check whether the path changes direction.","focus":"Summarising the overall direction","visual":{"type":"line","title":"Cycle journeys","unit":"thousand journeys","points":[{"label":"2016","value":40},{"label":"2017","value":40},{"label":"2018","value":40},{"label":"2019","value":40}]}},
-{"id":"overview-016","topic":"overviews","prompt":"Which overview describes the relationship over the period?","context":"Practice figures in million dollars for 2010, 2015 and 2020: online sales [20, 45, 70]; shop sales [80, 55, 30].","options":["Overall, online sales remained below shop sales throughout.","Overall, both online sales and shop sales increased.","Overall, online sales fell while shop sales increased.","Overall, online sales rose and overtook shop sales, which declined."],"correct":3,"explanation":"Online sales started lower (20 versus 80) but finished higher (70 versus 30), while the two series moved in opposite directions.","hint":"Check which series is higher at the start and which is higher at the end.","focus":"Recognising a crossover"},
-{"id":"overview-017","topic":"overviews","prompt":"Which overview describes the relationship over the period?","context":"Practice figures in thousand journeys for 2010, 2015 and 2020: bus journeys [15, 35, 60]; car journeys [65, 45, 25].","options":["Overall, bus journeys rose and overtook car journeys, which declined.","Overall, bus journeys remained below car journeys throughout.","Overall, both bus journeys and car journeys increased.","Overall, bus journeys fell while car journeys increased."],"correct":0,"explanation":"Bus journeys started lower (15 versus 65) but finished higher (60 versus 25), while the two series moved in opposite directions.","hint":"Check which series is higher at the start and which is higher at the end.","focus":"Recognising a crossover"},
-{"id":"overview-018","topic":"overviews","prompt":"Which overview describes the relationship over the period?","context":"Practice figures in gigawatt-hours for 2010, 2015 and 2020: solar generation [10, 30, 60]; coal generation [70, 50, 20].","options":["Overall, solar generation fell while coal generation increased.","Overall, solar generation rose and overtook coal generation, which declined.","Overall, solar generation remained below coal generation throughout.","Overall, both solar generation and coal generation increased."],"correct":1,"explanation":"Solar generation started lower (10 versus 70) but finished higher (60 versus 20), while the two series moved in opposite directions.","hint":"Check which series is higher at the start and which is higher at the end.","focus":"Recognising a crossover"},
-{"id":"overview-019","topic":"overviews","prompt":"Which overview describes the relationship over the period?","context":"Practice figures in homes for 2010, 2015 and 2020: apartment completions [100, 250, 400]; house completions [500, 350, 200].","options":["Overall, both apartment completions and house completions increased.","Overall, apartment completions fell while house completions increased.","Overall, apartment completions rose and overtook house completions, which declined.","Overall, apartment completions remained below house completions throughout."],"correct":2,"explanation":"Apartment completions started lower (100 versus 500) but finished higher (400 versus 200), while the two series moved in opposite directions.","hint":"Check which series is higher at the start and which is higher at the end.","focus":"Recognising a crossover"},
-{"id":"overview-020","topic":"overviews","prompt":"Which overview describes the relationship over the period?","context":"Practice figures in subscriptions for 2010, 2015 and 2020: digital subscriptions [200, 500, 900]; print subscriptions [1000, 700, 400].","options":["Overall, digital subscriptions remained below print subscriptions throughout.","Overall, both digital subscriptions and print subscriptions increased.","Overall, digital subscriptions fell while print subscriptions increased.","Overall, digital subscriptions rose and overtook print subscriptions, which declined."],"correct":3,"explanation":"Digital subscriptions started lower (200 versus 1000) but finished higher (900 versus 400), while the two series moved in opposite directions.","hint":"Check which series is higher at the start and which is higher at the end.","focus":"Recognising a crossover"},
-{"id":"overview-021","topic":"overviews","prompt":"Which overview captures the common pattern and its exception?","context":"Practice transport use figures in thousand trips, 2010 to 2020: Bus 10 → 20; Rail 20 → 35; Bicycle 30 → 45; Car 70 → 50.","options":["Overall, the figures increased in all categories except car, which declined.","Overall, all four categories increased.","Overall, all four categories declined.","Overall, only car increased."],"correct":0,"explanation":"Bus, Rail and Bicycle all rose. Car fell from 70 to 50, so it is the exception.","hint":"Check each start–end pair before using “all” or “except”.","focus":"Noticing an exception"},
-{"id":"overview-022","topic":"overviews","prompt":"Which overview captures the common pattern and its exception?","context":"Practice school enrolment figures in students, 2010 to 2020: Arts 100 → 140; Science 120 → 180; Business 140 → 190; Languages 200 → 170.","options":["Overall, only languages increased.","Overall, the figures increased in all categories except languages, which declined.","Overall, all four categories increased.","Overall, all four categories declined."],"correct":1,"explanation":"Arts, Science and Business all rose. Languages fell from 200 to 170, so it is the exception.","hint":"Check each start–end pair before using “all” or “except”.","focus":"Noticing an exception"},
-{"id":"overview-023","topic":"overviews","prompt":"Which overview captures the common pattern and its exception?","context":"Practice annual output figures in tonnes, 2010 to 2020: Wheat 20 → 30; Rice 30 → 45; Corn 40 → 55; Barley 60 → 50.","options":["Overall, all four categories declined.","Overall, only barley increased.","Overall, the figures increased in all categories except barley, which declined.","Overall, all four categories increased."],"correct":2,"explanation":"Wheat, Rice and Corn all rose. Barley fell from 60 to 50, so it is the exception.","hint":"Check each start–end pair before using “all” or “except”.","focus":"Noticing an exception"},
-{"id":"overview-024","topic":"overviews","prompt":"Which overview captures the common pattern and its exception?","context":"Practice recycling figures in %, 2010 to 2020: Paper 30 → 50; Glass 40 → 55; Metal 50 → 65; Plastic 20 → 15.","options":["Overall, all four categories increased.","Overall, all four categories declined.","Overall, only plastic increased.","Overall, the figures increased in all categories except plastic, which declined."],"correct":3,"explanation":"Paper, Glass and Metal all rose. Plastic fell from 20 to 15, so it is the exception.","hint":"Check each start–end pair before using “all” or “except”.","focus":"Noticing an exception"},
-{"id":"overview-025","topic":"overviews","prompt":"Which overview captures the common pattern and its exception?","context":"Practice museum attendance figures in visitors, 2010 to 2020: History 400 → 550; Science 500 → 650; Art 600 → 800; Transport 700 → 500.","options":["Overall, the figures increased in all categories except transport, which declined.","Overall, all four categories increased.","Overall, all four categories declined.","Overall, only transport increased."],"correct":0,"explanation":"History, Science and Art all rose. Transport fell from 700 to 500, so it is the exception.","hint":"Check each start–end pair before using “all” or “except”.","focus":"Noticing an exception"},
-{"id":"overview-026","topic":"overviews","prompt":"Which overview correctly contrasts the two series?","context":"Practice employment rates in 2010, 2015 and 2020: City A 40, 40, 40; City B 20, 40, 60. Units: %.","options":["Overall, the figures for City A and City B remained equal throughout.","Overall, the figure for City A remained stable, while that for City B increased.","Overall, the figure for City A increased, while that for City B remained stable.","Overall, both City A and City B declined."],"correct":1,"explanation":"City A stayed at 40 in every observation. City B rose from 20 to 60.","hint":"One series repeats the same value. Identify what the other series does.","focus":"Contrasting stability and growth"},
-{"id":"overview-027","topic":"overviews","prompt":"Which overview correctly contrasts the two series?","context":"Practice student numbers in 2010, 2015 and 2020: North School 300, 300, 300; South School 150, 300, 450. Units: students.","options":["Overall, both North School and South School declined.","Overall, the figures for North School and South School remained equal throughout.","Overall, the figure for North School remained stable, while that for South School increased.","Overall, the figure for North School increased, while that for South School remained stable."],"correct":2,"explanation":"North School stayed at 300 in every observation. South School rose from 150 to 450.","hint":"One series repeats the same value. Identify what the other series does.","focus":"Contrasting stability and growth"},
-{"id":"overview-028","topic":"overviews","prompt":"Which overview correctly contrasts the two series?","context":"Practice daily bus trips in 2010, 2015 and 2020: Route A 25, 25, 25; Route B 10, 25, 40. Units: trips.","options":["Overall, the figure for Route A increased, while that for Route B remained stable.","Overall, both Route A and Route B declined.","Overall, the figures for Route A and Route B remained equal throughout.","Overall, the figure for Route A remained stable, while that for Route B increased."],"correct":3,"explanation":"Route A stayed at 25 in every observation. Route B rose from 10 to 40.","hint":"One series repeats the same value. Identify what the other series does.","focus":"Contrasting stability and growth"},
-{"id":"overview-029","topic":"overviews","prompt":"Which overview correctly contrasts the two series?","context":"Practice annual output in 2010, 2015 and 2020: Factory A 80, 80, 80; Factory B 40, 80, 120. Units: tonnes.","options":["Overall, the figure for Factory A remained stable, while that for Factory B increased.","Overall, the figure for Factory A increased, while that for Factory B remained stable.","Overall, both Factory A and Factory B declined.","Overall, the figures for Factory A and Factory B remained equal throughout."],"correct":0,"explanation":"Factory A stayed at 80 in every observation. Factory B rose from 40 to 120.","hint":"One series repeats the same value. Identify what the other series does.","focus":"Contrasting stability and growth"},
-{"id":"overview-030","topic":"overviews","prompt":"Which overview correctly contrasts the two series?","context":"Practice membership in 2010, 2015 and 2020: Club A 200, 200, 200; Club B 100, 225, 350. Units: members.","options":["Overall, the figures for Club A and Club B remained equal throughout.","Overall, the figure for Club A remained stable, while that for Club B increased.","Overall, the figure for Club A increased, while that for Club B remained stable.","Overall, both Club A and Club B declined."],"correct":1,"explanation":"Club A stayed at 200 in every observation. Club B rose from 100 to 350.","hint":"One series repeats the same value. Identify what the other series does.","focus":"Contrasting stability and growth"},
-{"id":"overview-031","topic":"overviews","prompt":"Which sentence summarises the pattern across the whole period, rather than reporting one observation?","context":"Practice data for library loans: 2012: 100 loans; 2013: 200 loans; 2014: 300 loans; 2015: 400 loans.","options":["The figure was 200 loans in 2013.","The figure was 400 loans in 2015.","Overall, library loans rose consistently over the period.","The figure was 100 loans in 2012."],"correct":2,"explanation":"The overview describes the pattern across the period. Each alternative reports only one observation, even though that individual figure is accurate.","hint":"Look for a sentence that connects all the observations.","focus":"Separating an overview from individual details","visual":{"type":"line","title":"library loans","unit":"loans","points":[{"label":"2012","value":100},{"label":"2013","value":200},{"label":"2014","value":300},{"label":"2015","value":400}]}},
-{"id":"overview-032","topic":"overviews","prompt":"Which sentence summarises the pattern across the whole period, rather than reporting one observation?","context":"Practice data for factory waste: 2016: 80 tonnes; 2017: 60 tonnes; 2018: 40 tonnes; 2019: 20 tonnes.","options":["The figure was 80 tonnes in 2016.","The figure was 60 tonnes in 2017.","The figure was 20 tonnes in 2019.","Overall, factory waste fell consistently over the period."],"correct":3,"explanation":"The overview describes the pattern across the period. Each alternative reports only one observation, even though that individual figure is accurate.","hint":"Look for a sentence that connects all the observations.","focus":"Separating an overview from individual details","visual":{"type":"line","title":"factory waste","unit":"tonnes","points":[{"label":"2016","value":80},{"label":"2017","value":60},{"label":"2018","value":40},{"label":"2019","value":20}]}},
-{"id":"overview-033","topic":"overviews","prompt":"Which sentence summarises the pattern across the whole period, rather than reporting one observation?","context":"Practice data for bicycle sales: 2001: 20 bicycles; 2002: 40 bicycles; 2003: 60 bicycles; 2004: 80 bicycles.","options":["Overall, bicycle sales increased throughout over the period.","The figure was 20 bicycles in 2001.","The figure was 40 bicycles in 2002.","The figure was 80 bicycles in 2004."],"correct":0,"explanation":"The overview describes the pattern across the period. Each alternative reports only one observation, even though that individual figure is accurate.","hint":"Look for a sentence that connects all the observations.","focus":"Separating an overview from individual details","visual":{"type":"line","title":"bicycle sales","unit":"bicycles","points":[{"label":"2001","value":20},{"label":"2002","value":40},{"label":"2003","value":60},{"label":"2004","value":80}]}},
-{"id":"overview-034","topic":"overviews","prompt":"Which sentence summarises the pattern across the whole period, rather than reporting one observation?","context":"Practice data for water consumption: 2010: 160 litres per person; 2012: 140 litres per person; 2014: 120 litres per person; 2016: 100 litres per person.","options":["The figure was 100 litres per person in 2016.","Overall, water consumption decreased throughout over the period.","The figure was 160 litres per person in 2010.","The figure was 140 litres per person in 2012."],"correct":1,"explanation":"The overview describes the pattern across the period. Each alternative reports only one observation, even though that individual figure is accurate.","hint":"Look for a sentence that connects all the observations.","focus":"Separating an overview from individual details","visual":{"type":"line","title":"water consumption","unit":"litres per person","points":[{"label":"2010","value":160},{"label":"2012","value":140},{"label":"2014","value":120},{"label":"2016","value":100}]}},
-{"id":"overview-035","topic":"overviews","prompt":"Which sentence summarises the pattern across the whole period, rather than reporting one observation?","context":"Practice data for club membership: 2015: 75 members; 2016: 75 members; 2017: 75 members; 2018: 75 members.","options":["The figure was 75 members in 2016.","The figure was 75 members in 2018.","Overall, club membership remained constant over the period.","The figure was 75 members in 2015."],"correct":2,"explanation":"The overview describes the pattern across the period. Each alternative reports only one observation, even though that individual figure is accurate.","hint":"Look for a sentence that connects all the observations.","focus":"Separating an overview from individual details","visual":{"type":"line","title":"club membership","unit":"members","points":[{"label":"2015","value":75},{"label":"2016","value":75},{"label":"2017","value":75},{"label":"2018","value":75}]}},
-{"id":"overview-036","topic":"overviews","prompt":"Which overview correctly describes the change in leadership?","context":"Practice shares for energy sources, in 2000 and 2020: Gas 60% → 30%; Wind 25% → 45%; Solar 15% → 25%.","options":["Overall, gas remained the largest category in both years.","Overall, solar was the largest category in both years.","Overall, all categories had equal shares in the final year.","Overall, wind replaced gas as the largest category."],"correct":3,"explanation":"Gas led initially at 60%, but Wind was largest at the end at 45%.","hint":"Find the largest category separately in each year.","focus":"Describing a change in the leading category"},
-{"id":"overview-037","topic":"overviews","prompt":"Which overview correctly describes the change in leadership?","context":"Practice shares for travel methods, in 2000 and 2020: Car 55% → 25%; Rail 30% → 50%; Bus 15% → 25%.","options":["Overall, rail replaced car as the largest category.","Overall, car remained the largest category in both years.","Overall, bus was the largest category in both years.","Overall, all categories had equal shares in the final year."],"correct":0,"explanation":"Car led initially at 55%, but Rail was largest at the end at 50%.","hint":"Find the largest category separately in each year.","focus":"Describing a change in the leading category"},
-{"id":"overview-038","topic":"overviews","prompt":"Which overview correctly describes the change in leadership?","context":"Practice shares for study methods, in 2000 and 2020: Books 50% → 20%; Online 30% → 55%; Classes 20% → 25%.","options":["Overall, all categories had equal shares in the final year.","Overall, online replaced books as the largest category.","Overall, books remained the largest category in both years.","Overall, classes was the largest category in both years."],"correct":1,"explanation":"Books led initially at 50%, but Online was largest at the end at 55%.","hint":"Find the largest category separately in each year.","focus":"Describing a change in the leading category"},
-{"id":"overview-039","topic":"overviews","prompt":"Which overview correctly describes the change in leadership?","context":"Practice shares for payment methods, in 2000 and 2020: Cash 65% → 20%; Card 25% → 50%; App 10% → 30%.","options":["Overall, app was the largest category in both years.","Overall, all categories had equal shares in the final year.","Overall, card replaced cash as the largest category.","Overall, cash remained the largest category in both years."],"correct":2,"explanation":"Cash led initially at 65%, but Card was largest at the end at 50%.","hint":"Find the largest category separately in each year.","focus":"Describing a change in the leading category"},
-{"id":"overview-040","topic":"overviews","prompt":"Which overview correctly describes the change in leadership?","context":"Practice shares for news sources, in 2000 and 2020: Print 50% → 15%; Websites 30% → 55%; Television 20% → 30%.","options":["Overall, print remained the largest category in both years.","Overall, television was the largest category in both years.","Overall, all categories had equal shares in the final year.","Overall, websites replaced print as the largest category."],"correct":3,"explanation":"Print led initially at 50%, but Websites was largest at the end at 55%.","hint":"Find the largest category separately in each year.","focus":"Describing a change in the leading category"},
-{"id":"overview-041","topic":"overviews","prompt":"Which overview accurately covers the main finding from both charts?","context":"A line graph shows total visitors rising from 1,000 in 2010 to 2,000 in 2020. A pie chart shows their transport in 2020: car 60%, bus 25%, rail 15%.","options":["Overall, visitor numbers increased, and cars were the most common form of transport in 2020.","Overall, visitor numbers decreased, and cars were the most common form of transport in 2020.","Overall, visitor numbers increased, and rail was the most common form of transport in 2020.","Overall, visitor numbers stayed unchanged, and all transport methods had equal shares."],"correct":0,"explanation":"Visitors doubled from 1,000 to 2,000. Cars had the largest transport share at 60%.","hint":"Check the total trend in one chart and the leading category in the other.","focus":"Covering two visuals"},
-{"id":"overview-042","topic":"overviews","prompt":"Which overview accurately covers the main finding from both charts?","context":"A line graph shows electricity use falling from 500 units in 2010 to 300 in 2020. A bar chart shows 2020 use by sector: homes 150, industry 100, offices 50.","options":["Overall, electricity use was stable, and all sectors used equal amounts.","Overall, electricity use declined, and homes were the largest user in 2020.","Overall, electricity use rose, and homes were the largest user in 2020.","Overall, electricity use declined, and offices were the largest user in 2020."],"correct":1,"explanation":"Total use fell from 500 to 300. Homes used 150 units, more than either other sector.","hint":"Check the total trend in one chart and the leading category in the other.","focus":"Covering two visuals"},
-{"id":"overview-043","topic":"overviews","prompt":"Which overview accurately covers the main finding from both charts?","context":"One chart shows total book sales rising from 200 in 2015 to 500 in 2020. Another shows sales shares in 2020: fiction 50%, education 30%, other 20%.","options":["Overall, book sales increased, with education accounting for the largest share in 2020.","Overall, book sales were stable, with other books accounting for most sales.","Overall, book sales increased, with fiction accounting for the largest share in 2020.","Overall, book sales fell, with fiction accounting for the largest share in 2020."],"correct":2,"explanation":"The total rose from 200 to 500, and fiction’s 50% was the largest final-year share.","hint":"Check the total trend in one chart and the leading category in the other.","focus":"Covering two visuals"},
-{"id":"overview-044","topic":"overviews","prompt":"Which overview accurately covers the main finding from both charts?","context":"A line graph shows total waste staying at 100 tonnes in 2010, 2015 and 2020. A pie chart shows 2020 waste: food 45%, paper 35%, plastic 20%.","options":["Overall, total waste increased, and food made up the largest share in 2020.","Overall, total waste remained stable, and plastic made up the largest share in 2020.","Overall, total waste decreased, and paper made up more than half of the total.","Overall, total waste remained stable, and food made up the largest share in 2020."],"correct":3,"explanation":"Every total is 100 tonnes, so there was no change in total waste. Food’s 45% is the largest share.","hint":"Check the total trend in one chart and the leading category in the other.","focus":"Covering two visuals"},
-{"id":"overview-045","topic":"overviews","prompt":"Which overview accurately covers the main finding from both charts?","context":"A line graph shows bus passengers declining from 600 in 2011 to 400 in 2021. A bar chart gives 2021 passengers by route: A 220, B 120, C 60.","options":["Overall, passenger numbers fell, and route A carried the most passengers in 2021.","Overall, passenger numbers rose, and route A carried the most passengers in 2021.","Overall, passenger numbers fell, and route C carried the most passengers in 2021.","Overall, passenger numbers were unchanged, and routes A and B carried equal numbers."],"correct":0,"explanation":"The total dropped from 600 to 400. Route A’s 220 passengers was the largest final-year route total.","hint":"Check the total trend in one chart and the leading category in the other.","focus":"Covering two visuals"},
-{"id":"overview-046","topic":"overviews","prompt":"Which overview is fully supported by the data?","context":"Practice data: bus use rose from 20,000 to 30,000 journeys, while car use fell from 50,000 to 40,000. No reasons are given.","options":["Overall, the public switched to buses because the roads became unsafe.","Overall, bus use increased while car use declined.","Overall, cheaper fares caused bus use to increase.","Overall, rising fuel prices forced drivers to use buses."],"correct":1,"explanation":"The data support the stated directions of change. They do not identify the causes, preferences or policies in the other options.","hint":"A pattern in the figures does not, by itself, reveal why it happened.","focus":"Reporting patterns without invented causes"},
-{"id":"overview-047","topic":"overviews","prompt":"Which overview is fully supported by the data?","context":"Practice data: online purchases rose from 25% to 45%, while shop purchases fell from 75% to 55%. No motives are surveyed.","options":["Overall, buyers moved online because they disliked shop staff.","Overall, new tax rules caused online shopping to grow.","Overall, the share of online purchases increased, while that of shop purchases decreased.","Overall, poor customer service caused shop purchases to fall."],"correct":2,"explanation":"The data support the stated directions of change. They do not identify the causes, preferences or policies in the other options.","hint":"A pattern in the figures does not, by itself, reveal why it happened.","focus":"Reporting patterns without invented causes"},
-{"id":"overview-048","topic":"overviews","prompt":"Which overview is fully supported by the data?","context":"Practice data: solar output rose from 10 to 30 units and gas output fell from 70 to 50 units. No policy information is supplied.","options":["Overall, government subsidies caused solar output to increase.","Overall, gas prices forced every household to install solar panels.","Overall, voters rejected gas because of its cost.","Overall, solar output increased while gas output decreased."],"correct":3,"explanation":"The data support the stated directions of change. They do not identify the causes, preferences or policies in the other options.","hint":"A pattern in the figures does not, by itself, reveal why it happened.","focus":"Reporting patterns without invented causes"},
-{"id":"overview-049","topic":"overviews","prompt":"Which overview is fully supported by the data?","context":"Practice data: museum visits fell from 900 to 600 and gallery visits rose from 300 to 500. No satisfaction data are supplied.","options":["Overall, museum attendance declined, while gallery attendance increased.","Overall, visitors became unhappy with the museum’s exhibitions.","Overall, free tickets caused gallery attendance to increase.","Overall, visitors preferred the gallery because it was closer to their homes."],"correct":0,"explanation":"The data support the stated directions of change. They do not identify the causes, preferences or policies in the other options.","hint":"A pattern in the figures does not, by itself, reveal why it happened.","focus":"Reporting patterns without invented causes"},
-{"id":"overview-050","topic":"overviews","prompt":"Which overview is fully supported by the data?","context":"Practice data: paper waste fell from 80 to 40 tonnes and plastic waste remained at 30 tonnes. No explanation is included.","options":["Overall, plastic waste stayed stable because packaging prices were unchanged.","Overall, paper waste decreased, while plastic waste remained stable.","Overall, a new recycling law caused paper waste to halve.","Overall, education made every resident stop using paper."],"correct":1,"explanation":"The data support the stated directions of change. They do not identify the causes, preferences or policies in the other options.","hint":"A pattern in the figures does not, by itself, reveal why it happened.","focus":"Reporting patterns without invented causes"},
-{"id":"proportion-001","topic":"proportions","prompt":"Complete the sentence: “Housing accounts ___ 40% of the total.”","context":"In this practice snapshot, housing represents 40% of the total.","options":["for","of","to","by"],"correct":0,"explanation":"Use “accounts for” to state the share represented by a category. “Account of”, “account to” and “account by” do not express this relationship.","hint":"Think of the fixed phrase meaning “represents part of the total”.","focus":"Using “accounts for”"},
-{"id":"proportion-002","topic":"proportions","prompt":"Complete the sentence: “Rail travel accounts ___ 25% of the total.”","context":"In this practice snapshot, rail travel represents 25% of the total.","options":["by","for","of","to"],"correct":1,"explanation":"Use “accounts for” to state the share represented by a category. “Account of”, “account to” and “account by” do not express this relationship.","hint":"Think of the fixed phrase meaning “represents part of the total”.","focus":"Using “accounts for”"},
-{"id":"proportion-003","topic":"proportions","prompt":"Complete the sentence: “Food accounts ___ 30% of the total.”","context":"In this practice snapshot, food represents 30% of the total.","options":["to","by","for","of"],"correct":2,"explanation":"Use “accounts for” to state the share represented by a category. “Account of”, “account to” and “account by” do not express this relationship.","hint":"Think of the fixed phrase meaning “represents part of the total”.","focus":"Using “accounts for”"},
-{"id":"proportion-004","topic":"proportions","prompt":"Complete the sentence: “Wind power accounts ___ 45% of the total.”","context":"In this practice snapshot, wind power represents 45% of the total.","options":["of","to","by","for"],"correct":3,"explanation":"Use “accounts for” to state the share represented by a category. “Account of”, “account to” and “account by” do not express this relationship.","hint":"Think of the fixed phrase meaning “represents part of the total”.","focus":"Using “accounts for”"},
-{"id":"proportion-005","topic":"proportions","prompt":"Complete the sentence: “Online retail accounts ___ 60% of the total.”","context":"In this practice snapshot, online retail represents 60% of the total.","options":["for","of","to","by"],"correct":0,"explanation":"Use “accounts for” to state the share represented by a category. “Account of”, “account to” and “account by” do not express this relationship.","hint":"Think of the fixed phrase meaning “represents part of the total”.","focus":"Using “accounts for”"},
-{"id":"proportion-006","topic":"proportions","prompt":"Which sentence correctly reports the share of food?","context":"Practice household spending shares: Housing 40%; Food 25%; Transport 20%; Other 15%.","options":["Food made up 15% of the total.","Food made up 25% of the total.","Food made up 40% of the total.","Food made up 20% of the total."],"correct":1,"explanation":"The value attached to food is 25%. Keep each category matched to its own figure.","hint":"Follow the category label to its own value, rather than choosing the largest number.","focus":"Matching a category to its share","visual":{"type":"bar","title":"Household spending","unit":"%","points":[{"label":"Housing","value":40},{"label":"Food","value":25},{"label":"Transport","value":20},{"label":"Other","value":15}]}},
-{"id":"proportion-007","topic":"proportions","prompt":"Which sentence correctly reports the share of bicycle?","context":"Practice journey modes shares: Car 45%; Bus 25%; Bicycle 20%; Walking 10%.","options":["Bicycle made up 25% of the total.","Bicycle made up 10% of the total.","Bicycle made up 20% of the total.","Bicycle made up 45% of the total."],"correct":2,"explanation":"The value attached to bicycle is 20%. Keep each category matched to its own figure.","hint":"Follow the category label to its own value, rather than choosing the largest number.","focus":"Matching a category to its share","visual":{"type":"bar","title":"Journey modes","unit":"%","points":[{"label":"Car","value":45},{"label":"Bus","value":25},{"label":"Bicycle","value":20},{"label":"Walking","value":10}]}},
-{"id":"proportion-008","topic":"proportions","prompt":"Which sentence correctly reports the share of solar?","context":"Practice energy sources shares: Gas 35%; Wind 30%; Solar 25%; Other 10%.","options":["Solar made up 35% of the total.","Solar made up 30% of the total.","Solar made up 10% of the total.","Solar made up 25% of the total."],"correct":3,"explanation":"The value attached to solar is 25%. Keep each category matched to its own figure.","hint":"Follow the category label to its own value, rather than choosing the largest number.","focus":"Matching a category to its share","visual":{"type":"bar","title":"Energy sources","unit":"%","points":[{"label":"Gas","value":35},{"label":"Wind","value":30},{"label":"Solar","value":25},{"label":"Other","value":10}]}},
-{"id":"proportion-009","topic":"proportions","prompt":"Which sentence correctly reports the share of fiction?","context":"Practice book purchases shares: Fiction 50%; Education 30%; Travel 15%; Other 5%.","options":["Fiction made up 50% of the total.","Fiction made up 30% of the total.","Fiction made up 15% of the total.","Fiction made up 5% of the total."],"correct":0,"explanation":"The value attached to fiction is 50%. Keep each category matched to its own figure.","hint":"Follow the category label to its own value, rather than choosing the largest number.","focus":"Matching a category to its share","visual":{"type":"bar","title":"Book purchases","unit":"%","points":[{"label":"Fiction","value":50},{"label":"Education","value":30},{"label":"Travel","value":15},{"label":"Other","value":5}]}},
-{"id":"proportion-010","topic":"proportions","prompt":"Which sentence correctly reports the share of camping?","context":"Practice holiday accommodation shares: Hotels 55%; Rentals 25%; Camping 12%; Other 8%.","options":["Camping made up 8% of the total.","Camping made up 12% of the total.","Camping made up 55% of the total.","Camping made up 25% of the total."],"correct":1,"explanation":"The value attached to camping is 12%. Keep each category matched to its own figure.","hint":"Follow the category label to its own value, rather than choosing the largest number.","focus":"Matching a category to its share","visual":{"type":"bar","title":"Holiday accommodation","unit":"%","points":[{"label":"Hotels","value":55},{"label":"Rentals","value":25},{"label":"Camping","value":12},{"label":"Other","value":8}]}},
-{"id":"proportion-011","topic":"proportions","prompt":"Complete accurately: “Together, over-grazing and deforestation accounted for ___ of the total.”","context":"Practice land degradation shares: over-grazing 35%, deforestation 30%, over-cultivation 28% and other 7%.","options":["30%","35%","65%","5%"],"correct":2,"explanation":"Add the two shares: 35% + 30% = 65%. A combined share is a sum, not the gap between the categories.","hint":"“Together” asks for the sum of the two shares.","focus":"Combining two shares","visual":{"type":"bar","title":"Land degradation","unit":"%","points":[{"label":"Over-Grazing","value":35},{"label":"Deforestation","value":30},{"label":"Over-cultivation","value":28},{"label":"Other","value":7}]}},
-{"id":"proportion-012","topic":"proportions","prompt":"Complete accurately: “Together, housing and food accounted for ___ of the total.”","context":"Practice household spending shares: housing 40%, food 25%, category C 20% and other 15%.","options":["15%","25%","40%","65%"],"correct":3,"explanation":"Add the two shares: 40% + 25% = 65%. A combined share is a sum, not the gap between the categories.","hint":"“Together” asks for the sum of the two shares.","focus":"Combining two shares","visual":{"type":"bar","title":"Household spending","unit":"%","points":[{"label":"Housing","value":40},{"label":"Food","value":25},{"label":"Category c","value":20},{"label":"Other","value":15}]}},
-{"id":"proportion-013","topic":"proportions","prompt":"Complete accurately: “Together, rail and bus accounted for ___ of the total.”","context":"Practice transport use shares: rail 30%, bus 20%, category C 35% and other 15%.","options":["50%","10%","20%","30%"],"correct":0,"explanation":"Add the two shares: 30% + 20% = 50%. A combined share is a sum, not the gap between the categories.","hint":"“Together” asks for the sum of the two shares.","focus":"Combining two shares","visual":{"type":"bar","title":"Transport use","unit":"%","points":[{"label":"Rail","value":30},{"label":"Bus","value":20},{"label":"Category c","value":35},{"label":"Other","value":15}]}},
-{"id":"proportion-014","topic":"proportions","prompt":"Complete accurately: “Together, wind and solar accounted for ___ of the total.”","context":"Practice energy production shares: wind 24%, solar 18%, category C 38% and other 20%.","options":["24%","42%","6%","18%"],"correct":1,"explanation":"Add the two shares: 24% + 18% = 42%. A combined share is a sum, not the gap between the categories.","hint":"“Together” asks for the sum of the two shares.","focus":"Combining two shares","visual":{"type":"bar","title":"Energy production","unit":"%","points":[{"label":"Wind","value":24},{"label":"Solar","value":18},{"label":"Category c","value":38},{"label":"Other","value":20}]}},
-{"id":"proportion-015","topic":"proportions","prompt":"Complete accurately: “Together, sport and cinema accounted for ___ of the total.”","context":"Practice leisure spending shares: sport 28%, cinema 16%, category C 36% and other 20%.","options":["16%","28%","44%","12%"],"correct":2,"explanation":"Add the two shares: 28% + 16% = 44%. A combined share is a sum, not the gap between the categories.","hint":"“Together” asks for the sum of the two shares.","focus":"Combining two shares","visual":{"type":"bar","title":"Leisure spending","unit":"%","points":[{"label":"Sport","value":28},{"label":"Cinema","value":16},{"label":"Category c","value":36},{"label":"Other","value":20}]}},
-{"id":"proportion-016","topic":"proportions","prompt":"What completes “Other accounted for the remaining ___”?","context":"The shares in a practice spending pie chart total 100%. Housing 40%; Food 25%; Travel 20%; the final category is “Other”.","options":["85%","25%","20%","15%"],"correct":3,"explanation":"The listed shares total 85%. The remainder is 100% − 85% = 15%.","hint":"A complete pie chart represents 100%. Subtract the shares already given.","focus":"Describing the remaining share"},
-{"id":"proportion-017","topic":"proportions","prompt":"What completes “Other accounted for the remaining ___”?","context":"The shares in a practice transport pie chart total 100%. Car 52%; Bus 23%; Rail 15%; the final category is “Other”.","options":["10%","90%","20%","15%"],"correct":0,"explanation":"The listed shares total 90%. The remainder is 100% − 90% = 10%.","hint":"A complete pie chart represents 100%. Subtract the shares already given.","focus":"Describing the remaining share"},
-{"id":"proportion-018","topic":"proportions","prompt":"What completes “Other accounted for the remaining ___”?","context":"The shares in a practice electricity pie chart total 100%. Gas 36%; Wind 28%; Solar 24%; the final category is “Other”.","options":["24%","12%","88%","22%"],"correct":1,"explanation":"The listed shares total 88%. The remainder is 100% − 88% = 12%.","hint":"A complete pie chart represents 100%. Subtract the shares already given.","focus":"Describing the remaining share"},
-{"id":"proportion-019","topic":"proportions","prompt":"What completes “Other accounted for the remaining ___”?","context":"The shares in a practice land degradation pie chart total 100%. Over-grazing 35%; Deforestation 30%; Over-cultivation 28%; the final category is “Other”.","options":["17%","28%","7%","93%"],"correct":2,"explanation":"The listed shares total 93%. The remainder is 100% − 93% = 7%.","hint":"A complete pie chart represents 100%. Subtract the shares already given.","focus":"Describing the remaining share"},
-{"id":"proportion-020","topic":"proportions","prompt":"What completes “Other accounted for the remaining ___”?","context":"The shares in a practice waste pie chart total 100%. Food 42%; Paper 31%; Plastic 19%; the final category is “Other”.","options":["92%","18%","19%","8%"],"correct":3,"explanation":"The listed shares total 92%. The remainder is 100% − 92% = 8%.","hint":"A complete pie chart represents 100%. Subtract the shares already given.","focus":"Describing the remaining share"},
-{"id":"proportion-021","topic":"proportions","prompt":"Which fraction exactly matches this share? “Housing accounts for ___ of the total.”","context":"In a practice chart, housing accounts for 50% of the total.","options":["half","a quarter","one-fifth","three-quarters"],"correct":0,"explanation":"50% means 50 out of 100, which is exactly half of the whole.","hint":"Convert the percentage into a fraction of 100.","focus":"Converting exact percentages to fractions"},
-{"id":"proportion-022","topic":"proportions","prompt":"Which fraction exactly matches this share? “Rail accounts for ___ of the total.”","context":"In a practice chart, rail accounts for 25% of the total.","options":["one-tenth","a quarter","half","one-fifth"],"correct":1,"explanation":"25% means 25 out of 100, which is exactly a quarter of the whole.","hint":"Convert the percentage into a fraction of 100.","focus":"Converting exact percentages to fractions"},
-{"id":"proportion-023","topic":"proportions","prompt":"Which fraction exactly matches this share? “Food accounts for ___ of the total.”","context":"In a practice chart, food accounts for 20% of the total.","options":["half","two-fifths","one-fifth","a quarter"],"correct":2,"explanation":"20% means 20 out of 100, which is exactly one-fifth of the whole.","hint":"Convert the percentage into a fraction of 100.","focus":"Converting exact percentages to fractions"},
-{"id":"proportion-024","topic":"proportions","prompt":"Which fraction exactly matches this share? “Solar power accounts for ___ of the total.”","context":"In a practice chart, solar power accounts for 75% of the total.","options":["a quarter","half","three-fifths","three-quarters"],"correct":3,"explanation":"75% means 75 out of 100, which is exactly three-quarters of the whole.","hint":"Convert the percentage into a fraction of 100.","focus":"Converting exact percentages to fractions"},
-{"id":"proportion-025","topic":"proportions","prompt":"Which fraction exactly matches this share? “Walking accounts for ___ of the total.”","context":"In a practice chart, walking accounts for 10% of the total.","options":["one-tenth","one-fifth","a quarter","one-third"],"correct":0,"explanation":"10% means 10 out of 100, which is exactly one-tenth of the whole.","hint":"Convert the percentage into a fraction of 100.","focus":"Converting exact percentages to fractions"},
-{"id":"proportion-026","topic":"proportions","prompt":"Which phrase describes that share accurately?","context":"The practice chart gives bus use a share of 49%.","options":["nearly a quarter","just under half","just over half","exactly half"],"correct":1,"explanation":"The reference fraction is about 50.00%. The actual share is 49%, so the direction of “under” or “over” matters.","hint":"Compare the given percentage with the exact value of the familiar fraction.","focus":"Using approximate fractions"},
-{"id":"proportion-027","topic":"proportions","prompt":"Which phrase describes that share accurately?","context":"The practice chart gives food spending a share of 26%.","options":["exactly a quarter","nearly half","just over a quarter","just under a quarter"],"correct":2,"explanation":"The reference fraction is about 25.00%. The actual share is 26%, so the direction of “under” or “over” matters.","hint":"Compare the given percentage with the exact value of the familiar fraction.","focus":"Using approximate fractions"},
-{"id":"proportion-028","topic":"proportions","prompt":"Which phrase describes that share accurately?","context":"The practice chart gives combined land degradation causes a share of 65%.","options":["just over two-thirds","exactly two-thirds","just under one-third","just under two-thirds"],"correct":3,"explanation":"The reference fraction is about 66.67%. The actual share is 65%, so the direction of “under” or “over” matters.","hint":"Compare the given percentage with the exact value of the familiar fraction.","focus":"Using approximate fractions"},
-{"id":"proportion-029","topic":"proportions","prompt":"Which phrase describes that share accurately?","context":"The practice chart gives wind generation a share of 34%.","options":["just over one-third","just under one-third","exactly one-third","nearly two-thirds"],"correct":0,"explanation":"The reference fraction is about 33.33%. The actual share is 34%, so the direction of “under” or “over” matters.","hint":"Compare the given percentage with the exact value of the familiar fraction.","focus":"Using approximate fractions"},
-{"id":"proportion-030","topic":"proportions","prompt":"Which phrase describes that share accurately?","context":"The practice chart gives online purchases a share of 74%.","options":["just under half","just under three-quarters","just over three-quarters","exactly three-quarters"],"correct":1,"explanation":"The reference fraction is about 75.00%. The actual share is 74%, so the direction of “under” or “over” matters.","hint":"Compare the given percentage with the exact value of the familiar fraction.","focus":"Using approximate fractions"},
-{"id":"proportion-031","topic":"proportions","prompt":"Complete: “The share for other causes was ___ of the share for over-grazing.”","context":"Practice shares: other causes 7%; over-grazing 35%.","options":["one-half","five times","one-fifth","one-quarter"],"correct":2,"explanation":"Divide 7 by 35: 7/35 = one-fifth. The comparison is with the other category’s share, not with the full 100%.","hint":"Use the second category as the denominator.","focus":"Comparing one share with another","visual":{"type":"bar","title":"Comparing two shares","unit":"%","points":[{"label":"Other causes","value":7},{"label":"Over-grazing","value":35}]}},
-{"id":"proportion-032","topic":"proportions","prompt":"Complete: “The share for bus use was ___ of the share for car use.”","context":"Practice shares: bus use 20%; car use 40%.","options":["one-quarter","twice","four times","half"],"correct":3,"explanation":"Divide 20 by 40: 20/40 = half. The comparison is with the other category’s share, not with the full 100%.","hint":"Use the second category as the denominator.","focus":"Comparing one share with another","visual":{"type":"bar","title":"Comparing two shares","unit":"%","points":[{"label":"Bus use","value":20},{"label":"Car use","value":40}]}},
-{"id":"proportion-033","topic":"proportions","prompt":"Complete: “The share for solar power was ___ of the share for gas power.”","context":"Practice shares: solar power 15%; gas power 45%.","options":["one-third","one-half","three times","one-fifth"],"correct":0,"explanation":"Divide 15 by 45: 15/45 = one-third. The comparison is with the other category’s share, not with the full 100%.","hint":"Use the second category as the denominator.","focus":"Comparing one share with another","visual":{"type":"bar","title":"Comparing two shares","unit":"%","points":[{"label":"Solar power","value":15},{"label":"Gas power","value":45}]}},
-{"id":"proportion-034","topic":"proportions","prompt":"Complete: “The share for camping was ___ of the share for hotels.”","context":"Practice shares: camping 10%; hotels 40%.","options":["one-fifth","one-quarter","four times","one-half"],"correct":1,"explanation":"Divide 10 by 40: 10/40 = one-quarter. The comparison is with the other category’s share, not with the full 100%.","hint":"Use the second category as the denominator.","focus":"Comparing one share with another","visual":{"type":"bar","title":"Comparing two shares","unit":"%","points":[{"label":"Camping","value":10},{"label":"Hotels","value":40}]}},
-{"id":"proportion-035","topic":"proportions","prompt":"Complete: “The share for cycling was ___ of the share for driving.”","context":"Practice shares: cycling 12%; driving 60%.","options":["one-quarter","one-half","one-fifth","five times"],"correct":2,"explanation":"Divide 12 by 60: 12/60 = one-fifth. The comparison is with the other category’s share, not with the full 100%.","hint":"Use the second category as the denominator.","focus":"Comparing one share with another","visual":{"type":"bar","title":"Comparing two shares","unit":"%","points":[{"label":"Cycling","value":12},{"label":"Driving","value":60}]}},
-{"id":"proportion-036","topic":"proportions","prompt":"Which percentage correctly completes “Cyclists represented ___ of the total”?","context":"A practice survey contains 200 observations, of which 50 are cyclists.","options":["75%","35%","12.5%","25%"],"correct":3,"explanation":"The share is 50 ÷ 200 × 100 = 25%. The count itself is not the percentage.","hint":"Divide the category count by the total, then multiply by 100.","focus":"Turning counts into a share"},
-{"id":"proportion-037","topic":"proportions","prompt":"Which percentage correctly completes “Online orders represented ___ of the total”?","context":"A practice survey contains 400 observations, of which 120 are online orders.","options":["30%","70%","40%","15%"],"correct":0,"explanation":"The share is 120 ÷ 400 × 100 = 30%. The count itself is not the percentage.","hint":"Divide the category count by the total, then multiply by 100.","focus":"Turning counts into a share"},
-{"id":"proportion-038","topic":"proportions","prompt":"Which percentage correctly completes “Bus users represented ___ of the total”?","context":"A practice survey contains 500 observations, of which 200 are bus users.","options":["20%","40%","60%","50%"],"correct":1,"explanation":"The share is 200 ÷ 500 × 100 = 40%. The count itself is not the percentage.","hint":"Divide the category count by the total, then multiply by 100.","focus":"Turning counts into a share"},
-{"id":"proportion-039","topic":"proportions","prompt":"Which percentage correctly completes “Fiction books represented ___ of the total”?","context":"A practice survey contains 800 observations, of which 400 are fiction books.","options":["60%","25%","50%","75%"],"correct":2,"explanation":"The share is 400 ÷ 800 × 100 = 50%. The count itself is not the percentage.","hint":"Divide the category count by the total, then multiply by 100.","focus":"Turning counts into a share"},
-{"id":"proportion-040","topic":"proportions","prompt":"Which percentage correctly completes “Solar-powered homes represented ___ of the total”?","context":"A practice survey contains 250 observations, of which 50 are solar-powered homes.","options":["80%","30%","10%","20%"],"correct":3,"explanation":"The share is 50 ÷ 250 × 100 = 20%. The count itself is not the percentage.","hint":"Divide the category count by the total, then multiply by 100.","focus":"Turning counts into a share"},
-{"id":"proportion-041","topic":"proportions","prompt":"Which statement correctly compares the share and the actual amount?","context":"Practice data for fiction loans: Library A, 50% of a total of 200; Library B, 40% of a total of 400.","options":["Library A had a higher percentage, but Library B had a larger actual amount.","Library A had both a higher percentage and a larger actual amount.","Library B had both a higher percentage and a larger actual amount.","The actual amounts were equal because percentages use the same scale."],"correct":0,"explanation":"Library A: 50% × 200 = 100. Library B: 40% × 400 = 160. A larger percentage of a smaller total can produce a smaller amount.","hint":"Calculate each percentage of its own total before comparing the amounts.","focus":"Distinguishing a share from an amount"},
-{"id":"proportion-042","topic":"proportions","prompt":"Which statement correctly compares the share and the actual amount?","context":"Practice data for bus commuters: City A, 30% of a total of 1000; City B, 20% of a total of 2000.","options":["The actual amounts were equal because percentages use the same scale.","City A had a higher percentage, but City B had a larger actual amount.","City A had both a higher percentage and a larger actual amount.","City B had both a higher percentage and a larger actual amount."],"correct":1,"explanation":"City A: 30% × 1000 = 300. City B: 20% × 2000 = 400. A larger percentage of a smaller total can produce a smaller amount.","hint":"Calculate each percentage of its own total before comparing the amounts.","focus":"Distinguishing a share from an amount"},
-{"id":"proportion-043","topic":"proportions","prompt":"Which statement correctly compares the share and the actual amount?","context":"Practice data for online orders: Shop A, 40% of a total of 500; Shop B, 25% of a total of 1000.","options":["Shop B had both a higher percentage and a larger actual amount.","The actual amounts were equal because percentages use the same scale.","Shop A had a higher percentage, but Shop B had a larger actual amount.","Shop A had both a higher percentage and a larger actual amount."],"correct":2,"explanation":"Shop A: 40% × 500 = 200. Shop B: 25% × 1000 = 250. A larger percentage of a smaller total can produce a smaller amount.","hint":"Calculate each percentage of its own total before comparing the amounts.","focus":"Distinguishing a share from an amount"},
-{"id":"proportion-044","topic":"proportions","prompt":"Which statement correctly compares the share and the actual amount?","context":"Practice data for science students: College A, 60% of a total of 100; College B, 40% of a total of 200.","options":["College A had both a higher percentage and a larger actual amount.","College B had both a higher percentage and a larger actual amount.","The actual amounts were equal because percentages use the same scale.","College A had a higher percentage, but College B had a larger actual amount."],"correct":3,"explanation":"College A: 60% × 100 = 60. College B: 40% × 200 = 80. A larger percentage of a smaller total can produce a smaller amount.","hint":"Calculate each percentage of its own total before comparing the amounts.","focus":"Distinguishing a share from an amount"},
-{"id":"proportion-045","topic":"proportions","prompt":"Which statement correctly compares the share and the actual amount?","context":"Practice data for recycled waste: Town A, 50% of a total of 80; Town B, 30% of a total of 200.","options":["Town A had a higher percentage, but Town B had a larger actual amount.","Town A had both a higher percentage and a larger actual amount.","Town B had both a higher percentage and a larger actual amount.","The actual amounts were equal because percentages use the same scale."],"correct":0,"explanation":"Town A: 50% × 80 = 40. Town B: 30% × 200 = 60. A larger percentage of a smaller total can produce a smaller amount.","hint":"Calculate each percentage of its own total before comparing the amounts.","focus":"Distinguishing a share from an amount"},
-{"id":"proportion-046","topic":"proportions","prompt":"Which sentence accurately reports what the percentage refers to?","context":"In a practice chart of the causes of land degradation, deforestation has a 30% share. The chart divides causes of land degradation; it does not measure the fraction of all trees cut down.","options":["Deforestation increased by 30% during the period.","Deforestation was responsible for 30% of land degradation.","30% of all trees were cut down.","30% of all agricultural land was forest."],"correct":1,"explanation":"The whole being divided is land degradation. The 30% figure is the contribution of deforestation to that total; it does not describe every item or person mentioned.","hint":"Ask “a percentage of what?” before writing the sentence.","focus":"Keeping the denominator in causal pie charts"},
-{"id":"proportion-047","topic":"proportions","prompt":"Which sentence accurately reports what the percentage refers to?","context":"In a practice chart of the causes of traffic delays, roadworks has a 25% share. The chart divides causes of traffic delays; it does not measure the fraction of all roads under repair.","options":["Roadworks became 25% more expensive.","Traffic delays increased by 25% every year.","Roadworks were responsible for 25% of traffic delays.","25% of all roads were under repair."],"correct":2,"explanation":"The whole being divided is traffic delays. The 25% figure is the contribution of roadworks to that total; it does not describe every item or person mentioned.","hint":"Ask “a percentage of what?” before writing the sentence.","focus":"Keeping the denominator in causal pie charts"},
-{"id":"proportion-048","topic":"proportions","prompt":"Which sentence accurately reports what the percentage refers to?","context":"In a practice chart of the causes of water losses, leaking pipes has a 40% share. The chart divides causes of water loss; it does not report the fraction of pipes that leak.","options":["40% of all pipes leaked.","The price of water rose by 40%.","Leaking pipes affected exactly 40% of households.","Leaking pipes were responsible for 40% of water losses."],"correct":3,"explanation":"The whole being divided is water losses. The 40% figure is the contribution of leaking pipes to that total; it does not describe every item or person mentioned.","hint":"Ask “a percentage of what?” before writing the sentence.","focus":"Keeping the denominator in causal pie charts"},
-{"id":"proportion-049","topic":"proportions","prompt":"Which sentence accurately reports what the percentage refers to?","context":"In a practice chart of the causes of delivery delays, bad weather has a 20% share. The chart divides causes of delivery delays; it does not measure all deliveries or weather conditions.","options":["Bad weather was responsible for 20% of delivery delays.","20% of all deliveries arrived late because of bad weather.","Bad weather occurred on 20% of all days.","Delivery prices rose by 20% in bad weather."],"correct":0,"explanation":"The whole being divided is delivery delays. The 20% figure is the contribution of bad weather to that total; it does not describe every item or person mentioned.","hint":"Ask “a percentage of what?” before writing the sentence.","focus":"Keeping the denominator in causal pie charts"},
-{"id":"proportion-050","topic":"proportions","prompt":"Which sentence accurately reports what the percentage refers to?","context":"In a practice chart of the causes of factory stoppages, equipment failure has a 35% share. The chart divides causes of factory stoppages; it does not measure the fraction of equipment that failed.","options":["Equipment failure affected 35% of all workers.","Equipment failure was responsible for 35% of factory stoppages.","35% of all equipment failed.","Factory output increased by 35%."],"correct":1,"explanation":"The whole being divided is factory stoppages. The 35% figure is the contribution of equipment failure to that total; it does not describe every item or person mentioned.","hint":"Ask “a percentage of what?” before writing the sentence.","focus":"Keeping the denominator in causal pie charts"},
-{"id":"comparison-001","topic":"comparisons","prompt":"Complete: “The figure for buses was higher ___ the figure for trains.”","context":"Practice data: the first figure is 40 %; the second is 25 %.","options":["than","as","to","from"],"correct":0,"explanation":"The comparative adjective “higher” takes “than” when comparing two figures.","hint":"Use the comparison structure for a word such as “higher”, “lower” or “greater”.","focus":"Using comparative adjectives with “than”"},
-{"id":"comparison-002","topic":"comparisons","prompt":"Complete: “The average rent in City A was lower ___ the average rent in City B.”","context":"Practice data: the first figure is 800 dollars; the second is 1100 dollars.","options":["from","than","as","to"],"correct":1,"explanation":"The comparative adjective “lower” takes “than” when comparing two figures.","hint":"Use the comparison structure for a word such as “higher”, “lower” or “greater”.","focus":"Using comparative adjectives with “than”"},
-{"id":"comparison-003","topic":"comparisons","prompt":"Complete: “The number of visitors in June was greater ___ the number in May.”","context":"Practice data: the first figure is 1500 visitors; the second is 900 visitors.","options":["to","from","than","as"],"correct":2,"explanation":"The comparative adjective “greater” takes “than” when comparing two figures.","hint":"Use the comparison structure for a word such as “higher”, “lower” or “greater”.","focus":"Using comparative adjectives with “than”"},
-{"id":"comparison-004","topic":"comparisons","prompt":"Complete: “Water use in Region A was lower ___ water use in Region B.”","context":"Practice data: the first figure is 120 litres per person; the second is 180 litres per person.","options":["as","to","from","than"],"correct":3,"explanation":"The comparative adjective “lower” takes “than” when comparing two figures.","hint":"Use the comparison structure for a word such as “higher”, “lower” or “greater”.","focus":"Using comparative adjectives with “than”"},
-{"id":"comparison-005","topic":"comparisons","prompt":"Complete: “The share of solar power was higher ___ the share of hydro power.”","context":"Practice data: the first figure is 30 %; the second is 15 %.","options":["than","as","to","from"],"correct":0,"explanation":"The comparative adjective “higher” takes “than” when comparing two figures.","hint":"Use the comparison structure for a word such as “higher”, “lower” or “greater”.","focus":"Using comparative adjectives with “than”"},
-{"id":"comparison-006","topic":"comparisons","prompt":"Which comparison is both accurate and grammatical?","context":"Practice recycling rate: City A 80; City B 40.","options":["The figure for City A was half as high as that for City B.","The figure for City A was twice as high as that for City B.","The figure for City A was twice as high than that for City B.","The figure for City A was twice higher as that for City B."],"correct":1,"explanation":"80 is two times 40. Use “twice as high as”, with “as” on both sides of the adjective.","hint":"Check both the numerical ratio and the “as … as” structure.","focus":"Using “twice as … as”","visual":{"type":"bar","title":"Recycling rate","unit":"units","points":[{"label":"City A","value":80},{"label":"City B","value":40}]}},
-{"id":"comparison-007","topic":"comparisons","prompt":"Which comparison is both accurate and grammatical?","context":"Practice visitor total: Museum A 600; Museum B 300.","options":["The figure for Museum A was twice higher as that for Museum B.","The figure for Museum A was half as high as that for Museum B.","The figure for Museum A was twice as high as that for Museum B.","The figure for Museum A was twice as high than that for Museum B."],"correct":2,"explanation":"600 is two times 300. Use “twice as high as”, with “as” on both sides of the adjective.","hint":"Check both the numerical ratio and the “as … as” structure.","focus":"Using “twice as … as”","visual":{"type":"bar","title":"Visitor total","unit":"units","points":[{"label":"Museum A","value":600},{"label":"Museum B","value":300}]}},
-{"id":"comparison-008","topic":"comparisons","prompt":"Which comparison is both accurate and grammatical?","context":"Practice annual revenue: Company A 240; Company B 120.","options":["The figure for Company A was twice as high than that for Company B.","The figure for Company A was twice higher as that for Company B.","The figure for Company A was half as high as that for Company B.","The figure for Company A was twice as high as that for Company B."],"correct":3,"explanation":"240 is two times 120. Use “twice as high as”, with “as” on both sides of the adjective.","hint":"Check both the numerical ratio and the “as … as” structure.","focus":"Using “twice as … as”","visual":{"type":"bar","title":"Annual revenue","unit":"units","points":[{"label":"Company A","value":240},{"label":"Company B","value":120}]}},
-{"id":"comparison-009","topic":"comparisons","prompt":"Which comparison is both accurate and grammatical?","context":"Practice annual output: North Farm 90; South Farm 45.","options":["The figure for North Farm was twice as high as that for South Farm.","The figure for North Farm was twice as high than that for South Farm.","The figure for North Farm was twice higher as that for South Farm.","The figure for North Farm was half as high as that for South Farm."],"correct":0,"explanation":"90 is two times 45. Use “twice as high as”, with “as” on both sides of the adjective.","hint":"Check both the numerical ratio and the “as … as” structure.","focus":"Using “twice as … as”","visual":{"type":"bar","title":"Annual output","unit":"units","points":[{"label":"North Farm","value":90},{"label":"South Farm","value":45}]}},
-{"id":"comparison-010","topic":"comparisons","prompt":"Which comparison is both accurate and grammatical?","context":"Practice daily passenger total: Route A 50; Route B 25.","options":["The figure for Route A was half as high as that for Route B.","The figure for Route A was twice as high as that for Route B.","The figure for Route A was twice as high than that for Route B.","The figure for Route A was twice higher as that for Route B."],"correct":1,"explanation":"50 is two times 25. Use “twice as high as”, with “as” on both sides of the adjective.","hint":"Check both the numerical ratio and the “as … as” structure.","focus":"Using “twice as … as”","visual":{"type":"bar","title":"Daily passenger total","unit":"units","points":[{"label":"Route A","value":50},{"label":"Route B","value":25}]}},
-{"id":"comparison-011","topic":"comparisons","prompt":"Complete accurately: “The figure for Bus was ___ higher than that for Rail.”","context":"Practice shares: Bus 35%; Rail 30%.","options":["65 percentage points","30 percentage points","5 percentage points","5 percent"],"correct":2,"explanation":"35% − 30% = 5 percentage points. A relative percentage increase would instead divide the gap by 30.","hint":"Subtract the two percentages, then choose the unit for that difference.","focus":"Comparing percentages in percentage points","visual":{"type":"bar","title":"Shares by group","unit":"%","points":[{"label":"Bus","value":35},{"label":"Rail","value":30}]}},
-{"id":"comparison-012","topic":"comparisons","prompt":"Complete accurately: “The figure for City A was ___ higher than that for City B.”","context":"Practice recycling rates, measured within each city’s own population: City A 62%; City B 47%.","options":["15 percent","109 percentage points","47 percentage points","15 percentage points"],"correct":3,"explanation":"62% − 47% = 15 percentage points. A relative percentage increase would instead divide the gap by 47.","hint":"Subtract the two percentages, then choose the unit for that difference.","focus":"Comparing percentages in percentage points","visual":{"type":"bar","title":"Shares by group","unit":"%","points":[{"label":"City A","value":62},{"label":"City B","value":47}]}},
-{"id":"comparison-013","topic":"comparisons","prompt":"Complete accurately: “The figure for Solar was ___ higher than that for Wind.”","context":"Practice shares: Solar 28%; Wind 22%.","options":["6 percentage points","6 percent","50 percentage points","22 percentage points"],"correct":0,"explanation":"28% − 22% = 6 percentage points. A relative percentage increase would instead divide the gap by 22.","hint":"Subtract the two percentages, then choose the unit for that difference.","focus":"Comparing percentages in percentage points","visual":{"type":"bar","title":"Shares by group","unit":"%","points":[{"label":"Solar","value":28},{"label":"Wind","value":22}]}},
-{"id":"comparison-014","topic":"comparisons","prompt":"Complete accurately: “The figure for Food was ___ higher than that for Transport.”","context":"Practice shares: Food 32%; Transport 20%.","options":["20 percentage points","12 percentage points","12 percent","52 percentage points"],"correct":1,"explanation":"32% − 20% = 12 percentage points. A relative percentage increase would instead divide the gap by 20.","hint":"Subtract the two percentages, then choose the unit for that difference.","focus":"Comparing percentages in percentage points","visual":{"type":"bar","title":"Shares by group","unit":"%","points":[{"label":"Food","value":32},{"label":"Transport","value":20}]}},
-{"id":"comparison-015","topic":"comparisons","prompt":"Complete accurately: “The figure for Men was ___ higher than that for Women.”","context":"Practice shares: Men 48%; Women 41%.","options":["89 percentage points","41 percentage points","7 percentage points","7 percent"],"correct":2,"explanation":"48% − 41% = 7 percentage points. A relative percentage increase would instead divide the gap by 41.","hint":"Subtract the two percentages, then choose the unit for that difference.","focus":"Comparing percentages in percentage points","visual":{"type":"bar","title":"Shares by group","unit":"%","points":[{"label":"Men","value":48},{"label":"Women","value":41}]}},
-{"id":"comparison-016","topic":"comparisons","prompt":"Complete: “The shares for bus, rail and cycling were ___, respectively.”","context":"Practice figures: bus 40%, rail 35% and cycling 25%.","options":["25%, 35% and 40%","35%, 40% and 25%","40%, 25% and 35%","40%, 35% and 25%"],"correct":3,"explanation":"“Respectively” links the first category to 40%, the second to 35% and the third to 25%. Keep the same order.","hint":"Match the first item with the first figure, then continue in order.","focus":"Matching figures with “respectively”"},
-{"id":"comparison-017","topic":"comparisons","prompt":"Complete: “The shares for gas, wind and solar were ___, respectively.”","context":"Practice figures: gas 50%, wind 30% and solar 20%.","options":["50%, 30% and 20%","20%, 30% and 50%","30%, 50% and 20%","50%, 20% and 30%"],"correct":0,"explanation":"“Respectively” links the first category to 50%, the second to 30% and the third to 20%. Keep the same order.","hint":"Match the first item with the first figure, then continue in order.","focus":"Matching figures with “respectively”"},
-{"id":"comparison-018","topic":"comparisons","prompt":"Complete: “The shares for food, transport and leisure were ___, respectively.”","context":"Practice figures: food 30%, transport 20% and leisure 15%.","options":["30%, 15% and 20%","30%, 20% and 15%","15%, 20% and 30%","20%, 30% and 15%"],"correct":1,"explanation":"“Respectively” links the first category to 30%, the second to 20% and the third to 15%. Keep the same order.","hint":"Match the first item with the first figure, then continue in order.","focus":"Matching figures with “respectively”"},
-{"id":"comparison-019","topic":"comparisons","prompt":"Complete: “The shares for City A, City B and City C were ___, respectively.”","context":"Practice cycling rates, each measured within that city’s own population: City A 62%, City B 48% and City C 35%.","options":["48%, 62% and 35%","62%, 35% and 48%","62%, 48% and 35%","35%, 48% and 62%"],"correct":2,"explanation":"“Respectively” links the first category to 62%, the second to 48% and the third to 35%. Keep the same order.","hint":"Match the first item with the first figure, then continue in order.","focus":"Matching figures with “respectively”"},
-{"id":"comparison-020","topic":"comparisons","prompt":"Complete: “The shares for online sales, shop sales and telephone sales were ___, respectively.”","context":"Practice figures: online sales 55%, shop sales 35% and telephone sales 10%.","options":["10%, 35% and 55%","35%, 55% and 10%","55%, 10% and 35%","55%, 35% and 10%"],"correct":3,"explanation":"“Respectively” links the first category to 55%, the second to 35% and the third to 10%. Keep the same order.","hint":"Match the first item with the first figure, then continue in order.","focus":"Matching figures with “respectively”"},
-{"id":"comparison-021","topic":"comparisons","prompt":"Which sentence correctly links the two complete clauses?","context":"The practice data show two opposite trends: bus use increased; car use declined.","options":["Bus use increased, whereas car use declined.","Bus use increased, despite car use declined.","Bus use increased, but whereas car use declined.","Bus use increased, because of car use declined."],"correct":0,"explanation":"“Whereas” can connect two complete clauses to contrast them. “Despite” and “because of” require a noun phrase or an -ing form, and “but whereas” duplicates the link here.","hint":"The words on both sides already contain their own subject and verb.","focus":"Joining contrasting clauses"},
-{"id":"comparison-022","topic":"comparisons","prompt":"Which sentence correctly links the two complete clauses?","context":"The practice data show two opposite trends: online sales rose; shop sales fell.","options":["Online sales rose, because of shop sales fell.","Online sales rose, whereas shop sales fell.","Online sales rose, despite shop sales fell.","Online sales rose, but whereas shop sales fell."],"correct":1,"explanation":"“Whereas” can connect two complete clauses to contrast them. “Despite” and “because of” require a noun phrase or an -ing form, and “but whereas” duplicates the link here.","hint":"The words on both sides already contain their own subject and verb.","focus":"Joining contrasting clauses"},
-{"id":"comparison-023","topic":"comparisons","prompt":"Which sentence correctly links the two complete clauses?","context":"The practice data show two opposite trends: the north recorded growth; the south recorded a decline.","options":["The north recorded growth, but whereas the south recorded a decline.","The north recorded growth, because of the south recorded a decline.","The north recorded growth, whereas the south recorded a decline.","The north recorded growth, despite the south recorded a decline."],"correct":2,"explanation":"“Whereas” can connect two complete clauses to contrast them. “Despite” and “because of” require a noun phrase or an -ing form, and “but whereas” duplicates the link here.","hint":"The words on both sides already contain their own subject and verb.","focus":"Joining contrasting clauses"},
-{"id":"comparison-024","topic":"comparisons","prompt":"Which sentence correctly links the two complete clauses?","context":"The practice data show two opposite trends: solar output expanded; coal output decreased.","options":["Solar output expanded, despite coal output decreased.","Solar output expanded, but whereas coal output decreased.","Solar output expanded, because of coal output decreased.","Solar output expanded, whereas coal output decreased."],"correct":3,"explanation":"“Whereas” can connect two complete clauses to contrast them. “Despite” and “because of” require a noun phrase or an -ing form, and “but whereas” duplicates the link here.","hint":"The words on both sides already contain their own subject and verb.","focus":"Joining contrasting clauses"},
-{"id":"comparison-025","topic":"comparisons","prompt":"Which sentence correctly links the two complete clauses?","context":"The practice data show two opposite trends: visitor numbers grew; ticket revenue fell.","options":["Visitor numbers grew, whereas ticket revenue fell.","Visitor numbers grew, despite ticket revenue fell.","Visitor numbers grew, but whereas ticket revenue fell.","Visitor numbers grew, because of ticket revenue fell."],"correct":0,"explanation":"“Whereas” can connect two complete clauses to contrast them. “Despite” and “because of” require a noun phrase or an -ing form, and “but whereas” duplicates the link here.","hint":"The words on both sides already contain their own subject and verb.","focus":"Joining contrasting clauses"},
-{"id":"comparison-026","topic":"comparisons","prompt":"Which sentence accurately compares the combined figure with the third category?","context":"Practice shares: over-cultivation 28%, other causes 7% and over-grazing 35%.","options":["The combined share of over-cultivation and other causes was half that of over-grazing.","The combined share of over-cultivation and other causes was equal to that of over-grazing.","The combined share of over-cultivation and other causes was twice that of over-grazing.","The share of over-cultivation alone was equal to that of over-grazing."],"correct":1,"explanation":"28% + 7% = 35%, exactly the share of over-grazing. “Equal to” expresses this relationship.","hint":"Add the first two categories before comparing them with the third.","focus":"Comparing a combined share with another share","visual":{"type":"bar","title":"Three shares","unit":"%","points":[{"label":"over-cultivation","value":28},{"label":"other causes","value":7},{"label":"over-grazing","value":35}]}},
-{"id":"comparison-027","topic":"comparisons","prompt":"Which sentence accurately compares the combined figure with the third category?","context":"Practice shares: rail 25%, cycling 15% and car travel 40%.","options":["The share of rail alone was equal to that of car travel.","The combined share of rail and cycling was half that of car travel.","The combined share of rail and cycling was equal to that of car travel.","The combined share of rail and cycling was twice that of car travel."],"correct":2,"explanation":"25% + 15% = 40%, exactly the share of car travel. “Equal to” expresses this relationship.","hint":"Add the first two categories before comparing them with the third.","focus":"Comparing a combined share with another share","visual":{"type":"bar","title":"Three shares","unit":"%","points":[{"label":"rail","value":25},{"label":"cycling","value":15},{"label":"car travel","value":40}]}},
-{"id":"comparison-028","topic":"comparisons","prompt":"Which sentence accurately compares the combined figure with the third category?","context":"Practice shares: solar 18%, hydro 12% and wind 30%.","options":["The combined share of solar and hydro was twice that of wind.","The share of solar alone was equal to that of wind.","The combined share of solar and hydro was half that of wind.","The combined share of solar and hydro was equal to that of wind."],"correct":3,"explanation":"18% + 12% = 30%, exactly the share of wind. “Equal to” expresses this relationship.","hint":"Add the first two categories before comparing them with the third.","focus":"Comparing a combined share with another share","visual":{"type":"bar","title":"Three shares","unit":"%","points":[{"label":"solar","value":18},{"label":"hydro","value":12},{"label":"wind","value":30}]}},
-{"id":"comparison-029","topic":"comparisons","prompt":"Which sentence accurately compares the combined figure with the third category?","context":"Practice shares: food 24%, transport 16% and housing 40%.","options":["The combined share of food and transport was equal to that of housing.","The combined share of food and transport was twice that of housing.","The share of food alone was equal to that of housing.","The combined share of food and transport was half that of housing."],"correct":0,"explanation":"24% + 16% = 40%, exactly the share of housing. “Equal to” expresses this relationship.","hint":"Add the first two categories before comparing them with the third.","focus":"Comparing a combined share with another share","visual":{"type":"bar","title":"Three shares","unit":"%","points":[{"label":"food","value":24},{"label":"transport","value":16},{"label":"housing","value":40}]}},
-{"id":"comparison-030","topic":"comparisons","prompt":"Which sentence accurately compares the combined figure with the third category?","context":"Practice shares: books 30%, videos 20% and classes 50%.","options":["The combined share of books and videos was half that of classes.","The combined share of books and videos was equal to that of classes.","The combined share of books and videos was twice that of classes.","The share of books alone was equal to that of classes."],"correct":1,"explanation":"30% + 20% = 50%, exactly the share of classes. “Equal to” expresses this relationship.","hint":"Add the first two categories before comparing them with the third.","focus":"Comparing a combined share with another share","visual":{"type":"bar","title":"Three shares","unit":"%","points":[{"label":"books","value":30},{"label":"videos","value":20},{"label":"classes","value":50}]}},
-{"id":"comparison-031","topic":"comparisons","prompt":"Which sentence gives the direction and size of the difference correctly?","context":"Practice data: Library A 1200 loans; Library B 1100 loans.","options":["The figure for Library A exceeded that for Library B by 1100 loans.","The figure for Library A exceeded that for Library B by 2300 loans.","The figure for Library A exceeded that for Library B by 100 loans.","The figure for Library A was 100 loans lower than that for Library B."],"correct":2,"explanation":"1200 − 1100 = 100. Because 1200 is larger, the figure for Library A exceeded the figure for Library B.","hint":"First decide which figure is larger, then subtract.","focus":"Reporting the direction and size of a gap","visual":{"type":"bar","title":"Comparing totals","unit":"loans","points":[{"label":"Library A","value":1200},{"label":"Library B","value":1100}]}},
-{"id":"comparison-032","topic":"comparisons","prompt":"Which sentence gives the direction and size of the difference correctly?","context":"Practice data: Route A 45 minutes; Route B 40 minutes.","options":["The figure for Route A was 5 minutes lower than that for Route B.","The figure for Route A exceeded that for Route B by 40 minutes.","The figure for Route A exceeded that for Route B by 85 minutes.","The figure for Route A exceeded that for Route B by 5 minutes."],"correct":3,"explanation":"45 − 40 = 5. Because 45 is larger, the figure for Route A exceeded the figure for Route B.","hint":"First decide which figure is larger, then subtract.","focus":"Reporting the direction and size of a gap","visual":{"type":"bar","title":"Comparing totals","unit":"minutes","points":[{"label":"Route A","value":45},{"label":"Route B","value":40}]}},
-{"id":"comparison-033","topic":"comparisons","prompt":"Which sentence gives the direction and size of the difference correctly?","context":"Practice data: Factory A 260 tonnes; Factory B 210 tonnes.","options":["The figure for Factory A exceeded that for Factory B by 50 tonnes.","The figure for Factory A was 50 tonnes lower than that for Factory B.","The figure for Factory A exceeded that for Factory B by 210 tonnes.","The figure for Factory A exceeded that for Factory B by 470 tonnes."],"correct":0,"explanation":"260 − 210 = 50. Because 260 is larger, the figure for Factory A exceeded the figure for Factory B.","hint":"First decide which figure is larger, then subtract.","focus":"Reporting the direction and size of a gap","visual":{"type":"bar","title":"Comparing totals","unit":"tonnes","points":[{"label":"Factory A","value":260},{"label":"Factory B","value":210}]}},
-{"id":"comparison-034","topic":"comparisons","prompt":"Which sentence gives the direction and size of the difference correctly?","context":"Practice data: Town A 830 visitors; Town B 800 visitors.","options":["The figure for Town A exceeded that for Town B by 1630 visitors.","The figure for Town A exceeded that for Town B by 30 visitors.","The figure for Town A was 30 visitors lower than that for Town B.","The figure for Town A exceeded that for Town B by 800 visitors."],"correct":1,"explanation":"830 − 800 = 30. Because 830 is larger, the figure for Town A exceeded the figure for Town B.","hint":"First decide which figure is larger, then subtract.","focus":"Reporting the direction and size of a gap","visual":{"type":"bar","title":"Comparing totals","unit":"visitors","points":[{"label":"Town A","value":830},{"label":"Town B","value":800}]}},
-{"id":"comparison-035","topic":"comparisons","prompt":"Which sentence gives the direction and size of the difference correctly?","context":"Practice data: Shop A 540 orders; Shop B 480 orders.","options":["The figure for Shop A exceeded that for Shop B by 480 orders.","The figure for Shop A exceeded that for Shop B by 1020 orders.","The figure for Shop A exceeded that for Shop B by 60 orders.","The figure for Shop A was 60 orders lower than that for Shop B."],"correct":2,"explanation":"540 − 480 = 60. Because 540 is larger, the figure for Shop A exceeded the figure for Shop B.","hint":"First decide which figure is larger, then subtract.","focus":"Reporting the direction and size of a gap","visual":{"type":"bar","title":"Comparing totals","unit":"orders","points":[{"label":"Shop A","value":540},{"label":"Shop B","value":480}]}},
-{"id":"comparison-036","topic":"comparisons","prompt":"Which sentence puts the top two categories in the correct order?","context":"Practice recycling rates: North 65 %; South 40 %; East 55 %; West 25 %.","options":["East recorded the highest figure, followed by North.","North recorded the highest figure, followed by West.","West recorded the highest figure, followed by East.","North recorded the highest figure, followed by East."],"correct":3,"explanation":"North has the largest figure (65), and East has the second-largest (55).","hint":"Order the values from largest to smallest before using “followed by”.","focus":"Using “followed by” for ranking","visual":{"type":"bar","title":"Recycling rates","unit":"%","points":[{"label":"North","value":65},{"label":"South","value":40},{"label":"East","value":55},{"label":"West","value":25}]}},
-{"id":"comparison-037","topic":"comparisons","prompt":"Which sentence puts the top two categories in the correct order?","context":"Practice visitor numbers: Art 500 visitors; History 800 visitors; Science 650 visitors; Transport 200 visitors.","options":["History recorded the highest figure, followed by Science.","Science recorded the highest figure, followed by History.","History recorded the highest figure, followed by Transport.","Transport recorded the highest figure, followed by Science."],"correct":0,"explanation":"History has the largest figure (800), and Science has the second-largest (650).","hint":"Order the values from largest to smallest before using “followed by”.","focus":"Using “followed by” for ranking","visual":{"type":"bar","title":"Visitor numbers","unit":"visitors","points":[{"label":"Art","value":500},{"label":"History","value":800},{"label":"Science","value":650},{"label":"Transport","value":200}]}},
-{"id":"comparison-038","topic":"comparisons","prompt":"Which sentence puts the top two categories in the correct order?","context":"Practice daily journeys: Bus 150 journeys; Train 250 journeys; Car 400 journeys; Bicycle 100 journeys.","options":["Bicycle recorded the highest figure, followed by Train.","Car recorded the highest figure, followed by Train.","Train recorded the highest figure, followed by Car.","Car recorded the highest figure, followed by Bicycle."],"correct":1,"explanation":"Car has the largest figure (400), and Train has the second-largest (250).","hint":"Order the values from largest to smallest before using “followed by”.","focus":"Using “followed by” for ranking","visual":{"type":"bar","title":"Daily journeys","unit":"journeys","points":[{"label":"Bus","value":150},{"label":"Train","value":250},{"label":"Car","value":400},{"label":"Bicycle","value":100}]}},
-{"id":"comparison-039","topic":"comparisons","prompt":"Which sentence puts the top two categories in the correct order?","context":"Practice annual production: Rice 70 tonnes; Wheat 100 tonnes; Corn 50 tonnes; Barley 30 tonnes.","options":["Wheat recorded the highest figure, followed by Barley.","Barley recorded the highest figure, followed by Rice.","Wheat recorded the highest figure, followed by Rice.","Rice recorded the highest figure, followed by Wheat."],"correct":2,"explanation":"Wheat has the largest figure (100), and Rice has the second-largest (70).","hint":"Order the values from largest to smallest before using “followed by”.","focus":"Using “followed by” for ranking","visual":{"type":"bar","title":"Annual production","unit":"tonnes","points":[{"label":"Rice","value":70},{"label":"Wheat","value":100},{"label":"Corn","value":50},{"label":"Barley","value":30}]}},
-{"id":"comparison-040","topic":"comparisons","prompt":"Which sentence puts the top two categories in the correct order?","context":"Practice monthly sales: Books 300 items; Games 450 items; Music 200 items; Films 350 items.","options":["Films recorded the highest figure, followed by Games.","Games recorded the highest figure, followed by Music.","Music recorded the highest figure, followed by Films.","Games recorded the highest figure, followed by Films."],"correct":3,"explanation":"Games has the largest figure (450), and Films has the second-largest (350).","hint":"Order the values from largest to smallest before using “followed by”.","focus":"Using “followed by” for ranking","visual":{"type":"bar","title":"Monthly sales","unit":"items","points":[{"label":"Books","value":300},{"label":"Games","value":450},{"label":"Music","value":200},{"label":"Films","value":350}]}},
-{"id":"comparison-041","topic":"comparisons","prompt":"Which comparison is accurate and grammatically complete?","context":"Practice counts: City A has 600 households; City B has 300 households.","options":["City A had twice as many households as City B.","City A had twice as much households as City B.","City A had twice as many households than City B.","City B had twice as many households as City A."],"correct":0,"explanation":"600 ÷ 300 = 2. “Households” is countable, so use “as many … as”, not “as much”.","hint":"Check whether the noun can be counted, then use the correct comparison structure.","focus":"Using “as many” for countable items"},
-{"id":"comparison-042","topic":"comparisons","prompt":"Which comparison is accurate and grammatically complete?","context":"Practice counts: School A has 900 students; School B has 300 students.","options":["School B had three times as many students as School A.","School A had three times as many students as School B.","School A had three times as much students as School B.","School A had three times as many students than School B."],"correct":1,"explanation":"900 ÷ 300 = 3. “Students” is countable, so use “as many … as”, not “as much”.","hint":"Check whether the noun can be counted, then use the correct comparison structure.","focus":"Using “as many” for countable items"},
-{"id":"comparison-043","topic":"comparisons","prompt":"Which comparison is accurate and grammatically complete?","context":"Practice counts: Museum A has 400 visitors; Museum B has 200 visitors.","options":["Museum A had twice as many visitors than Museum B.","Museum B had twice as many visitors as Museum A.","Museum A had twice as many visitors as Museum B.","Museum A had twice as much visitors as Museum B."],"correct":2,"explanation":"400 ÷ 200 = 2. “Visitors” is countable, so use “as many … as”, not “as much”.","hint":"Check whether the noun can be counted, then use the correct comparison structure.","focus":"Using “as many” for countable items"},
-{"id":"comparison-044","topic":"comparisons","prompt":"Which comparison is accurate and grammatically complete?","context":"Practice counts: Company A has 1200 employees; Company B has 400 employees.","options":["Company A had three times as much employees as Company B.","Company A had three times as many employees than Company B.","Company B had three times as many employees as Company A.","Company A had three times as many employees as Company B."],"correct":3,"explanation":"1200 ÷ 400 = 3. “Employees” is countable, so use “as many … as”, not “as much”.","hint":"Check whether the noun can be counted, then use the correct comparison structure.","focus":"Using “as many” for countable items"},
-{"id":"comparison-045","topic":"comparisons","prompt":"Which comparison is accurate and grammatically complete?","context":"Practice counts: Town A has 800 bicycles; Town B has 200 bicycles.","options":["Town A had four times as many bicycles as Town B.","Town A had four times as much bicycles as Town B.","Town A had four times as many bicycles than Town B.","Town B had four times as many bicycles as Town A."],"correct":0,"explanation":"800 ÷ 200 = 4. “Bicycles” is countable, so use “as many … as”, not “as much”.","hint":"Check whether the noun can be counted, then use the correct comparison structure.","focus":"Using “as many” for countable items"},
-{"id":"comparison-046","topic":"comparisons","prompt":"Which statement correctly expresses how much higher the output of Factory A was relative to Factory B?","context":"Practice output: Factory A 300 tonnes of steel; Factory B 100 tonnes of steel.","options":["It was 200% lower.","It was 200% higher.","It was 300% higher.","It was 100% higher."],"correct":1,"explanation":"The difference is 200. Relative to Factory B, (300 − 100) ÷ 100 × 100 = 200%. Being 3 times as large is not the same as being 300% higher.","hint":"Subtract the baseline first; then divide the difference by that baseline.","focus":"Distinguishing a multiple from a percentage difference"},
-{"id":"comparison-047","topic":"comparisons","prompt":"Which statement correctly expresses how much higher the output of Farm A was relative to Farm B?","context":"Practice output: Farm A 200 tonnes of rice; Farm B 100 tonnes of rice.","options":["It was 50% higher.","It was 100% lower.","It was 100% higher.","It was 200% higher."],"correct":2,"explanation":"The difference is 100. Relative to Farm B, (200 − 100) ÷ 100 × 100 = 100%. Being 2 times as large is not the same as being 200% higher.","hint":"Subtract the baseline first; then divide the difference by that baseline.","focus":"Distinguishing a multiple from a percentage difference"},
-{"id":"comparison-048","topic":"comparisons","prompt":"Which statement correctly expresses how much higher the output of Region A was relative to Region B?","context":"Practice output: Region A 500 million litres of water; Region B 100 million litres of water.","options":["It was 500% higher.","It was 200% higher.","It was 400% lower.","It was 400% higher."],"correct":3,"explanation":"The difference is 400. Relative to Region B, (500 − 100) ÷ 100 × 100 = 400%. Being 5 times as large is not the same as being 500% higher.","hint":"Subtract the baseline first; then divide the difference by that baseline.","focus":"Distinguishing a multiple from a percentage difference"},
-{"id":"comparison-049","topic":"comparisons","prompt":"Which statement correctly expresses how much higher the output of Plant A was relative to Plant B?","context":"Practice output: Plant A 400 gigawatt-hours of electricity; Plant B 100 gigawatt-hours of electricity.","options":["It was 300% higher.","It was 400% higher.","It was 150% higher.","It was 300% lower."],"correct":0,"explanation":"The difference is 300. Relative to Plant B, (400 − 100) ÷ 100 × 100 = 300%. Being 4 times as large is not the same as being 400% higher.","hint":"Subtract the baseline first; then divide the difference by that baseline.","focus":"Distinguishing a multiple from a percentage difference"},
-{"id":"comparison-050","topic":"comparisons","prompt":"Which statement correctly expresses how much higher the output of Mine A was relative to Mine B?","context":"Practice output: Mine A 600 tonnes of coal; Mine B 200 tonnes of coal.","options":["It was 200% lower.","It was 200% higher.","It was 300% higher.","It was 100% higher."],"correct":1,"explanation":"The difference is 400. Relative to Mine B, (600 − 200) ÷ 200 × 100 = 200%. Being 3 times as large is not the same as being 300% higher.","hint":"Subtract the baseline first; then divide the difference by that baseline.","focus":"Distinguishing a multiple from a percentage difference"},
-{"id":"trend-001","topic":"trends","prompt":"Which sentence gives the starting and ending figures accurately?","context":"Practice data for visitor numbers: 2010, 200 visitors; 2020, 500 visitors.","options":["The figure rose from 200 to 500 visitors between 2010 and 2020.","The figure rose from 500 to 200 visitors between 2010 and 2020.","The figure rose by 500 visitors, ending at 500 visitors.","The figure fell from 200 to 500 visitors between 2010 and 2020."],"correct":0,"explanation":"The starting value was 200 and the ending value was 500. Use “from” for the start and “to” for the end.","hint":"Read the figures in time order; “from” marks the starting point.","focus":"Reporting starting and ending values","visual":{"type":"line","title":"Visitor numbers","unit":"visitors","points":[{"label":"2010","value":200},{"label":"2020","value":500}]}},
-{"id":"trend-002","topic":"trends","prompt":"Which sentence gives the starting and ending figures accurately?","context":"Practice data for bus journeys: 2011, 30 thousand journeys; 2021, 60 thousand journeys.","options":["The figure fell from 30 to 60 thousand journeys between 2011 and 2021.","The figure rose from 30 to 60 thousand journeys between 2011 and 2021.","The figure rose from 60 to 30 thousand journeys between 2011 and 2021.","The figure rose by 60 thousand journeys, ending at 60 thousand journeys."],"correct":1,"explanation":"The starting value was 30 and the ending value was 60. Use “from” for the start and “to” for the end.","hint":"Read the figures in time order; “from” marks the starting point.","focus":"Reporting starting and ending values","visual":{"type":"line","title":"Bus journeys","unit":"thousand journeys","points":[{"label":"2011","value":30},{"label":"2021","value":60}]}},
-{"id":"trend-003","topic":"trends","prompt":"Which sentence gives the starting and ending figures accurately?","context":"Practice data for steel output: 2005, 40 tonnes; 2015, 90 tonnes.","options":["The figure rose by 90 tonnes, ending at 90 tonnes.","The figure fell from 40 to 90 tonnes between 2005 and 2015.","The figure rose from 40 to 90 tonnes between 2005 and 2015.","The figure rose from 90 to 40 tonnes between 2005 and 2015."],"correct":2,"explanation":"The starting value was 40 and the ending value was 90. Use “from” for the start and “to” for the end.","hint":"Read the figures in time order; “from” marks the starting point.","focus":"Reporting starting and ending values","visual":{"type":"line","title":"Steel output","unit":"tonnes","points":[{"label":"2005","value":40},{"label":"2015","value":90}]}},
-{"id":"trend-004","topic":"trends","prompt":"Which sentence gives the starting and ending figures accurately?","context":"Practice data for online orders: 2012, 100 orders; 2022, 350 orders.","options":["The figure rose from 350 to 100 orders between 2012 and 2022.","The figure rose by 350 orders, ending at 350 orders.","The figure fell from 100 to 350 orders between 2012 and 2022.","The figure rose from 100 to 350 orders between 2012 and 2022."],"correct":3,"explanation":"The starting value was 100 and the ending value was 350. Use “from” for the start and “to” for the end.","hint":"Read the figures in time order; “from” marks the starting point.","focus":"Reporting starting and ending values","visual":{"type":"line","title":"Online orders","unit":"orders","points":[{"label":"2012","value":100},{"label":"2022","value":350}]}},
-{"id":"trend-005","topic":"trends","prompt":"Which sentence gives the starting and ending figures accurately?","context":"Practice data for library membership: 2000, 800 members; 2010, 1200 members.","options":["The figure rose from 800 to 1200 members between 2000 and 2010.","The figure rose from 1200 to 800 members between 2000 and 2010.","The figure rose by 1200 members, ending at 1200 members.","The figure fell from 800 to 1200 members between 2000 and 2010."],"correct":0,"explanation":"The starting value was 800 and the ending value was 1200. Use “from” for the start and “to” for the end.","hint":"Read the figures in time order; “from” marks the starting point.","focus":"Reporting starting and ending values","visual":{"type":"line","title":"Library membership","unit":"members","points":[{"label":"2000","value":800},{"label":"2010","value":1200}]}},
-{"id":"trend-006","topic":"trends","prompt":"Complete: “The figure rose by ___ over the period.”","context":"Practice rail passengers: 500 passengers in 2010; 800 passengers in 2020.","options":["1300 passengers","300 passengers","500 passengers","800 passengers"],"correct":1,"explanation":"The size of the change is |800 − 500| = 300. “By” gives the difference; “to” would give the final level.","hint":"Calculate the difference between the beginning and the end.","focus":"Using “by” for the amount of change","visual":{"type":"line","title":"Rail passengers","unit":"passengers","points":[{"label":"2010","value":500},{"label":"2020","value":800}]}},
-{"id":"trend-007","topic":"trends","prompt":"Complete: “The figure fell by ___ over the period.”","context":"Practice annual waste: 90 tonnes in 2005; 50 tonnes in 2015.","options":["50 tonnes","140 tonnes","40 tonnes","90 tonnes"],"correct":2,"explanation":"The size of the change is |50 − 90| = 40. “By” gives the difference; “to” would give the final level.","hint":"Calculate the difference between the beginning and the end.","focus":"Using “by” for the amount of change","visual":{"type":"line","title":"Annual waste","unit":"tonnes","points":[{"label":"2005","value":90},{"label":"2015","value":50}]}},
-{"id":"trend-008","topic":"trends","prompt":"Complete: “The figure rose by ___ over the period.”","context":"Practice monthly sales: 120 items in 2016; 200 items in 2019.","options":["120 items","200 items","320 items","80 items"],"correct":3,"explanation":"The size of the change is |200 − 120| = 80. “By” gives the difference; “to” would give the final level.","hint":"Calculate the difference between the beginning and the end.","focus":"Using “by” for the amount of change","visual":{"type":"line","title":"Monthly sales","unit":"items","points":[{"label":"2016","value":120},{"label":"2019","value":200}]}},
-{"id":"trend-009","topic":"trends","prompt":"Complete: “The figure fell by ___ over the period.”","context":"Practice water use: 180 litres per person in 2011; 140 litres per person in 2021.","options":["40 litres per person","180 litres per person","140 litres per person","320 litres per person"],"correct":0,"explanation":"The size of the change is |140 − 180| = 40. “By” gives the difference; “to” would give the final level.","hint":"Calculate the difference between the beginning and the end.","focus":"Using “by” for the amount of change","visual":{"type":"line","title":"Water use","unit":"litres per person","points":[{"label":"2011","value":180},{"label":"2021","value":140}]}},
-{"id":"trend-010","topic":"trends","prompt":"Complete: “The figure rose by ___ over the period.”","context":"Practice club membership: 220 members in 2012; 400 members in 2022.","options":["620 members","180 members","220 members","400 members"],"correct":1,"explanation":"The size of the change is |400 − 220| = 180. “By” gives the difference; “to” would give the final level.","hint":"Calculate the difference between the beginning and the end.","focus":"Using “by” for the amount of change","visual":{"type":"line","title":"Club membership","unit":"members","points":[{"label":"2012","value":220},{"label":"2022","value":400}]}},
-{"id":"trend-011","topic":"trends","prompt":"Which noun-based sentence preserves the description and is grammatical?","context":"A completed practice description says: “Sales increased steadily.” The recorded values changed from 100 to 150.","options":["There was a steady increased in sales.","There was a steady increase sales.","There was a steady increase in sales.","There was a steadily increase in sales."],"correct":2,"explanation":"A noun such as “increase” takes the adjective “steady”. Use “a steady increase in sales”; the adverb belongs with the verb.","hint":"A noun needs an adjective; a verb is modified by an adverb.","focus":"Switching between verb and noun descriptions"},
-{"id":"trend-012","topic":"trends","prompt":"Which noun-based sentence preserves the description and is grammatical?","context":"A completed practice description says: “Waste decreased sharply.” The recorded values changed from 80 to 40.","options":["There was a sharply decrease in waste.","There was a sharp decreased in waste.","There was a sharp decrease waste.","There was a sharp decrease in waste."],"correct":3,"explanation":"A noun such as “decrease” takes the adjective “sharp”. Use “a sharp decrease in waste”; the adverb belongs with the verb.","hint":"A noun needs an adjective; a verb is modified by an adverb.","focus":"Switching between verb and noun descriptions"},
-{"id":"trend-013","topic":"trends","prompt":"Which noun-based sentence preserves the description and is grammatical?","context":"A completed practice description says: “Passenger numbers rose slightly.” The recorded values changed from 200 to 210.","options":["There was a slight rise in passenger numbers.","There was a slightly rise in passenger numbers.","There was a slight rose in passenger numbers.","There was a slight rise passenger numbers."],"correct":0,"explanation":"A noun such as “rise” takes the adjective “slight”. Use “a slight rise in passenger numbers”; the adverb belongs with the verb.","hint":"A noun needs an adjective; a verb is modified by an adverb.","focus":"Switching between verb and noun descriptions"},
-{"id":"trend-014","topic":"trends","prompt":"Which noun-based sentence preserves the description and is grammatical?","context":"A completed practice description says: “Water consumption declined gradually.” The recorded values changed from 180 to 160.","options":["There was a gradual decline water consumption.","There was a gradual decline in water consumption.","There was a gradually decline in water consumption.","There was a gradual declined in water consumption."],"correct":1,"explanation":"A noun such as “decline” takes the adjective “gradual”. Use “a gradual decline in water consumption”; the adverb belongs with the verb.","hint":"A noun needs an adjective; a verb is modified by an adverb.","focus":"Switching between verb and noun descriptions"},
-{"id":"trend-015","topic":"trends","prompt":"Which noun-based sentence preserves the description and is grammatical?","context":"A completed practice description says: “Output increased rapidly.” The recorded values changed from 30 to 90.","options":["There was a rapid increased in output.","There was a rapid increase output.","There was a rapid increase in output.","There was a rapidly increase in output."],"correct":2,"explanation":"A noun such as “increase” takes the adjective “rapid”. Use “a rapid increase in output”; the adverb belongs with the verb.","hint":"A noun needs an adjective; a verb is modified by an adverb.","focus":"Switching between verb and noun descriptions"},
-{"id":"trend-016","topic":"trends","prompt":"Complete this past-tense sentence: “Between 2010 and 2020, ticket sales ___.”","context":"Practice data: ticket sales changed from 200 in 2010 to 350 in 2020.","options":["rised","risen","rising","rose"],"correct":3,"explanation":"The simple past form needed here is “rose”. The clause has no auxiliary verb, so a past participle or -ing form cannot stand alone.","hint":"The period is finished, and there is no helping verb before the blank.","focus":"Using irregular past-tense trend verbs"},
-{"id":"trend-017","topic":"trends","prompt":"Complete this past-tense sentence: “Between 2010 and 2020, water use ___.”","context":"Practice data: water use changed from 160 in 2010 to 120 in 2020.","options":["fell","fallen","falled","falling"],"correct":0,"explanation":"The simple past form needed here is “fell”. The clause has no auxiliary verb, so a past participle or -ing form cannot stand alone.","hint":"The period is finished, and there is no helping verb before the blank.","focus":"Using irregular past-tense trend verbs"},
-{"id":"trend-018","topic":"trends","prompt":"Complete this past-tense sentence: “Between 2010 and 2020, the population ___.”","context":"Practice data: the population changed from 1000 in 2010 to 1400 in 2020.","options":["growing","grew","grown","growed"],"correct":1,"explanation":"The simple past form needed here is “grew”. The clause has no auxiliary verb, so a past participle or -ing form cannot stand alone.","hint":"The period is finished, and there is no helping verb before the blank.","focus":"Using irregular past-tense trend verbs"},
-{"id":"trend-019","topic":"trends","prompt":"Complete this past-tense sentence: “Between 2010 and 2020, the unemployment rate ___.”","context":"Practice data: the unemployment rate changed from 8 in 2010 to 5 in 2020.","options":["fallen","falling","fell","fall"],"correct":2,"explanation":"The simple past form needed here is “fell”. The clause has no auxiliary verb, so a past participle or -ing form cannot stand alone.","hint":"The period is finished, and there is no helping verb before the blank.","focus":"Using irregular past-tense trend verbs"},
-{"id":"trend-020","topic":"trends","prompt":"Complete this past-tense sentence: “Between 2010 and 2020, the price of bread ___.”","context":"Practice data: the price of bread changed from 2 in 2010 to 3 in 2020.","options":["rise","risen","rising","rose"],"correct":3,"explanation":"The simple past form needed here is “rose”. The clause has no auxiliary verb, so a past participle or -ing form cannot stand alone.","hint":"The period is finished, and there is no helping verb before the blank.","focus":"Using irregular past-tense trend verbs"},
-{"id":"trend-021","topic":"trends","prompt":"Which description fits both the direction and the pace of change?","context":"Practice monthly sales across four equally spaced periods: 10, 20, 30, 40.","options":["The figure rose steadily.","The figure rose and fell repeatedly.","The figure remained constant.","The figure fell steadily."],"correct":0,"explanation":"Each equally spaced observation is 10 higher than the previous one, giving a consistent rise.","hint":"Compare the differences between consecutive observations.","focus":"Matching trend language to the pace of change","visual":{"type":"line","title":"Monthly sales","unit":"units","points":[{"label":"Period 1","value":10},{"label":"Period 2","value":20},{"label":"Period 3","value":30},{"label":"Period 4","value":40}]}},
-{"id":"trend-022","topic":"trends","prompt":"Which description fits both the direction and the pace of change?","context":"Practice annual waste across four equally spaced periods: 90, 70, 50, 30.","options":["The figure remained unchanged.","The figure fell steadily.","The figure increased steadily.","The figure fell and then recovered."],"correct":1,"explanation":"Each equally spaced observation is 20 lower than the previous one, giving a consistent fall.","hint":"Compare the differences between consecutive observations.","focus":"Matching trend language to the pace of change","visual":{"type":"line","title":"Annual waste","unit":"units","points":[{"label":"Period 1","value":90},{"label":"Period 2","value":70},{"label":"Period 3","value":50},{"label":"Period 4","value":30}]}},
-{"id":"trend-023","topic":"trends","prompt":"Which description fits both the direction and the pace of change?","context":"Practice weekly orders across four equally spaced periods: 20, 22, 24, 90.","options":["The figure declined throughout.","The figure peaked at the start and then fell.","The figure rose slowly at first, then jumped.","The figure rose by the same amount each week."],"correct":2,"explanation":"The first two increases are only 2, while the final increase is 66. The pace changes sharply at the end.","hint":"Compare the differences between consecutive observations.","focus":"Matching trend language to the pace of change","visual":{"type":"line","title":"Weekly orders","unit":"units","points":[{"label":"Period 1","value":20},{"label":"Period 2","value":22},{"label":"Period 3","value":24},{"label":"Period 4","value":90}]}},
-{"id":"trend-024","topic":"trends","prompt":"Which description fits both the direction and the pace of change?","context":"Practice monthly demand across four equally spaced periods: 100, 50, 48, 46.","options":["The figure fell by the same amount each month.","The figure rose sharply at first, then stabilised.","The figure stayed constant until the final month.","The figure fell sharply at first, then declined more slowly."],"correct":3,"explanation":"The first drop is 50, followed by two drops of 2. The initial decline is much larger.","hint":"Compare the differences between consecutive observations.","focus":"Matching trend language to the pace of change","visual":{"type":"line","title":"Monthly demand","unit":"units","points":[{"label":"Period 1","value":100},{"label":"Period 2","value":50},{"label":"Period 3","value":48},{"label":"Period 4","value":46}]}},
-{"id":"trend-025","topic":"trends","prompt":"Which description fits both the direction and the pace of change?","context":"Practice quarterly output across four equally spaced periods: 30, 35, 45, 65.","options":["The figure rose at an increasing rate.","The figure rose at a constant rate.","The figure fell at an increasing rate.","The figure remained unchanged."],"correct":0,"explanation":"The increases are 5, then 10, then 20 over equal intervals. The size of each increase grows.","hint":"Compare the differences between consecutive observations.","focus":"Matching trend language to the pace of change","visual":{"type":"line","title":"Quarterly output","unit":"units","points":[{"label":"Period 1","value":30},{"label":"Period 2","value":35},{"label":"Period 3","value":45},{"label":"Period 4","value":65}]}},
-{"id":"trend-026","topic":"trends","prompt":"Which sentence describes the entire sequence accurately?","context":"Practice museum visits, recorded in four consecutive years: 300, 200, 100, 250.","options":["The figure fell throughout.","The figure fell before recovering.","The figure rose throughout.","The figure remained stable before falling."],"correct":1,"explanation":"The values are 300, 200, 100, 250. Check each movement, including any repeated value, before summarising the sequence.","hint":"Read each adjacent pair and note every change of direction or pause.","focus":"Describing a multi-stage trend","visual":{"type":"line","title":"Museum visits","unit":"units","points":[{"label":"2010","value":300},{"label":"2011","value":200},{"label":"2012","value":100},{"label":"2013","value":250}]}},
-{"id":"trend-027","topic":"trends","prompt":"Which sentence describes the entire sequence accurately?","context":"Practice rail journeys, recorded in four consecutive years: 100, 200, 300, 150.","options":["The figure remained unchanged.","The figure declined before recovering.","The figure rose before declining.","The figure declined throughout."],"correct":2,"explanation":"The values are 100, 200, 300, 150. Check each movement, including any repeated value, before summarising the sequence.","hint":"Read each adjacent pair and note every change of direction or pause.","focus":"Describing a multi-stage trend","visual":{"type":"line","title":"Rail journeys","unit":"units","points":[{"label":"2010","value":100},{"label":"2011","value":200},{"label":"2012","value":300},{"label":"2013","value":150}]}},
-{"id":"trend-028","topic":"trends","prompt":"Which sentence describes the entire sequence accurately?","context":"Practice shop sales, recorded in four consecutive years: 60, 90, 60, 90.","options":["The figure increased in every period.","The figure decreased in every period.","The figure remained at 75 throughout.","The figure fluctuated between 60 and 90."],"correct":3,"explanation":"The values are 60, 90, 60, 90. Check each movement, including any repeated value, before summarising the sequence.","hint":"Read each adjacent pair and note every change of direction or pause.","focus":"Describing a multi-stage trend","visual":{"type":"line","title":"Shop sales","unit":"units","points":[{"label":"2010","value":60},{"label":"2011","value":90},{"label":"2012","value":60},{"label":"2013","value":90}]}},
-{"id":"trend-029","topic":"trends","prompt":"Which sentence describes the entire sequence accurately?","context":"Practice wind output, recorded in four consecutive years: 20, 40, 40, 60.","options":["The figure rose, levelled off briefly, and then rose again.","The figure rose by the same amount in every period.","The figure fell and then recovered.","The figure was unchanged for the entire period."],"correct":0,"explanation":"The values are 20, 40, 40, 60. Check each movement, including any repeated value, before summarising the sequence.","hint":"Read each adjacent pair and note every change of direction or pause.","focus":"Describing a multi-stage trend","visual":{"type":"line","title":"Wind output","unit":"units","points":[{"label":"2010","value":20},{"label":"2011","value":40},{"label":"2012","value":40},{"label":"2013","value":60}]}},
-{"id":"trend-030","topic":"trends","prompt":"Which sentence describes the entire sequence accurately?","context":"Practice water use, recorded in four consecutive years: 100, 80, 80, 60.","options":["The figure was unchanged for the entire period.","The figure fell, levelled off briefly, and then fell again.","The figure fell by the same amount in every period.","The figure rose and then declined."],"correct":1,"explanation":"The values are 100, 80, 80, 60. Check each movement, including any repeated value, before summarising the sequence.","hint":"Read each adjacent pair and note every change of direction or pause.","focus":"Describing a multi-stage trend","visual":{"type":"line","title":"Water use","unit":"units","points":[{"label":"2010","value":100},{"label":"2011","value":80},{"label":"2012","value":80},{"label":"2013","value":60}]}},
-{"id":"trend-031","topic":"trends","prompt":"Which sentence identifies the turning point correctly?","context":"Practice tourist arrivals: 2010: 100; 2011: 180; 2012: 250; 2013: 160.","options":["The figure reached its lowest point at 250 in 2012.","The figure peaked at 160 in 2013.","The figure peaked at 250 in 2012.","The figure peaked at 250 in 2010."],"correct":2,"explanation":"250 is the highest of the four values, and it occurs in 2012. The year and the value must both match.","hint":"Find the extreme value, then match it with its year.","focus":"Locating a turning point","visual":{"type":"line","title":"Tourist arrivals","unit":"units","points":[{"label":"2010","value":100},{"label":"2011","value":180},{"label":"2012","value":250},{"label":"2013","value":160}]}},
-{"id":"trend-032","topic":"trends","prompt":"Which sentence identifies the turning point correctly?","context":"Practice factory production: 2010: 60; 2011: 90; 2012: 80; 2013: 70.","options":["The figure peaked at 90 in 2010.","The figure reached its lowest point at 90 in 2011.","The figure peaked at 70 in 2013.","The figure peaked at 90 in 2011."],"correct":3,"explanation":"90 is the highest of the four values, and it occurs in 2011. The year and the value must both match.","hint":"Find the extreme value, then match it with its year.","focus":"Locating a turning point","visual":{"type":"line","title":"Factory production","unit":"units","points":[{"label":"2010","value":60},{"label":"2011","value":90},{"label":"2012","value":80},{"label":"2013","value":70}]}},
-{"id":"trend-033","topic":"trends","prompt":"Which sentence identifies the turning point correctly?","context":"Practice water reserves: 2010: 90; 2011: 60; 2012: 30; 2013: 50.","options":["The figure reached its lowest point of 30 in 2012.","The figure reached its lowest point of 30 in 2010.","The figure peaked at 30 in 2012.","The figure reached its lowest point of 50 in 2013."],"correct":0,"explanation":"30 is the lowest of the four values, and it occurs in 2012. The year and the value must both match.","hint":"Find the extreme value, then match it with its year.","focus":"Locating a turning point","visual":{"type":"line","title":"Water reserves","unit":"units","points":[{"label":"2010","value":90},{"label":"2011","value":60},{"label":"2012","value":30},{"label":"2013","value":50}]}},
-{"id":"trend-034","topic":"trends","prompt":"Which sentence identifies the turning point correctly?","context":"Practice ticket sales: 2010: 400; 2011: 250; 2012: 300; 2013: 450.","options":["The figure reached its lowest point of 450 in 2013.","The figure reached its lowest point of 250 in 2011.","The figure reached its lowest point of 250 in 2010.","The figure peaked at 250 in 2011."],"correct":1,"explanation":"250 is the lowest of the four values, and it occurs in 2011. The year and the value must both match.","hint":"Find the extreme value, then match it with its year.","focus":"Locating a turning point","visual":{"type":"line","title":"Ticket sales","unit":"units","points":[{"label":"2010","value":400},{"label":"2011","value":250},{"label":"2012","value":300},{"label":"2013","value":450}]}},
-{"id":"trend-035","topic":"trends","prompt":"Which sentence identifies the turning point correctly?","context":"Practice car use: 2010: 40; 2011: 55; 2012: 70; 2013: 60.","options":["The figure reached its lowest point at 70 in 2012.","The figure peaked at 60 in 2013.","The figure peaked at 70 in 2012.","The figure peaked at 70 in 2010."],"correct":2,"explanation":"70 is the highest of the four values, and it occurs in 2012. The year and the value must both match.","hint":"Find the extreme value, then match it with its year.","focus":"Locating a turning point","visual":{"type":"line","title":"Car use","unit":"units","points":[{"label":"2010","value":40},{"label":"2011","value":55},{"label":"2012","value":70},{"label":"2013","value":60}]}},
-{"id":"trend-036","topic":"trends","prompt":"Complete accurately: “Between 2010 and 2020, museum visitors ___.”","context":"Practice museum visitors: 250 in 2010 and 500 in 2020.","options":["halved","tripled","remained unchanged","doubled"],"correct":3,"explanation":"The final figure divided by the initial figure is 500 ÷ 250 = 2. This means the figure doubled.","hint":"Divide the final figure by the starting figure.","focus":"Expressing multiplicative changes","visual":{"type":"line","title":"Museum visitors","unit":"units","points":[{"label":"2010","value":250},{"label":"2020","value":500}]}},
-{"id":"trend-037","topic":"trends","prompt":"Complete accurately: “Between 2010 and 2020, paper use ___.”","context":"Practice paper use: 80 in 2010 and 40 in 2020.","options":["halved","doubled","tripled","fell to zero"],"correct":0,"explanation":"The final figure divided by the initial figure is 40 ÷ 80 = 0.5. This means the figure halved.","hint":"Divide the final figure by the starting figure.","focus":"Expressing multiplicative changes","visual":{"type":"line","title":"Paper use","unit":"units","points":[{"label":"2010","value":80},{"label":"2020","value":40}]}},
-{"id":"trend-038","topic":"trends","prompt":"Complete accurately: “Between 2010 and 2020, online orders ___.”","context":"Practice online orders: 150 in 2010 and 450 in 2020.","options":["remained unchanged","tripled","doubled","halved"],"correct":1,"explanation":"The final figure divided by the initial figure is 450 ÷ 150 = 3. This means the figure tripled.","hint":"Divide the final figure by the starting figure.","focus":"Expressing multiplicative changes","visual":{"type":"line","title":"Online orders","unit":"units","points":[{"label":"2010","value":150},{"label":"2020","value":450}]}},
-{"id":"trend-039","topic":"trends","prompt":"Complete accurately: “Between 2010 and 2020, membership ___.”","context":"Practice membership: 200 in 2010 and 800 in 2020.","options":["tripled","halved","quadrupled","doubled"],"correct":2,"explanation":"The final figure divided by the initial figure is 800 ÷ 200 = 4. This means the figure quadrupled.","hint":"Divide the final figure by the starting figure.","focus":"Expressing multiplicative changes","visual":{"type":"line","title":"Membership","unit":"units","points":[{"label":"2010","value":200},{"label":"2020","value":800}]}},
-{"id":"trend-040","topic":"trends","prompt":"Complete accurately: “Between 2010 and 2020, water losses ___.”","context":"Practice water losses: 60 in 2010 and 30 in 2020.","options":["doubled","tripled","fell to zero","halved"],"correct":3,"explanation":"The final figure divided by the initial figure is 30 ÷ 60 = 0.5. This means the figure halved.","hint":"Divide the final figure by the starting figure.","focus":"Expressing multiplicative changes","visual":{"type":"line","title":"Water losses","unit":"units","points":[{"label":"2010","value":60},{"label":"2020","value":30}]}},
-{"id":"trend-041","topic":"trends","prompt":"Which sentence correctly describes the future estimate?","context":"Practice forecast: the population is 10000 people in 2025 and is projected to be 14000 people in 2040.","options":["The population is projected to rise to 14000 people by 2040.","The population has already risen to 14000 people in 2040.","The population is projected to fall to 14000 people by 2040.","The population is projected to remain at 10000 people in 2040."],"correct":0,"explanation":"The forecast changes from 10000 to 14000. “Is projected to” marks the future figure as an estimate, and “rise” matches its direction.","hint":"Keep the forecast wording, and compare the future figure with the current one.","focus":"Describing a projected trend","visual":{"type":"line","title":"The population","unit":"people","points":[{"label":"2025","value":10000},{"label":"2040","value":14000}]}},
-{"id":"trend-042","topic":"trends","prompt":"Which sentence correctly describes the future estimate?","context":"Practice forecast: rail demand is 200 thousand journeys in 2025 and is projected to be 300 thousand journeys in 2040.","options":["Rail demand is projected to remain at 200 thousand journeys in 2040.","Rail demand is projected to rise to 300 thousand journeys by 2040.","Rail demand has already risen to 300 thousand journeys in 2040.","Rail demand is projected to fall to 300 thousand journeys by 2040."],"correct":1,"explanation":"The forecast changes from 200 to 300. “Is projected to” marks the future figure as an estimate, and “rise” matches its direction.","hint":"Keep the forecast wording, and compare the future figure with the current one.","focus":"Describing a projected trend","visual":{"type":"line","title":"Rail demand","unit":"thousand journeys","points":[{"label":"2025","value":200},{"label":"2040","value":300}]}},
-{"id":"trend-043","topic":"trends","prompt":"Which sentence correctly describes the future estimate?","context":"Practice forecast: solar generation is 40 gigawatt-hours in 2025 and is projected to be 70 gigawatt-hours in 2040.","options":["Solar generation is projected to fall to 70 gigawatt-hours by 2040.","Solar generation is projected to remain at 40 gigawatt-hours in 2040.","Solar generation is projected to rise to 70 gigawatt-hours by 2040.","Solar generation has already risen to 70 gigawatt-hours in 2040."],"correct":2,"explanation":"The forecast changes from 40 to 70. “Is projected to” marks the future figure as an estimate, and “rise” matches its direction.","hint":"Keep the forecast wording, and compare the future figure with the current one.","focus":"Describing a projected trend","visual":{"type":"line","title":"Solar generation","unit":"gigawatt-hours","points":[{"label":"2025","value":40},{"label":"2040","value":70}]}},
-{"id":"trend-044","topic":"trends","prompt":"Which sentence correctly describes the future estimate?","context":"Practice forecast: water consumption is 180 litres per person in 2025 and is projected to be 150 litres per person in 2040.","options":["Water consumption has already fallen to 150 litres per person in 2040.","Water consumption is projected to rise to 150 litres per person by 2040.","Water consumption is projected to remain at 180 litres per person in 2040.","Water consumption is projected to fall to 150 litres per person by 2040."],"correct":3,"explanation":"The forecast changes from 180 to 150. “Is projected to” marks the future figure as an estimate, and “fall” matches its direction.","hint":"Keep the forecast wording, and compare the future figure with the current one.","focus":"Describing a projected trend","visual":{"type":"line","title":"Water consumption","unit":"litres per person","points":[{"label":"2025","value":180},{"label":"2040","value":150}]}},
-{"id":"trend-045","topic":"trends","prompt":"Which sentence correctly describes the future estimate?","context":"Practice forecast: car ownership is 70 % in 2025 and is projected to be 60 % in 2040.","options":["Car ownership is projected to fall to 60 % by 2040.","Car ownership has already fallen to 60 % in 2040.","Car ownership is projected to rise to 60 % by 2040.","Car ownership is projected to remain at 70 % in 2040."],"correct":0,"explanation":"The forecast changes from 70 to 60. “Is projected to” marks the future figure as an estimate, and “fall” matches its direction.","hint":"Keep the forecast wording, and compare the future figure with the current one.","focus":"Describing a projected trend","visual":{"type":"line","title":"Car ownership","unit":"%","points":[{"label":"2025","value":70},{"label":"2040","value":60}]}},
-{"id":"trend-046","topic":"trends","prompt":"Which statement is justified by these two observations alone?","context":"Practice data for sales: 200 items in 2010 and 500 items in 2020. No figures are available for the intervening years.","options":["The figure remained unchanged until 2019 and then changed suddenly.","The figure increased overall between 2010 and 2020.","The figure increased by the same amount every year.","The figure fluctuated every year between 2010 and 2020."],"correct":1,"explanation":"The two endpoints show an overall increase. They do not show whether the intervening path was steady, fluctuating or sudden.","hint":"Two endpoints reveal the net change, but not the movements between them.","focus":"Avoiding unsupported claims about the path","visual":{"type":"bar","title":"Sales","unit":"items","points":[{"label":"2010","value":200},{"label":"2020","value":500}]}},
-{"id":"trend-047","topic":"trends","prompt":"Which statement is justified by these two observations alone?","context":"Practice data for passenger numbers: 900 passengers in 2010 and 600 passengers in 2020. No figures are available for the intervening years.","options":["The figure fluctuated every year between 2010 and 2020.","The figure remained unchanged until 2019 and then changed suddenly.","The figure decreased overall between 2010 and 2020.","The figure decreased by the same amount every year."],"correct":2,"explanation":"The two endpoints show an overall decrease. They do not show whether the intervening path was steady, fluctuating or sudden.","hint":"Two endpoints reveal the net change, but not the movements between them.","focus":"Avoiding unsupported claims about the path","visual":{"type":"bar","title":"Passenger numbers","unit":"passengers","points":[{"label":"2010","value":900},{"label":"2020","value":600}]}},
-{"id":"trend-048","topic":"trends","prompt":"Which statement is justified by these two observations alone?","context":"Practice data for energy consumption: 80 units in 2010 and 120 units in 2020. No figures are available for the intervening years.","options":["The figure increased by the same amount every year.","The figure fluctuated every year between 2010 and 2020.","The figure remained unchanged until 2019 and then changed suddenly.","The figure increased overall between 2010 and 2020."],"correct":3,"explanation":"The two endpoints show an overall increase. They do not show whether the intervening path was steady, fluctuating or sudden.","hint":"Two endpoints reveal the net change, but not the movements between them.","focus":"Avoiding unsupported claims about the path","visual":{"type":"bar","title":"Energy consumption","unit":"units","points":[{"label":"2010","value":80},{"label":"2020","value":120}]}},
-{"id":"trend-049","topic":"trends","prompt":"Which statement is justified by these two observations alone?","context":"Practice data for paper use: 100 tonnes in 2010 and 40 tonnes in 2020. No figures are available for the intervening years.","options":["The figure decreased overall between 2010 and 2020.","The figure decreased by the same amount every year.","The figure fluctuated every year between 2010 and 2020.","The figure remained unchanged until 2019 and then changed suddenly."],"correct":0,"explanation":"The two endpoints show an overall decrease. They do not show whether the intervening path was steady, fluctuating or sudden.","hint":"Two endpoints reveal the net change, but not the movements between them.","focus":"Avoiding unsupported claims about the path","visual":{"type":"bar","title":"Paper use","unit":"tonnes","points":[{"label":"2010","value":100},{"label":"2020","value":40}]}},
-{"id":"trend-050","topic":"trends","prompt":"Which statement is justified by these two observations alone?","context":"Practice data for membership: 150 members in 2010 and 300 members in 2020. No figures are available for the intervening years.","options":["The figure remained unchanged until 2019 and then changed suddenly.","The figure increased overall between 2010 and 2020.","The figure increased by the same amount every year.","The figure fluctuated every year between 2010 and 2020."],"correct":1,"explanation":"The two endpoints show an overall increase. They do not show whether the intervening path was steady, fluctuating or sudden.","hint":"Two endpoints reveal the net change, but not the movements between them.","focus":"Avoiding unsupported claims about the path","visual":{"type":"bar","title":"Membership","unit":"members","points":[{"label":"2010","value":150},{"label":"2020","value":300}]}},
-{"id":"stability-001","topic":"stability","prompt":"Which sentence describes the entire period accurately?","context":"Practice data — Museum visits (thousands): 2016: 20; 2017: 20; 2018: 20; 2019: 20; 2020: 20.","options":["The figure rose steadily to 20 over the period.","The figure remained unchanged at 20 throughout the period.","The figure fell gradually to 20 over the period.","The figure fluctuated widely around 20 over the period."],"correct":1,"explanation":"Every year has the same value, 20. “Remained unchanged” describes a value that did not move.","hint":"Compare every year, not only the first and last values.","focus":"Unchanged values","visual":{"type":"line","title":"Museum visits","unit":"thousands","points":[{"label":"2016","value":20},{"label":"2017","value":20},{"label":"2018","value":20},{"label":"2019","value":20},{"label":"2020","value":20}]}},
-{"id":"stability-002","topic":"stability","prompt":"Which sentence describes the entire period accurately?","context":"Practice data — Rail journeys (millions): 2016: 30; 2017: 30; 2018: 30; 2019: 30; 2020: 30.","options":["The figure rose steadily to 30 over the period.","The figure fell gradually to 30 over the period.","The figure remained unchanged at 30 throughout the period.","The figure fluctuated widely around 30 over the period."],"correct":2,"explanation":"Every year has the same value, 30. “Remained unchanged” describes a value that did not move.","hint":"Compare every year, not only the first and last values.","focus":"Unchanged values","visual":{"type":"line","title":"Rail journeys","unit":"millions","points":[{"label":"2016","value":30},{"label":"2017","value":30},{"label":"2018","value":30},{"label":"2019","value":30},{"label":"2020","value":30}]}},
-{"id":"stability-003","topic":"stability","prompt":"Which sentence describes the entire period accurately?","context":"Practice data — Solar electricity output (gigawatt-hours): 2016: 40; 2017: 40; 2018: 40; 2019: 40; 2020: 40.","options":["The figure rose steadily to 40 over the period.","The figure fell gradually to 40 over the period.","The figure fluctuated widely around 40 over the period.","The figure remained unchanged at 40 throughout the period."],"correct":3,"explanation":"Every year has the same value, 40. “Remained unchanged” describes a value that did not move.","hint":"Compare every year, not only the first and last values.","focus":"Unchanged values","visual":{"type":"line","title":"Solar electricity output","unit":"gigawatt-hours","points":[{"label":"2016","value":40},{"label":"2017","value":40},{"label":"2018","value":40},{"label":"2019","value":40},{"label":"2020","value":40}]}},
-{"id":"stability-004","topic":"stability","prompt":"Which sentence describes the entire period accurately?","context":"Practice data — Annual water use (million litres): 2016: 50; 2017: 50; 2018: 50; 2019: 50; 2020: 50.","options":["The figure remained unchanged at 50 throughout the period.","The figure rose steadily to 50 over the period.","The figure fell gradually to 50 over the period.","The figure fluctuated widely around 50 over the period."],"correct":0,"explanation":"Every year has the same value, 50. “Remained unchanged” describes a value that did not move.","hint":"Compare every year, not only the first and last values.","focus":"Unchanged values","visual":{"type":"line","title":"Annual water use","unit":"million litres","points":[{"label":"2016","value":50},{"label":"2017","value":50},{"label":"2018","value":50},{"label":"2019","value":50},{"label":"2020","value":50}]}},
-{"id":"stability-005","topic":"stability","prompt":"Which sentence describes the entire period accurately?","context":"Practice data — Coffee exports (thousand tonnes): 2016: 60; 2017: 60; 2018: 60; 2019: 60; 2020: 60.","options":["The figure rose steadily to 60 over the period.","The figure remained unchanged at 60 throughout the period.","The figure fell gradually to 60 over the period.","The figure fluctuated widely around 60 over the period."],"correct":1,"explanation":"Every year has the same value, 60. “Remained unchanged” describes a value that did not move.","hint":"Compare every year, not only the first and last values.","focus":"Unchanged values","visual":{"type":"line","title":"Coffee exports","unit":"thousand tonnes","points":[{"label":"2016","value":60},{"label":"2017","value":60},{"label":"2018","value":60},{"label":"2019","value":60},{"label":"2020","value":60}]}},
-{"id":"stability-006","topic":"stability","prompt":"Which description best matches these small changes?","context":"Practice data — Museum visits (thousands): 2016: 20; 2017: 21; 2018: 19; 2019: 20; 2020: 21.","options":["The figure remained exactly 20 in every year.","The figure increased by the same amount every year.","The figure remained relatively stable at around 20.","The figure fell continuously throughout the period."],"correct":2,"explanation":"The values vary by only one unit above or below 20. “Relatively stable” allows small changes; “exactly” does not.","hint":"Look for wording that allows a small amount of movement.","focus":"Broad stability with small variation","visual":{"type":"line","title":"Museum visits","unit":"thousands","points":[{"label":"2016","value":20},{"label":"2017","value":21},{"label":"2018","value":19},{"label":"2019","value":20},{"label":"2020","value":21}]}},
-{"id":"stability-007","topic":"stability","prompt":"Which description best matches these small changes?","context":"Practice data — Rail journeys (millions): 2016: 30; 2017: 31; 2018: 29; 2019: 30; 2020: 31.","options":["The figure remained exactly 30 in every year.","The figure increased by the same amount every year.","The figure fell continuously throughout the period.","The figure remained relatively stable at around 30."],"correct":3,"explanation":"The values vary by only one unit above or below 30. “Relatively stable” allows small changes; “exactly” does not.","hint":"Look for wording that allows a small amount of movement.","focus":"Broad stability with small variation","visual":{"type":"line","title":"Rail journeys","unit":"millions","points":[{"label":"2016","value":30},{"label":"2017","value":31},{"label":"2018","value":29},{"label":"2019","value":30},{"label":"2020","value":31}]}},
-{"id":"stability-008","topic":"stability","prompt":"Which description best matches these small changes?","context":"Practice data — Solar electricity output (gigawatt-hours): 2016: 40; 2017: 41; 2018: 39; 2019: 40; 2020: 41.","options":["The figure remained relatively stable at around 40.","The figure remained exactly 40 in every year.","The figure increased by the same amount every year.","The figure fell continuously throughout the period."],"correct":0,"explanation":"The values vary by only one unit above or below 40. “Relatively stable” allows small changes; “exactly” does not.","hint":"Look for wording that allows a small amount of movement.","focus":"Broad stability with small variation","visual":{"type":"line","title":"Solar electricity output","unit":"gigawatt-hours","points":[{"label":"2016","value":40},{"label":"2017","value":41},{"label":"2018","value":39},{"label":"2019","value":40},{"label":"2020","value":41}]}},
-{"id":"stability-009","topic":"stability","prompt":"Which description best matches these small changes?","context":"Practice data — Annual water use (million litres): 2016: 50; 2017: 51; 2018: 49; 2019: 50; 2020: 51.","options":["The figure remained exactly 50 in every year.","The figure remained relatively stable at around 50.","The figure increased by the same amount every year.","The figure fell continuously throughout the period."],"correct":1,"explanation":"The values vary by only one unit above or below 50. “Relatively stable” allows small changes; “exactly” does not.","hint":"Look for wording that allows a small amount of movement.","focus":"Broad stability with small variation","visual":{"type":"line","title":"Annual water use","unit":"million litres","points":[{"label":"2016","value":50},{"label":"2017","value":51},{"label":"2018","value":49},{"label":"2019","value":50},{"label":"2020","value":51}]}},
-{"id":"stability-010","topic":"stability","prompt":"Which description best matches these small changes?","context":"Practice data — Coffee exports (thousand tonnes): 2016: 60; 2017: 61; 2018: 59; 2019: 60; 2020: 61.","options":["The figure remained exactly 60 in every year.","The figure increased by the same amount every year.","The figure remained relatively stable at around 60.","The figure fell continuously throughout the period."],"correct":2,"explanation":"The values vary by only one unit above or below 60. “Relatively stable” allows small changes; “exactly” does not.","hint":"Look for wording that allows a small amount of movement.","focus":"Broad stability with small variation","visual":{"type":"line","title":"Coffee exports","unit":"thousand tonnes","points":[{"label":"2016","value":60},{"label":"2017","value":61},{"label":"2018","value":59},{"label":"2019","value":60},{"label":"2020","value":61}]}},
-{"id":"stability-011","topic":"stability","prompt":"Which sentence states the full range of the fluctuations?","context":"Practice data — Museum visits (thousands): 2016: 20; 2017: 28; 2018: 23; 2019: 30; 2020: 24.","options":["The figure fluctuated between 23 and 28.","The figure remained unchanged at 24.","The figure rose steadily from 20 to 30.","The figure fluctuated between 20 and 30."],"correct":3,"explanation":"The minimum is 20 and the maximum is 30. “Fluctuated” fits the repeated upward and downward movements.","hint":"Find the minimum and maximum values before choosing the range.","focus":"Fluctuation range","visual":{"type":"line","title":"Museum visits","unit":"thousands","points":[{"label":"2016","value":20},{"label":"2017","value":28},{"label":"2018","value":23},{"label":"2019","value":30},{"label":"2020","value":24}]}},
-{"id":"stability-012","topic":"stability","prompt":"Which sentence states the full range of the fluctuations?","context":"Practice data — Rail journeys (millions): 2016: 30; 2017: 38; 2018: 33; 2019: 40; 2020: 34.","options":["The figure fluctuated between 30 and 40.","The figure fluctuated between 33 and 38.","The figure remained unchanged at 34.","The figure rose steadily from 30 to 40."],"correct":0,"explanation":"The minimum is 30 and the maximum is 40. “Fluctuated” fits the repeated upward and downward movements.","hint":"Find the minimum and maximum values before choosing the range.","focus":"Fluctuation range","visual":{"type":"line","title":"Rail journeys","unit":"millions","points":[{"label":"2016","value":30},{"label":"2017","value":38},{"label":"2018","value":33},{"label":"2019","value":40},{"label":"2020","value":34}]}},
-{"id":"stability-013","topic":"stability","prompt":"Which sentence states the full range of the fluctuations?","context":"Practice data — Solar electricity output (gigawatt-hours): 2016: 40; 2017: 48; 2018: 43; 2019: 50; 2020: 44.","options":["The figure fluctuated between 43 and 48.","The figure fluctuated between 40 and 50.","The figure remained unchanged at 44.","The figure rose steadily from 40 to 50."],"correct":1,"explanation":"The minimum is 40 and the maximum is 50. “Fluctuated” fits the repeated upward and downward movements.","hint":"Find the minimum and maximum values before choosing the range.","focus":"Fluctuation range","visual":{"type":"line","title":"Solar electricity output","unit":"gigawatt-hours","points":[{"label":"2016","value":40},{"label":"2017","value":48},{"label":"2018","value":43},{"label":"2019","value":50},{"label":"2020","value":44}]}},
-{"id":"stability-014","topic":"stability","prompt":"Which sentence states the full range of the fluctuations?","context":"Practice data — Annual water use (million litres): 2016: 50; 2017: 58; 2018: 53; 2019: 60; 2020: 54.","options":["The figure fluctuated between 53 and 58.","The figure remained unchanged at 54.","The figure fluctuated between 50 and 60.","The figure rose steadily from 50 to 60."],"correct":2,"explanation":"The minimum is 50 and the maximum is 60. “Fluctuated” fits the repeated upward and downward movements.","hint":"Find the minimum and maximum values before choosing the range.","focus":"Fluctuation range","visual":{"type":"line","title":"Annual water use","unit":"million litres","points":[{"label":"2016","value":50},{"label":"2017","value":58},{"label":"2018","value":53},{"label":"2019","value":60},{"label":"2020","value":54}]}},
-{"id":"stability-015","topic":"stability","prompt":"Which sentence states the full range of the fluctuations?","context":"Practice data — Coffee exports (thousand tonnes): 2016: 60; 2017: 68; 2018: 63; 2019: 70; 2020: 64.","options":["The figure fluctuated between 63 and 68.","The figure remained unchanged at 64.","The figure rose steadily from 60 to 70.","The figure fluctuated between 60 and 70."],"correct":3,"explanation":"The minimum is 60 and the maximum is 70. “Fluctuated” fits the repeated upward and downward movements.","hint":"Find the minimum and maximum values before choosing the range.","focus":"Fluctuation range","visual":{"type":"line","title":"Coffee exports","unit":"thousand tonnes","points":[{"label":"2016","value":60},{"label":"2017","value":68},{"label":"2018","value":63},{"label":"2019","value":70},{"label":"2020","value":64}]}},
-{"id":"stability-016","topic":"stability","prompt":"Which sentence identifies the peak correctly?","context":"Practice data — Museum visits (thousands): 2016: 20; 2017: 30; 2018: 40; 2019: 32; 2020: 28.","options":["The figure peaked at 40 in 2018.","The figure peaked at 28 in 2020.","The figure peaked at 20 in 2016.","The figure peaked at 32 in 2019."],"correct":0,"explanation":"The 2018 value, 40, is the highest in the series. A peak is the highest point, not necessarily the final point.","hint":"A peak can occur before the end of the period.","focus":"Peak in the middle of a series","visual":{"type":"line","title":"Museum visits","unit":"thousands","points":[{"label":"2016","value":20},{"label":"2017","value":30},{"label":"2018","value":40},{"label":"2019","value":32},{"label":"2020","value":28}]}},
-{"id":"stability-017","topic":"stability","prompt":"Which sentence identifies the peak correctly?","context":"Practice data — Rail journeys (millions): 2016: 30; 2017: 40; 2018: 50; 2019: 42; 2020: 38.","options":["The figure peaked at 38 in 2020.","The figure peaked at 50 in 2018.","The figure peaked at 30 in 2016.","The figure peaked at 42 in 2019."],"correct":1,"explanation":"The 2018 value, 50, is the highest in the series. A peak is the highest point, not necessarily the final point.","hint":"A peak can occur before the end of the period.","focus":"Peak in the middle of a series","visual":{"type":"line","title":"Rail journeys","unit":"millions","points":[{"label":"2016","value":30},{"label":"2017","value":40},{"label":"2018","value":50},{"label":"2019","value":42},{"label":"2020","value":38}]}},
-{"id":"stability-018","topic":"stability","prompt":"Which sentence identifies the peak correctly?","context":"Practice data — Solar electricity output (gigawatt-hours): 2016: 40; 2017: 50; 2018: 60; 2019: 52; 2020: 48.","options":["The figure peaked at 48 in 2020.","The figure peaked at 40 in 2016.","The figure peaked at 60 in 2018.","The figure peaked at 52 in 2019."],"correct":2,"explanation":"The 2018 value, 60, is the highest in the series. A peak is the highest point, not necessarily the final point.","hint":"A peak can occur before the end of the period.","focus":"Peak in the middle of a series","visual":{"type":"line","title":"Solar electricity output","unit":"gigawatt-hours","points":[{"label":"2016","value":40},{"label":"2017","value":50},{"label":"2018","value":60},{"label":"2019","value":52},{"label":"2020","value":48}]}},
-{"id":"stability-019","topic":"stability","prompt":"Which sentence identifies the peak correctly?","context":"Practice data — Annual water use (million litres): 2016: 50; 2017: 60; 2018: 70; 2019: 62; 2020: 58.","options":["The figure peaked at 58 in 2020.","The figure peaked at 50 in 2016.","The figure peaked at 62 in 2019.","The figure peaked at 70 in 2018."],"correct":3,"explanation":"The 2018 value, 70, is the highest in the series. A peak is the highest point, not necessarily the final point.","hint":"A peak can occur before the end of the period.","focus":"Peak in the middle of a series","visual":{"type":"line","title":"Annual water use","unit":"million litres","points":[{"label":"2016","value":50},{"label":"2017","value":60},{"label":"2018","value":70},{"label":"2019","value":62},{"label":"2020","value":58}]}},
-{"id":"stability-020","topic":"stability","prompt":"Which sentence identifies the peak correctly?","context":"Practice data — Coffee exports (thousand tonnes): 2016: 60; 2017: 70; 2018: 80; 2019: 72; 2020: 68.","options":["The figure peaked at 80 in 2018.","The figure peaked at 68 in 2020.","The figure peaked at 60 in 2016.","The figure peaked at 72 in 2019."],"correct":0,"explanation":"The 2018 value, 80, is the highest in the series. A peak is the highest point, not necessarily the final point.","hint":"A peak can occur before the end of the period.","focus":"Peak in the middle of a series","visual":{"type":"line","title":"Coffee exports","unit":"thousand tonnes","points":[{"label":"2016","value":60},{"label":"2017","value":70},{"label":"2018","value":80},{"label":"2019","value":72},{"label":"2020","value":68}]}},
-{"id":"stability-021","topic":"stability","prompt":"Which sentence locates the lowest point?","context":"Practice data — Museum visits (thousands): 2016: 35; 2017: 25; 2018: 20; 2019: 28; 2020: 32.","options":["The figure reached a low of 25 in 2017.","The figure reached a low of 20 in 2018.","The figure reached a low of 35 in 2016.","The figure reached a low of 32 in 2020."],"correct":1,"explanation":"20 is lower than all the other values and occurs in 2018. “Reached a low of” introduces that minimum.","hint":"Locate the smallest value, then check its year.","focus":"Lowest point","visual":{"type":"line","title":"Museum visits","unit":"thousands","points":[{"label":"2016","value":35},{"label":"2017","value":25},{"label":"2018","value":20},{"label":"2019","value":28},{"label":"2020","value":32}]}},
-{"id":"stability-022","topic":"stability","prompt":"Which sentence locates the lowest point?","context":"Practice data — Rail journeys (millions): 2016: 45; 2017: 35; 2018: 30; 2019: 38; 2020: 42.","options":["The figure reached a low of 35 in 2017.","The figure reached a low of 45 in 2016.","The figure reached a low of 30 in 2018.","The figure reached a low of 42 in 2020."],"correct":2,"explanation":"30 is lower than all the other values and occurs in 2018. “Reached a low of” introduces that minimum.","hint":"Locate the smallest value, then check its year.","focus":"Lowest point","visual":{"type":"line","title":"Rail journeys","unit":"millions","points":[{"label":"2016","value":45},{"label":"2017","value":35},{"label":"2018","value":30},{"label":"2019","value":38},{"label":"2020","value":42}]}},
-{"id":"stability-023","topic":"stability","prompt":"Which sentence locates the lowest point?","context":"Practice data — Solar electricity output (gigawatt-hours): 2016: 55; 2017: 45; 2018: 40; 2019: 48; 2020: 52.","options":["The figure reached a low of 45 in 2017.","The figure reached a low of 55 in 2016.","The figure reached a low of 52 in 2020.","The figure reached a low of 40 in 2018."],"correct":3,"explanation":"40 is lower than all the other values and occurs in 2018. “Reached a low of” introduces that minimum.","hint":"Locate the smallest value, then check its year.","focus":"Lowest point","visual":{"type":"line","title":"Solar electricity output","unit":"gigawatt-hours","points":[{"label":"2016","value":55},{"label":"2017","value":45},{"label":"2018","value":40},{"label":"2019","value":48},{"label":"2020","value":52}]}},
-{"id":"stability-024","topic":"stability","prompt":"Which sentence locates the lowest point?","context":"Practice data — Annual water use (million litres): 2016: 65; 2017: 55; 2018: 50; 2019: 58; 2020: 62.","options":["The figure reached a low of 50 in 2018.","The figure reached a low of 55 in 2017.","The figure reached a low of 65 in 2016.","The figure reached a low of 62 in 2020."],"correct":0,"explanation":"50 is lower than all the other values and occurs in 2018. “Reached a low of” introduces that minimum.","hint":"Locate the smallest value, then check its year.","focus":"Lowest point","visual":{"type":"line","title":"Annual water use","unit":"million litres","points":[{"label":"2016","value":65},{"label":"2017","value":55},{"label":"2018","value":50},{"label":"2019","value":58},{"label":"2020","value":62}]}},
-{"id":"stability-025","topic":"stability","prompt":"Which sentence locates the lowest point?","context":"Practice data — Coffee exports (thousand tonnes): 2016: 75; 2017: 65; 2018: 60; 2019: 68; 2020: 72.","options":["The figure reached a low of 65 in 2017.","The figure reached a low of 60 in 2018.","The figure reached a low of 75 in 2016.","The figure reached a low of 72 in 2020."],"correct":1,"explanation":"60 is lower than all the other values and occurs in 2018. “Reached a low of” introduces that minimum.","hint":"Locate the smallest value, then check its year.","focus":"Lowest point","visual":{"type":"line","title":"Coffee exports","unit":"thousand tonnes","points":[{"label":"2016","value":75},{"label":"2017","value":65},{"label":"2018","value":60},{"label":"2019","value":68},{"label":"2020","value":72}]}},
-{"id":"stability-026","topic":"stability","prompt":"Which sentence describes the change followed by the final flat section?","context":"Practice data — Museum visits (thousands): 2016: 20; 2017: 30; 2018: 40; 2019: 40; 2020: 40.","options":["The figure fell at first, then levelled off at 40 from 2018.","The figure remained unchanged at 20 throughout the period.","The figure rose at first, then levelled off at 40 from 2018.","The figure rose continuously, including between 2018 and 2020."],"correct":2,"explanation":"The value rises until 2018 and then stays at 40. “Levelled off” describes the end of the growth.","hint":"Separate the early movement from the final three equal values.","focus":"Levelling off after growth","visual":{"type":"line","title":"Museum visits","unit":"thousands","points":[{"label":"2016","value":20},{"label":"2017","value":30},{"label":"2018","value":40},{"label":"2019","value":40},{"label":"2020","value":40}]}},
-{"id":"stability-027","topic":"stability","prompt":"Which sentence describes the change followed by the final flat section?","context":"Practice data — Rail journeys (millions): 2016: 30; 2017: 40; 2018: 50; 2019: 50; 2020: 50.","options":["The figure fell at first, then levelled off at 50 from 2018.","The figure remained unchanged at 30 throughout the period.","The figure rose continuously, including between 2018 and 2020.","The figure rose at first, then levelled off at 50 from 2018."],"correct":3,"explanation":"The value rises until 2018 and then stays at 50. “Levelled off” describes the end of the growth.","hint":"Separate the early movement from the final three equal values.","focus":"Levelling off after growth","visual":{"type":"line","title":"Rail journeys","unit":"millions","points":[{"label":"2016","value":30},{"label":"2017","value":40},{"label":"2018","value":50},{"label":"2019","value":50},{"label":"2020","value":50}]}},
-{"id":"stability-028","topic":"stability","prompt":"Which sentence describes the change followed by the final flat section?","context":"Practice data — Solar electricity output (gigawatt-hours): 2016: 40; 2017: 50; 2018: 60; 2019: 60; 2020: 60.","options":["The figure rose at first, then levelled off at 60 from 2018.","The figure fell at first, then levelled off at 60 from 2018.","The figure remained unchanged at 40 throughout the period.","The figure rose continuously, including between 2018 and 2020."],"correct":0,"explanation":"The value rises until 2018 and then stays at 60. “Levelled off” describes the end of the growth.","hint":"Separate the early movement from the final three equal values.","focus":"Levelling off after growth","visual":{"type":"line","title":"Solar electricity output","unit":"gigawatt-hours","points":[{"label":"2016","value":40},{"label":"2017","value":50},{"label":"2018","value":60},{"label":"2019","value":60},{"label":"2020","value":60}]}},
-{"id":"stability-029","topic":"stability","prompt":"Which sentence describes the change followed by the final flat section?","context":"Practice data — Annual water use (million litres): 2016: 50; 2017: 60; 2018: 70; 2019: 70; 2020: 70.","options":["The figure fell at first, then levelled off at 70 from 2018.","The figure rose at first, then levelled off at 70 from 2018.","The figure remained unchanged at 50 throughout the period.","The figure rose continuously, including between 2018 and 2020."],"correct":1,"explanation":"The value rises until 2018 and then stays at 70. “Levelled off” describes the end of the growth.","hint":"Separate the early movement from the final three equal values.","focus":"Levelling off after growth","visual":{"type":"line","title":"Annual water use","unit":"million litres","points":[{"label":"2016","value":50},{"label":"2017","value":60},{"label":"2018","value":70},{"label":"2019","value":70},{"label":"2020","value":70}]}},
-{"id":"stability-030","topic":"stability","prompt":"Which sentence describes the change followed by the final flat section?","context":"Practice data — Coffee exports (thousand tonnes): 2016: 60; 2017: 70; 2018: 80; 2019: 80; 2020: 80.","options":["The figure fell at first, then levelled off at 80 from 2018.","The figure remained unchanged at 60 throughout the period.","The figure rose at first, then levelled off at 80 from 2018.","The figure rose continuously, including between 2018 and 2020."],"correct":2,"explanation":"The value rises until 2018 and then stays at 80. “Levelled off” describes the end of the growth.","hint":"Separate the early movement from the final three equal values.","focus":"Levelling off after growth","visual":{"type":"line","title":"Coffee exports","unit":"thousand tonnes","points":[{"label":"2016","value":60},{"label":"2017","value":70},{"label":"2018","value":80},{"label":"2019","value":80},{"label":"2020","value":80}]}},
-{"id":"stability-031","topic":"stability","prompt":"Which description captures both the fall and the final recovery?","context":"Practice data — Museum visits (thousands): 2016: 40; 2017: 30; 2018: 20; 2019: 32; 2020: 40.","options":["The figure remained unchanged throughout the period.","The figure rose initially, then fell to its starting level.","The figure fell throughout and finished below its starting level.","The figure fell initially, then recovered to its starting level."],"correct":3,"explanation":"The series drops from 40 to 20, then returns to 40. Equal endpoints do not mean the intervening years were unchanged.","hint":"Compare the shape of the series as well as its endpoints.","focus":"Return to the initial level","visual":{"type":"line","title":"Museum visits","unit":"thousands","points":[{"label":"2016","value":40},{"label":"2017","value":30},{"label":"2018","value":20},{"label":"2019","value":32},{"label":"2020","value":40}]}},
-{"id":"stability-032","topic":"stability","prompt":"Which description captures both the fall and the final recovery?","context":"Practice data — Rail journeys (millions): 2016: 50; 2017: 40; 2018: 30; 2019: 42; 2020: 50.","options":["The figure fell initially, then recovered to its starting level.","The figure remained unchanged throughout the period.","The figure rose initially, then fell to its starting level.","The figure fell throughout and finished below its starting level."],"correct":0,"explanation":"The series drops from 50 to 30, then returns to 50. Equal endpoints do not mean the intervening years were unchanged.","hint":"Compare the shape of the series as well as its endpoints.","focus":"Return to the initial level","visual":{"type":"line","title":"Rail journeys","unit":"millions","points":[{"label":"2016","value":50},{"label":"2017","value":40},{"label":"2018","value":30},{"label":"2019","value":42},{"label":"2020","value":50}]}},
-{"id":"stability-033","topic":"stability","prompt":"Which description captures both the fall and the final recovery?","context":"Practice data — Solar electricity output (gigawatt-hours): 2016: 60; 2017: 50; 2018: 40; 2019: 52; 2020: 60.","options":["The figure remained unchanged throughout the period.","The figure fell initially, then recovered to its starting level.","The figure rose initially, then fell to its starting level.","The figure fell throughout and finished below its starting level."],"correct":1,"explanation":"The series drops from 60 to 40, then returns to 60. Equal endpoints do not mean the intervening years were unchanged.","hint":"Compare the shape of the series as well as its endpoints.","focus":"Return to the initial level","visual":{"type":"line","title":"Solar electricity output","unit":"gigawatt-hours","points":[{"label":"2016","value":60},{"label":"2017","value":50},{"label":"2018","value":40},{"label":"2019","value":52},{"label":"2020","value":60}]}},
-{"id":"stability-034","topic":"stability","prompt":"Which description captures both the fall and the final recovery?","context":"Practice data — Annual water use (million litres): 2016: 70; 2017: 60; 2018: 50; 2019: 62; 2020: 70.","options":["The figure remained unchanged throughout the period.","The figure rose initially, then fell to its starting level.","The figure fell initially, then recovered to its starting level.","The figure fell throughout and finished below its starting level."],"correct":2,"explanation":"The series drops from 70 to 50, then returns to 70. Equal endpoints do not mean the intervening years were unchanged.","hint":"Compare the shape of the series as well as its endpoints.","focus":"Return to the initial level","visual":{"type":"line","title":"Annual water use","unit":"million litres","points":[{"label":"2016","value":70},{"label":"2017","value":60},{"label":"2018","value":50},{"label":"2019","value":62},{"label":"2020","value":70}]}},
-{"id":"stability-035","topic":"stability","prompt":"Which description captures both the fall and the final recovery?","context":"Practice data — Coffee exports (thousand tonnes): 2016: 80; 2017: 70; 2018: 60; 2019: 72; 2020: 80.","options":["The figure remained unchanged throughout the period.","The figure rose initially, then fell to its starting level.","The figure fell throughout and finished below its starting level.","The figure fell initially, then recovered to its starting level."],"correct":3,"explanation":"The series drops from 80 to 60, then returns to 80. Equal endpoints do not mean the intervening years were unchanged.","hint":"Compare the shape of the series as well as its endpoints.","focus":"Return to the initial level","visual":{"type":"line","title":"Coffee exports","unit":"thousand tonnes","points":[{"label":"2016","value":80},{"label":"2017","value":70},{"label":"2018","value":60},{"label":"2019","value":72},{"label":"2020","value":80}]}},
-{"id":"stability-036","topic":"stability","prompt":"Which sentence accurately describes the position at the end?","context":"Practice data — Museum visits (thousands): 2016: 50; 2017: 35; 2018: 20; 2019: 30; 2020: 40.","options":["The figure recovered after 2018 but remained below its initial level.","The figure recovered after 2018 and exceeded its initial level.","The figure continued to fall after 2018 to a new low.","The figure remained at its initial level throughout the period."],"correct":0,"explanation":"The final value is 40, which is above the low of 20 but below the starting value of 50. This is a partial recovery.","hint":"Recovery can be incomplete: check whether the final figure reaches the first one.","focus":"Partial recovery","visual":{"type":"line","title":"Museum visits","unit":"thousands","points":[{"label":"2016","value":50},{"label":"2017","value":35},{"label":"2018","value":20},{"label":"2019","value":30},{"label":"2020","value":40}]}},
-{"id":"stability-037","topic":"stability","prompt":"Which sentence accurately describes the position at the end?","context":"Practice data — Rail journeys (millions): 2016: 60; 2017: 45; 2018: 30; 2019: 40; 2020: 50.","options":["The figure recovered after 2018 and exceeded its initial level.","The figure recovered after 2018 but remained below its initial level.","The figure continued to fall after 2018 to a new low.","The figure remained at its initial level throughout the period."],"correct":1,"explanation":"The final value is 50, which is above the low of 30 but below the starting value of 60. This is a partial recovery.","hint":"Recovery can be incomplete: check whether the final figure reaches the first one.","focus":"Partial recovery","visual":{"type":"line","title":"Rail journeys","unit":"millions","points":[{"label":"2016","value":60},{"label":"2017","value":45},{"label":"2018","value":30},{"label":"2019","value":40},{"label":"2020","value":50}]}},
-{"id":"stability-038","topic":"stability","prompt":"Which sentence accurately describes the position at the end?","context":"Practice data — Solar electricity output (gigawatt-hours): 2016: 70; 2017: 55; 2018: 40; 2019: 50; 2020: 60.","options":["The figure recovered after 2018 and exceeded its initial level.","The figure continued to fall after 2018 to a new low.","The figure recovered after 2018 but remained below its initial level.","The figure remained at its initial level throughout the period."],"correct":2,"explanation":"The final value is 60, which is above the low of 40 but below the starting value of 70. This is a partial recovery.","hint":"Recovery can be incomplete: check whether the final figure reaches the first one.","focus":"Partial recovery","visual":{"type":"line","title":"Solar electricity output","unit":"gigawatt-hours","points":[{"label":"2016","value":70},{"label":"2017","value":55},{"label":"2018","value":40},{"label":"2019","value":50},{"label":"2020","value":60}]}},
-{"id":"stability-039","topic":"stability","prompt":"Which sentence accurately describes the position at the end?","context":"Practice data — Annual water use (million litres): 2016: 80; 2017: 65; 2018: 50; 2019: 60; 2020: 70.","options":["The figure recovered after 2018 and exceeded its initial level.","The figure continued to fall after 2018 to a new low.","The figure remained at its initial level throughout the period.","The figure recovered after 2018 but remained below its initial level."],"correct":3,"explanation":"The final value is 70, which is above the low of 50 but below the starting value of 80. This is a partial recovery.","hint":"Recovery can be incomplete: check whether the final figure reaches the first one.","focus":"Partial recovery","visual":{"type":"line","title":"Annual water use","unit":"million litres","points":[{"label":"2016","value":80},{"label":"2017","value":65},{"label":"2018","value":50},{"label":"2019","value":60},{"label":"2020","value":70}]}},
-{"id":"stability-040","topic":"stability","prompt":"Which sentence accurately describes the position at the end?","context":"Practice data — Coffee exports (thousand tonnes): 2016: 90; 2017: 75; 2018: 60; 2019: 70; 2020: 80.","options":["The figure recovered after 2018 but remained below its initial level.","The figure recovered after 2018 and exceeded its initial level.","The figure continued to fall after 2018 to a new low.","The figure remained at its initial level throughout the period."],"correct":0,"explanation":"The final value is 80, which is above the low of 60 but below the starting value of 90. This is a partial recovery.","hint":"Recovery can be incomplete: check whether the final figure reaches the first one.","focus":"Partial recovery","visual":{"type":"line","title":"Coffee exports","unit":"thousand tonnes","points":[{"label":"2016","value":90},{"label":"2017","value":75},{"label":"2018","value":60},{"label":"2019","value":70},{"label":"2020","value":80}]}},
-{"id":"stability-041","topic":"stability","prompt":"Which description combines the overall direction with the intermediate changes?","context":"Practice data — Museum visits (thousands): 2016: 20; 2017: 35; 2018: 25; 2019: 45; 2020: 40.","options":["The figure increased steadily without any falls.","The figure increased overall, despite some fluctuations.","The figure decreased overall, despite some fluctuations.","The figure remained unchanged in every year."],"correct":1,"explanation":"The final value, 40, is above the initial value, 20, but there are decreases in 2018 and 2020. Both parts of the description are needed.","hint":"Use the endpoints for the overall direction, then inspect the years in between.","focus":"Overall rise despite fluctuations","visual":{"type":"line","title":"Museum visits","unit":"thousands","points":[{"label":"2016","value":20},{"label":"2017","value":35},{"label":"2018","value":25},{"label":"2019","value":45},{"label":"2020","value":40}]}},
-{"id":"stability-042","topic":"stability","prompt":"Which description combines the overall direction with the intermediate changes?","context":"Practice data — Rail journeys (millions): 2016: 30; 2017: 45; 2018: 35; 2019: 55; 2020: 50.","options":["The figure increased steadily without any falls.","The figure decreased overall, despite some fluctuations.","The figure increased overall, despite some fluctuations.","The figure remained unchanged in every year."],"correct":2,"explanation":"The final value, 50, is above the initial value, 30, but there are decreases in 2018 and 2020. Both parts of the description are needed.","hint":"Use the endpoints for the overall direction, then inspect the years in between.","focus":"Overall rise despite fluctuations","visual":{"type":"line","title":"Rail journeys","unit":"millions","points":[{"label":"2016","value":30},{"label":"2017","value":45},{"label":"2018","value":35},{"label":"2019","value":55},{"label":"2020","value":50}]}},
-{"id":"stability-043","topic":"stability","prompt":"Which description combines the overall direction with the intermediate changes?","context":"Practice data — Solar electricity output (gigawatt-hours): 2016: 40; 2017: 55; 2018: 45; 2019: 65; 2020: 60.","options":["The figure increased steadily without any falls.","The figure decreased overall, despite some fluctuations.","The figure remained unchanged in every year.","The figure increased overall, despite some fluctuations."],"correct":3,"explanation":"The final value, 60, is above the initial value, 40, but there are decreases in 2018 and 2020. Both parts of the description are needed.","hint":"Use the endpoints for the overall direction, then inspect the years in between.","focus":"Overall rise despite fluctuations","visual":{"type":"line","title":"Solar electricity output","unit":"gigawatt-hours","points":[{"label":"2016","value":40},{"label":"2017","value":55},{"label":"2018","value":45},{"label":"2019","value":65},{"label":"2020","value":60}]}},
-{"id":"stability-044","topic":"stability","prompt":"Which description combines the overall direction with the intermediate changes?","context":"Practice data — Annual water use (million litres): 2016: 50; 2017: 65; 2018: 55; 2019: 75; 2020: 70.","options":["The figure increased overall, despite some fluctuations.","The figure increased steadily without any falls.","The figure decreased overall, despite some fluctuations.","The figure remained unchanged in every year."],"correct":0,"explanation":"The final value, 70, is above the initial value, 50, but there are decreases in 2018 and 2020. Both parts of the description are needed.","hint":"Use the endpoints for the overall direction, then inspect the years in between.","focus":"Overall rise despite fluctuations","visual":{"type":"line","title":"Annual water use","unit":"million litres","points":[{"label":"2016","value":50},{"label":"2017","value":65},{"label":"2018","value":55},{"label":"2019","value":75},{"label":"2020","value":70}]}},
-{"id":"stability-045","topic":"stability","prompt":"Which description combines the overall direction with the intermediate changes?","context":"Practice data — Coffee exports (thousand tonnes): 2016: 60; 2017: 75; 2018: 65; 2019: 85; 2020: 80.","options":["The figure increased steadily without any falls.","The figure increased overall, despite some fluctuations.","The figure decreased overall, despite some fluctuations.","The figure remained unchanged in every year."],"correct":1,"explanation":"The final value, 80, is above the initial value, 60, but there are decreases in 2018 and 2020. Both parts of the description are needed.","hint":"Use the endpoints for the overall direction, then inspect the years in between.","focus":"Overall rise despite fluctuations","visual":{"type":"line","title":"Coffee exports","unit":"thousand tonnes","points":[{"label":"2016","value":60},{"label":"2017","value":75},{"label":"2018","value":65},{"label":"2019","value":85},{"label":"2020","value":80}]}},
-{"id":"stability-046","topic":"stability","prompt":"Which sentence accurately describes the final movement?","context":"Practice data — Museum visits (thousands): 2016: 40; 2017: 25; 2018: 35; 2019: 30; 2020: 45.","options":["The figure fell from 30 in 2019 to a new low of 45 in 2020.","The figure returned to its initial value of 40 in 2020.","The figure rose from 30 in 2019 to a new high of 45 in 2020.","The figure remained stable at 30 between 2019 and 2020."],"correct":2,"explanation":"The last movement is upward and 45 is greater than every previous value. “A new high” describes this final peak.","hint":"Compare the last value with both the previous year and all earlier years.","focus":"Final recovery to a new high","visual":{"type":"line","title":"Museum visits","unit":"thousands","points":[{"label":"2016","value":40},{"label":"2017","value":25},{"label":"2018","value":35},{"label":"2019","value":30},{"label":"2020","value":45}]}},
-{"id":"stability-047","topic":"stability","prompt":"Which sentence accurately describes the final movement?","context":"Practice data — Rail journeys (millions): 2016: 50; 2017: 35; 2018: 45; 2019: 40; 2020: 55.","options":["The figure fell from 40 in 2019 to a new low of 55 in 2020.","The figure returned to its initial value of 50 in 2020.","The figure remained stable at 40 between 2019 and 2020.","The figure rose from 40 in 2019 to a new high of 55 in 2020."],"correct":3,"explanation":"The last movement is upward and 55 is greater than every previous value. “A new high” describes this final peak.","hint":"Compare the last value with both the previous year and all earlier years.","focus":"Final recovery to a new high","visual":{"type":"line","title":"Rail journeys","unit":"millions","points":[{"label":"2016","value":50},{"label":"2017","value":35},{"label":"2018","value":45},{"label":"2019","value":40},{"label":"2020","value":55}]}},
-{"id":"stability-048","topic":"stability","prompt":"Which sentence accurately describes the final movement?","context":"Practice data — Solar electricity output (gigawatt-hours): 2016: 60; 2017: 45; 2018: 55; 2019: 50; 2020: 65.","options":["The figure rose from 50 in 2019 to a new high of 65 in 2020.","The figure fell from 50 in 2019 to a new low of 65 in 2020.","The figure returned to its initial value of 60 in 2020.","The figure remained stable at 50 between 2019 and 2020."],"correct":0,"explanation":"The last movement is upward and 65 is greater than every previous value. “A new high” describes this final peak.","hint":"Compare the last value with both the previous year and all earlier years.","focus":"Final recovery to a new high","visual":{"type":"line","title":"Solar electricity output","unit":"gigawatt-hours","points":[{"label":"2016","value":60},{"label":"2017","value":45},{"label":"2018","value":55},{"label":"2019","value":50},{"label":"2020","value":65}]}},
-{"id":"stability-049","topic":"stability","prompt":"Which sentence accurately describes the final movement?","context":"Practice data — Annual water use (million litres): 2016: 70; 2017: 55; 2018: 65; 2019: 60; 2020: 75.","options":["The figure fell from 60 in 2019 to a new low of 75 in 2020.","The figure rose from 60 in 2019 to a new high of 75 in 2020.","The figure returned to its initial value of 70 in 2020.","The figure remained stable at 60 between 2019 and 2020."],"correct":1,"explanation":"The last movement is upward and 75 is greater than every previous value. “A new high” describes this final peak.","hint":"Compare the last value with both the previous year and all earlier years.","focus":"Final recovery to a new high","visual":{"type":"line","title":"Annual water use","unit":"million litres","points":[{"label":"2016","value":70},{"label":"2017","value":55},{"label":"2018","value":65},{"label":"2019","value":60},{"label":"2020","value":75}]}},
-{"id":"stability-050","topic":"stability","prompt":"Which sentence accurately describes the final movement?","context":"Practice data — Coffee exports (thousand tonnes): 2016: 80; 2017: 65; 2018: 75; 2019: 70; 2020: 85.","options":["The figure fell from 70 in 2019 to a new low of 85 in 2020.","The figure returned to its initial value of 80 in 2020.","The figure rose from 70 in 2019 to a new high of 85 in 2020.","The figure remained stable at 70 between 2019 and 2020."],"correct":2,"explanation":"The last movement is upward and 85 is greater than every previous value. “A new high” describes this final peak.","hint":"Compare the last value with both the previous year and all earlier years.","focus":"Final recovery to a new high","visual":{"type":"line","title":"Coffee exports","unit":"thousand tonnes","points":[{"label":"2016","value":80},{"label":"2017","value":65},{"label":"2018","value":75},{"label":"2019","value":70},{"label":"2020","value":85}]}},
-{"id":"preposition-001","topic":"prepositions","prompt":"Complete: “The share rose ___ 20% ___ 35%.”","context":"The share of commuters using buses was 20% in 2010 and 35% in 2020.","options":["at / by","between / to","from / to","by / from"],"correct":2,"explanation":"Use “from” for the starting value and “to” for the final value: rose from one level to another.","hint":"The two blanks introduce the starting and ending values.","focus":"From and to: start and finish"},
-{"id":"preposition-002","topic":"prepositions","prompt":"Complete: “The share rose ___ 30% ___ 45%.”","context":"The share of households that recycled was 30% in 2010 and 45% in 2020.","options":["at / by","between / to","by / from","from / to"],"correct":3,"explanation":"Use “from” for the starting value and “to” for the final value: rose from one level to another.","hint":"The two blanks introduce the starting and ending values.","focus":"From and to: start and finish"},
-{"id":"preposition-003","topic":"prepositions","prompt":"Complete: “The share rose ___ 40% ___ 55%.”","context":"The share of customers shopping online was 40% in 2010 and 55% in 2020.","options":["from / to","at / by","between / to","by / from"],"correct":0,"explanation":"Use “from” for the starting value and “to” for the final value: rose from one level to another.","hint":"The two blanks introduce the starting and ending values.","focus":"From and to: start and finish"},
-{"id":"preposition-004","topic":"prepositions","prompt":"Complete: “The share rose ___ 25% ___ 40%.”","context":"The share of employees working remotely was 25% in 2010 and 40% in 2020.","options":["at / by","from / to","between / to","by / from"],"correct":1,"explanation":"Use “from” for the starting value and “to” for the final value: rose from one level to another.","hint":"The two blanks introduce the starting and ending values.","focus":"From and to: start and finish"},
-{"id":"preposition-005","topic":"prepositions","prompt":"Complete: “The share rose ___ 35% ___ 50%.”","context":"The share of school leavers attending university was 35% in 2010 and 50% in 2020.","options":["at / by","between / to","from / to","by / from"],"correct":2,"explanation":"Use “from” for the starting value and “to” for the final value: rose from one level to another.","hint":"The two blanks introduce the starting and ending values.","focus":"From and to: start and finish"},
-{"id":"preposition-006","topic":"prepositions","prompt":"Complete: “The share increased ___ 15 percentage points.”","context":"The share for bus use increased from 20% to 35%.","options":["to","at","from","by"],"correct":3,"explanation":"The difference is 35 − 20 = 15 percentage points. “By” introduces the amount of change.","hint":"The number after the blank measures the change, not the final level.","focus":"By: size of a change"},
-{"id":"preposition-007","topic":"prepositions","prompt":"Complete: “The share increased ___ 15 percentage points.”","context":"The share for recycling increased from 30% to 45%.","options":["by","to","at","from"],"correct":0,"explanation":"The difference is 45 − 30 = 15 percentage points. “By” introduces the amount of change.","hint":"The number after the blank measures the change, not the final level.","focus":"By: size of a change"},
-{"id":"preposition-008","topic":"prepositions","prompt":"Complete: “The share increased ___ 15 percentage points.”","context":"The share for online shopping increased from 40% to 55%.","options":["to","by","at","from"],"correct":1,"explanation":"The difference is 55 − 40 = 15 percentage points. “By” introduces the amount of change.","hint":"The number after the blank measures the change, not the final level.","focus":"By: size of a change"},
-{"id":"preposition-009","topic":"prepositions","prompt":"Complete: “The share increased ___ 15 percentage points.”","context":"The share for remote work increased from 25% to 40%.","options":["to","at","by","from"],"correct":2,"explanation":"The difference is 40 − 25 = 15 percentage points. “By” introduces the amount of change.","hint":"The number after the blank measures the change, not the final level.","focus":"By: size of a change"},
-{"id":"preposition-010","topic":"prepositions","prompt":"Complete: “The share increased ___ 15 percentage points.”","context":"The share for university attendance increased from 35% to 50%.","options":["to","at","from","by"],"correct":3,"explanation":"The difference is 50 − 35 = 15 percentage points. “By” introduces the amount of change.","hint":"The number after the blank measures the change, not the final level.","focus":"By: size of a change"},
-{"id":"preposition-011","topic":"prepositions","prompt":"Complete: “The share remained stable ___ 20%.”","context":"The share for bus use was 20% in both 2018 and 2019.","options":["at","to","by","from"],"correct":0,"explanation":"“Remain stable at” gives the level at which a figure stays. There is no movement to a new value here.","hint":"The sentence describes one fixed level.","focus":"At: a level"},
-{"id":"preposition-012","topic":"prepositions","prompt":"Complete: “The share remained stable ___ 30%.”","context":"The share for recycling was 30% in both 2018 and 2019.","options":["to","at","by","from"],"correct":1,"explanation":"“Remain stable at” gives the level at which a figure stays. There is no movement to a new value here.","hint":"The sentence describes one fixed level.","focus":"At: a level"},
-{"id":"preposition-013","topic":"prepositions","prompt":"Complete: “The share remained stable ___ 40%.”","context":"The share for online shopping was 40% in both 2018 and 2019.","options":["to","by","at","from"],"correct":2,"explanation":"“Remain stable at” gives the level at which a figure stays. There is no movement to a new value here.","hint":"The sentence describes one fixed level.","focus":"At: a level"},
-{"id":"preposition-014","topic":"prepositions","prompt":"Complete: “The share remained stable ___ 25%.”","context":"The share for remote work was 25% in both 2018 and 2019.","options":["to","by","from","at"],"correct":3,"explanation":"“Remain stable at” gives the level at which a figure stays. There is no movement to a new value here.","hint":"The sentence describes one fixed level.","focus":"At: a level"},
-{"id":"preposition-015","topic":"prepositions","prompt":"Complete: “The share remained stable ___ 35%.”","context":"The share for university attendance was 35% in both 2018 and 2019.","options":["at","to","by","from"],"correct":0,"explanation":"“Remain stable at” gives the level at which a figure stays. There is no movement to a new value here.","hint":"The sentence describes one fixed level.","focus":"At: a level"},
-{"id":"preposition-016","topic":"prepositions","prompt":"Complete: “Bus use accounts ___ 20% of the total.”","context":"A survey places bus use at 20% of the relevant total.","options":["of","for","at","to"],"correct":1,"explanation":"The fixed expression is “account for”: a category accounts for a proportion of the total.","hint":"This is a fixed verb–preposition combination used for proportions.","focus":"For: account for a share"},
-{"id":"preposition-017","topic":"prepositions","prompt":"Complete: “Recycling accounts ___ 30% of the total.”","context":"A survey places recycling at 30% of the relevant total.","options":["of","at","for","to"],"correct":2,"explanation":"The fixed expression is “account for”: a category accounts for a proportion of the total.","hint":"This is a fixed verb–preposition combination used for proportions.","focus":"For: account for a share"},
-{"id":"preposition-018","topic":"prepositions","prompt":"Complete: “Online shopping accounts ___ 40% of the total.”","context":"A survey places online shopping at 40% of the relevant total.","options":["of","at","to","for"],"correct":3,"explanation":"The fixed expression is “account for”: a category accounts for a proportion of the total.","hint":"This is a fixed verb–preposition combination used for proportions.","focus":"For: account for a share"},
-{"id":"preposition-019","topic":"prepositions","prompt":"Complete: “Remote work accounts ___ 25% of the total.”","context":"A survey places remote work at 25% of the relevant total.","options":["for","of","at","to"],"correct":0,"explanation":"The fixed expression is “account for”: a category accounts for a proportion of the total.","hint":"This is a fixed verb–preposition combination used for proportions.","focus":"For: account for a share"},
-{"id":"preposition-020","topic":"prepositions","prompt":"Complete: “University attendance accounts ___ 35% of the total.”","context":"A survey places university attendance at 35% of the relevant total.","options":["of","for","at","to"],"correct":1,"explanation":"The fixed expression is “account for”: a category accounts for a proportion of the total.","hint":"This is a fixed verb–preposition combination used for proportions.","focus":"For: account for a share"},
-{"id":"preposition-021","topic":"prepositions","prompt":"Complete: “The proportion ___ commuters using buses was 20%.”","context":"A survey found that 20% of commuters used buses.","options":["for","at","of","than"],"correct":2,"explanation":"“The proportion of commuters” identifies the group being measured. The noun “proportion” takes “of” in this construction.","hint":"The blank links “proportion” to the group it describes.","focus":"Of: a proportion of a group"},
-{"id":"preposition-022","topic":"prepositions","prompt":"Complete: “The proportion ___ households that recycled was 30%.”","context":"A survey found that 30% of households recycled.","options":["for","at","than","of"],"correct":3,"explanation":"“The proportion of households” identifies the group being measured. The noun “proportion” takes “of” in this construction.","hint":"The blank links “proportion” to the group it describes.","focus":"Of: a proportion of a group"},
-{"id":"preposition-023","topic":"prepositions","prompt":"Complete: “The proportion ___ customers shopping online was 40%.”","context":"A survey found that 40% of customers shopped online.","options":["of","for","at","than"],"correct":0,"explanation":"“The proportion of customers” identifies the group being measured. The noun “proportion” takes “of” in this construction.","hint":"The blank links “proportion” to the group it describes.","focus":"Of: a proportion of a group"},
-{"id":"preposition-024","topic":"prepositions","prompt":"Complete: “The proportion ___ employees working remotely was 25%.”","context":"A survey found that 25% of employees worked remotely.","options":["for","of","at","than"],"correct":1,"explanation":"“The proportion of employees” identifies the group being measured. The noun “proportion” takes “of” in this construction.","hint":"The blank links “proportion” to the group it describes.","focus":"Of: a proportion of a group"},
-{"id":"preposition-025","topic":"prepositions","prompt":"Complete: “The proportion ___ school leavers attending university was 35%.”","context":"A survey found that 35% of school leavers attended university.","options":["for","at","of","than"],"correct":2,"explanation":"“The proportion of school leavers” identifies the group being measured. The noun “proportion” takes “of” in this construction.","hint":"The blank links “proportion” to the group it describes.","focus":"Of: a proportion of a group"},
-{"id":"preposition-026","topic":"prepositions","prompt":"Complete: “The figure for Area A was higher ___ that for Area B.”","context":"The share for bus use was 35% in Area A and 20% in Area B.","options":["from","as","to","than"],"correct":3,"explanation":"Comparative adjectives such as “higher” are followed by “than” when introducing the item being compared.","hint":"“Higher” is a comparative adjective.","focus":"Than: a comparison"},
-{"id":"preposition-027","topic":"prepositions","prompt":"Complete: “The figure for Area A was higher ___ that for Area B.”","context":"The share for recycling was 45% in Area A and 30% in Area B.","options":["than","from","as","to"],"correct":0,"explanation":"Comparative adjectives such as “higher” are followed by “than” when introducing the item being compared.","hint":"“Higher” is a comparative adjective.","focus":"Than: a comparison"},
-{"id":"preposition-028","topic":"prepositions","prompt":"Complete: “The figure for Area A was higher ___ that for Area B.”","context":"The share for online shopping was 55% in Area A and 40% in Area B.","options":["from","than","as","to"],"correct":1,"explanation":"Comparative adjectives such as “higher” are followed by “than” when introducing the item being compared.","hint":"“Higher” is a comparative adjective.","focus":"Than: a comparison"},
-{"id":"preposition-029","topic":"prepositions","prompt":"Complete: “The figure for Area A was higher ___ that for Area B.”","context":"The share for remote work was 40% in Area A and 25% in Area B.","options":["from","as","than","to"],"correct":2,"explanation":"Comparative adjectives such as “higher” are followed by “than” when introducing the item being compared.","hint":"“Higher” is a comparative adjective.","focus":"Than: a comparison"},
-{"id":"preposition-030","topic":"prepositions","prompt":"Complete: “The figure for Area A was higher ___ that for Area B.”","context":"The share for university attendance was 50% in Area A and 35% in Area B.","options":["from","as","to","than"],"correct":3,"explanation":"Comparative adjectives such as “higher” are followed by “than” when introducing the item being compared.","hint":"“Higher” is a comparative adjective.","focus":"Than: a comparison"},
-{"id":"preposition-031","topic":"prepositions","prompt":"Complete: “The figure increased between 2010 ___ 2020.”","context":"The graph tracks bus use over the period 2010–2020.","options":["and","to","until","from"],"correct":0,"explanation":"The paired construction is “between X and Y”. Use “from X to Y” if you choose “from” instead.","hint":"The first word in the pair is already “between”.","focus":"Between and and: endpoints"},
-{"id":"preposition-032","topic":"prepositions","prompt":"Complete: “The figure increased between 2010 ___ 2020.”","context":"The graph tracks recycling over the period 2010–2020.","options":["to","and","until","from"],"correct":1,"explanation":"The paired construction is “between X and Y”. Use “from X to Y” if you choose “from” instead.","hint":"The first word in the pair is already “between”.","focus":"Between and and: endpoints"},
-{"id":"preposition-033","topic":"prepositions","prompt":"Complete: “The figure increased between 2010 ___ 2020.”","context":"The graph tracks online shopping over the period 2010–2020.","options":["to","until","and","from"],"correct":2,"explanation":"The paired construction is “between X and Y”. Use “from X to Y” if you choose “from” instead.","hint":"The first word in the pair is already “between”.","focus":"Between and and: endpoints"},
-{"id":"preposition-034","topic":"prepositions","prompt":"Complete: “The figure increased between 2010 ___ 2020.”","context":"The graph tracks remote work over the period 2010–2020.","options":["to","until","from","and"],"correct":3,"explanation":"The paired construction is “between X and Y”. Use “from X to Y” if you choose “from” instead.","hint":"The first word in the pair is already “between”.","focus":"Between and and: endpoints"},
-{"id":"preposition-035","topic":"prepositions","prompt":"Complete: “The figure increased between 2010 ___ 2020.”","context":"The graph tracks university attendance over the period 2010–2020.","options":["and","to","until","from"],"correct":0,"explanation":"The paired construction is “between X and Y”. Use “from X to Y” if you choose “from” instead.","hint":"The first word in the pair is already “between”.","focus":"Between and and: endpoints"},
-{"id":"preposition-036","topic":"prepositions","prompt":"Complete: “The figure was 20% ___ 2015.”","context":"The chart gives one value for bus use: 20% for the year 2015.","options":["on","in","at","from"],"correct":1,"explanation":"Use “in” before a year when saying when a value was recorded: in 2015.","hint":"The blank comes immediately before a calendar year.","focus":"In: a named year"},
-{"id":"preposition-037","topic":"prepositions","prompt":"Complete: “The figure was 30% ___ 2015.”","context":"The chart gives one value for recycling: 30% for the year 2015.","options":["on","at","in","from"],"correct":2,"explanation":"Use “in” before a year when saying when a value was recorded: in 2015.","hint":"The blank comes immediately before a calendar year.","focus":"In: a named year"},
-{"id":"preposition-038","topic":"prepositions","prompt":"Complete: “The figure was 40% ___ 2015.”","context":"The chart gives one value for online shopping: 40% for the year 2015.","options":["on","at","from","in"],"correct":3,"explanation":"Use “in” before a year when saying when a value was recorded: in 2015.","hint":"The blank comes immediately before a calendar year.","focus":"In: a named year"},
-{"id":"preposition-039","topic":"prepositions","prompt":"Complete: “The figure was 25% ___ 2015.”","context":"The chart gives one value for remote work: 25% for the year 2015.","options":["in","on","at","from"],"correct":0,"explanation":"Use “in” before a year when saying when a value was recorded: in 2015.","hint":"The blank comes immediately before a calendar year.","focus":"In: a named year"},
-{"id":"preposition-040","topic":"prepositions","prompt":"Complete: “The figure was 35% ___ 2015.”","context":"The chart gives one value for university attendance: 35% for the year 2015.","options":["on","in","at","from"],"correct":1,"explanation":"Use “in” before a year when saying when a value was recorded: in 2015.","hint":"The blank comes immediately before a calendar year.","focus":"In: a named year"},
-{"id":"preposition-041","topic":"prepositions","prompt":"Complete: “There was an increase ___ 15 percentage points.”","context":"The share for bus use rose from 20% to 35%.","options":["to","at","of","from"],"correct":2,"explanation":"The noun pattern is “an increase of” plus the size of the change. The verb pattern would be “increased by”.","hint":"Here, “increase” is a noun after “an”.","focus":"Of: the size of a noun change"},
-{"id":"preposition-042","topic":"prepositions","prompt":"Complete: “There was an increase ___ 15 percentage points.”","context":"The share for recycling rose from 30% to 45%.","options":["to","at","from","of"],"correct":3,"explanation":"The noun pattern is “an increase of” plus the size of the change. The verb pattern would be “increased by”.","hint":"Here, “increase” is a noun after “an”.","focus":"Of: the size of a noun change"},
-{"id":"preposition-043","topic":"prepositions","prompt":"Complete: “There was an increase ___ 15 percentage points.”","context":"The share for online shopping rose from 40% to 55%.","options":["of","to","at","from"],"correct":0,"explanation":"The noun pattern is “an increase of” plus the size of the change. The verb pattern would be “increased by”.","hint":"Here, “increase” is a noun after “an”.","focus":"Of: the size of a noun change"},
-{"id":"preposition-044","topic":"prepositions","prompt":"Complete: “There was an increase ___ 15 percentage points.”","context":"The share for remote work rose from 25% to 40%.","options":["to","of","at","from"],"correct":1,"explanation":"The noun pattern is “an increase of” plus the size of the change. The verb pattern would be “increased by”.","hint":"Here, “increase” is a noun after “an”.","focus":"Of: the size of a noun change"},
-{"id":"preposition-045","topic":"prepositions","prompt":"Complete: “There was an increase ___ 15 percentage points.”","context":"The share for university attendance rose from 35% to 50%.","options":["to","at","of","from"],"correct":2,"explanation":"The noun pattern is “an increase of” plus the size of the change. The verb pattern would be “increased by”.","hint":"Here, “increase” is a noun after “an”.","focus":"Of: the size of a noun change"},
-{"id":"preposition-046","topic":"prepositions","prompt":"Complete: “The figures are expressed ___ percentages.”","context":"The chart reports the proportion of commuters using buses. Its labels use the % sign.","options":["by","at","from","in"],"correct":3,"explanation":"“Expressed in” introduces the units or format of a measurement, such as percentages, dollars or tonnes.","hint":"The blank introduces the units in which the figures are shown.","focus":"In: measurement units"},
-{"id":"preposition-047","topic":"prepositions","prompt":"Complete: “The figures are expressed ___ percentages.”","context":"The chart reports the proportion of households that recycled. Its labels use the % sign.","options":["in","by","at","from"],"correct":0,"explanation":"“Expressed in” introduces the units or format of a measurement, such as percentages, dollars or tonnes.","hint":"The blank introduces the units in which the figures are shown.","focus":"In: measurement units"},
-{"id":"preposition-048","topic":"prepositions","prompt":"Complete: “The figures are expressed ___ percentages.”","context":"The chart reports the proportion of customers shopping online. Its labels use the % sign.","options":["by","in","at","from"],"correct":1,"explanation":"“Expressed in” introduces the units or format of a measurement, such as percentages, dollars or tonnes.","hint":"The blank introduces the units in which the figures are shown.","focus":"In: measurement units"},
-{"id":"preposition-049","topic":"prepositions","prompt":"Complete: “The figures are expressed ___ percentages.”","context":"The chart reports the proportion of employees working remotely. Its labels use the % sign.","options":["by","at","in","from"],"correct":2,"explanation":"“Expressed in” introduces the units or format of a measurement, such as percentages, dollars or tonnes.","hint":"The blank introduces the units in which the figures are shown.","focus":"In: measurement units"},
-{"id":"preposition-050","topic":"prepositions","prompt":"Complete: “The figures are expressed ___ percentages.”","context":"The chart reports the proportion of school leavers attending university. Its labels use the % sign.","options":["by","at","from","in"],"correct":3,"explanation":"“Expressed in” introduces the units or format of a measurement, such as percentages, dollars or tonnes.","hint":"The blank introduces the units in which the figures are shown.","focus":"In: measurement units"},
-{"id":"grammar-001","topic":"grammar","prompt":"Which sentence has correct subject–verb agreement?","context":"The table records 120 visitors at a museum in 2020.","options":["The number of visitors were 120.","The number of visitors have 120.","The number of visitors are 120.","The number of visitors was 120."],"correct":3,"explanation":"The head of the subject is the singular noun “number”, so the past-tense verb is “was”. The plural noun after “of” does not control the verb.","hint":"Find the main noun before “of”.","focus":"Agreement: the number is singular"},
-{"id":"grammar-002","topic":"grammar","prompt":"Which sentence has correct subject–verb agreement?","context":"The table records 250 students at a college in 2020.","options":["The number of students was 250.","The number of students were 250.","The number of students have 250.","The number of students are 250."],"correct":0,"explanation":"The head of the subject is the singular noun “number”, so the past-tense verb is “was”. The plural noun after “of” does not control the verb.","hint":"Find the main noun before “of”.","focus":"Agreement: the number is singular"},
-{"id":"grammar-003","topic":"grammar","prompt":"Which sentence has correct subject–verb agreement?","context":"The table records 460 passengers at a railway station in 2020.","options":["The number of passengers were 460.","The number of passengers was 460.","The number of passengers have 460.","The number of passengers are 460."],"correct":1,"explanation":"The head of the subject is the singular noun “number”, so the past-tense verb is “was”. The plural noun after “of” does not control the verb.","hint":"Find the main noun before “of”.","focus":"Agreement: the number is singular"},
-{"id":"grammar-004","topic":"grammar","prompt":"Which sentence has correct subject–verb agreement?","context":"The table records 780 vehicles at a bridge in 2020.","options":["The number of vehicles were 780.","The number of vehicles have 780.","The number of vehicles was 780.","The number of vehicles are 780."],"correct":2,"explanation":"The head of the subject is the singular noun “number”, so the past-tense verb is “was”. The plural noun after “of” does not control the verb.","hint":"Find the main noun before “of”.","focus":"Agreement: the number is singular"},
-{"id":"grammar-005","topic":"grammar","prompt":"Which sentence has correct subject–verb agreement?","context":"The table records 340 employees at a company in 2020.","options":["The number of employees were 340.","The number of employees have 340.","The number of employees are 340.","The number of employees was 340."],"correct":3,"explanation":"The head of the subject is the singular noun “number”, so the past-tense verb is “was”. The plural noun after “of” does not control the verb.","hint":"Find the main noun before “of”.","focus":"Agreement: the number is singular"},
-{"id":"grammar-006","topic":"grammar","prompt":"Choose the natural phrase: “the ___ of visitors”.","context":"The table counts individual visitors at a museum.","options":["number","amount","much","little"],"correct":0,"explanation":"Visitors are countable, so use “the number of visitors”. “Amount of” is used with uncountable quantities.","hint":"Can the things in this group be counted individually?","focus":"Countable nouns: number"},
-{"id":"grammar-007","topic":"grammar","prompt":"Choose the natural phrase: “the ___ of students”.","context":"The table counts individual students at a college.","options":["amount","number","much","little"],"correct":1,"explanation":"Students are countable, so use “the number of students”. “Amount of” is used with uncountable quantities.","hint":"Can the things in this group be counted individually?","focus":"Countable nouns: number"},
-{"id":"grammar-008","topic":"grammar","prompt":"Choose the natural phrase: “the ___ of passengers”.","context":"The table counts individual passengers at a railway station.","options":["amount","much","number","little"],"correct":2,"explanation":"Passengers are countable, so use “the number of passengers”. “Amount of” is used with uncountable quantities.","hint":"Can the things in this group be counted individually?","focus":"Countable nouns: number"},
-{"id":"grammar-009","topic":"grammar","prompt":"Choose the natural phrase: “the ___ of vehicles”.","context":"The table counts individual vehicles at a bridge.","options":["amount","much","little","number"],"correct":3,"explanation":"Vehicles are countable, so use “the number of vehicles”. “Amount of” is used with uncountable quantities.","hint":"Can the things in this group be counted individually?","focus":"Countable nouns: number"},
-{"id":"grammar-010","topic":"grammar","prompt":"Choose the natural phrase: “the ___ of employees”.","context":"The table counts individual employees at a company.","options":["number","amount","much","little"],"correct":0,"explanation":"Employees are countable, so use “the number of employees”. “Amount of” is used with uncountable quantities.","hint":"Can the things in this group be counted individually?","focus":"Countable nouns: number"},
-{"id":"grammar-011","topic":"grammar","prompt":"Choose the natural phrase: “the ___ of water”.","context":"The chart measures water in litres. It records 200 litres in 2020.","options":["number","amount","many","few"],"correct":1,"explanation":"Water is uncountable in this sentence. Use “the amount of water”, even though its measurement units can be counted.","hint":"Distinguish the substance or quantity from its countable units.","focus":"Uncountable nouns: amount"},
-{"id":"grammar-012","topic":"grammar","prompt":"Choose the natural phrase: “the ___ of electricity”.","context":"The chart measures electricity in kilowatt-hours. It records 300 kilowatt-hours in 2020.","options":["number","many","amount","few"],"correct":2,"explanation":"Electricity is uncountable in this sentence. Use “the amount of electricity”, even though its measurement units can be counted.","hint":"Distinguish the substance or quantity from its countable units.","focus":"Uncountable nouns: amount"},
-{"id":"grammar-013","topic":"grammar","prompt":"Choose the natural phrase: “the ___ of waste”.","context":"The chart measures waste in tonnes. It records 40 tonnes in 2020.","options":["number","many","few","amount"],"correct":3,"explanation":"Waste is uncountable in this sentence. Use “the amount of waste”, even though its measurement units can be counted.","hint":"Distinguish the substance or quantity from its countable units.","focus":"Uncountable nouns: amount"},
-{"id":"grammar-014","topic":"grammar","prompt":"Choose the natural phrase: “the ___ of money”.","context":"The chart measures money in dollars. It records 500 dollars in 2020.","options":["amount","number","many","few"],"correct":0,"explanation":"Money is uncountable in this sentence. Use “the amount of money”, even though its measurement units can be counted.","hint":"Distinguish the substance or quantity from its countable units.","focus":"Uncountable nouns: amount"},
-{"id":"grammar-015","topic":"grammar","prompt":"Choose the natural phrase: “the ___ of rice”.","context":"The chart measures rice in kilograms. It records 600 kilograms in 2020.","options":["number","amount","many","few"],"correct":1,"explanation":"Rice is uncountable in this sentence. Use “the amount of rice”, even though its measurement units can be counted.","hint":"Distinguish the substance or quantity from its countable units.","focus":"Uncountable nouns: amount"},
-{"id":"grammar-016","topic":"grammar","prompt":"Which sentence uses the appropriate tense for these two past dates?","context":"The completed historical record shows 120 visitors at a museum in 2010 and 220 in 2020.","options":["The number of visitors increase between 2010 and 2020.","The number of visitors will increase between 2010 and 2020.","The number of visitors increased between 2010 and 2020.","The number of visitors is increasing between 2010 and 2020."],"correct":2,"explanation":"Use the simple past, “increased”, to describe a change that took place during a completed past period.","hint":"Both dates are part of a completed historical record.","focus":"Past tense for completed years"},
-{"id":"grammar-017","topic":"grammar","prompt":"Which sentence uses the appropriate tense for these two past dates?","context":"The completed historical record shows 250 students at a college in 2010 and 350 in 2020.","options":["The number of students increase between 2010 and 2020.","The number of students will increase between 2010 and 2020.","The number of students is increasing between 2010 and 2020.","The number of students increased between 2010 and 2020."],"correct":3,"explanation":"Use the simple past, “increased”, to describe a change that took place during a completed past period.","hint":"Both dates are part of a completed historical record.","focus":"Past tense for completed years"},
-{"id":"grammar-018","topic":"grammar","prompt":"Which sentence uses the appropriate tense for these two past dates?","context":"The completed historical record shows 460 passengers at a railway station in 2010 and 560 in 2020.","options":["The number of passengers increased between 2010 and 2020.","The number of passengers increase between 2010 and 2020.","The number of passengers will increase between 2010 and 2020.","The number of passengers is increasing between 2010 and 2020."],"correct":0,"explanation":"Use the simple past, “increased”, to describe a change that took place during a completed past period.","hint":"Both dates are part of a completed historical record.","focus":"Past tense for completed years"},
-{"id":"grammar-019","topic":"grammar","prompt":"Which sentence uses the appropriate tense for these two past dates?","context":"The completed historical record shows 780 vehicles at a bridge in 2010 and 880 in 2020.","options":["The number of vehicles increase between 2010 and 2020.","The number of vehicles increased between 2010 and 2020.","The number of vehicles will increase between 2010 and 2020.","The number of vehicles is increasing between 2010 and 2020."],"correct":1,"explanation":"Use the simple past, “increased”, to describe a change that took place during a completed past period.","hint":"Both dates are part of a completed historical record.","focus":"Past tense for completed years"},
-{"id":"grammar-020","topic":"grammar","prompt":"Which sentence uses the appropriate tense for these two past dates?","context":"The completed historical record shows 340 employees at a company in 2010 and 440 in 2020.","options":["The number of employees increase between 2010 and 2020.","The number of employees will increase between 2010 and 2020.","The number of employees increased between 2010 and 2020.","The number of employees is increasing between 2010 and 2020."],"correct":2,"explanation":"Use the simple past, “increased”, to describe a change that took place during a completed past period.","hint":"Both dates are part of a completed historical record.","focus":"Past tense for completed years"},
-{"id":"grammar-021","topic":"grammar","prompt":"Complete: “The number of visitors increased ___.”","context":"The number of visitors at a museum rose by the same amount in each year.","options":["steady","steadiness","a steady","steadily"],"correct":3,"explanation":"The word modifies the verb “increased”, so it must be the adverb “steadily”. “Steady” is an adjective.","hint":"The missing word describes how the increase happened.","focus":"Adverbs after change verbs"},
-{"id":"grammar-022","topic":"grammar","prompt":"Complete: “The number of students increased ___.”","context":"The number of students at a college rose by the same amount in each year.","options":["steadily","steady","steadiness","a steady"],"correct":0,"explanation":"The word modifies the verb “increased”, so it must be the adverb “steadily”. “Steady” is an adjective.","hint":"The missing word describes how the increase happened.","focus":"Adverbs after change verbs"},
-{"id":"grammar-023","topic":"grammar","prompt":"Complete: “The number of passengers increased ___.”","context":"The number of passengers at a railway station rose by the same amount in each year.","options":["steady","steadily","steadiness","a steady"],"correct":1,"explanation":"The word modifies the verb “increased”, so it must be the adverb “steadily”. “Steady” is an adjective.","hint":"The missing word describes how the increase happened.","focus":"Adverbs after change verbs"},
-{"id":"grammar-024","topic":"grammar","prompt":"Complete: “The number of vehicles increased ___.”","context":"The number of vehicles at a bridge rose by the same amount in each year.","options":["steady","steadiness","steadily","a steady"],"correct":2,"explanation":"The word modifies the verb “increased”, so it must be the adverb “steadily”. “Steady” is an adjective.","hint":"The missing word describes how the increase happened.","focus":"Adverbs after change verbs"},
-{"id":"grammar-025","topic":"grammar","prompt":"Complete: “The number of employees increased ___.”","context":"The number of employees at a company rose by the same amount in each year.","options":["steady","steadiness","a steady","steadily"],"correct":3,"explanation":"The word modifies the verb “increased”, so it must be the adverb “steadily”. “Steady” is an adjective.","hint":"The missing word describes how the increase happened.","focus":"Adverbs after change verbs"},
-{"id":"grammar-026","topic":"grammar","prompt":"Complete: “There was a ___ decline.”","context":"The number of visitors at a museum fell by a small amount each year.","options":["gradual","gradually","gradualness","declined"],"correct":0,"explanation":"The missing word describes the noun “decline”, so use the adjective “gradual”. The verb pattern would be “declined gradually”.","hint":"The word after the blank is a noun.","focus":"Adjectives before change nouns"},
-{"id":"grammar-027","topic":"grammar","prompt":"Complete: “There was a ___ decline.”","context":"The number of students at a college fell by a small amount each year.","options":["gradually","gradual","gradualness","declined"],"correct":1,"explanation":"The missing word describes the noun “decline”, so use the adjective “gradual”. The verb pattern would be “declined gradually”.","hint":"The word after the blank is a noun.","focus":"Adjectives before change nouns"},
-{"id":"grammar-028","topic":"grammar","prompt":"Complete: “There was a ___ decline.”","context":"The number of passengers at a railway station fell by a small amount each year.","options":["gradually","gradualness","gradual","declined"],"correct":2,"explanation":"The missing word describes the noun “decline”, so use the adjective “gradual”. The verb pattern would be “declined gradually”.","hint":"The word after the blank is a noun.","focus":"Adjectives before change nouns"},
-{"id":"grammar-029","topic":"grammar","prompt":"Complete: “There was a ___ decline.”","context":"The number of vehicles at a bridge fell by a small amount each year.","options":["gradually","gradualness","declined","gradual"],"correct":3,"explanation":"The missing word describes the noun “decline”, so use the adjective “gradual”. The verb pattern would be “declined gradually”.","hint":"The word after the blank is a noun.","focus":"Adjectives before change nouns"},
-{"id":"grammar-030","topic":"grammar","prompt":"Complete: “There was a ___ decline.”","context":"The number of employees at a company fell by a small amount each year.","options":["gradual","gradually","gradualness","declined"],"correct":0,"explanation":"The missing word describes the noun “decline”, so use the adjective “gradual”. The verb pattern would be “declined gradually”.","hint":"The word after the blank is a noun.","focus":"Adjectives before change nouns"},
-{"id":"grammar-031","topic":"grammar","prompt":"Which sentence joins these contrasting trends correctly?","context":"The number of visitors rose in Region A but fell in Region B.","options":["The number of visitors rose in Region A, while fell in Region B.","The number of visitors rose in Region A, while it fell in Region B.","The number of visitors rose in Region A, while it falling in Region B.","The number of visitors rose in Region A, while it was fell in Region B."],"correct":1,"explanation":"Here, the clause after “while” needs a subject and a finite verb: “it fell”. “Was fell” is not a correct verb form.","hint":"Check that the part after “while” has both a subject and a correct verb.","focus":"While links two complete clauses"},
-{"id":"grammar-032","topic":"grammar","prompt":"Which sentence joins these contrasting trends correctly?","context":"The number of students rose in Region A but fell in Region B.","options":["The number of students rose in Region A, while fell in Region B.","The number of students rose in Region A, while it falling in Region B.","The number of students rose in Region A, while it fell in Region B.","The number of students rose in Region A, while it was fell in Region B."],"correct":2,"explanation":"Here, the clause after “while” needs a subject and a finite verb: “it fell”. “Was fell” is not a correct verb form.","hint":"Check that the part after “while” has both a subject and a correct verb.","focus":"While links two complete clauses"},
-{"id":"grammar-033","topic":"grammar","prompt":"Which sentence joins these contrasting trends correctly?","context":"The number of passengers rose in Region A but fell in Region B.","options":["The number of passengers rose in Region A, while fell in Region B.","The number of passengers rose in Region A, while it falling in Region B.","The number of passengers rose in Region A, while it was fell in Region B.","The number of passengers rose in Region A, while it fell in Region B."],"correct":3,"explanation":"Here, the clause after “while” needs a subject and a finite verb: “it fell”. “Was fell” is not a correct verb form.","hint":"Check that the part after “while” has both a subject and a correct verb.","focus":"While links two complete clauses"},
-{"id":"grammar-034","topic":"grammar","prompt":"Which sentence joins these contrasting trends correctly?","context":"The number of vehicles rose in Region A but fell in Region B.","options":["The number of vehicles rose in Region A, while it fell in Region B.","The number of vehicles rose in Region A, while fell in Region B.","The number of vehicles rose in Region A, while it falling in Region B.","The number of vehicles rose in Region A, while it was fell in Region B."],"correct":0,"explanation":"Here, the clause after “while” needs a subject and a finite verb: “it fell”. “Was fell” is not a correct verb form.","hint":"Check that the part after “while” has both a subject and a correct verb.","focus":"While links two complete clauses"},
-{"id":"grammar-035","topic":"grammar","prompt":"Which sentence joins these contrasting trends correctly?","context":"The number of employees rose in Region A but fell in Region B.","options":["The number of employees rose in Region A, while fell in Region B.","The number of employees rose in Region A, while it fell in Region B.","The number of employees rose in Region A, while it falling in Region B.","The number of employees rose in Region A, while it was fell in Region B."],"correct":1,"explanation":"Here, the clause after “while” needs a subject and a finite verb: “it fell”. “Was fell” is not a correct verb form.","hint":"Check that the part after “while” has both a subject and a correct verb.","focus":"While links two complete clauses"},
-{"id":"grammar-036","topic":"grammar","prompt":"Which sentence uses “respectively” accurately?","context":"In a survey of visitors, 20% chose Option A and 40% chose Option B.","options":["The shares choosing Options A and B were 40% and 20%, respectively.","The shares choosing Options B and A were 20% and 40%, respectively.","The shares choosing Options A and B were 20% and 40%, respectively.","The shares choosing Options A and B were 20% and 20%, respectively."],"correct":2,"explanation":"“Respectively” maps each number to the item in the same position: A → 20% and B → 40%.","hint":"Match the first category to the first number, and the second to the second.","focus":"Respectively preserves order"},
-{"id":"grammar-037","topic":"grammar","prompt":"Which sentence uses “respectively” accurately?","context":"In a survey of students, 25% chose Option A and 45% chose Option B.","options":["The shares choosing Options A and B were 45% and 25%, respectively.","The shares choosing Options B and A were 25% and 45%, respectively.","The shares choosing Options A and B were 25% and 25%, respectively.","The shares choosing Options A and B were 25% and 45%, respectively."],"correct":3,"explanation":"“Respectively” maps each number to the item in the same position: A → 25% and B → 45%.","hint":"Match the first category to the first number, and the second to the second.","focus":"Respectively preserves order"},
-{"id":"grammar-038","topic":"grammar","prompt":"Which sentence uses “respectively” accurately?","context":"In a survey of passengers, 30% chose Option A and 50% chose Option B.","options":["The shares choosing Options A and B were 30% and 50%, respectively.","The shares choosing Options A and B were 50% and 30%, respectively.","The shares choosing Options B and A were 30% and 50%, respectively.","The shares choosing Options A and B were 30% and 30%, respectively."],"correct":0,"explanation":"“Respectively” maps each number to the item in the same position: A → 30% and B → 50%.","hint":"Match the first category to the first number, and the second to the second.","focus":"Respectively preserves order"},
-{"id":"grammar-039","topic":"grammar","prompt":"Which sentence uses “respectively” accurately?","context":"In a survey of drivers, 35% chose Option A and 55% chose Option B.","options":["The shares choosing Options A and B were 55% and 35%, respectively.","The shares choosing Options A and B were 35% and 55%, respectively.","The shares choosing Options B and A were 35% and 55%, respectively.","The shares choosing Options A and B were 35% and 35%, respectively."],"correct":1,"explanation":"“Respectively” maps each number to the item in the same position: A → 35% and B → 55%.","hint":"Match the first category to the first number, and the second to the second.","focus":"Respectively preserves order"},
-{"id":"grammar-040","topic":"grammar","prompt":"Which sentence uses “respectively” accurately?","context":"In a survey of employees, 40% chose Option A and 60% chose Option B.","options":["The shares choosing Options A and B were 60% and 40%, respectively.","The shares choosing Options B and A were 40% and 60%, respectively.","The shares choosing Options A and B were 40% and 60%, respectively.","The shares choosing Options A and B were 40% and 40%, respectively."],"correct":2,"explanation":"“Respectively” maps each number to the item in the same position: A → 40% and B → 60%.","hint":"Match the first category to the first number, and the second to the second.","focus":"Respectively preserves order"},
-{"id":"grammar-041","topic":"grammar","prompt":"Choose the standard formal wording: “There were ___ visitors in 2020 than in 2019.”","context":"There were 120 visitors at a museum in 2020, compared with 220 in 2019.","options":["less","little","fewest","fewer"],"correct":3,"explanation":"Use “fewer” to compare quantities of countable plural nouns such as visitors. “Fewest” is a superlative, not the comparative needed before “than”.","hint":"The noun is countable and the sentence compares two years.","focus":"Fewer with countable plural nouns"},
-{"id":"grammar-042","topic":"grammar","prompt":"Choose the standard formal wording: “There were ___ students in 2020 than in 2019.”","context":"There were 250 students at a college in 2020, compared with 350 in 2019.","options":["fewer","less","little","fewest"],"correct":0,"explanation":"Use “fewer” to compare quantities of countable plural nouns such as students. “Fewest” is a superlative, not the comparative needed before “than”.","hint":"The noun is countable and the sentence compares two years.","focus":"Fewer with countable plural nouns"},
-{"id":"grammar-043","topic":"grammar","prompt":"Choose the standard formal wording: “There were ___ passengers in 2020 than in 2019.”","context":"There were 460 passengers at a railway station in 2020, compared with 560 in 2019.","options":["less","fewer","little","fewest"],"correct":1,"explanation":"Use “fewer” to compare quantities of countable plural nouns such as passengers. “Fewest” is a superlative, not the comparative needed before “than”.","hint":"The noun is countable and the sentence compares two years.","focus":"Fewer with countable plural nouns"},
-{"id":"grammar-044","topic":"grammar","prompt":"Choose the standard formal wording: “There were ___ vehicles in 2020 than in 2019.”","context":"There were 780 vehicles at a bridge in 2020, compared with 880 in 2019.","options":["less","little","fewer","fewest"],"correct":2,"explanation":"Use “fewer” to compare quantities of countable plural nouns such as vehicles. “Fewest” is a superlative, not the comparative needed before “than”.","hint":"The noun is countable and the sentence compares two years.","focus":"Fewer with countable plural nouns"},
-{"id":"grammar-045","topic":"grammar","prompt":"Choose the standard formal wording: “There were ___ employees in 2020 than in 2019.”","context":"There were 340 employees at a company in 2020, compared with 440 in 2019.","options":["less","little","fewest","fewer"],"correct":3,"explanation":"Use “fewer” to compare quantities of countable plural nouns such as employees. “Fewest” is a superlative, not the comparative needed before “than”.","hint":"The noun is countable and the sentence compares two years.","focus":"Fewer with countable plural nouns"},
-{"id":"grammar-046","topic":"grammar","prompt":"Complete: “There was ___ water at the end than at the start.”","context":"The quantity of water fell from 300 to 200 litres.","options":["less","fewer","fewest","many"],"correct":0,"explanation":"Use “less” for a smaller quantity of the uncountable noun “water”. “Fewer” compares countable items.","hint":"The comparison describes an uncountable quantity.","focus":"Less with uncountable nouns"},
-{"id":"grammar-047","topic":"grammar","prompt":"Complete: “There was ___ electricity at the end than at the start.”","context":"The quantity of electricity fell from 400 to 300 kilowatt-hours.","options":["fewer","less","fewest","many"],"correct":1,"explanation":"Use “less” for a smaller quantity of the uncountable noun “electricity”. “Fewer” compares countable items.","hint":"The comparison describes an uncountable quantity.","focus":"Less with uncountable nouns"},
-{"id":"grammar-048","topic":"grammar","prompt":"Complete: “There was ___ waste at the end than at the start.”","context":"The quantity of waste fell from 140 to 40 tonnes.","options":["fewer","fewest","less","many"],"correct":2,"explanation":"Use “less” for a smaller quantity of the uncountable noun “waste”. “Fewer” compares countable items.","hint":"The comparison describes an uncountable quantity.","focus":"Less with uncountable nouns"},
-{"id":"grammar-049","topic":"grammar","prompt":"Complete: “There was ___ money at the end than at the start.”","context":"The quantity of money fell from 600 to 500 dollars.","options":["fewer","fewest","many","less"],"correct":3,"explanation":"Use “less” for a smaller quantity of the uncountable noun “money”. “Fewer” compares countable items.","hint":"The comparison describes an uncountable quantity.","focus":"Less with uncountable nouns"},
-{"id":"grammar-050","topic":"grammar","prompt":"Complete: “There was ___ rice at the end than at the start.”","context":"The quantity of rice fell from 700 to 600 kilograms.","options":["less","fewer","fewest","many"],"correct":0,"explanation":"Use “less” for a smaller quantity of the uncountable noun “rice”. “Fewer” compares countable items.","hint":"The comparison describes an uncountable quantity.","focus":"Less with uncountable nouns"},
-{"id":"precision-001","topic":"precision","prompt":"Which statement gives the difference in percentage points?","context":"The share of commuters cycling was 20% in 2010 and 35% in 2020.","options":["The share increased by 15 percentage points.","The share increased by 35 percentage points.","The share decreased by 15 percentage points.","The share increased by 55 percentage points."],"correct":0,"explanation":"Subtract the two percentages: 35 − 20 = 15 percentage points. This gives an absolute difference, not a relative percent increase.","hint":"Find the final percentage minus the initial percentage.","focus":"Percentage-point differences","visual":{"type":"line","title":"Commuters cycling","unit":"%","points":[{"label":"2010","value":20},{"label":"2020","value":35}]}},
-{"id":"precision-002","topic":"precision","prompt":"Which statement gives the difference in percentage points?","context":"The share of commuters cycling was 30% in 2010 and 50% in 2020.","options":["The share increased by 50 percentage points.","The share increased by 20 percentage points.","The share decreased by 20 percentage points.","The share increased by 80 percentage points."],"correct":1,"explanation":"Subtract the two percentages: 50 − 30 = 20 percentage points. This gives an absolute difference, not a relative percent increase.","hint":"Find the final percentage minus the initial percentage.","focus":"Percentage-point differences","visual":{"type":"line","title":"Commuters cycling","unit":"%","points":[{"label":"2010","value":30},{"label":"2020","value":50}]}},
-{"id":"precision-003","topic":"precision","prompt":"Which statement gives the difference in percentage points?","context":"The share of commuters cycling was 45% in 2010 and 60% in 2020.","options":["The share increased by 60 percentage points.","The share decreased by 15 percentage points.","The share increased by 15 percentage points.","The share increased by 105 percentage points."],"correct":2,"explanation":"Subtract the two percentages: 60 − 45 = 15 percentage points. This gives an absolute difference, not a relative percent increase.","hint":"Find the final percentage minus the initial percentage.","focus":"Percentage-point differences","visual":{"type":"line","title":"Commuters cycling","unit":"%","points":[{"label":"2010","value":45},{"label":"2020","value":60}]}},
-{"id":"precision-004","topic":"precision","prompt":"Which statement gives the difference in percentage points?","context":"The share of commuters cycling was 60% in 2010 and 75% in 2020.","options":["The share increased by 75 percentage points.","The share decreased by 15 percentage points.","The share increased by 135 percentage points.","The share increased by 15 percentage points."],"correct":3,"explanation":"Subtract the two percentages: 75 − 60 = 15 percentage points. This gives an absolute difference, not a relative percent increase.","hint":"Find the final percentage minus the initial percentage.","focus":"Percentage-point differences","visual":{"type":"line","title":"Commuters cycling","unit":"%","points":[{"label":"2010","value":60},{"label":"2020","value":75}]}},
-{"id":"precision-005","topic":"precision","prompt":"Which statement gives the difference in percentage points?","context":"The share of commuters cycling was 10% in 2010 and 40% in 2020.","options":["The share increased by 30 percentage points.","The share increased by 40 percentage points.","The share decreased by 30 percentage points.","The share increased by 50 percentage points."],"correct":0,"explanation":"Subtract the two percentages: 40 − 10 = 30 percentage points. This gives an absolute difference, not a relative percent increase.","hint":"Find the final percentage minus the initial percentage.","focus":"Percentage-point differences","visual":{"type":"line","title":"Commuters cycling","unit":"%","points":[{"label":"2010","value":10},{"label":"2020","value":40}]}},
-{"id":"precision-006","topic":"precision","prompt":"Which statement gives the relative increase, using the original value as the base?","context":"The share of households recycling rose from 20% to 30%.","options":["The share increased by 50 percentage points.","The share increased by 50% relative to its original value.","The share decreased by 50% relative to its original value.","The share increased by 100% relative to its original value."],"correct":1,"explanation":"The relative increase is (30 − 20) ÷ 20 × 100 = 50%. The percentage-point increase is 10, a different measure.","hint":"Divide the change by the starting value before multiplying by 100.","focus":"Relative percentage increases","visual":{"type":"bar","title":"Households recycling","unit":"%","points":[{"label":"Start","value":20},{"label":"End","value":30}]}},
-{"id":"precision-007","topic":"precision","prompt":"Which statement gives the relative increase, using the original value as the base?","context":"The share of households recycling rose from 40% to 50%.","options":["The share increased by 25 percentage points.","The share decreased by 25% relative to its original value.","The share increased by 25% relative to its original value.","The share increased by 75% relative to its original value."],"correct":2,"explanation":"The relative increase is (50 − 40) ÷ 40 × 100 = 25%. The percentage-point increase is 10, a different measure.","hint":"Divide the change by the starting value before multiplying by 100.","focus":"Relative percentage increases","visual":{"type":"bar","title":"Households recycling","unit":"%","points":[{"label":"Start","value":40},{"label":"End","value":50}]}},
-{"id":"precision-008","topic":"precision","prompt":"Which statement gives the relative increase, using the original value as the base?","context":"The share of households recycling rose from 10% to 30%.","options":["The share increased by 200 percentage points.","The share decreased by 200% relative to its original value.","The share increased by 250% relative to its original value.","The share increased by 200% relative to its original value."],"correct":3,"explanation":"The relative increase is (30 − 10) ÷ 10 × 100 = 200%. The percentage-point increase is 20, a different measure.","hint":"Divide the change by the starting value before multiplying by 100.","focus":"Relative percentage increases","visual":{"type":"bar","title":"Households recycling","unit":"%","points":[{"label":"Start","value":10},{"label":"End","value":30}]}},
-{"id":"precision-009","topic":"precision","prompt":"Which statement gives the relative increase, using the original value as the base?","context":"The share of households recycling rose from 30% to 36%.","options":["The share increased by 20% relative to its original value.","The share increased by 20 percentage points.","The share decreased by 20% relative to its original value.","The share increased by 70% relative to its original value."],"correct":0,"explanation":"The relative increase is (36 − 30) ÷ 30 × 100 = 20%. The percentage-point increase is 6, a different measure.","hint":"Divide the change by the starting value before multiplying by 100.","focus":"Relative percentage increases","visual":{"type":"bar","title":"Households recycling","unit":"%","points":[{"label":"Start","value":30},{"label":"End","value":36}]}},
-{"id":"precision-010","topic":"precision","prompt":"Which statement gives the relative increase, using the original value as the base?","context":"The share of households recycling rose from 50% to 100%.","options":["The share increased by 100 percentage points.","The share increased by 100% relative to its original value.","The share decreased by 100% relative to its original value.","The share increased by 150% relative to its original value."],"correct":1,"explanation":"The relative increase is (100 − 50) ÷ 50 × 100 = 100%. The percentage-point increase is 50, a different measure.","hint":"Divide the change by the starting value before multiplying by 100.","focus":"Relative percentage increases","visual":{"type":"bar","title":"Households recycling","unit":"%","points":[{"label":"Start","value":50},{"label":"End","value":100}]}},
-{"id":"precision-011","topic":"precision","prompt":"Which fraction is exactly equal to the public transport share of 50%?","context":"Public transport accounts for 50% of journeys; all other modes account for 50%.","options":["one-quarter","one-third","one-half","two-thirds"],"correct":2,"explanation":"50% means 50 out of 100. This simplifies to one-half of the total.","hint":"Write the percentage as a fraction with 100 as the denominator.","focus":"Exact fractions of a total","visual":{"type":"bar","title":"Journey shares","unit":"%","points":[{"label":"Public transport","value":50},{"label":"Other modes","value":50}]}},
-{"id":"precision-012","topic":"precision","prompt":"Which fraction is exactly equal to the public transport share of 25%?","context":"Public transport accounts for 25% of journeys; all other modes account for 75%.","options":["one-half","one-fifth","three-quarters","one-quarter"],"correct":3,"explanation":"25% means 25 out of 100. This simplifies to one-quarter of the total.","hint":"Write the percentage as a fraction with 100 as the denominator.","focus":"Exact fractions of a total","visual":{"type":"bar","title":"Journey shares","unit":"%","points":[{"label":"Public transport","value":25},{"label":"Other modes","value":75}]}},
-{"id":"precision-013","topic":"precision","prompt":"Which fraction is exactly equal to the public transport share of 20%?","context":"Public transport accounts for 20% of journeys; all other modes account for 80%.","options":["one-fifth","one-quarter","two-fifths","one-half"],"correct":0,"explanation":"20% means 20 out of 100. This simplifies to one-fifth of the total.","hint":"Write the percentage as a fraction with 100 as the denominator.","focus":"Exact fractions of a total","visual":{"type":"bar","title":"Journey shares","unit":"%","points":[{"label":"Public transport","value":20},{"label":"Other modes","value":80}]}},
-{"id":"precision-014","topic":"precision","prompt":"Which fraction is exactly equal to the public transport share of 75%?","context":"Public transport accounts for 75% of journeys; all other modes account for 25%.","options":["one-quarter","three-quarters","two-thirds","four-fifths"],"correct":1,"explanation":"75% means 75 out of 100. This simplifies to three-quarters of the total.","hint":"Write the percentage as a fraction with 100 as the denominator.","focus":"Exact fractions of a total","visual":{"type":"bar","title":"Journey shares","unit":"%","points":[{"label":"Public transport","value":75},{"label":"Other modes","value":25}]}},
-{"id":"precision-015","topic":"precision","prompt":"Which fraction is exactly equal to the public transport share of 40%?","context":"Public transport accounts for 40% of journeys; all other modes account for 60%.","options":["one-fifth","three-fifths","two-fifths","one-quarter"],"correct":2,"explanation":"40% means 40 out of 100. This simplifies to two-fifths of the total.","hint":"Write the percentage as a fraction with 100 as the denominator.","focus":"Exact fractions of a total","visual":{"type":"bar","title":"Journey shares","unit":"%","points":[{"label":"Public transport","value":40},{"label":"Other modes","value":60}]}},
-{"id":"precision-016","topic":"precision","prompt":"Which comparison is exact?","context":"The chart shows shares of 30% for Category A and 15% for Category B.","options":["The share for A is half that for B.","The shares for A and B are equal.","The share for A is three times as large as that for B.","The share for A is twice as large as that for B."],"correct":3,"explanation":"30 ÷ 15 = 2, so A has twice the share of B. “Twice as large as” expresses the ratio clearly.","hint":"Compare the two values by division.","focus":"Ratios: twice as large","visual":{"type":"bar","title":"Category shares","unit":"%","points":[{"label":"A","value":30},{"label":"B","value":15}]}},
-{"id":"precision-017","topic":"precision","prompt":"Which comparison is exact?","context":"The chart shows shares of 40% for Category A and 20% for Category B.","options":["The share for A is twice as large as that for B.","The share for A is half that for B.","The shares for A and B are equal.","The share for A is three times as large as that for B."],"correct":0,"explanation":"40 ÷ 20 = 2, so A has twice the share of B. “Twice as large as” expresses the ratio clearly.","hint":"Compare the two values by division.","focus":"Ratios: twice as large","visual":{"type":"bar","title":"Category shares","unit":"%","points":[{"label":"A","value":40},{"label":"B","value":20}]}},
-{"id":"precision-018","topic":"precision","prompt":"Which comparison is exact?","context":"The chart shows shares of 60% for Category A and 30% for Category B.","options":["The share for A is half that for B.","The share for A is twice as large as that for B.","The shares for A and B are equal.","The share for A is three times as large as that for B."],"correct":1,"explanation":"60 ÷ 30 = 2, so A has twice the share of B. “Twice as large as” expresses the ratio clearly.","hint":"Compare the two values by division.","focus":"Ratios: twice as large","visual":{"type":"bar","title":"Category shares","unit":"%","points":[{"label":"A","value":60},{"label":"B","value":30}]}},
-{"id":"precision-019","topic":"precision","prompt":"Which comparison is exact?","context":"The chart shows shares of 20% for Category A and 10% for Category B.","options":["The share for A is half that for B.","The shares for A and B are equal.","The share for A is twice as large as that for B.","The share for A is three times as large as that for B."],"correct":2,"explanation":"20 ÷ 10 = 2, so A has twice the share of B. “Twice as large as” expresses the ratio clearly.","hint":"Compare the two values by division.","focus":"Ratios: twice as large","visual":{"type":"bar","title":"Category shares","unit":"%","points":[{"label":"A","value":20},{"label":"B","value":10}]}},
-{"id":"precision-020","topic":"precision","prompt":"Which comparison is exact?","context":"The chart shows shares of 50% for Category A and 25% for Category B.","options":["The share for A is half that for B.","The shares for A and B are equal.","The share for A is three times as large as that for B.","The share for A is twice as large as that for B."],"correct":3,"explanation":"50 ÷ 25 = 2, so A has twice the share of B. “Twice as large as” expresses the ratio clearly.","hint":"Compare the two values by division.","focus":"Ratios: twice as large","visual":{"type":"bar","title":"Category shares","unit":"%","points":[{"label":"A","value":50},{"label":"B","value":25}]}},
-{"id":"precision-021","topic":"precision","prompt":"Which sentence reports the combined share of A and B?","context":"Categories A and B make up 20% and 15% of the total; other categories make up 65%.","options":["Together, A and B account for 35% of the total.","Together, A and B account for 5% of the total.","Together, A and B account for 65% of the total.","Together, A and B account for 20% of the total."],"correct":0,"explanation":"Add the two shares: 20 + 15 = 35%. The combined share includes both categories.","hint":"“Together” asks you to combine the two categories.","focus":"Combined shares","visual":{"type":"bar","title":"Shares by category","unit":"%","points":[{"label":"A","value":20},{"label":"B","value":15},{"label":"Other","value":65}]}},
-{"id":"precision-022","topic":"precision","prompt":"Which sentence reports the combined share of A and B?","context":"Categories A and B make up 35% and 25% of the total; other categories make up 40%.","options":["Together, A and B account for 10% of the total.","Together, A and B account for 60% of the total.","Together, A and B account for 40% of the total.","Together, A and B account for 35% of the total."],"correct":1,"explanation":"Add the two shares: 35 + 25 = 60%. The combined share includes both categories.","hint":"“Together” asks you to combine the two categories.","focus":"Combined shares","visual":{"type":"bar","title":"Shares by category","unit":"%","points":[{"label":"A","value":35},{"label":"B","value":25},{"label":"Other","value":40}]}},
-{"id":"precision-023","topic":"precision","prompt":"Which sentence reports the combined share of A and B?","context":"Categories A and B make up 18% and 22% of the total; other categories make up 60%.","options":["Together, A and B account for 4% of the total.","Together, A and B account for 60% of the total.","Together, A and B account for 40% of the total.","Together, A and B account for 22% of the total."],"correct":2,"explanation":"Add the two shares: 18 + 22 = 40%. The combined share includes both categories.","hint":"“Together” asks you to combine the two categories.","focus":"Combined shares","visual":{"type":"bar","title":"Shares by category","unit":"%","points":[{"label":"A","value":18},{"label":"B","value":22},{"label":"Other","value":60}]}},
-{"id":"precision-024","topic":"precision","prompt":"Which sentence reports the combined share of A and B?","context":"Categories A and B make up 40% and 10% of the total; other categories make up 50%.","options":["Together, A and B account for 30% of the total.","Together, A and B account for 100% of the total.","Together, A and B account for 40% of the total.","Together, A and B account for 50% of the total."],"correct":3,"explanation":"Add the two shares: 40 + 10 = 50%. The combined share includes both categories.","hint":"“Together” asks you to combine the two categories.","focus":"Combined shares","visual":{"type":"bar","title":"Shares by category","unit":"%","points":[{"label":"A","value":40},{"label":"B","value":10},{"label":"Other","value":50}]}},
-{"id":"precision-025","topic":"precision","prompt":"Which sentence reports the combined share of A and B?","context":"Categories A and B make up 28% and 7% of the total; other categories make up 65%.","options":["Together, A and B account for 35% of the total.","Together, A and B account for 21% of the total.","Together, A and B account for 65% of the total.","Together, A and B account for 28% of the total."],"correct":0,"explanation":"Add the two shares: 28 + 7 = 35%. The combined share includes both categories.","hint":"“Together” asks you to combine the two categories.","focus":"Combined shares","visual":{"type":"bar","title":"Shares by category","unit":"%","points":[{"label":"A","value":28},{"label":"B","value":7},{"label":"Other","value":65}]}},
-{"id":"precision-026","topic":"precision","prompt":"Which statement correctly describes Category D?","context":"A pie chart divides one complete total into four categories. A, B and C have shares of 35%, 30%, 28%; D is the remainder.","options":["D accounts for 93%.","D accounts for the remaining 7%.","D accounts for 12%.","D accounts for 2%."],"correct":1,"explanation":"A complete pie chart totals 100%. The listed shares total 93%, leaving 100 − 93 = 7%.","hint":"The four categories together must make one complete total.","focus":"The remaining share","visual":{"type":"bar","title":"Known shares of the complete total","unit":"%","points":[{"label":"A","value":35},{"label":"B","value":30},{"label":"C","value":28}]}},
-{"id":"precision-027","topic":"precision","prompt":"Which statement correctly describes Category D?","context":"A pie chart divides one complete total into four categories. A, B and C have shares of 40%, 25%, 20%; D is the remainder.","options":["D accounts for 85%.","D accounts for 20%.","D accounts for the remaining 15%.","D accounts for 10%."],"correct":2,"explanation":"A complete pie chart totals 100%. The listed shares total 85%, leaving 100 − 85 = 15%.","hint":"The four categories together must make one complete total.","focus":"The remaining share","visual":{"type":"bar","title":"Known shares of the complete total","unit":"%","points":[{"label":"A","value":40},{"label":"B","value":25},{"label":"C","value":20}]}},
-{"id":"precision-028","topic":"precision","prompt":"Which statement correctly describes Category D?","context":"A pie chart divides one complete total into four categories. A, B and C have shares of 30%, 25%, 15%; D is the remainder.","options":["D accounts for 70%.","D accounts for 35%.","D accounts for 25%.","D accounts for the remaining 30%."],"correct":3,"explanation":"A complete pie chart totals 100%. The listed shares total 70%, leaving 100 − 70 = 30%.","hint":"The four categories together must make one complete total.","focus":"The remaining share","visual":{"type":"bar","title":"Known shares of the complete total","unit":"%","points":[{"label":"A","value":30},{"label":"B","value":25},{"label":"C","value":15}]}},
-{"id":"precision-029","topic":"precision","prompt":"Which statement correctly describes Category D?","context":"A pie chart divides one complete total into four categories. A, B and C have shares of 45%, 20%, 10%; D is the remainder.","options":["D accounts for the remaining 25%.","D accounts for 75%.","D accounts for 30%.","D accounts for 20%."],"correct":0,"explanation":"A complete pie chart totals 100%. The listed shares total 75%, leaving 100 − 75 = 25%.","hint":"The four categories together must make one complete total.","focus":"The remaining share","visual":{"type":"bar","title":"Known shares of the complete total","unit":"%","points":[{"label":"A","value":45},{"label":"B","value":20},{"label":"C","value":10}]}},
-{"id":"precision-030","topic":"precision","prompt":"Which statement correctly describes Category D?","context":"A pie chart divides one complete total into four categories. A, B and C have shares of 25%, 20%, 15%; D is the remainder.","options":["D accounts for 60%.","D accounts for the remaining 40%.","D accounts for 45%.","D accounts for 35%."],"correct":1,"explanation":"A complete pie chart totals 100%. The listed shares total 60%, leaving 100 − 60 = 40%.","hint":"The four categories together must make one complete total.","focus":"The remaining share","visual":{"type":"bar","title":"Known shares of the complete total","unit":"%","points":[{"label":"A","value":25},{"label":"B","value":20},{"label":"C","value":15}]}},
-{"id":"precision-031","topic":"precision","prompt":"Which approximate description is accurate?","context":"Category A accounts for 49% of the total, with all other categories making up 51%.","options":["A accounts for just over half of the total.","A accounts for exactly half of the total.","A accounts for just under half of the total.","A accounts for well over three-quarters of the total."],"correct":2,"explanation":"49% is one percentage point below 50%. The phrase “just under half” keeps both the direction and the small difference.","hint":"Decide whether the figure is slightly above or slightly below the familiar fraction.","focus":"Just over and just under","visual":{"type":"bar","title":"Category A and the remainder","unit":"%","points":[{"label":"A","value":49},{"label":"Other","value":51}]}},
-{"id":"precision-032","topic":"precision","prompt":"Which approximate description is accurate?","context":"Category A accounts for 51% of the total, with all other categories making up 49%.","options":["A accounts for just under half of the total.","A accounts for exactly half of the total.","A accounts for well over three-quarters of the total.","A accounts for just over half of the total."],"correct":3,"explanation":"51% is one percentage point above 50%. The phrase “just over half” keeps both the direction and the small difference.","hint":"Decide whether the figure is slightly above or slightly below the familiar fraction.","focus":"Just over and just under","visual":{"type":"bar","title":"Category A and the remainder","unit":"%","points":[{"label":"A","value":51},{"label":"Other","value":49}]}},
-{"id":"precision-033","topic":"precision","prompt":"Which approximate description is accurate?","context":"Category A accounts for 24% of the total, with all other categories making up 76%.","options":["A accounts for just under one-quarter of the total.","A accounts for just over one-quarter of the total.","A accounts for exactly one-quarter of the total.","A accounts for well over three-quarters of the total."],"correct":0,"explanation":"24% is one percentage point below 25%. The phrase “just under one-quarter” keeps both the direction and the small difference.","hint":"Decide whether the figure is slightly above or slightly below the familiar fraction.","focus":"Just over and just under","visual":{"type":"bar","title":"Category A and the remainder","unit":"%","points":[{"label":"A","value":24},{"label":"Other","value":76}]}},
-{"id":"precision-034","topic":"precision","prompt":"Which approximate description is accurate?","context":"Category A accounts for 26% of the total, with all other categories making up 74%.","options":["A accounts for just under one-quarter of the total.","A accounts for just over one-quarter of the total.","A accounts for exactly one-quarter of the total.","A accounts for well over three-quarters of the total."],"correct":1,"explanation":"26% is one percentage point above 25%. The phrase “just over one-quarter” keeps both the direction and the small difference.","hint":"Decide whether the figure is slightly above or slightly below the familiar fraction.","focus":"Just over and just under","visual":{"type":"bar","title":"Category A and the remainder","unit":"%","points":[{"label":"A","value":26},{"label":"Other","value":74}]}},
-{"id":"precision-035","topic":"precision","prompt":"Which approximate description is accurate?","context":"Category A accounts for 74% of the total, with all other categories making up 26%.","options":["A accounts for just over three-quarters of the total.","A accounts for exactly three-quarters of the total.","A accounts for just under three-quarters of the total.","A accounts for less than one-quarter of the total."],"correct":2,"explanation":"74% is one percentage point below 75%. The phrase “just under three-quarters” keeps both the direction and the small difference.","hint":"Decide whether the figure is slightly above or slightly below the familiar fraction.","focus":"Just over and just under","visual":{"type":"bar","title":"Category A and the remainder","unit":"%","points":[{"label":"A","value":74},{"label":"Other","value":26}]}},
-{"id":"precision-036","topic":"precision","prompt":"Which sentence reports the value with the correct unit?","context":"A chart of annual passenger journeys has an axis labelled “millions of journeys”. The bar for 2020 reaches 2.5.","options":["There were 2,500 passenger journeys in 2020.","There were 2.5 passenger journeys in 2020.","There were 25,000,000 passenger journeys in 2020.","There were 2,500,000 passenger journeys in 2020."],"correct":3,"explanation":"The axis is in millions, so 2.5 × 1,000,000 = 2,500,000 journeys. Include the scale when reporting chart values.","hint":"Read the axis unit before interpreting the height of the bar.","focus":"Reading scaled units","visual":{"type":"bar","title":"Annual passenger journeys in 2020","unit":"millions of journeys","points":[{"label":"2020","value":2.5}]}},
-{"id":"precision-037","topic":"precision","prompt":"Which sentence reports the value with the correct unit?","context":"A chart of annual passenger journeys has an axis labelled “millions of journeys”. The bar for 2020 reaches 1.2.","options":["There were 1,200,000 passenger journeys in 2020.","There were 1,200 passenger journeys in 2020.","There were 1.2 passenger journeys in 2020.","There were 12,000,000 passenger journeys in 2020."],"correct":0,"explanation":"The axis is in millions, so 1.2 × 1,000,000 = 1,200,000 journeys. Include the scale when reporting chart values.","hint":"Read the axis unit before interpreting the height of the bar.","focus":"Reading scaled units","visual":{"type":"bar","title":"Annual passenger journeys in 2020","unit":"millions of journeys","points":[{"label":"2020","value":1.2}]}},
-{"id":"precision-038","topic":"precision","prompt":"Which sentence reports the value with the correct unit?","context":"A chart of annual passenger journeys has an axis labelled “millions of journeys”. The bar for 2020 reaches 3.4.","options":["There were 3,400 passenger journeys in 2020.","There were 3,400,000 passenger journeys in 2020.","There were 3.4 passenger journeys in 2020.","There were 34,000,000 passenger journeys in 2020."],"correct":1,"explanation":"The axis is in millions, so 3.4 × 1,000,000 = 3,400,000 journeys. Include the scale when reporting chart values.","hint":"Read the axis unit before interpreting the height of the bar.","focus":"Reading scaled units","visual":{"type":"bar","title":"Annual passenger journeys in 2020","unit":"millions of journeys","points":[{"label":"2020","value":3.4}]}},
-{"id":"precision-039","topic":"precision","prompt":"Which sentence reports the value with the correct unit?","context":"A chart of annual passenger journeys has an axis labelled “millions of journeys”. The bar for 2020 reaches 4.8.","options":["There were 4,800 passenger journeys in 2020.","There were 4.8 passenger journeys in 2020.","There were 4,800,000 passenger journeys in 2020.","There were 48,000,000 passenger journeys in 2020."],"correct":2,"explanation":"The axis is in millions, so 4.8 × 1,000,000 = 4,800,000 journeys. Include the scale when reporting chart values.","hint":"Read the axis unit before interpreting the height of the bar.","focus":"Reading scaled units","visual":{"type":"bar","title":"Annual passenger journeys in 2020","unit":"millions of journeys","points":[{"label":"2020","value":4.8}]}},
-{"id":"precision-040","topic":"precision","prompt":"Which sentence reports the value with the correct unit?","context":"A chart of annual passenger journeys has an axis labelled “millions of journeys”. The bar for 2020 reaches 6.5.","options":["There were 6,500 passenger journeys in 2020.","There were 6.5 passenger journeys in 2020.","There were 65,000,000 passenger journeys in 2020.","There were 6,500,000 passenger journeys in 2020."],"correct":3,"explanation":"The axis is in millions, so 6.5 × 1,000,000 = 6,500,000 journeys. Include the scale when reporting chart values.","hint":"Read the axis unit before interpreting the height of the bar.","focus":"Reading scaled units","visual":{"type":"bar","title":"Annual passenger journeys in 2020","unit":"millions of journeys","points":[{"label":"2020","value":6.5}]}},
-{"id":"precision-041","topic":"precision","prompt":"Which sentence correctly distinguishes a gap from a share?","context":"In separate surveys, 35% of residents in Group A read news online, compared with 30% of residents in Group B. Each percentage uses its own group as the total.","options":["A is 5 percentage points higher than B.","A accounts for only 5% of the total.","B is 5 percentage points higher than A.","The difference between A and B is 65 percentage points."],"correct":0,"explanation":"35 − 30 = 5 percentage points. This is the gap between the shares; A’s own share remains 35%.","hint":"A difference describes the distance between two figures, not either figure itself.","focus":"A difference rather than an endpoint","visual":{"type":"bar","title":"Residents who read news online","unit":"% within each group","points":[{"label":"A","value":35},{"label":"B","value":30}]}},
-{"id":"precision-042","topic":"precision","prompt":"Which sentence correctly distinguishes a gap from a share?","context":"In separate surveys, 28% of residents in Group A read news online, compared with 26% of residents in Group B. Each percentage uses its own group as the total.","options":["A accounts for only 2% of the total.","A is 2 percentage points higher than B.","B is 2 percentage points higher than A.","The difference between A and B is 54 percentage points."],"correct":1,"explanation":"28 − 26 = 2 percentage points. This is the gap between the shares; A’s own share remains 28%.","hint":"A difference describes the distance between two figures, not either figure itself.","focus":"A difference rather than an endpoint","visual":{"type":"bar","title":"Residents who read news online","unit":"% within each group","points":[{"label":"A","value":28},{"label":"B","value":26}]}},
-{"id":"precision-043","topic":"precision","prompt":"Which sentence correctly distinguishes a gap from a share?","context":"In separate surveys, 62% of residents in Group A read news online, compared with 55% of residents in Group B. Each percentage uses its own group as the total.","options":["A accounts for only 7% of the total.","B is 7 percentage points higher than A.","A is 7 percentage points higher than B.","The difference between A and B is 117 percentage points."],"correct":2,"explanation":"62 − 55 = 7 percentage points. This is the gap between the shares; A’s own share remains 62%.","hint":"A difference describes the distance between two figures, not either figure itself.","focus":"A difference rather than an endpoint","visual":{"type":"bar","title":"Residents who read news online","unit":"% within each group","points":[{"label":"A","value":62},{"label":"B","value":55}]}},
-{"id":"precision-044","topic":"precision","prompt":"Which sentence correctly distinguishes a gap from a share?","context":"In separate surveys, 45% of residents in Group A read news online, compared with 40% of residents in Group B. Each percentage uses its own group as the total.","options":["A accounts for only 5% of the total.","B is 5 percentage points higher than A.","The difference between A and B is 85 percentage points.","A is 5 percentage points higher than B."],"correct":3,"explanation":"45 − 40 = 5 percentage points. This is the gap between the shares; A’s own share remains 45%.","hint":"A difference describes the distance between two figures, not either figure itself.","focus":"A difference rather than an endpoint","visual":{"type":"bar","title":"Residents who read news online","unit":"% within each group","points":[{"label":"A","value":45},{"label":"B","value":40}]}},
-{"id":"precision-045","topic":"precision","prompt":"Which sentence correctly distinguishes a gap from a share?","context":"In separate surveys, 18% of residents in Group A read news online, compared with 15% of residents in Group B. Each percentage uses its own group as the total.","options":["A is 3 percentage points higher than B.","A accounts for only 3% of the total.","B is 3 percentage points higher than A.","The difference between A and B is 33 percentage points."],"correct":0,"explanation":"18 − 15 = 3 percentage points. This is the gap between the shares; A’s own share remains 18%.","hint":"A difference describes the distance between two figures, not either figure itself.","focus":"A difference rather than an endpoint","visual":{"type":"bar","title":"Residents who read news online","unit":"% within each group","points":[{"label":"A","value":18},{"label":"B","value":15}]}},
-{"id":"precision-046","topic":"precision","prompt":"Which sentence preserves the exact figure?","context":"The data label gives an exact share of 65% for Category A. You want to report this exact value without approximation.","options":["Category A accounts for more than 65% of the total.","Category A accounts for 65% of the total.","Category A accounts for less than 65% of the total.","Category A accounts for exactly 66% of the total."],"correct":1,"explanation":"The value equals 65%. “More than” and “less than” both exclude equality, so neither accurately states this exact figure.","hint":"An exact value is neither above nor below itself.","focus":"Exact figures and boundary claims","visual":{"type":"bar","title":"Category A and other categories","unit":"%","points":[{"label":"A","value":65},{"label":"Other","value":35}]}},
-{"id":"precision-047","topic":"precision","prompt":"Which sentence preserves the exact figure?","context":"The data label gives an exact share of 35% for Category A. You want to report this exact value without approximation.","options":["Category A accounts for more than 35% of the total.","Category A accounts for less than 35% of the total.","Category A accounts for 35% of the total.","Category A accounts for exactly 40% of the total."],"correct":2,"explanation":"The value equals 35%. “More than” and “less than” both exclude equality, so neither accurately states this exact figure.","hint":"An exact value is neither above nor below itself.","focus":"Exact figures and boundary claims","visual":{"type":"bar","title":"Category A and other categories","unit":"%","points":[{"label":"A","value":35},{"label":"Other","value":65}]}},
-{"id":"precision-048","topic":"precision","prompt":"Which sentence preserves the exact figure?","context":"The data label gives an exact share of 93% for Category A. You want to report this exact value without approximation.","options":["Category A accounts for more than 93% of the total.","Category A accounts for less than 93% of the total.","Category A accounts for exactly 95% of the total.","Category A accounts for 93% of the total."],"correct":3,"explanation":"The value equals 93%. “More than” and “less than” both exclude equality, so neither accurately states this exact figure.","hint":"An exact value is neither above nor below itself.","focus":"Exact figures and boundary claims","visual":{"type":"bar","title":"Category A and other categories","unit":"%","points":[{"label":"A","value":93},{"label":"Other","value":7}]}},
-{"id":"precision-049","topic":"precision","prompt":"Which sentence preserves the exact figure?","context":"The data label gives an exact share of 28% for Category A. You want to report this exact value without approximation.","options":["Category A accounts for 28% of the total.","Category A accounts for more than 28% of the total.","Category A accounts for less than 28% of the total.","Category A accounts for exactly 30% of the total."],"correct":0,"explanation":"The value equals 28%. “More than” and “less than” both exclude equality, so neither accurately states this exact figure.","hint":"An exact value is neither above nor below itself.","focus":"Exact figures and boundary claims","visual":{"type":"bar","title":"Category A and other categories","unit":"%","points":[{"label":"A","value":28},{"label":"Other","value":72}]}},
-{"id":"precision-050","topic":"precision","prompt":"Which sentence preserves the exact figure?","context":"The data label gives an exact share of 7% for Category A. You want to report this exact value without approximation.","options":["Category A accounts for more than 7% of the total.","Category A accounts for 7% of the total.","Category A accounts for less than 7% of the total.","Category A accounts for exactly 10% of the total."],"correct":1,"explanation":"The value equals 7%. “More than” and “less than” both exclude equality, so neither accurately states this exact figure.","hint":"An exact value is neither above nor below itself.","focus":"Exact figures and boundary claims","visual":{"type":"bar","title":"Category A and other categories","unit":"%","points":[{"label":"A","value":7},{"label":"Other","value":93}]}},
-{"id":"editing-001","topic":"editing","prompt":"Which is the correctly spelled term?","context":"A learner wrote “land degraduation” in a description of a chart.","options":["land degridation","land degradation","land degradetion","land degredation"],"correct":1,"explanation":"The correct spelling is “land degradation”. Accurate spelling keeps the chart description clear.","hint":"The noun is related to the verb “degrade”.","focus":"Chart vocabulary spelling"},
-{"id":"editing-002","topic":"editing","prompt":"Which is the correctly spelled term?","context":"A learner wrote “over-gazing” in a description of a chart.","options":["over-grasing","over-grazzing","over-grazing","over-graizing"],"correct":2,"explanation":"The correct spelling is “over-grazing”. Accurate spelling keeps the chart description clear.","hint":"The activity comes from the verb “graze”, which starts with “gr”.","focus":"Chart vocabulary spelling"},
-{"id":"editing-003","topic":"editing","prompt":"Which is the correctly spelled term?","context":"A learner wrote “deforestrattion” in a description of a chart.","options":["deforstation","deforestasion","deforrestation","deforestation"],"correct":3,"explanation":"The correct spelling is “deforestation”. Accurate spelling keeps the chart description clear.","hint":"Look for the complete word “forest” inside the term.","focus":"Chart vocabulary spelling"},
-{"id":"editing-004","topic":"editing","prompt":"Which is the correctly spelled term?","context":"A learner wrote “over-culation” in a description of a chart.","options":["over-cultivation","over-cultavation","over-cultivasion","over-cultivition"],"correct":0,"explanation":"The correct spelling is “over-cultivation”. Accurate spelling keeps the chart description clear.","hint":"The main noun comes from the verb “cultivate”.","focus":"Chart vocabulary spelling"},
-{"id":"editing-005","topic":"editing","prompt":"Which is the correctly spelled term?","context":"A learner wrote “precentage” in a description of a chart.","options":["persentage","percentage","percentige","precenttage"],"correct":1,"explanation":"The correct spelling is “percentage”. Accurate spelling keeps the chart description clear.","hint":"The term begins with the complete word “percent”.","focus":"Chart vocabulary spelling"},
-{"id":"editing-006","topic":"editing","prompt":"Which sentence avoids claiming a change over time?","context":"A chart of transport use shows one year only: 2020. The shares for cars and buses are 45% and 25%, respectively. There are no earlier figures.","options":["The share for cars rose to 45% in 2020.","The share for cars fell to 45% in 2020.","The share for cars was 45% in 2020.","The share for cars remained unchanged at 45% in 2020."],"correct":2,"explanation":"The chart gives a single value for cars. “Rose”, “fell” and “remained unchanged” all need information from more than one point in time.","hint":"Check whether the chart supplies any earlier value.","focus":"Do not invent change in a static chart","visual":{"type":"bar","title":"Transport use","unit":"%","points":[{"label":"Cars","value":45},{"label":"Buses","value":25}]}},
-{"id":"editing-007","topic":"editing","prompt":"Which sentence avoids claiming a change over time?","context":"A chart of household spending shows one year only: 2020. The shares for housing and food are 35% and 20%, respectively. There are no earlier figures.","options":["The share for housing rose to 35% in 2020.","The share for housing fell to 35% in 2020.","The share for housing remained unchanged at 35% in 2020.","The share for housing was 35% in 2020."],"correct":3,"explanation":"The chart gives a single value for housing. “Rose”, “fell” and “remained unchanged” all need information from more than one point in time.","hint":"Check whether the chart supplies any earlier value.","focus":"Do not invent change in a static chart","visual":{"type":"bar","title":"Household spending","unit":"%","points":[{"label":"Housing","value":35},{"label":"Food","value":20}]}},
-{"id":"editing-008","topic":"editing","prompt":"Which sentence avoids claiming a change over time?","context":"A chart of energy sources shows one year only: 2020. The shares for gas and wind are 40% and 15%, respectively. There are no earlier figures.","options":["The share for gas was 40% in 2020.","The share for gas rose to 40% in 2020.","The share for gas fell to 40% in 2020.","The share for gas remained unchanged at 40% in 2020."],"correct":0,"explanation":"The chart gives a single value for gas. “Rose”, “fell” and “remained unchanged” all need information from more than one point in time.","hint":"Check whether the chart supplies any earlier value.","focus":"Do not invent change in a static chart","visual":{"type":"bar","title":"Energy sources","unit":"%","points":[{"label":"Gas","value":40},{"label":"Wind","value":15}]}},
-{"id":"editing-009","topic":"editing","prompt":"Which sentence avoids claiming a change over time?","context":"A chart of student choices shows one year only: 2020. The shares for science and history are 30% and 10%, respectively. There are no earlier figures.","options":["The share for science rose to 30% in 2020.","The share for science was 30% in 2020.","The share for science fell to 30% in 2020.","The share for science remained unchanged at 30% in 2020."],"correct":1,"explanation":"The chart gives a single value for science. “Rose”, “fell” and “remained unchanged” all need information from more than one point in time.","hint":"Check whether the chart supplies any earlier value.","focus":"Do not invent change in a static chart","visual":{"type":"bar","title":"Student choices","unit":"%","points":[{"label":"Science","value":30},{"label":"History","value":10}]}},
-{"id":"editing-010","topic":"editing","prompt":"Which sentence avoids claiming a change over time?","context":"A chart of waste treatment shows one year only: 2020. The shares for recycling and landfill are 50% and 20%, respectively. There are no earlier figures.","options":["The share for recycling rose to 50% in 2020.","The share for recycling fell to 50% in 2020.","The share for recycling was 50% in 2020.","The share for recycling remained unchanged at 50% in 2020."],"correct":2,"explanation":"The chart gives a single value for recycling. “Rose”, “fell” and “remained unchanged” all need information from more than one point in time.","hint":"Check whether the chart supplies any earlier value.","focus":"Do not invent change in a static chart","visual":{"type":"bar","title":"Waste treatment","unit":"%","points":[{"label":"Recycling","value":50},{"label":"Landfill","value":20}]}},
-{"id":"editing-011","topic":"editing","prompt":"Which sentence is fully supported by the data?","context":"A survey chart shows 45% for cars and 25% for buses. It gives no reasons for these choices.","options":["The share for cars was higher because it was cheaper.","The share for buses was lower because people disliked it.","The share for cars was higher because of government advertising.","The share for cars was higher than that for buses."],"correct":3,"explanation":"The data show the difference, 45% compared with 25%. They do not explain why the difference exists.","hint":"Separate an observed comparison from an explanation that the chart does not supply.","focus":"Do not invent a cause","visual":{"type":"bar","title":"Transport use","unit":"%","points":[{"label":"Cars","value":45},{"label":"Buses","value":25}]}},
-{"id":"editing-012","topic":"editing","prompt":"Which sentence is fully supported by the data?","context":"A survey chart shows 35% for housing and 20% for food. It gives no reasons for these choices.","options":["The share for housing was higher than that for food.","The share for housing was higher because it was cheaper.","The share for food was lower because people disliked it.","The share for housing was higher because of government advertising."],"correct":0,"explanation":"The data show the difference, 35% compared with 20%. They do not explain why the difference exists.","hint":"Separate an observed comparison from an explanation that the chart does not supply.","focus":"Do not invent a cause","visual":{"type":"bar","title":"Household spending","unit":"%","points":[{"label":"Housing","value":35},{"label":"Food","value":20}]}},
-{"id":"editing-013","topic":"editing","prompt":"Which sentence is fully supported by the data?","context":"A survey chart shows 40% for gas and 15% for wind. It gives no reasons for these choices.","options":["The share for gas was higher because it was cheaper.","The share for gas was higher than that for wind.","The share for wind was lower because people disliked it.","The share for gas was higher because of government advertising."],"correct":1,"explanation":"The data show the difference, 40% compared with 15%. They do not explain why the difference exists.","hint":"Separate an observed comparison from an explanation that the chart does not supply.","focus":"Do not invent a cause","visual":{"type":"bar","title":"Energy sources","unit":"%","points":[{"label":"Gas","value":40},{"label":"Wind","value":15}]}},
-{"id":"editing-014","topic":"editing","prompt":"Which sentence is fully supported by the data?","context":"A survey chart shows 30% for science and 10% for history. It gives no reasons for these choices.","options":["The share for science was higher because it was cheaper.","The share for history was lower because people disliked it.","The share for science was higher than that for history.","The share for science was higher because of government advertising."],"correct":2,"explanation":"The data show the difference, 30% compared with 10%. They do not explain why the difference exists.","hint":"Separate an observed comparison from an explanation that the chart does not supply.","focus":"Do not invent a cause","visual":{"type":"bar","title":"Student choices","unit":"%","points":[{"label":"Science","value":30},{"label":"History","value":10}]}},
-{"id":"editing-015","topic":"editing","prompt":"Which sentence is fully supported by the data?","context":"A survey chart shows 50% for recycling and 20% for landfill. It gives no reasons for these choices.","options":["The share for recycling was higher because it was cheaper.","The share for landfill was lower because people disliked it.","The share for recycling was higher because of government advertising.","The share for recycling was higher than that for landfill."],"correct":3,"explanation":"The data show the difference, 50% compared with 20%. They do not explain why the difference exists.","hint":"Separate an observed comparison from an explanation that the chart does not supply.","focus":"Do not invent a cause","visual":{"type":"bar","title":"Waste treatment","unit":"%","points":[{"label":"Recycling","value":50},{"label":"Landfill","value":20}]}},
-{"id":"editing-016","topic":"editing","prompt":"Which sentence reports a figure without adding a personal judgement?","context":"The chart gives 45% for cars and 25% for buses. The task is to describe the figures objectively.","options":["The figure for buses was 25%.","It is disappointing that the figure for buses was 25%.","The figure for buses should have been much higher than 25%.","I am pleased that the figure for buses was 25%."],"correct":0,"explanation":"A factual chart description reports what the chart shows. “Disappointing”, “should have” and “I am pleased” add personal evaluations.","hint":"Look for the option that adds no opinion about whether a figure is good or bad.","focus":"Objective reporting","visual":{"type":"bar","title":"Transport use","unit":"%","points":[{"label":"Cars","value":45},{"label":"Buses","value":25}]}},
-{"id":"editing-017","topic":"editing","prompt":"Which sentence reports a figure without adding a personal judgement?","context":"The chart gives 35% for housing and 20% for food. The task is to describe the figures objectively.","options":["It is disappointing that the figure for food was 20%.","The figure for food was 20%.","The figure for food should have been much higher than 20%.","I am pleased that the figure for food was 20%."],"correct":1,"explanation":"A factual chart description reports what the chart shows. “Disappointing”, “should have” and “I am pleased” add personal evaluations.","hint":"Look for the option that adds no opinion about whether a figure is good or bad.","focus":"Objective reporting","visual":{"type":"bar","title":"Household spending","unit":"%","points":[{"label":"Housing","value":35},{"label":"Food","value":20}]}},
-{"id":"editing-018","topic":"editing","prompt":"Which sentence reports a figure without adding a personal judgement?","context":"The chart gives 40% for gas and 15% for wind. The task is to describe the figures objectively.","options":["It is disappointing that the figure for wind was 15%.","The figure for wind should have been much higher than 15%.","The figure for wind was 15%.","I am pleased that the figure for wind was 15%."],"correct":2,"explanation":"A factual chart description reports what the chart shows. “Disappointing”, “should have” and “I am pleased” add personal evaluations.","hint":"Look for the option that adds no opinion about whether a figure is good or bad.","focus":"Objective reporting","visual":{"type":"bar","title":"Energy sources","unit":"%","points":[{"label":"Gas","value":40},{"label":"Wind","value":15}]}},
-{"id":"editing-019","topic":"editing","prompt":"Which sentence reports a figure without adding a personal judgement?","context":"The chart gives 30% for science and 10% for history. The task is to describe the figures objectively.","options":["It is disappointing that the figure for history was 10%.","The figure for history should have been much higher than 10%.","I am pleased that the figure for history was 10%.","The figure for history was 10%."],"correct":3,"explanation":"A factual chart description reports what the chart shows. “Disappointing”, “should have” and “I am pleased” add personal evaluations.","hint":"Look for the option that adds no opinion about whether a figure is good or bad.","focus":"Objective reporting","visual":{"type":"bar","title":"Student choices","unit":"%","points":[{"label":"Science","value":30},{"label":"History","value":10}]}},
-{"id":"editing-020","topic":"editing","prompt":"Which sentence reports a figure without adding a personal judgement?","context":"The chart gives 50% for recycling and 20% for landfill. The task is to describe the figures objectively.","options":["The figure for landfill was 20%.","It is disappointing that the figure for landfill was 20%.","The figure for landfill should have been much higher than 20%.","I am pleased that the figure for landfill was 20%."],"correct":0,"explanation":"A factual chart description reports what the chart shows. “Disappointing”, “should have” and “I am pleased” add personal evaluations.","hint":"Look for the option that adds no opinion about whether a figure is good or bad.","focus":"Objective reporting","visual":{"type":"bar","title":"Waste treatment","unit":"%","points":[{"label":"Recycling","value":50},{"label":"Landfill","value":20}]}},
-{"id":"editing-021","topic":"editing","prompt":"Which correction agrees with the figures?","context":"Category A accounts for 35% of the total and Category B for 30%. A learner wrote: “B has the larger share.”","options":["B has a larger share than A.","A has a larger share than B.","A and B have equal shares.","A has a smaller share than B."],"correct":1,"explanation":"35% is greater than 30%, so A has the larger share. Check the direction of the comparison against the numbers.","hint":"Identify which category has the larger number.","focus":"Correcting a reversed comparison","visual":{"type":"bar","title":"Category shares","unit":"%","points":[{"label":"A","value":35},{"label":"B","value":30}]}},
-{"id":"editing-022","topic":"editing","prompt":"Which correction agrees with the figures?","context":"Category A accounts for 28% of the total and Category B for 7%. A learner wrote: “B has the larger share.”","options":["B has a larger share than A.","A and B have equal shares.","A has a larger share than B.","A has a smaller share than B."],"correct":2,"explanation":"28% is greater than 7%, so A has the larger share. Check the direction of the comparison against the numbers.","hint":"Identify which category has the larger number.","focus":"Correcting a reversed comparison","visual":{"type":"bar","title":"Category shares","unit":"%","points":[{"label":"A","value":28},{"label":"B","value":7}]}},
-{"id":"editing-023","topic":"editing","prompt":"Which correction agrees with the figures?","context":"Category A accounts for 45% of the total and Category B for 15%. A learner wrote: “B has the larger share.”","options":["B has a larger share than A.","A and B have equal shares.","A has a smaller share than B.","A has a larger share than B."],"correct":3,"explanation":"45% is greater than 15%, so A has the larger share. Check the direction of the comparison against the numbers.","hint":"Identify which category has the larger number.","focus":"Correcting a reversed comparison","visual":{"type":"bar","title":"Category shares","unit":"%","points":[{"label":"A","value":45},{"label":"B","value":15}]}},
-{"id":"editing-024","topic":"editing","prompt":"Which correction agrees with the figures?","context":"Category A accounts for 60% of the total and Category B for 20%. A learner wrote: “B has the larger share.”","options":["A has a larger share than B.","B has a larger share than A.","A and B have equal shares.","A has a smaller share than B."],"correct":0,"explanation":"60% is greater than 20%, so A has the larger share. Check the direction of the comparison against the numbers.","hint":"Identify which category has the larger number.","focus":"Correcting a reversed comparison","visual":{"type":"bar","title":"Category shares","unit":"%","points":[{"label":"A","value":60},{"label":"B","value":20}]}},
-{"id":"editing-025","topic":"editing","prompt":"Which correction agrees with the figures?","context":"Category A accounts for 40% of the total and Category B for 25%. A learner wrote: “B has the larger share.”","options":["B has a larger share than A.","A has a larger share than B.","A and B have equal shares.","A has a smaller share than B."],"correct":1,"explanation":"40% is greater than 25%, so A has the larger share. Check the direction of the comparison against the numbers.","hint":"Identify which category has the larger number.","focus":"Correcting a reversed comparison","visual":{"type":"bar","title":"Category shares","unit":"%","points":[{"label":"A","value":40},{"label":"B","value":25}]}},
-{"id":"editing-026","topic":"editing","prompt":"Which sentence uses the percentage in the way the chart intends?","context":"A chart shows causes of land degradation. The share attributed to deforestation is 30% of all degradation. It does not measure how much land or how many trees remain.","options":["30% of all land has disappeared because of deforestation.","30% of all trees have been lost because of deforestation.","Deforestation accounts for 30% of land degradation.","Only 30% of agricultural land remains productive."],"correct":2,"explanation":"The denominator is total land degradation, so 30% is a share of its causes. It is not the percentage of all land or trees lost.","hint":"Ask what the whole 100% represents in this chart.","focus":"Keep the correct denominator"},
-{"id":"editing-027","topic":"editing","prompt":"Which sentence uses the percentage in the way the chart intends?","context":"A chart shows causes of land degradation. The share attributed to over-grazing is 35% of all degradation. It does not measure how much land or how many trees remain.","options":["35% of all land has disappeared because of over-grazing.","35% of all trees have been lost because of over-grazing.","Only 35% of agricultural land remains productive.","Over-grazing accounts for 35% of land degradation."],"correct":3,"explanation":"The denominator is total land degradation, so 35% is a share of its causes. It is not the percentage of all land or trees lost.","hint":"Ask what the whole 100% represents in this chart.","focus":"Keep the correct denominator"},
-{"id":"editing-028","topic":"editing","prompt":"Which sentence uses the percentage in the way the chart intends?","context":"A chart shows causes of land degradation. The share attributed to over-cultivation is 28% of all degradation. It does not measure how much land or how many trees remain.","options":["Over-cultivation accounts for 28% of land degradation.","28% of all land has disappeared because of over-cultivation.","28% of all trees have been lost because of over-cultivation.","Only 28% of agricultural land remains productive."],"correct":0,"explanation":"The denominator is total land degradation, so 28% is a share of its causes. It is not the percentage of all land or trees lost.","hint":"Ask what the whole 100% represents in this chart.","focus":"Keep the correct denominator"},
-{"id":"editing-029","topic":"editing","prompt":"Which sentence uses the percentage in the way the chart intends?","context":"A chart shows causes of land degradation. The share attributed to industrial pollution is 12% of all degradation. It does not measure how much land or how many trees remain.","options":["12% of all land has disappeared because of industrial pollution.","Industrial pollution accounts for 12% of land degradation.","12% of all trees have been lost because of industrial pollution.","Only 12% of agricultural land remains productive."],"correct":1,"explanation":"The denominator is total land degradation, so 12% is a share of its causes. It is not the percentage of all land or trees lost.","hint":"Ask what the whole 100% represents in this chart.","focus":"Keep the correct denominator"},
-{"id":"editing-030","topic":"editing","prompt":"Which sentence uses the percentage in the way the chart intends?","context":"A chart shows causes of land degradation. The share attributed to soil erosion from construction is 8% of all degradation. It does not measure how much land or how many trees remain.","options":["8% of all land has disappeared because of soil erosion from construction.","8% of all trees have been lost because of soil erosion from construction.","Soil erosion from construction accounts for 8% of land degradation.","Only 8% of agricultural land remains productive."],"correct":2,"explanation":"The denominator is total land degradation, so 8% is a share of its causes. It is not the percentage of all land or trees lost.","hint":"Ask what the whole 100% represents in this chart.","focus":"Keep the correct denominator"},
-{"id":"editing-031","topic":"editing","prompt":"Which edit reports the sum exactly?","context":"Categories A and B account for 35% and 30%. A learner wrote: “Together, they make up more than 65%.”","options":["Together, they make up more than 65%.","Together, they make up less than 65%.","Together, they make up 5%.","Together, they make up 65%."],"correct":3,"explanation":"35 + 30 equals exactly 65. Remove “more than”, because it would mean a value above 65.","hint":"Add the two percentages, then check whether the result is above or equal to the stated total.","focus":"Correcting more than when the total is exact"},
-{"id":"editing-032","topic":"editing","prompt":"Which edit reports the sum exactly?","context":"Categories A and B account for 20% and 15%. A learner wrote: “Together, they make up more than 35%.”","options":["Together, they make up 35%.","Together, they make up more than 35%.","Together, they make up less than 35%.","Together, they make up 5%."],"correct":0,"explanation":"20 + 15 equals exactly 35. Remove “more than”, because it would mean a value above 35.","hint":"Add the two percentages, then check whether the result is above or equal to the stated total.","focus":"Correcting more than when the total is exact"},
-{"id":"editing-033","topic":"editing","prompt":"Which edit reports the sum exactly?","context":"Categories A and B account for 28% and 7%. A learner wrote: “Together, they make up more than 35%.”","options":["Together, they make up more than 35%.","Together, they make up 35%.","Together, they make up less than 35%.","Together, they make up 21%."],"correct":1,"explanation":"28 + 7 equals exactly 35. Remove “more than”, because it would mean a value above 35.","hint":"Add the two percentages, then check whether the result is above or equal to the stated total.","focus":"Correcting more than when the total is exact"},
-{"id":"editing-034","topic":"editing","prompt":"Which edit reports the sum exactly?","context":"Categories A and B account for 40% and 25%. A learner wrote: “Together, they make up more than 65%.”","options":["Together, they make up more than 65%.","Together, they make up less than 65%.","Together, they make up 65%.","Together, they make up 15%."],"correct":2,"explanation":"40 + 25 equals exactly 65. Remove “more than”, because it would mean a value above 65.","hint":"Add the two percentages, then check whether the result is above or equal to the stated total.","focus":"Correcting more than when the total is exact"},
-{"id":"editing-035","topic":"editing","prompt":"Which edit reports the sum exactly?","context":"Categories A and B account for 50% and 10%. A learner wrote: “Together, they make up more than 60%.”","options":["Together, they make up more than 60%.","Together, they make up less than 60%.","Together, they make up 40%.","Together, they make up 60%."],"correct":3,"explanation":"50 + 10 equals exactly 60. Remove “more than”, because it would mean a value above 60.","hint":"Add the two percentages, then check whether the result is above or equal to the stated total.","focus":"Correcting more than when the total is exact"},
-{"id":"editing-036","topic":"editing","prompt":"Which revision gives the final value correctly using “to”?","context":"The share rose from 20% in 2010 to 50% in 2020. A learner wrote: “The share rose by 50 percentage points.”","options":["The share rose to 50%.","The share rose to 30 percentage points.","The share rose to 20%.","The share rose by 50%."],"correct":0,"explanation":"“To 50%” states the endpoint. The amount of change would be “by 30 percentage points”, calculated from 50 − 20.","hint":"The requested revision should name the final level, not the size of the change.","focus":"Correcting by versus to","visual":{"type":"line","title":"Share over time","unit":"%","points":[{"label":"2010","value":20},{"label":"2020","value":50}]}},
-{"id":"editing-037","topic":"editing","prompt":"Which revision gives the final value correctly using “to”?","context":"The share rose from 10% in 2010 to 40% in 2020. A learner wrote: “The share rose by 40 percentage points.”","options":["The share rose to 30 percentage points.","The share rose to 40%.","The share rose to 10%.","The share rose by 40%."],"correct":1,"explanation":"“To 40%” states the endpoint. The amount of change would be “by 30 percentage points”, calculated from 40 − 10.","hint":"The requested revision should name the final level, not the size of the change.","focus":"Correcting by versus to","visual":{"type":"line","title":"Share over time","unit":"%","points":[{"label":"2010","value":10},{"label":"2020","value":40}]}},
-{"id":"editing-038","topic":"editing","prompt":"Which revision gives the final value correctly using “to”?","context":"The share rose from 35% in 2010 to 55% in 2020. A learner wrote: “The share rose by 55 percentage points.”","options":["The share rose to 20 percentage points.","The share rose to 35%.","The share rose to 55%.","The share rose by 55%."],"correct":2,"explanation":"“To 55%” states the endpoint. The amount of change would be “by 20 percentage points”, calculated from 55 − 35.","hint":"The requested revision should name the final level, not the size of the change.","focus":"Correcting by versus to","visual":{"type":"line","title":"Share over time","unit":"%","points":[{"label":"2010","value":35},{"label":"2020","value":55}]}},
-{"id":"editing-039","topic":"editing","prompt":"Which revision gives the final value correctly using “to”?","context":"The share rose from 45% in 2010 to 60% in 2020. A learner wrote: “The share rose by 60 percentage points.”","options":["The share rose to 15 percentage points.","The share rose to 45%.","The share rose by 60%.","The share rose to 60%."],"correct":3,"explanation":"“To 60%” states the endpoint. The amount of change would be “by 15 percentage points”, calculated from 60 − 45.","hint":"The requested revision should name the final level, not the size of the change.","focus":"Correcting by versus to","visual":{"type":"line","title":"Share over time","unit":"%","points":[{"label":"2010","value":45},{"label":"2020","value":60}]}},
-{"id":"editing-040","topic":"editing","prompt":"Which revision gives the final value correctly using “to”?","context":"The share rose from 60% in 2010 to 80% in 2020. A learner wrote: “The share rose by 80 percentage points.”","options":["The share rose to 80%.","The share rose to 20 percentage points.","The share rose to 60%.","The share rose by 80%."],"correct":0,"explanation":"“To 80%” states the endpoint. The amount of change would be “by 20 percentage points”, calculated from 80 − 60.","hint":"The requested revision should name the final level, not the size of the change.","focus":"Correcting by versus to","visual":{"type":"line","title":"Share over time","unit":"%","points":[{"label":"2010","value":60},{"label":"2020","value":80}]}},
-{"id":"editing-041","topic":"editing","prompt":"Which revision makes the comparison explicit and accurate?","context":"The chart gives 40% for cars and 20% for buses. A learner wrote: “It was twice as high.” The preceding sentence named both categories.","options":["The share for buses was twice that for cars.","The share for cars was twice that for buses.","The share for cars was equal to that for buses.","The share for cars was half that for buses."],"correct":1,"explanation":"Naming both categories removes the unclear “it”. The ratio 40 ÷ 20 = 2 confirms the direction of the comparison.","hint":"Replace the vague pronoun with the category that has the larger share.","focus":"Clear comparison references","visual":{"type":"bar","title":"Shares by category","unit":"%","points":[{"label":"Cars","value":40},{"label":"Buses","value":20}]}},
-{"id":"editing-042","topic":"editing","prompt":"Which revision makes the comparison explicit and accurate?","context":"The chart gives 30% for gas and 15% for wind. A learner wrote: “It was twice as high.” The preceding sentence named both categories.","options":["The share for wind was twice that for gas.","The share for gas was equal to that for wind.","The share for gas was twice that for wind.","The share for gas was half that for wind."],"correct":2,"explanation":"Naming both categories removes the unclear “it”. The ratio 30 ÷ 15 = 2 confirms the direction of the comparison.","hint":"Replace the vague pronoun with the category that has the larger share.","focus":"Clear comparison references","visual":{"type":"bar","title":"Shares by category","unit":"%","points":[{"label":"Gas","value":30},{"label":"Wind","value":15}]}},
-{"id":"editing-043","topic":"editing","prompt":"Which revision makes the comparison explicit and accurate?","context":"The chart gives 50% for housing and 25% for food. A learner wrote: “It was twice as high.” The preceding sentence named both categories.","options":["The share for food was twice that for housing.","The share for housing was equal to that for food.","The share for housing was half that for food.","The share for housing was twice that for food."],"correct":3,"explanation":"Naming both categories removes the unclear “it”. The ratio 50 ÷ 25 = 2 confirms the direction of the comparison.","hint":"Replace the vague pronoun with the category that has the larger share.","focus":"Clear comparison references","visual":{"type":"bar","title":"Shares by category","unit":"%","points":[{"label":"Housing","value":50},{"label":"Food","value":25}]}},
-{"id":"editing-044","topic":"editing","prompt":"Which revision makes the comparison explicit and accurate?","context":"The chart gives 20% for science and 10% for history. A learner wrote: “It was twice as high.” The preceding sentence named both categories.","options":["The share for science was twice that for history.","The share for history was twice that for science.","The share for science was equal to that for history.","The share for science was half that for history."],"correct":0,"explanation":"Naming both categories removes the unclear “it”. The ratio 20 ÷ 10 = 2 confirms the direction of the comparison.","hint":"Replace the vague pronoun with the category that has the larger share.","focus":"Clear comparison references","visual":{"type":"bar","title":"Shares by category","unit":"%","points":[{"label":"Science","value":20},{"label":"History","value":10}]}},
-{"id":"editing-045","topic":"editing","prompt":"Which revision makes the comparison explicit and accurate?","context":"The chart gives 60% for recycling and 30% for landfill. A learner wrote: “It was twice as high.” The preceding sentence named both categories.","options":["The share for landfill was twice that for recycling.","The share for recycling was twice that for landfill.","The share for recycling was equal to that for landfill.","The share for recycling was half that for landfill."],"correct":1,"explanation":"Naming both categories removes the unclear “it”. The ratio 60 ÷ 30 = 2 confirms the direction of the comparison.","hint":"Replace the vague pronoun with the category that has the larger share.","focus":"Clear comparison references","visual":{"type":"bar","title":"Shares by category","unit":"%","points":[{"label":"Recycling","value":60},{"label":"Landfill","value":30}]}},
-{"id":"editing-046","topic":"editing","prompt":"Which revision describes both the overall rise and the intervening fall?","context":"Practice data — Visitors (thousands): 2017: 20; 2018: 30; 2019: 25; 2020: 40. A learner wrote: “The figure increased steadily throughout the period.”","options":["The figure increased every year without a decline.","The figure fell overall, although it rose in 2019.","The figure increased overall, although it fell in 2019.","The figure remained unchanged throughout the period."],"correct":2,"explanation":"The figure ends above its initial value, but it falls from 30 to 25 in 2019. “Overall” allows that interruption; “steadily throughout” does not.","hint":"Check whether every year moved in the same direction.","focus":"Correcting an overstated steady trend","visual":{"type":"line","title":"Visitors","unit":"thousands","points":[{"label":"2017","value":20},{"label":"2018","value":30},{"label":"2019","value":25},{"label":"2020","value":40}]}},
-{"id":"editing-047","topic":"editing","prompt":"Which revision describes both the overall rise and the intervening fall?","context":"Practice data — Sales (thousands): 2017: 30; 2018: 45; 2019: 35; 2020: 50. A learner wrote: “The figure increased steadily throughout the period.”","options":["The figure increased every year without a decline.","The figure fell overall, although it rose in 2019.","The figure remained unchanged throughout the period.","The figure increased overall, although it fell in 2019."],"correct":3,"explanation":"The figure ends above its initial value, but it falls from 45 to 35 in 2019. “Overall” allows that interruption; “steadily throughout” does not.","hint":"Check whether every year moved in the same direction.","focus":"Correcting an overstated steady trend","visual":{"type":"line","title":"Sales","unit":"thousands","points":[{"label":"2017","value":30},{"label":"2018","value":45},{"label":"2019","value":35},{"label":"2020","value":50}]}},
-{"id":"editing-048","topic":"editing","prompt":"Which revision describes both the overall rise and the intervening fall?","context":"Practice data — Journeys (thousands): 2017: 40; 2018: 55; 2019: 50; 2020: 65. A learner wrote: “The figure increased steadily throughout the period.”","options":["The figure increased overall, although it fell in 2019.","The figure increased every year without a decline.","The figure fell overall, although it rose in 2019.","The figure remained unchanged throughout the period."],"correct":0,"explanation":"The figure ends above its initial value, but it falls from 55 to 50 in 2019. “Overall” allows that interruption; “steadily throughout” does not.","hint":"Check whether every year moved in the same direction.","focus":"Correcting an overstated steady trend","visual":{"type":"line","title":"Journeys","unit":"thousands","points":[{"label":"2017","value":40},{"label":"2018","value":55},{"label":"2019","value":50},{"label":"2020","value":65}]}},
-{"id":"editing-049","topic":"editing","prompt":"Which revision describes both the overall rise and the intervening fall?","context":"Practice data — Exports (thousands): 2017: 50; 2018: 70; 2019: 60; 2020: 80. A learner wrote: “The figure increased steadily throughout the period.”","options":["The figure increased every year without a decline.","The figure increased overall, although it fell in 2019.","The figure fell overall, although it rose in 2019.","The figure remained unchanged throughout the period."],"correct":1,"explanation":"The figure ends above its initial value, but it falls from 70 to 60 in 2019. “Overall” allows that interruption; “steadily throughout” does not.","hint":"Check whether every year moved in the same direction.","focus":"Correcting an overstated steady trend","visual":{"type":"line","title":"Exports","unit":"thousands","points":[{"label":"2017","value":50},{"label":"2018","value":70},{"label":"2019","value":60},{"label":"2020","value":80}]}},
-{"id":"editing-050","topic":"editing","prompt":"Which revision describes both the overall rise and the intervening fall?","context":"Practice data — Applications (thousands): 2017: 60; 2018: 75; 2019: 65; 2020: 90. A learner wrote: “The figure increased steadily throughout the period.”","options":["The figure increased every year without a decline.","The figure fell overall, although it rose in 2019.","The figure increased overall, although it fell in 2019.","The figure remained unchanged throughout the period."],"correct":2,"explanation":"The figure ends above its initial value, but it falls from 75 to 65 in 2019. “Overall” allows that interruption; “steadily throughout” does not.","hint":"Check whether every year moved in the same direction.","focus":"Correcting an overstated steady trend","visual":{"type":"line","title":"Applications","unit":"thousands","points":[{"label":"2017","value":60},{"label":"2018","value":75},{"label":"2019","value":65},{"label":"2020","value":90}]}}
-] };
+// 50 core sentence patterns, with 10 typed practice sentences per pattern.
+window.CHART_PATTERNS_DATA = {
+  "version": 2,
+  "patterns": [
+    {
+      "id": "p01",
+      "category": "introductions",
+      "title": "Say what the chart is about",
+      "templateBefore": "The chart ",
+      "key": "shows",
+      "templateAfter": " X.",
+      "note": "Introduce the information shown. Keep the topic and measurement accurate.",
+      "examples": [
+        {
+          "id": "p01-e01",
+          "before": "The chart ",
+          "answer": "shows",
+          "after": " the main causes of land degradation.",
+          "cue": "Introduce a chart about the main causes of land degradation.",
+          "hint": "Use the present-tense reporting verb from this pattern. The singular subject needs an -s ending."
+        },
+        {
+          "id": "p01-e02",
+          "before": "The chart ",
+          "answer": "shows",
+          "after": " the percentages of households that recycled.",
+          "cue": "Introduce a chart about the percentages of households that recycled.",
+          "hint": "Use the present-tense reporting verb from this pattern. The singular subject needs an -s ending."
+        },
+        {
+          "id": "p01-e03",
+          "before": "The chart ",
+          "answer": "shows",
+          "after": " the number of visitors to a museum.",
+          "cue": "Introduce a chart about the number of visitors to a museum.",
+          "hint": "Use the present-tense reporting verb from this pattern. The singular subject needs an -s ending."
+        },
+        {
+          "id": "p01-e04",
+          "before": "The chart ",
+          "answer": "shows",
+          "after": " how commuters travelled to work.",
+          "cue": "Introduce a chart about how commuters travelled to work.",
+          "hint": "Use the present-tense reporting verb from this pattern. The singular subject needs an -s ending."
+        },
+        {
+          "id": "p01-e05",
+          "before": "The chart ",
+          "answer": "shows",
+          "after": " electricity use in three countries.",
+          "cue": "Introduce a chart about electricity use in three countries.",
+          "hint": "Use the present-tense reporting verb from this pattern. The singular subject needs an -s ending."
+        },
+        {
+          "id": "p01-e06",
+          "before": "The chart ",
+          "answer": "shows",
+          "after": " average household spending.",
+          "cue": "Introduce a chart about average household spending.",
+          "hint": "Use the present-tense reporting verb from this pattern. The singular subject needs an -s ending."
+        },
+        {
+          "id": "p01-e07",
+          "before": "The chart ",
+          "answer": "shows",
+          "after": " student numbers in four departments.",
+          "cue": "Introduce a chart about student numbers in four departments.",
+          "hint": "Use the present-tense reporting verb from this pattern. The singular subject needs an -s ending."
+        },
+        {
+          "id": "p01-e08",
+          "before": "The chart ",
+          "answer": "shows",
+          "after": " the sources of household energy.",
+          "cue": "Introduce a chart about the sources of household energy.",
+          "hint": "Use the present-tense reporting verb from this pattern. The singular subject needs an -s ending."
+        },
+        {
+          "id": "p01-e09",
+          "before": "The chart ",
+          "answer": "shows",
+          "after": " the proportions of people using different forms of transport.",
+          "cue": "Introduce a chart about the proportions of people using different forms of transport.",
+          "hint": "Use the present-tense reporting verb from this pattern. The singular subject needs an -s ending."
+        },
+        {
+          "id": "p01-e10",
+          "before": "The chart ",
+          "answer": "shows",
+          "after": " employment rates in five cities.",
+          "cue": "Introduce a chart about employment rates in five cities.",
+          "hint": "Use the present-tense reporting verb from this pattern. The singular subject needs an -s ending."
+        }
+      ]
+    },
+    {
+      "id": "p02",
+      "category": "introductions",
+      "title": "Introduce a comparison",
+      "templateBefore": "The chart ",
+      "key": "compares",
+      "templateAfter": " X and Y.",
+      "note": "Use this when the visual puts two or more groups or measures side by side.",
+      "examples": [
+        {
+          "id": "p02-e01",
+          "before": "The chart ",
+          "answer": "compares",
+          "after": " sales and expenses.",
+          "cue": "Introduce the chart: sales versus expenses.",
+          "hint": "Use the reporting verb that means examining similarities and differences. It starts with c."
+        },
+        {
+          "id": "p02-e02",
+          "before": "The chart ",
+          "answer": "compares",
+          "after": " bus use and car use.",
+          "cue": "Introduce the chart: bus use versus car use.",
+          "hint": "Use the reporting verb that means examining similarities and differences. It starts with c."
+        },
+        {
+          "id": "p02-e03",
+          "before": "The chart ",
+          "answer": "compares",
+          "after": " imports and exports.",
+          "cue": "Introduce the chart: imports versus exports.",
+          "hint": "Use the reporting verb that means examining similarities and differences. It starts with c."
+        },
+        {
+          "id": "p02-e04",
+          "before": "The chart ",
+          "answer": "compares",
+          "after": " urban populations and rural populations.",
+          "cue": "Introduce the chart: urban populations versus rural populations.",
+          "hint": "Use the reporting verb that means examining similarities and differences. It starts with c."
+        },
+        {
+          "id": "p02-e05",
+          "before": "The chart ",
+          "answer": "compares",
+          "after": " food spending and transport spending.",
+          "cue": "Introduce the chart: food spending versus transport spending.",
+          "hint": "Use the reporting verb that means examining similarities and differences. It starts with c."
+        },
+        {
+          "id": "p02-e06",
+          "before": "The chart ",
+          "answer": "compares",
+          "after": " online sales and shop sales.",
+          "cue": "Introduce the chart: online sales versus shop sales.",
+          "hint": "Use the reporting verb that means examining similarities and differences. It starts with c."
+        },
+        {
+          "id": "p02-e07",
+          "before": "The chart ",
+          "answer": "compares",
+          "after": " electricity production and electricity consumption.",
+          "cue": "Introduce the chart: electricity production versus electricity consumption.",
+          "hint": "Use the reporting verb that means examining similarities and differences. It starts with c."
+        },
+        {
+          "id": "p02-e08",
+          "before": "The chart ",
+          "answer": "compares",
+          "after": " full-time employment and part-time employment.",
+          "cue": "Introduce the chart: full-time employment versus part-time employment.",
+          "hint": "Use the reporting verb that means examining similarities and differences. It starts with c."
+        },
+        {
+          "id": "p02-e09",
+          "before": "The chart ",
+          "answer": "compares",
+          "after": " domestic travel and international travel.",
+          "cue": "Introduce the chart: domestic travel versus international travel.",
+          "hint": "Use the reporting verb that means examining similarities and differences. It starts with c."
+        },
+        {
+          "id": "p02-e10",
+          "before": "The chart ",
+          "answer": "compares",
+          "after": " the figures for Canada and those for Japan.",
+          "cue": "Introduce the chart: the figures for Canada versus those for Japan.",
+          "hint": "Use the reporting verb that means examining similarities and differences. It starts with c."
+        }
+      ]
+    },
+    {
+      "id": "p03",
+      "category": "introductions",
+      "title": "Introduce information in a table",
+      "templateBefore": "The table ",
+      "key": "provides information on",
+      "templateAfter": " X.",
+      "note": "This three-word phrase is a useful alternative to “shows”.",
+      "examples": [
+        {
+          "id": "p03-e01",
+          "before": "The table ",
+          "answer": "provides information on",
+          "after": " household spending in three countries.",
+          "cue": "Table introduction · topic: household spending in three countries.",
+          "hint": "Recall the three-word phrase beginning with p and ending with a preposition."
+        },
+        {
+          "id": "p03-e02",
+          "before": "The table ",
+          "answer": "provides information on",
+          "after": " student enrolment at a university.",
+          "cue": "Table introduction · topic: student enrolment at a university.",
+          "hint": "Recall the three-word phrase beginning with p and ending with a preposition."
+        },
+        {
+          "id": "p03-e03",
+          "before": "The table ",
+          "answer": "provides information on",
+          "after": " average salaries in five industries.",
+          "cue": "Table introduction · topic: average salaries in five industries.",
+          "hint": "Recall the three-word phrase beginning with p and ending with a preposition."
+        },
+        {
+          "id": "p03-e04",
+          "before": "The table ",
+          "answer": "provides information on",
+          "after": " annual rainfall in four cities.",
+          "cue": "Table introduction · topic: annual rainfall in four cities.",
+          "hint": "Recall the three-word phrase beginning with p and ending with a preposition."
+        },
+        {
+          "id": "p03-e05",
+          "before": "The table ",
+          "answer": "provides information on",
+          "after": " the number of employees working from home.",
+          "cue": "Table introduction · topic: the number of employees working from home.",
+          "hint": "Recall the three-word phrase beginning with p and ending with a preposition."
+        },
+        {
+          "id": "p03-e06",
+          "before": "The table ",
+          "answer": "provides information on",
+          "after": " rail passenger numbers.",
+          "cue": "Table introduction · topic: rail passenger numbers.",
+          "hint": "Recall the three-word phrase beginning with p and ending with a preposition."
+        },
+        {
+          "id": "p03-e07",
+          "before": "The table ",
+          "answer": "provides information on",
+          "after": " water consumption per person.",
+          "cue": "Table introduction · topic: water consumption per person.",
+          "hint": "Recall the three-word phrase beginning with p and ending with a preposition."
+        },
+        {
+          "id": "p03-e08",
+          "before": "The table ",
+          "answer": "provides information on",
+          "after": " the average cost of housing.",
+          "cue": "Table introduction · topic: the average cost of housing.",
+          "hint": "Recall the three-word phrase beginning with p and ending with a preposition."
+        },
+        {
+          "id": "p03-e09",
+          "before": "The table ",
+          "answer": "provides information on",
+          "after": " the proportions of people in different age groups.",
+          "cue": "Table introduction · topic: the proportions of people in different age groups.",
+          "hint": "Recall the three-word phrase beginning with p and ending with a preposition."
+        },
+        {
+          "id": "p03-e10",
+          "before": "The table ",
+          "answer": "provides information on",
+          "after": " visitor numbers at three museums.",
+          "cue": "Table introduction · topic: visitor numbers at three museums.",
+          "hint": "Recall the three-word phrase beginning with p and ending with a preposition."
+        }
+      ]
+    },
+    {
+      "id": "p04",
+      "category": "introductions",
+      "title": "Introduce changes over time",
+      "templateBefore": "The graph ",
+      "key": "shows changes in",
+      "templateAfter": " X between YEAR and YEAR.",
+      "note": "Use “changes” when the data cover different times. Keep “between … and …” together.",
+      "examples": [
+        {
+          "id": "p04-e01",
+          "before": "The graph ",
+          "answer": "shows changes in",
+          "after": " electricity use between 2000 and 2020.",
+          "cue": "Graph introduction · electricity use · 2000–2020 · movement over time.",
+          "hint": "Recall the three-word phrase for a graph that tracks a measure over time. It ends with in."
+        },
+        {
+          "id": "p04-e02",
+          "before": "The graph ",
+          "answer": "shows changes in",
+          "after": " visitor numbers between 2010 and 2020.",
+          "cue": "Graph introduction · visitor numbers · 2010–2020 · movement over time.",
+          "hint": "Recall the three-word phrase for a graph that tracks a measure over time. It ends with in."
+        },
+        {
+          "id": "p04-e03",
+          "before": "The graph ",
+          "answer": "shows changes in",
+          "after": " average income between 2005 and 2015.",
+          "cue": "Graph introduction · average income · 2005–2015 · movement over time.",
+          "hint": "Recall the three-word phrase for a graph that tracks a measure over time. It ends with in."
+        },
+        {
+          "id": "p04-e04",
+          "before": "The graph ",
+          "answer": "shows changes in",
+          "after": " the population between 1990 and 2010.",
+          "cue": "Graph introduction · the population · 1990–2010 · movement over time.",
+          "hint": "Recall the three-word phrase for a graph that tracks a measure over time. It ends with in."
+        },
+        {
+          "id": "p04-e05",
+          "before": "The graph ",
+          "answer": "shows changes in",
+          "after": " online shopping between 2012 and 2022.",
+          "cue": "Graph introduction · online shopping · 2012–2022 · movement over time.",
+          "hint": "Recall the three-word phrase for a graph that tracks a measure over time. It ends with in."
+        },
+        {
+          "id": "p04-e06",
+          "before": "The graph ",
+          "answer": "shows changes in",
+          "after": " water consumption between 2008 and 2018.",
+          "cue": "Graph introduction · water consumption · 2008–2018 · movement over time.",
+          "hint": "Recall the three-word phrase for a graph that tracks a measure over time. It ends with in."
+        },
+        {
+          "id": "p04-e07",
+          "before": "The graph ",
+          "answer": "shows changes in",
+          "after": " the employment rate between 2000 and 2015.",
+          "cue": "Graph introduction · the employment rate · 2000–2015 · movement over time.",
+          "hint": "Recall the three-word phrase for a graph that tracks a measure over time. It ends with in."
+        },
+        {
+          "id": "p04-e08",
+          "before": "The graph ",
+          "answer": "shows changes in",
+          "after": " export volumes between 2011 and 2021.",
+          "cue": "Graph introduction · export volumes · 2011–2021 · movement over time.",
+          "hint": "Recall the three-word phrase for a graph that tracks a measure over time. It ends with in."
+        },
+        {
+          "id": "p04-e09",
+          "before": "The graph ",
+          "answer": "shows changes in",
+          "after": " house prices between 2004 and 2014.",
+          "cue": "Graph introduction · house prices · 2004–2014 · movement over time.",
+          "hint": "Recall the three-word phrase for a graph that tracks a measure over time. It ends with in."
+        },
+        {
+          "id": "p04-e10",
+          "before": "The graph ",
+          "answer": "shows changes in",
+          "after": " rail use between 2015 and 2025.",
+          "cue": "Graph introduction · rail use · 2015–2025 · movement over time.",
+          "hint": "Recall the three-word phrase for a graph that tracks a measure over time. It ends with in."
+        }
+      ]
+    },
+    {
+      "id": "p05",
+      "category": "introductions",
+      "title": "State the units",
+      "templateBefore": "The figures ",
+      "key": "are expressed in",
+      "templateAfter": " UNITS.",
+      "note": "Name the chart’s units, including scales such as thousands or millions.",
+      "examples": [
+        {
+          "id": "p05-e01",
+          "before": "The figures ",
+          "answer": "are expressed in",
+          "after": " percentages.",
+          "cue": "Units statement · values use percentages.",
+          "hint": "Use the three-word passive phrase from the list. “Figures” is plural."
+        },
+        {
+          "id": "p05-e02",
+          "before": "The figures ",
+          "answer": "are expressed in",
+          "after": " millions of dollars.",
+          "cue": "Units statement · values use millions of dollars.",
+          "hint": "Use the three-word passive phrase from the list. “Figures” is plural."
+        },
+        {
+          "id": "p05-e03",
+          "before": "The figures ",
+          "answer": "are expressed in",
+          "after": " thousands of people.",
+          "cue": "Units statement · values use thousands of people.",
+          "hint": "Use the three-word passive phrase from the list. “Figures” is plural."
+        },
+        {
+          "id": "p05-e04",
+          "before": "The figures ",
+          "answer": "are expressed in",
+          "after": " tonnes.",
+          "cue": "Units statement · values use tonnes.",
+          "hint": "Use the three-word passive phrase from the list. “Figures” is plural."
+        },
+        {
+          "id": "p05-e05",
+          "before": "The figures ",
+          "answer": "are expressed in",
+          "after": " litres.",
+          "cue": "Units statement · values use litres.",
+          "hint": "Use the three-word passive phrase from the list. “Figures” is plural."
+        },
+        {
+          "id": "p05-e06",
+          "before": "The figures ",
+          "answer": "are expressed in",
+          "after": " kilowatt-hours.",
+          "cue": "Units statement · values use kilowatt-hours.",
+          "hint": "Use the three-word passive phrase from the list. “Figures” is plural."
+        },
+        {
+          "id": "p05-e07",
+          "before": "The figures ",
+          "answer": "are expressed in",
+          "after": " kilometres.",
+          "cue": "Units statement · values use kilometres.",
+          "hint": "Use the three-word passive phrase from the list. “Figures” is plural."
+        },
+        {
+          "id": "p05-e08",
+          "before": "The figures ",
+          "answer": "are expressed in",
+          "after": " hours per week.",
+          "cue": "Units statement · values use hours per week.",
+          "hint": "Use the three-word passive phrase from the list. “Figures” is plural."
+        },
+        {
+          "id": "p05-e09",
+          "before": "The figures ",
+          "answer": "are expressed in",
+          "after": " dollars per month.",
+          "cue": "Units statement · values use dollars per month.",
+          "hint": "Use the three-word passive phrase from the list. “Figures” is plural."
+        },
+        {
+          "id": "p05-e10",
+          "before": "The figures ",
+          "answer": "are expressed in",
+          "after": " passengers per day.",
+          "cue": "Units statement · values use passengers per day.",
+          "hint": "Use the three-word passive phrase from the list. “Figures” is plural."
+        }
+      ]
+    },
+    {
+      "id": "p06",
+      "category": "overviews",
+      "title": "Identify the highest figure",
+      "templateBefore": "Overall, X ",
+      "key": "had the highest",
+      "templateAfter": " figure.",
+      "note": "Use this to identify the top category in an overview of past data.",
+      "examples": [
+        {
+          "id": "p06-e01",
+          "before": "Overall, Canada ",
+          "answer": "had the highest",
+          "after": " figure.",
+          "cue": "Overview · Canada: top figure among the categories.",
+          "hint": "Use the three-word past-tense phrase for the top value. The final word is a superlative."
+        },
+        {
+          "id": "p06-e02",
+          "before": "Overall, Japan ",
+          "answer": "had the highest",
+          "after": " figure.",
+          "cue": "Overview · Japan: top figure among the categories.",
+          "hint": "Use the three-word past-tense phrase for the top value. The final word is a superlative."
+        },
+        {
+          "id": "p06-e03",
+          "before": "Overall, Australia ",
+          "answer": "had the highest",
+          "after": " figure.",
+          "cue": "Overview · Australia: top figure among the categories.",
+          "hint": "Use the three-word past-tense phrase for the top value. The final word is a superlative."
+        },
+        {
+          "id": "p06-e04",
+          "before": "Overall, Germany ",
+          "answer": "had the highest",
+          "after": " figure.",
+          "cue": "Overview · Germany: top figure among the categories.",
+          "hint": "Use the three-word past-tense phrase for the top value. The final word is a superlative."
+        },
+        {
+          "id": "p06-e05",
+          "before": "Overall, France ",
+          "answer": "had the highest",
+          "after": " figure.",
+          "cue": "Overview · France: top figure among the categories.",
+          "hint": "Use the three-word past-tense phrase for the top value. The final word is a superlative."
+        },
+        {
+          "id": "p06-e06",
+          "before": "Overall, the UK ",
+          "answer": "had the highest",
+          "after": " figure.",
+          "cue": "Overview · the UK: top figure among the categories.",
+          "hint": "Use the three-word past-tense phrase for the top value. The final word is a superlative."
+        },
+        {
+          "id": "p06-e07",
+          "before": "Overall, City A ",
+          "answer": "had the highest",
+          "after": " figure.",
+          "cue": "Overview · City A: top figure among the categories.",
+          "hint": "Use the three-word past-tense phrase for the top value. The final word is a superlative."
+        },
+        {
+          "id": "p06-e08",
+          "before": "Overall, the north ",
+          "answer": "had the highest",
+          "after": " figure.",
+          "cue": "Overview · the north: top figure among the categories.",
+          "hint": "Use the three-word past-tense phrase for the top value. The final word is a superlative."
+        },
+        {
+          "id": "p06-e09",
+          "before": "Overall, the IT industry ",
+          "answer": "had the highest",
+          "after": " figure.",
+          "cue": "Overview · the IT industry: top figure among the categories.",
+          "hint": "Use the three-word past-tense phrase for the top value. The final word is a superlative."
+        },
+        {
+          "id": "p06-e10",
+          "before": "Overall, the education sector ",
+          "answer": "had the highest",
+          "after": " figure.",
+          "cue": "Overview · the education sector: top figure among the categories.",
+          "hint": "Use the three-word past-tense phrase for the top value. The final word is a superlative."
+        }
+      ]
+    },
+    {
+      "id": "p07",
+      "category": "overviews",
+      "title": "Contrast the largest and smallest shares",
+      "templateBefore": "X accounted for the largest share, ",
+      "key": "while",
+      "templateAfter": " Y accounted for the smallest.",
+      "note": "Join two contrasting main features. Both sides of “while” contain a complete clause.",
+      "examples": [
+        {
+          "id": "p07-e01",
+          "before": "Food accounted for the largest share, ",
+          "answer": "while",
+          "after": " transport accounted for the smallest.",
+          "cue": "Overview · largest share: food; smallest share: transport.",
+          "hint": "Use the five-letter contrast linker from this pattern. It begins with w."
+        },
+        {
+          "id": "p07-e02",
+          "before": "Housing accounted for the largest share, ",
+          "answer": "while",
+          "after": " clothing accounted for the smallest.",
+          "cue": "Overview · largest share: housing; smallest share: clothing.",
+          "hint": "Use the five-letter contrast linker from this pattern. It begins with w."
+        },
+        {
+          "id": "p07-e03",
+          "before": "Cars accounted for the largest share, ",
+          "answer": "while",
+          "after": " bicycles accounted for the smallest.",
+          "cue": "Overview · largest share: cars; smallest share: bicycles.",
+          "hint": "Use the five-letter contrast linker from this pattern. It begins with w."
+        },
+        {
+          "id": "p07-e04",
+          "before": "Manufacturing accounted for the largest share, ",
+          "answer": "while",
+          "after": " agriculture accounted for the smallest.",
+          "cue": "Overview · largest share: manufacturing; smallest share: agriculture.",
+          "hint": "Use the five-letter contrast linker from this pattern. It begins with w."
+        },
+        {
+          "id": "p07-e05",
+          "before": "Gas accounted for the largest share, ",
+          "answer": "while",
+          "after": " solar power accounted for the smallest.",
+          "cue": "Overview · largest share: gas; smallest share: solar power.",
+          "hint": "Use the five-letter contrast linker from this pattern. It begins with w."
+        },
+        {
+          "id": "p07-e06",
+          "before": "Asia accounted for the largest share, ",
+          "answer": "while",
+          "after": " Africa accounted for the smallest.",
+          "cue": "Overview · largest share: Asia; smallest share: Africa.",
+          "hint": "Use the five-letter contrast linker from this pattern. It begins with w."
+        },
+        {
+          "id": "p07-e07",
+          "before": "Fiction accounted for the largest share, ",
+          "answer": "while",
+          "after": " poetry accounted for the smallest.",
+          "cue": "Overview · largest share: fiction; smallest share: poetry.",
+          "hint": "Use the five-letter contrast linker from this pattern. It begins with w."
+        },
+        {
+          "id": "p07-e08",
+          "before": "Domestic travel accounted for the largest share, ",
+          "answer": "while",
+          "after": " international travel accounted for the smallest.",
+          "cue": "Overview · largest share: domestic travel; smallest share: international travel.",
+          "hint": "Use the five-letter contrast linker from this pattern. It begins with w."
+        },
+        {
+          "id": "p07-e09",
+          "before": "Electricity accounted for the largest share, ",
+          "answer": "while",
+          "after": " coal accounted for the smallest.",
+          "cue": "Overview · largest share: electricity; smallest share: coal.",
+          "hint": "Use the five-letter contrast linker from this pattern. It begins with w."
+        },
+        {
+          "id": "p07-e10",
+          "before": "Online shopping accounted for the largest share, ",
+          "answer": "while",
+          "after": " mail orders accounted for the smallest.",
+          "cue": "Overview · largest share: online shopping; smallest share: mail orders.",
+          "hint": "Use the five-letter contrast linker from this pattern. It begins with w."
+        }
+      ]
+    },
+    {
+      "id": "p08",
+      "category": "overviews",
+      "title": "Describe the main upward direction",
+      "templateBefore": "X ",
+      "key": "showed an upward trend",
+      "templateAfter": ".",
+      "note": "Use this when the overall direction is up. Small falls can still occur within that overall trend.",
+      "examples": [
+        {
+          "id": "p08-e01",
+          "before": "Employment ",
+          "answer": "showed an upward trend",
+          "after": ".",
+          "cue": "Overview · Employment: general direction upward.",
+          "hint": "Recall the four-word past-tense phrase ending with the noun trend."
+        },
+        {
+          "id": "p08-e02",
+          "before": "Sales ",
+          "answer": "showed an upward trend",
+          "after": ".",
+          "cue": "Overview · Sales: general direction upward.",
+          "hint": "Recall the four-word past-tense phrase ending with the noun trend."
+        },
+        {
+          "id": "p08-e03",
+          "before": "The population ",
+          "answer": "showed an upward trend",
+          "after": ".",
+          "cue": "Overview · The population: general direction upward.",
+          "hint": "Recall the four-word past-tense phrase ending with the noun trend."
+        },
+        {
+          "id": "p08-e04",
+          "before": "Visitor numbers ",
+          "answer": "showed an upward trend",
+          "after": ".",
+          "cue": "Overview · Visitor numbers: general direction upward.",
+          "hint": "Recall the four-word past-tense phrase ending with the noun trend."
+        },
+        {
+          "id": "p08-e05",
+          "before": "Online shopping ",
+          "answer": "showed an upward trend",
+          "after": ".",
+          "cue": "Overview · Online shopping: general direction upward.",
+          "hint": "Recall the four-word past-tense phrase ending with the noun trend."
+        },
+        {
+          "id": "p08-e06",
+          "before": "Export volumes ",
+          "answer": "showed an upward trend",
+          "after": ".",
+          "cue": "Overview · Export volumes: general direction upward.",
+          "hint": "Recall the four-word past-tense phrase ending with the noun trend."
+        },
+        {
+          "id": "p08-e07",
+          "before": "The recycling rate ",
+          "answer": "showed an upward trend",
+          "after": ".",
+          "cue": "Overview · The recycling rate: general direction upward.",
+          "hint": "Recall the four-word past-tense phrase ending with the noun trend."
+        },
+        {
+          "id": "p08-e08",
+          "before": "Electricity demand ",
+          "answer": "showed an upward trend",
+          "after": ".",
+          "cue": "Overview · Electricity demand: general direction upward.",
+          "hint": "Recall the four-word past-tense phrase ending with the noun trend."
+        },
+        {
+          "id": "p08-e09",
+          "before": "Internet use ",
+          "answer": "showed an upward trend",
+          "after": ".",
+          "cue": "Overview · Internet use: general direction upward.",
+          "hint": "Recall the four-word past-tense phrase ending with the noun trend."
+        },
+        {
+          "id": "p08-e10",
+          "before": "Average income ",
+          "answer": "showed an upward trend",
+          "after": ".",
+          "cue": "Overview · Average income: general direction upward.",
+          "hint": "Recall the four-word past-tense phrase ending with the noun trend."
+        }
+      ]
+    },
+    {
+      "id": "p09",
+      "category": "overviews",
+      "title": "Contrast an increase with a decrease",
+      "templateBefore": "X increased, ",
+      "key": "whereas",
+      "templateAfter": " Y decreased.",
+      "note": "Use “whereas” to connect two opposite trends. It introduces a complete clause.",
+      "examples": [
+        {
+          "id": "p09-e01",
+          "before": "Sales increased, ",
+          "answer": "whereas",
+          "after": " expenses decreased.",
+          "cue": "Overview · Sales: up; expenses: down.",
+          "hint": "Use the seven-letter contrast linker from this pattern. It begins with w."
+        },
+        {
+          "id": "p09-e02",
+          "before": "Income increased, ",
+          "answer": "whereas",
+          "after": " spending decreased.",
+          "cue": "Overview · Income: up; spending: down.",
+          "hint": "Use the seven-letter contrast linker from this pattern. It begins with w."
+        },
+        {
+          "id": "p09-e03",
+          "before": "Bus use increased, ",
+          "answer": "whereas",
+          "after": " car use decreased.",
+          "cue": "Overview · Bus use: up; car use: down.",
+          "hint": "Use the seven-letter contrast linker from this pattern. It begins with w."
+        },
+        {
+          "id": "p09-e04",
+          "before": "Exports increased, ",
+          "answer": "whereas",
+          "after": " imports decreased.",
+          "cue": "Overview · Exports: up; imports: down.",
+          "hint": "Use the seven-letter contrast linker from this pattern. It begins with w."
+        },
+        {
+          "id": "p09-e05",
+          "before": "Employment increased, ",
+          "answer": "whereas",
+          "after": " unemployment decreased.",
+          "cue": "Overview · Employment: up; unemployment: down.",
+          "hint": "Use the seven-letter contrast linker from this pattern. It begins with w."
+        },
+        {
+          "id": "p09-e06",
+          "before": "Train travel increased, ",
+          "answer": "whereas",
+          "after": " air travel decreased.",
+          "cue": "Overview · Train travel: up; air travel: down.",
+          "hint": "Use the seven-letter contrast linker from this pattern. It begins with w."
+        },
+        {
+          "id": "p09-e07",
+          "before": "Visitor numbers increased, ",
+          "answer": "whereas",
+          "after": " ticket prices decreased.",
+          "cue": "Overview · Visitor numbers: up; ticket prices: down.",
+          "hint": "Use the seven-letter contrast linker from this pattern. It begins with w."
+        },
+        {
+          "id": "p09-e08",
+          "before": "Recycling increased, ",
+          "answer": "whereas",
+          "after": " landfill use decreased.",
+          "cue": "Overview · Recycling: up; landfill use: down.",
+          "hint": "Use the seven-letter contrast linker from this pattern. It begins with w."
+        },
+        {
+          "id": "p09-e09",
+          "before": "Online sales increased, ",
+          "answer": "whereas",
+          "after": " shop sales decreased.",
+          "cue": "Overview · Online sales: up; shop sales: down.",
+          "hint": "Use the seven-letter contrast linker from this pattern. It begins with w."
+        },
+        {
+          "id": "p09-e10",
+          "before": "Demand increased, ",
+          "answer": "whereas",
+          "after": " supply decreased.",
+          "cue": "Overview · Demand: up; supply: down.",
+          "hint": "Use the seven-letter contrast linker from this pattern. It begins with w."
+        }
+      ]
+    },
+    {
+      "id": "p10",
+      "category": "overviews",
+      "title": "Describe little overall change",
+      "templateBefore": "X ",
+      "key": "remained relatively stable",
+      "templateAfter": ".",
+      "note": "“Relatively stable” allows small changes; it does not mean every value was identical.",
+      "examples": [
+        {
+          "id": "p10-e01",
+          "before": "The unemployment rate ",
+          "answer": "remained relatively stable",
+          "after": ".",
+          "cue": "Overview · The unemployment rate: little overall change, with small variations.",
+          "hint": "Recall the three-word past-tense phrase that allows small changes around a similar level."
+        },
+        {
+          "id": "p10-e02",
+          "before": "The population ",
+          "answer": "remained relatively stable",
+          "after": ".",
+          "cue": "Overview · The population: little overall change, with small variations.",
+          "hint": "Recall the three-word past-tense phrase that allows small changes around a similar level."
+        },
+        {
+          "id": "p10-e03",
+          "before": "Average income ",
+          "answer": "remained relatively stable",
+          "after": ".",
+          "cue": "Overview · Average income: little overall change, with small variations.",
+          "hint": "Recall the three-word past-tense phrase that allows small changes around a similar level."
+        },
+        {
+          "id": "p10-e04",
+          "before": "Visitor numbers ",
+          "answer": "remained relatively stable",
+          "after": ".",
+          "cue": "Overview · Visitor numbers: little overall change, with small variations.",
+          "hint": "Recall the three-word past-tense phrase that allows small changes around a similar level."
+        },
+        {
+          "id": "p10-e05",
+          "before": "The proportion of commuters using buses ",
+          "answer": "remained relatively stable",
+          "after": ".",
+          "cue": "Overview · The proportion of commuters using buses: little overall change, with small variations.",
+          "hint": "Recall the three-word past-tense phrase that allows small changes around a similar level."
+        },
+        {
+          "id": "p10-e06",
+          "before": "Food prices ",
+          "answer": "remained relatively stable",
+          "after": ".",
+          "cue": "Overview · Food prices: little overall change, with small variations.",
+          "hint": "Recall the three-word past-tense phrase that allows small changes around a similar level."
+        },
+        {
+          "id": "p10-e07",
+          "before": "The recycling rate ",
+          "answer": "remained relatively stable",
+          "after": ".",
+          "cue": "Overview · The recycling rate: little overall change, with small variations.",
+          "hint": "Recall the three-word past-tense phrase that allows small changes around a similar level."
+        },
+        {
+          "id": "p10-e08",
+          "before": "Energy consumption ",
+          "answer": "remained relatively stable",
+          "after": ".",
+          "cue": "Overview · Energy consumption: little overall change, with small variations.",
+          "hint": "Recall the three-word past-tense phrase that allows small changes around a similar level."
+        },
+        {
+          "id": "p10-e09",
+          "before": "The number of employees ",
+          "answer": "remained relatively stable",
+          "after": ".",
+          "cue": "Overview · The number of employees: little overall change, with small variations.",
+          "hint": "Recall the three-word past-tense phrase that allows small changes around a similar level."
+        },
+        {
+          "id": "p10-e10",
+          "before": "The share of online sales ",
+          "answer": "remained relatively stable",
+          "after": ".",
+          "cue": "Overview · The share of online sales: little overall change, with small variations.",
+          "hint": "Recall the three-word past-tense phrase that allows small changes around a similar level."
+        }
+      ]
+    },
+    {
+      "id": "p11",
+      "category": "proportions",
+      "title": "State a category’s share",
+      "templateBefore": "X ",
+      "key": "accounts for",
+      "templateAfter": " Y% of the total.",
+      "note": "Use “accounts for” to connect a singular category with its proportion of a whole.",
+      "examples": [
+        {
+          "id": "p11-e01",
+          "before": "Over-grazing ",
+          "answer": "accounts for",
+          "after": " 35% of land degradation.",
+          "cue": "Over-grazing: 35% of land degradation · state its share.",
+          "hint": "Recall the two-word expression for a share of a whole. The second word is for."
+        },
+        {
+          "id": "p11-e02",
+          "before": "Housing ",
+          "answer": "accounts for",
+          "after": " 40% of household spending.",
+          "cue": "Housing: 40% of household spending · state its share.",
+          "hint": "Recall the two-word expression for a share of a whole. The second word is for."
+        },
+        {
+          "id": "p11-e03",
+          "before": "Food ",
+          "answer": "accounts for",
+          "after": " 25% of the total budget.",
+          "cue": "Food: 25% of the total budget · state its share.",
+          "hint": "Recall the two-word expression for a share of a whole. The second word is for."
+        },
+        {
+          "id": "p11-e04",
+          "before": "Public transport ",
+          "answer": "accounts for",
+          "after": " 30% of all journeys.",
+          "cue": "Public transport: 30% of all journeys · state its share.",
+          "hint": "Recall the two-word expression for a share of a whole. The second word is for."
+        },
+        {
+          "id": "p11-e05",
+          "before": "Manufacturing ",
+          "answer": "accounts for",
+          "after": " 45% of total output.",
+          "cue": "Manufacturing: 45% of total output · state its share.",
+          "hint": "Recall the two-word expression for a share of a whole. The second word is for."
+        },
+        {
+          "id": "p11-e06",
+          "before": "Gas ",
+          "answer": "accounts for",
+          "after": " 50% of energy production.",
+          "cue": "Gas: 50% of energy production · state its share.",
+          "hint": "Recall the two-word expression for a share of a whole. The second word is for."
+        },
+        {
+          "id": "p11-e07",
+          "before": "Online shopping ",
+          "answer": "accounts for",
+          "after": " 20% of all purchases.",
+          "cue": "Online shopping: 20% of all purchases · state its share.",
+          "hint": "Recall the two-word expression for a share of a whole. The second word is for."
+        },
+        {
+          "id": "p11-e08",
+          "before": "Recycling ",
+          "answer": "accounts for",
+          "after": " 60% of waste treatment.",
+          "cue": "Recycling: 60% of waste treatment · state its share.",
+          "hint": "Recall the two-word expression for a share of a whole. The second word is for."
+        },
+        {
+          "id": "p11-e09",
+          "before": "Rent ",
+          "answer": "accounts for",
+          "after": " 35% of monthly spending.",
+          "cue": "Rent: 35% of monthly spending · state its share.",
+          "hint": "Recall the two-word expression for a share of a whole. The second word is for."
+        },
+        {
+          "id": "p11-e10",
+          "before": "Agriculture ",
+          "answer": "accounts for",
+          "after": " 15% of total employment.",
+          "cue": "Agriculture: 15% of total employment · state its share.",
+          "hint": "Recall the two-word expression for a share of a whole. The second word is for."
+        }
+      ]
+    },
+    {
+      "id": "p12",
+      "category": "proportions",
+      "title": "Use another phrase for a share",
+      "templateBefore": "X ",
+      "key": "makes up",
+      "templateAfter": " Y% of the total.",
+      "note": "“Makes up” is another way to describe a category’s contribution to a whole.",
+      "examples": [
+        {
+          "id": "p12-e01",
+          "before": "Food ",
+          "answer": "makes up",
+          "after": " 25% of household spending.",
+          "cue": "Food: 25% of household spending · use the two-word share pattern.",
+          "hint": "Recall the two-word expression beginning with makes."
+        },
+        {
+          "id": "p12-e02",
+          "before": "Transport ",
+          "answer": "makes up",
+          "after": " 20% of the total budget.",
+          "cue": "Transport: 20% of the total budget · use the two-word share pattern.",
+          "hint": "Recall the two-word expression beginning with makes."
+        },
+        {
+          "id": "p12-e03",
+          "before": "Electricity ",
+          "answer": "makes up",
+          "after": " 40% of household energy use.",
+          "cue": "Electricity: 40% of household energy use · use the two-word share pattern.",
+          "hint": "Recall the two-word expression beginning with makes."
+        },
+        {
+          "id": "p12-e04",
+          "before": "Car travel ",
+          "answer": "makes up",
+          "after": " 55% of all journeys.",
+          "cue": "Car travel: 55% of all journeys · use the two-word share pattern.",
+          "hint": "Recall the two-word expression beginning with makes."
+        },
+        {
+          "id": "p12-e05",
+          "before": "Wind power ",
+          "answer": "makes up",
+          "after": " 30% of electricity generation.",
+          "cue": "Wind power: 30% of electricity generation · use the two-word share pattern.",
+          "hint": "Recall the two-word expression beginning with makes."
+        },
+        {
+          "id": "p12-e06",
+          "before": "Fiction ",
+          "answer": "makes up",
+          "after": " 60% of library borrowing.",
+          "cue": "Fiction: 60% of library borrowing · use the two-word share pattern.",
+          "hint": "Recall the two-word expression beginning with makes."
+        },
+        {
+          "id": "p12-e07",
+          "before": "Tourism ",
+          "answer": "makes up",
+          "after": " 10% of total employment.",
+          "cue": "Tourism: 10% of total employment · use the two-word share pattern.",
+          "hint": "Recall the two-word expression beginning with makes."
+        },
+        {
+          "id": "p12-e08",
+          "before": "Education ",
+          "answer": "makes up",
+          "after": " 15% of government spending.",
+          "cue": "Education: 15% of government spending · use the two-word share pattern.",
+          "hint": "Recall the two-word expression beginning with makes."
+        },
+        {
+          "id": "p12-e09",
+          "before": "Housing ",
+          "answer": "makes up",
+          "after": " 35% of monthly expenditure.",
+          "cue": "Housing: 35% of monthly expenditure · use the two-word share pattern.",
+          "hint": "Recall the two-word expression beginning with makes."
+        },
+        {
+          "id": "p12-e10",
+          "before": "Recycling ",
+          "answer": "makes up",
+          "after": " 45% of waste disposal.",
+          "cue": "Recycling: 45% of waste disposal · use the two-word share pattern.",
+          "hint": "Recall the two-word expression beginning with makes."
+        }
+      ]
+    },
+    {
+      "id": "p13",
+      "category": "proportions",
+      "title": "Report a past share",
+      "templateBefore": "X ",
+      "key": "represented",
+      "templateAfter": " Y% of the total.",
+      "note": "Use the past tense when the chart describes a completed past period.",
+      "examples": [
+        {
+          "id": "p13-e01",
+          "before": "Cars ",
+          "answer": "represented",
+          "after": " 45% of all journeys in 2020.",
+          "cue": "2020 · Cars: 45% of all journeys · report the past share.",
+          "hint": "Use the one-word past-tense alternative to accounted for. It begins with r."
+        },
+        {
+          "id": "p13-e02",
+          "before": "Women ",
+          "answer": "represented",
+          "after": " 55% of the workforce in 2020.",
+          "cue": "2020 · Women: 55% of the workforce · report the past share.",
+          "hint": "Use the one-word past-tense alternative to accounted for. It begins with r."
+        },
+        {
+          "id": "p13-e03",
+          "before": "Food ",
+          "answer": "represented",
+          "after": " 30% of household spending in 2020.",
+          "cue": "2020 · Food: 30% of household spending · report the past share.",
+          "hint": "Use the one-word past-tense alternative to accounted for. It begins with r."
+        },
+        {
+          "id": "p13-e04",
+          "before": "Online sales ",
+          "answer": "represented",
+          "after": " 40% of total sales in 2020.",
+          "cue": "2020 · Online sales: 40% of total sales · report the past share.",
+          "hint": "Use the one-word past-tense alternative to accounted for. It begins with r."
+        },
+        {
+          "id": "p13-e05",
+          "before": "Rail travel ",
+          "answer": "represented",
+          "after": " 25% of all trips in 2020.",
+          "cue": "2020 · Rail travel: 25% of all trips · report the past share.",
+          "hint": "Use the one-word past-tense alternative to accounted for. It begins with r."
+        },
+        {
+          "id": "p13-e06",
+          "before": "Solar power ",
+          "answer": "represented",
+          "after": " 15% of energy production in 2020.",
+          "cue": "2020 · Solar power: 15% of energy production · report the past share.",
+          "hint": "Use the one-word past-tense alternative to accounted for. It begins with r."
+        },
+        {
+          "id": "p13-e07",
+          "before": "Students under 25 ",
+          "answer": "represented",
+          "after": " 70% of all enrolments in 2020.",
+          "cue": "2020 · Students under 25: 70% of all enrolments · report the past share.",
+          "hint": "Use the one-word past-tense alternative to accounted for. It begins with r."
+        },
+        {
+          "id": "p13-e08",
+          "before": "Exports ",
+          "answer": "represented",
+          "after": " 35% of total revenue in 2020.",
+          "cue": "2020 · Exports: 35% of total revenue · report the past share.",
+          "hint": "Use the one-word past-tense alternative to accounted for. It begins with r."
+        },
+        {
+          "id": "p13-e09",
+          "before": "Tourists from Asia ",
+          "answer": "represented",
+          "after": " 50% of all visitors in 2020.",
+          "cue": "2020 · Tourists from Asia: 50% of all visitors · report the past share.",
+          "hint": "Use the one-word past-tense alternative to accounted for. It begins with r."
+        },
+        {
+          "id": "p13-e10",
+          "before": "Part-time workers ",
+          "answer": "represented",
+          "after": " 20% of all employees in 2020.",
+          "cue": "2020 · Part-time workers: 20% of all employees · report the past share.",
+          "hint": "Use the one-word past-tense alternative to accounted for. It begins with r."
+        }
+      ]
+    },
+    {
+      "id": "p14",
+      "category": "proportions",
+      "title": "Combine two shares",
+      "templateBefore": "X and Y ",
+      "key": "together accounted for",
+      "templateAfter": " Z% of the total.",
+      "note": "Group two categories when their combined share is useful. Use the total of their shares.",
+      "examples": [
+        {
+          "id": "p14-e01",
+          "before": "Over-grazing and deforestation ",
+          "answer": "together accounted for",
+          "after": " 65% of land degradation.",
+          "cue": "Over-grazing + deforestation: combined share 65% of land degradation.",
+          "hint": "Recall the three-word phrase that combines the two categories and states their share."
+        },
+        {
+          "id": "p14-e02",
+          "before": "Food and housing ",
+          "answer": "together accounted for",
+          "after": " 65% of household spending.",
+          "cue": "Food + housing: combined share 65% of household spending.",
+          "hint": "Recall the three-word phrase that combines the two categories and states their share."
+        },
+        {
+          "id": "p14-e03",
+          "before": "Cars and buses ",
+          "answer": "together accounted for",
+          "after": " 70% of all journeys.",
+          "cue": "Cars + buses: combined share 70% of all journeys.",
+          "hint": "Recall the three-word phrase that combines the two categories and states their share."
+        },
+        {
+          "id": "p14-e04",
+          "before": "Gas and coal ",
+          "answer": "together accounted for",
+          "after": " 60% of energy production.",
+          "cue": "Gas + coal: combined share 60% of energy production.",
+          "hint": "Recall the three-word phrase that combines the two categories and states their share."
+        },
+        {
+          "id": "p14-e05",
+          "before": "Fiction and biographies ",
+          "answer": "together accounted for",
+          "after": " 65% of library loans.",
+          "cue": "Fiction + biographies: combined share 65% of library loans.",
+          "hint": "Recall the three-word phrase that combines the two categories and states their share."
+        },
+        {
+          "id": "p14-e06",
+          "before": "Rent and utilities ",
+          "answer": "together accounted for",
+          "after": " 50% of monthly expenditure.",
+          "cue": "Rent + utilities: combined share 50% of monthly expenditure.",
+          "hint": "Recall the three-word phrase that combines the two categories and states their share."
+        },
+        {
+          "id": "p14-e07",
+          "before": "Asia and Europe ",
+          "answer": "together accounted for",
+          "after": " 70% of all visitors.",
+          "cue": "Asia + Europe: combined share 70% of all visitors.",
+          "hint": "Recall the three-word phrase that combines the two categories and states their share."
+        },
+        {
+          "id": "p14-e08",
+          "before": "Recycling and composting ",
+          "answer": "together accounted for",
+          "after": " 70% of waste treatment.",
+          "cue": "Recycling + composting: combined share 70% of waste treatment.",
+          "hint": "Recall the three-word phrase that combines the two categories and states their share."
+        },
+        {
+          "id": "p14-e09",
+          "before": "Manufacturing and construction ",
+          "answer": "together accounted for",
+          "after": " 45% of total employment.",
+          "cue": "Manufacturing + construction: combined share 45% of total employment.",
+          "hint": "Recall the three-word phrase that combines the two categories and states their share."
+        },
+        {
+          "id": "p14-e10",
+          "before": "Online shopping and store shopping ",
+          "answer": "together accounted for",
+          "after": " 90% of all purchases.",
+          "cue": "Online shopping + store shopping: combined share 90% of all purchases.",
+          "hint": "Recall the three-word phrase that combines the two categories and states their share."
+        }
+      ]
+    },
+    {
+      "id": "p15",
+      "category": "proportions",
+      "title": "Describe the remainder",
+      "templateBefore": "Other categories ",
+      "key": "accounted for the remaining",
+      "templateAfter": " X%.",
+      "note": "Use “remaining” for the part left after the other categories have been counted.",
+      "examples": [
+        {
+          "id": "p15-e01",
+          "before": "Other causes ",
+          "answer": "accounted for the remaining",
+          "after": " 7%.",
+          "cue": "Other causes: the last 7% of a complete total.",
+          "hint": "Use the four-word phrase for the share that is left. Its final word means left over."
+        },
+        {
+          "id": "p15-e02",
+          "before": "Other activities ",
+          "answer": "accounted for the remaining",
+          "after": " 15%.",
+          "cue": "Other activities: the last 15% of a complete total.",
+          "hint": "Use the four-word phrase for the share that is left. Its final word means left over."
+        },
+        {
+          "id": "p15-e03",
+          "before": "Other categories ",
+          "answer": "accounted for the remaining",
+          "after": " 10%.",
+          "cue": "Other categories: the last 10% of a complete total.",
+          "hint": "Use the four-word phrase for the share that is left. Its final word means left over."
+        },
+        {
+          "id": "p15-e04",
+          "before": "Other forms of transport ",
+          "answer": "accounted for the remaining",
+          "after": " 5%.",
+          "cue": "Other forms of transport: the last 5% of a complete total.",
+          "hint": "Use the four-word phrase for the share that is left. Its final word means left over."
+        },
+        {
+          "id": "p15-e05",
+          "before": "Other energy sources ",
+          "answer": "accounted for the remaining",
+          "after": " 12%.",
+          "cue": "Other energy sources: the last 12% of a complete total.",
+          "hint": "Use the four-word phrase for the share that is left. Its final word means left over."
+        },
+        {
+          "id": "p15-e06",
+          "before": "Other spending ",
+          "answer": "accounted for the remaining",
+          "after": " 8%.",
+          "cue": "Other spending: the last 8% of a complete total.",
+          "hint": "Use the four-word phrase for the share that is left. Its final word means left over."
+        },
+        {
+          "id": "p15-e07",
+          "before": "Other industries ",
+          "answer": "accounted for the remaining",
+          "after": " 20%.",
+          "cue": "Other industries: the last 20% of a complete total.",
+          "hint": "Use the four-word phrase for the share that is left. Its final word means left over."
+        },
+        {
+          "id": "p15-e08",
+          "before": "Other regions ",
+          "answer": "accounted for the remaining",
+          "after": " 6%.",
+          "cue": "Other regions: the last 6% of a complete total.",
+          "hint": "Use the four-word phrase for the share that is left. Its final word means left over."
+        },
+        {
+          "id": "p15-e09",
+          "before": "Other types of waste ",
+          "answer": "accounted for the remaining",
+          "after": " 9%.",
+          "cue": "Other types of waste: the last 9% of a complete total.",
+          "hint": "Use the four-word phrase for the share that is left. Its final word means left over."
+        },
+        {
+          "id": "p15-e10",
+          "before": "Other age groups ",
+          "answer": "accounted for the remaining",
+          "after": " 18%.",
+          "cue": "Other age groups: the last 18% of a complete total.",
+          "hint": "Use the four-word phrase for the share that is left. Its final word means left over."
+        }
+      ]
+    },
+    {
+      "id": "p16",
+      "category": "comparisons",
+      "title": "Compare a higher figure",
+      "templateBefore": "The figure for X ",
+      "key": "was higher than",
+      "templateAfter": " that for Y.",
+      "note": "Compare one figure with another figure. “That for Y” avoids repeating “the figure”.",
+      "examples": [
+        {
+          "id": "p16-e01",
+          "before": "The figure for Canada ",
+          "answer": "was higher than",
+          "after": " that for Japan.",
+          "cue": "Past figures · Canada: 40%; Japan: 25% · compare their levels.",
+          "hint": "Recall the three-word comparative phrase. It ends with than."
+        },
+        {
+          "id": "p16-e02",
+          "before": "The figure for Australia ",
+          "answer": "was higher than",
+          "after": " that for France.",
+          "cue": "Past figures · Australia: 55%; France: 35% · compare their levels.",
+          "hint": "Recall the three-word comparative phrase. It ends with than."
+        },
+        {
+          "id": "p16-e03",
+          "before": "The figure for City A ",
+          "answer": "was higher than",
+          "after": " that for City B.",
+          "cue": "Past figures · City A: 60%; City B: 45% · compare their levels.",
+          "hint": "Recall the three-word comparative phrase. It ends with than."
+        },
+        {
+          "id": "p16-e04",
+          "before": "The figure for the north ",
+          "answer": "was higher than",
+          "after": " that for the south.",
+          "cue": "Past figures · the north: 50%; the south: 30% · compare their levels.",
+          "hint": "Recall the three-word comparative phrase. It ends with than."
+        },
+        {
+          "id": "p16-e05",
+          "before": "The figure for buses ",
+          "answer": "was higher than",
+          "after": " that for trains.",
+          "cue": "Past figures · buses: 40%; trains: 20% · compare their levels.",
+          "hint": "Recall the three-word comparative phrase. It ends with than."
+        },
+        {
+          "id": "p16-e06",
+          "before": "The figure for food ",
+          "answer": "was higher than",
+          "after": " that for transport.",
+          "cue": "Past figures · food: 35%; transport: 15% · compare their levels.",
+          "hint": "Recall the three-word comparative phrase. It ends with than."
+        },
+        {
+          "id": "p16-e07",
+          "before": "The figure for gas ",
+          "answer": "was higher than",
+          "after": " that for solar power.",
+          "cue": "Past figures · gas: 45%; solar power: 20% · compare their levels.",
+          "hint": "Recall the three-word comparative phrase. It ends with than."
+        },
+        {
+          "id": "p16-e08",
+          "before": "The figure for manufacturing ",
+          "answer": "was higher than",
+          "after": " that for agriculture.",
+          "cue": "Past figures · manufacturing: 30%; agriculture: 10% · compare their levels.",
+          "hint": "Recall the three-word comparative phrase. It ends with than."
+        },
+        {
+          "id": "p16-e09",
+          "before": "The figure for online shopping ",
+          "answer": "was higher than",
+          "after": " that for mail orders.",
+          "cue": "Past figures · online shopping: 40%; mail orders: 5% · compare their levels.",
+          "hint": "Recall the three-word comparative phrase. It ends with than."
+        },
+        {
+          "id": "p16-e10",
+          "before": "The figure for full-time work ",
+          "answer": "was higher than",
+          "after": " that for part-time work.",
+          "cue": "Past figures · full-time work: 70%; part-time work: 30% · compare their levels.",
+          "hint": "Recall the three-word comparative phrase. It ends with than."
+        }
+      ]
+    },
+    {
+      "id": "p17",
+      "category": "comparisons",
+      "title": "Compare a lower figure",
+      "templateBefore": "The figure for X ",
+      "key": "was lower than",
+      "templateAfter": " that for Y.",
+      "note": "Use “lower than” when the first figure is smaller than the second.",
+      "examples": [
+        {
+          "id": "p17-e01",
+          "before": "The figure for Japan ",
+          "answer": "was lower than",
+          "after": " that for Canada.",
+          "cue": "Past figures · Japan: 25%; Canada: 40% · compare their levels.",
+          "hint": "Recall the three-word comparative phrase for the smaller value. It ends with than."
+        },
+        {
+          "id": "p17-e02",
+          "before": "The figure for France ",
+          "answer": "was lower than",
+          "after": " that for Australia.",
+          "cue": "Past figures · France: 35%; Australia: 55% · compare their levels.",
+          "hint": "Recall the three-word comparative phrase for the smaller value. It ends with than."
+        },
+        {
+          "id": "p17-e03",
+          "before": "The figure for City B ",
+          "answer": "was lower than",
+          "after": " that for City A.",
+          "cue": "Past figures · City B: 45%; City A: 60% · compare their levels.",
+          "hint": "Recall the three-word comparative phrase for the smaller value. It ends with than."
+        },
+        {
+          "id": "p17-e04",
+          "before": "The figure for the south ",
+          "answer": "was lower than",
+          "after": " that for the north.",
+          "cue": "Past figures · the south: 30%; the north: 50% · compare their levels.",
+          "hint": "Recall the three-word comparative phrase for the smaller value. It ends with than."
+        },
+        {
+          "id": "p17-e05",
+          "before": "The figure for trains ",
+          "answer": "was lower than",
+          "after": " that for buses.",
+          "cue": "Past figures · trains: 20%; buses: 40% · compare their levels.",
+          "hint": "Recall the three-word comparative phrase for the smaller value. It ends with than."
+        },
+        {
+          "id": "p17-e06",
+          "before": "The figure for transport ",
+          "answer": "was lower than",
+          "after": " that for food.",
+          "cue": "Past figures · transport: 15%; food: 35% · compare their levels.",
+          "hint": "Recall the three-word comparative phrase for the smaller value. It ends with than."
+        },
+        {
+          "id": "p17-e07",
+          "before": "The figure for solar power ",
+          "answer": "was lower than",
+          "after": " that for gas.",
+          "cue": "Past figures · solar power: 20%; gas: 45% · compare their levels.",
+          "hint": "Recall the three-word comparative phrase for the smaller value. It ends with than."
+        },
+        {
+          "id": "p17-e08",
+          "before": "The figure for agriculture ",
+          "answer": "was lower than",
+          "after": " that for manufacturing.",
+          "cue": "Past figures · agriculture: 10%; manufacturing: 30% · compare their levels.",
+          "hint": "Recall the three-word comparative phrase for the smaller value. It ends with than."
+        },
+        {
+          "id": "p17-e09",
+          "before": "The figure for mail orders ",
+          "answer": "was lower than",
+          "after": " that for online shopping.",
+          "cue": "Past figures · mail orders: 5%; online shopping: 40% · compare their levels.",
+          "hint": "Recall the three-word comparative phrase for the smaller value. It ends with than."
+        },
+        {
+          "id": "p17-e10",
+          "before": "The figure for part-time work ",
+          "answer": "was lower than",
+          "after": " that for full-time work.",
+          "cue": "Past figures · part-time work: 30%; full-time work: 70% · compare their levels.",
+          "hint": "Recall the three-word comparative phrase for the smaller value. It ends with than."
+        }
+      ]
+    },
+    {
+      "id": "p18",
+      "category": "comparisons",
+      "title": "Say that one figure is double another",
+      "templateBefore": "The figure for X ",
+      "key": "was twice as high as",
+      "templateAfter": " that for Y.",
+      "note": "Use “twice as high as” for an exact two-to-one ratio. Keep both uses of “as”.",
+      "examples": [
+        {
+          "id": "p18-e01",
+          "before": "The figure for Canada ",
+          "answer": "was twice as high as",
+          "after": " that for Japan.",
+          "cue": "Past figures · Canada: 60%; Japan: 30% · first figure is double the second.",
+          "hint": "Recall the five-word phrase for a two-to-one comparison. It uses as twice."
+        },
+        {
+          "id": "p18-e02",
+          "before": "The figure for City A ",
+          "answer": "was twice as high as",
+          "after": " that for City B.",
+          "cue": "Past figures · City A: 40%; City B: 20% · first figure is double the second.",
+          "hint": "Recall the five-word phrase for a two-to-one comparison. It uses as twice."
+        },
+        {
+          "id": "p18-e03",
+          "before": "The figure for buses ",
+          "answer": "was twice as high as",
+          "after": " that for trains.",
+          "cue": "Past figures · buses: 50%; trains: 25% · first figure is double the second.",
+          "hint": "Recall the five-word phrase for a two-to-one comparison. It uses as twice."
+        },
+        {
+          "id": "p18-e04",
+          "before": "The figure for food ",
+          "answer": "was twice as high as",
+          "after": " that for transport.",
+          "cue": "Past figures · food: 30%; transport: 15% · first figure is double the second.",
+          "hint": "Recall the five-word phrase for a two-to-one comparison. It uses as twice."
+        },
+        {
+          "id": "p18-e05",
+          "before": "The figure for gas ",
+          "answer": "was twice as high as",
+          "after": " that for solar power.",
+          "cue": "Past figures · gas: 40%; solar power: 20% · first figure is double the second.",
+          "hint": "Recall the five-word phrase for a two-to-one comparison. It uses as twice."
+        },
+        {
+          "id": "p18-e06",
+          "before": "The figure for the north ",
+          "answer": "was twice as high as",
+          "after": " that for the south.",
+          "cue": "Past figures · the north: 60%; the south: 30% · first figure is double the second.",
+          "hint": "Recall the five-word phrase for a two-to-one comparison. It uses as twice."
+        },
+        {
+          "id": "p18-e07",
+          "before": "The figure for manufacturing ",
+          "answer": "was twice as high as",
+          "after": " that for agriculture.",
+          "cue": "Past figures · manufacturing: 40%; agriculture: 20% · first figure is double the second.",
+          "hint": "Recall the five-word phrase for a two-to-one comparison. It uses as twice."
+        },
+        {
+          "id": "p18-e08",
+          "before": "The figure for online shopping ",
+          "answer": "was twice as high as",
+          "after": " that for mail orders.",
+          "cue": "Past figures · online shopping: 30%; mail orders: 15% · first figure is double the second.",
+          "hint": "Recall the five-word phrase for a two-to-one comparison. It uses as twice."
+        },
+        {
+          "id": "p18-e09",
+          "before": "The figure for fiction ",
+          "answer": "was twice as high as",
+          "after": " that for biographies.",
+          "cue": "Past figures · fiction: 50%; biographies: 25% · first figure is double the second.",
+          "hint": "Recall the five-word phrase for a two-to-one comparison. It uses as twice."
+        },
+        {
+          "id": "p18-e10",
+          "before": "The figure for adults ",
+          "answer": "was twice as high as",
+          "after": " that for children.",
+          "cue": "Past figures · adults: 60%; children: 30% · first figure is double the second.",
+          "hint": "Recall the five-word phrase for a two-to-one comparison. It uses as twice."
+        }
+      ]
+    },
+    {
+      "id": "p19",
+      "category": "comparisons",
+      "title": "Describe equal figures",
+      "templateBefore": "The figure for X ",
+      "key": "was the same as",
+      "templateAfter": " that for Y.",
+      "note": "Use this when the two values are equal. Keep “the” and “as” in the phrase.",
+      "examples": [
+        {
+          "id": "p19-e01",
+          "before": "The figure for Canada ",
+          "answer": "was the same as",
+          "after": " that for Japan.",
+          "cue": "Past figures · Canada: 40%; Japan: 40% · equal values.",
+          "hint": "Recall the four-word phrase for equality. Its final word is as."
+        },
+        {
+          "id": "p19-e02",
+          "before": "The figure for City A ",
+          "answer": "was the same as",
+          "after": " that for City B.",
+          "cue": "Past figures · City A: 35%; City B: 35% · equal values.",
+          "hint": "Recall the four-word phrase for equality. Its final word is as."
+        },
+        {
+          "id": "p19-e03",
+          "before": "The figure for buses ",
+          "answer": "was the same as",
+          "after": " that for trains.",
+          "cue": "Past figures · buses: 25%; trains: 25% · equal values.",
+          "hint": "Recall the four-word phrase for equality. Its final word is as."
+        },
+        {
+          "id": "p19-e04",
+          "before": "The figure for food ",
+          "answer": "was the same as",
+          "after": " that for transport.",
+          "cue": "Past figures · food: 20%; transport: 20% · equal values.",
+          "hint": "Recall the four-word phrase for equality. Its final word is as."
+        },
+        {
+          "id": "p19-e05",
+          "before": "The figure for gas ",
+          "answer": "was the same as",
+          "after": " that for coal.",
+          "cue": "Past figures · gas: 30%; coal: 30% · equal values.",
+          "hint": "Recall the four-word phrase for equality. Its final word is as."
+        },
+        {
+          "id": "p19-e06",
+          "before": "The figure for the north ",
+          "answer": "was the same as",
+          "after": " that for the south.",
+          "cue": "Past figures · the north: 45%; the south: 45% · equal values.",
+          "hint": "Recall the four-word phrase for equality. Its final word is as."
+        },
+        {
+          "id": "p19-e07",
+          "before": "The figure for manufacturing ",
+          "answer": "was the same as",
+          "after": " that for construction.",
+          "cue": "Past figures · manufacturing: 15%; construction: 15% · equal values.",
+          "hint": "Recall the four-word phrase for equality. Its final word is as."
+        },
+        {
+          "id": "p19-e08",
+          "before": "The figure for online shopping ",
+          "answer": "was the same as",
+          "after": " that for store shopping.",
+          "cue": "Past figures · online shopping: 40%; store shopping: 40% · equal values.",
+          "hint": "Recall the four-word phrase for equality. Its final word is as."
+        },
+        {
+          "id": "p19-e09",
+          "before": "The figure for fiction ",
+          "answer": "was the same as",
+          "after": " that for biographies.",
+          "cue": "Past figures · fiction: 30%; biographies: 30% · equal values.",
+          "hint": "Recall the four-word phrase for equality. Its final word is as."
+        },
+        {
+          "id": "p19-e10",
+          "before": "The figure for full-time study ",
+          "answer": "was the same as",
+          "after": " that for part-time study.",
+          "cue": "Past figures · full-time study: 50%; part-time study: 50% · equal values.",
+          "hint": "Recall the four-word phrase for equality. Its final word is as."
+        }
+      ]
+    },
+    {
+      "id": "p20",
+      "category": "comparisons",
+      "title": "Add a comparison figure",
+      "templateBefore": "X stood at A, ",
+      "key": "compared with",
+      "templateAfter": " B for Y.",
+      "note": "Use this phrase to introduce another figure in the same sentence.",
+      "examples": [
+        {
+          "id": "p20-e01",
+          "before": "Bus use stood at 40%, ",
+          "answer": "compared with",
+          "after": " 25% for rail use.",
+          "cue": "Past comparison · Bus use: 40%; rail use: 25% · begin with “stood at”.",
+          "hint": "Recall the two-word comparison phrase ending with with."
+        },
+        {
+          "id": "p20-e02",
+          "before": "Food spending stood at 30%, ",
+          "answer": "compared with",
+          "after": " 20% for transport spending.",
+          "cue": "Past comparison · Food spending: 30%; transport spending: 20% · begin with “stood at”.",
+          "hint": "Recall the two-word comparison phrase ending with with."
+        },
+        {
+          "id": "p20-e03",
+          "before": "Gas use stood at 45%, ",
+          "answer": "compared with",
+          "after": " 15% for solar power.",
+          "cue": "Past comparison · Gas use: 45%; solar power: 15% · begin with “stood at”.",
+          "hint": "Recall the two-word comparison phrase ending with with."
+        },
+        {
+          "id": "p20-e04",
+          "before": "Online shopping stood at 35%, ",
+          "answer": "compared with",
+          "after": " 10% for mail orders.",
+          "cue": "Past comparison · Online shopping: 35%; mail orders: 10% · begin with “stood at”.",
+          "hint": "Recall the two-word comparison phrase ending with with."
+        },
+        {
+          "id": "p20-e05",
+          "before": "Full-time work stood at 70%, ",
+          "answer": "compared with",
+          "after": " 30% for part-time work.",
+          "cue": "Past comparison · Full-time work: 70%; part-time work: 30% · begin with “stood at”.",
+          "hint": "Recall the two-word comparison phrase ending with with."
+        },
+        {
+          "id": "p20-e06",
+          "before": "Recycling stood at 50%, ",
+          "answer": "compared with",
+          "after": " 20% for landfill use.",
+          "cue": "Past comparison · Recycling: 50%; landfill use: 20% · begin with “stood at”.",
+          "hint": "Recall the two-word comparison phrase ending with with."
+        },
+        {
+          "id": "p20-e07",
+          "before": "Fiction borrowing stood at 55%, ",
+          "answer": "compared with",
+          "after": " 15% for poetry borrowing.",
+          "cue": "Past comparison · Fiction borrowing: 55%; poetry borrowing: 15% · begin with “stood at”.",
+          "hint": "Recall the two-word comparison phrase ending with with."
+        },
+        {
+          "id": "p20-e08",
+          "before": "Car use stood at 45%, ",
+          "answer": "compared with",
+          "after": " 25% for bus use.",
+          "cue": "Past comparison · Car use: 45%; bus use: 25% · begin with “stood at”.",
+          "hint": "Recall the two-word comparison phrase ending with with."
+        },
+        {
+          "id": "p20-e09",
+          "before": "Manufacturing stood at 35%, ",
+          "answer": "compared with",
+          "after": " 15% for agriculture.",
+          "cue": "Past comparison · Manufacturing: 35%; agriculture: 15% · begin with “stood at”.",
+          "hint": "Recall the two-word comparison phrase ending with with."
+        },
+        {
+          "id": "p20-e10",
+          "before": "Domestic travel stood at 60%, ",
+          "answer": "compared with",
+          "after": " 40% for international travel.",
+          "cue": "Past comparison · Domestic travel: 60%; international travel: 40% · begin with “stood at”.",
+          "hint": "Recall the two-word comparison phrase ending with with."
+        }
+      ]
+    },
+    {
+      "id": "p21",
+      "category": "increases",
+      "title": "Give the start and finish of a rise",
+      "templateBefore": "The figure ",
+      "key": "rose from X to Y",
+      "templateAfter": " between YEAR and YEAR.",
+      "note": "“From” gives the starting value and “to” gives the final value. Include both values in the missing phrase.",
+      "examples": [
+        {
+          "id": "p21-e01",
+          "before": "The figure ",
+          "answer": "rose from 20% to 50%",
+          "after": " between 2010 and 2020.",
+          "cue": "The figure · 2010: 20%; 2020: 50% · describe the rise with both endpoints.",
+          "hint": "Start with the simple past of rise, then give the starting value and the final value with their prepositions."
+        },
+        {
+          "id": "p21-e02",
+          "before": "The number of visitors ",
+          "answer": "rose from 200 to 500",
+          "after": " between 2015 and 2020.",
+          "cue": "The number of visitors · 2015: 200; 2020: 500 · describe the rise with both endpoints.",
+          "hint": "Start with the simple past of rise, then give the starting value and the final value with their prepositions."
+        },
+        {
+          "id": "p21-e03",
+          "before": "The recycling rate ",
+          "answer": "rose from 30% to 60%",
+          "after": " between 2010 and 2020.",
+          "cue": "The recycling rate · 2010: 30%; 2020: 60% · describe the rise with both endpoints.",
+          "hint": "Start with the simple past of rise, then give the starting value and the final value with their prepositions."
+        },
+        {
+          "id": "p21-e04",
+          "before": "The population ",
+          "answer": "rose from 10,000 to 15,000",
+          "after": " between 2000 and 2020.",
+          "cue": "The population · 2000: 10,000; 2020: 15,000 · describe the rise with both endpoints.",
+          "hint": "Start with the simple past of rise, then give the starting value and the final value with their prepositions."
+        },
+        {
+          "id": "p21-e05",
+          "before": "The number of students ",
+          "answer": "rose from 800 to 1,200",
+          "after": " between 2012 and 2022.",
+          "cue": "The number of students · 2012: 800; 2022: 1,200 · describe the rise with both endpoints.",
+          "hint": "Start with the simple past of rise, then give the starting value and the final value with their prepositions."
+        },
+        {
+          "id": "p21-e06",
+          "before": "The employment rate ",
+          "answer": "rose from 60% to 75%",
+          "after": " between 2010 and 2020.",
+          "cue": "The employment rate · 2010: 60%; 2020: 75% · describe the rise with both endpoints.",
+          "hint": "Start with the simple past of rise, then give the starting value and the final value with their prepositions."
+        },
+        {
+          "id": "p21-e07",
+          "before": "The share of online sales ",
+          "answer": "rose from 15% to 40%",
+          "after": " between 2015 and 2025.",
+          "cue": "The share of online sales · 2015: 15%; 2025: 40% · describe the rise with both endpoints.",
+          "hint": "Start with the simple past of rise, then give the starting value and the final value with their prepositions."
+        },
+        {
+          "id": "p21-e08",
+          "before": "The number of rail passengers ",
+          "answer": "rose from 500 to 900",
+          "after": " between 2010 and 2020.",
+          "cue": "The number of rail passengers · 2010: 500; 2020: 900 · describe the rise with both endpoints.",
+          "hint": "Start with the simple past of rise, then give the starting value and the final value with their prepositions."
+        },
+        {
+          "id": "p21-e09",
+          "before": "The proportion of remote workers ",
+          "answer": "rose from 10% to 35%",
+          "after": " between 2015 and 2020.",
+          "cue": "The proportion of remote workers · 2015: 10%; 2020: 35% · describe the rise with both endpoints.",
+          "hint": "Start with the simple past of rise, then give the starting value and the final value with their prepositions."
+        },
+        {
+          "id": "p21-e10",
+          "before": "The share of renewable energy ",
+          "answer": "rose from 20% to 45%",
+          "after": " between 2005 and 2020.",
+          "cue": "The share of renewable energy · 2005: 20%; 2020: 45% · describe the rise with both endpoints.",
+          "hint": "Start with the simple past of rise, then give the starting value and the final value with their prepositions."
+        }
+      ]
+    },
+    {
+      "id": "p22",
+      "category": "increases",
+      "title": "State the size of an increase",
+      "templateBefore": "X ",
+      "key": "increased by Y",
+      "templateAfter": " between YEAR and YEAR.",
+      "note": "“By” introduces the amount of change. The cue supplies that amount so you can practise the sentence structure.",
+      "examples": [
+        {
+          "id": "p22-e01",
+          "before": "The recycling rate ",
+          "answer": "increased by 15 percentage points",
+          "after": " between 2010 and 2020.",
+          "cue": "The recycling rate · 2010–2020 · amount of increase: 15 percentage points.",
+          "hint": "Use the past-tense increase verb, then the preposition for the amount of change and the supplied amount."
+        },
+        {
+          "id": "p22-e02",
+          "before": "Visitor numbers ",
+          "answer": "increased by 300",
+          "after": " between 2015 and 2020.",
+          "cue": "Visitor numbers · 2015–2020 · amount of increase: 300.",
+          "hint": "Use the past-tense increase verb, then the preposition for the amount of change and the supplied amount."
+        },
+        {
+          "id": "p22-e03",
+          "before": "The population ",
+          "answer": "increased by 5,000",
+          "after": " between 2000 and 2020.",
+          "cue": "The population · 2000–2020 · amount of increase: 5,000.",
+          "hint": "Use the past-tense increase verb, then the preposition for the amount of change and the supplied amount."
+        },
+        {
+          "id": "p22-e04",
+          "before": "The number of students ",
+          "answer": "increased by 400",
+          "after": " between 2012 and 2022.",
+          "cue": "The number of students · 2012–2022 · amount of increase: 400.",
+          "hint": "Use the past-tense increase verb, then the preposition for the amount of change and the supplied amount."
+        },
+        {
+          "id": "p22-e05",
+          "before": "The employment rate ",
+          "answer": "increased by 10 percentage points",
+          "after": " between 2010 and 2020.",
+          "cue": "The employment rate · 2010–2020 · amount of increase: 10 percentage points.",
+          "hint": "Use the past-tense increase verb, then the preposition for the amount of change and the supplied amount."
+        },
+        {
+          "id": "p22-e06",
+          "before": "Annual revenue ",
+          "answer": "increased by two million dollars",
+          "after": " between 2015 and 2020.",
+          "cue": "Annual revenue · 2015–2020 · amount of increase: two million dollars.",
+          "hint": "Use the past-tense increase verb, then the preposition for the amount of change and the supplied amount."
+        },
+        {
+          "id": "p22-e07",
+          "before": "The share of online sales ",
+          "answer": "increased by 25 percentage points",
+          "after": " between 2015 and 2025.",
+          "cue": "The share of online sales · 2015–2025 · amount of increase: 25 percentage points.",
+          "hint": "Use the past-tense increase verb, then the preposition for the amount of change and the supplied amount."
+        },
+        {
+          "id": "p22-e08",
+          "before": "Rail passenger numbers ",
+          "answer": "increased by 40%",
+          "after": " between 2010 and 2020.",
+          "cue": "Rail passenger numbers · 2010–2020 · amount of increase: 40%.",
+          "hint": "Use the past-tense increase verb, then the preposition for the amount of change and the supplied amount."
+        },
+        {
+          "id": "p22-e09",
+          "before": "The proportion of remote workers ",
+          "answer": "increased by 20 percentage points",
+          "after": " between 2015 and 2020.",
+          "cue": "The proportion of remote workers · 2015–2020 · amount of increase: 20 percentage points.",
+          "hint": "Use the past-tense increase verb, then the preposition for the amount of change and the supplied amount."
+        },
+        {
+          "id": "p22-e10",
+          "before": "Average monthly spending ",
+          "answer": "increased by 100 dollars",
+          "after": " between 2010 and 2020.",
+          "cue": "Average monthly spending · 2010–2020 · amount of increase: 100 dollars.",
+          "hint": "Use the past-tense increase verb, then the preposition for the amount of change and the supplied amount."
+        }
+      ]
+    },
+    {
+      "id": "p23",
+      "category": "increases",
+      "title": "Use a noun phrase for a steady rise",
+      "templateBefore": "There was ",
+      "key": "a steady increase in",
+      "templateAfter": " X.",
+      "note": "After “There was”, use an adjective plus a noun: “a steady increase”, not “a steadily increase”.",
+      "examples": [
+        {
+          "id": "p23-e01",
+          "before": "There was ",
+          "answer": "a steady increase in",
+          "after": " sales.",
+          "cue": "Sales · consistent growth · begin with “There was”.",
+          "hint": "Recall the four-word noun phrase. Use an adjective before increase and finish with in."
+        },
+        {
+          "id": "p23-e02",
+          "before": "There was ",
+          "answer": "a steady increase in",
+          "after": " visitor numbers.",
+          "cue": "Visitor numbers · consistent growth · begin with “There was”.",
+          "hint": "Recall the four-word noun phrase. Use an adjective before increase and finish with in."
+        },
+        {
+          "id": "p23-e03",
+          "before": "There was ",
+          "answer": "a steady increase in",
+          "after": " the population.",
+          "cue": "The population · consistent growth · begin with “There was”.",
+          "hint": "Recall the four-word noun phrase. Use an adjective before increase and finish with in."
+        },
+        {
+          "id": "p23-e04",
+          "before": "There was ",
+          "answer": "a steady increase in",
+          "after": " online shopping.",
+          "cue": "Online shopping · consistent growth · begin with “There was”.",
+          "hint": "Recall the four-word noun phrase. Use an adjective before increase and finish with in."
+        },
+        {
+          "id": "p23-e05",
+          "before": "There was ",
+          "answer": "a steady increase in",
+          "after": " rail use.",
+          "cue": "Rail use · consistent growth · begin with “There was”.",
+          "hint": "Recall the four-word noun phrase. Use an adjective before increase and finish with in."
+        },
+        {
+          "id": "p23-e06",
+          "before": "There was ",
+          "answer": "a steady increase in",
+          "after": " average income.",
+          "cue": "Average income · consistent growth · begin with “There was”.",
+          "hint": "Recall the four-word noun phrase. Use an adjective before increase and finish with in."
+        },
+        {
+          "id": "p23-e07",
+          "before": "There was ",
+          "answer": "a steady increase in",
+          "after": " electricity demand.",
+          "cue": "Electricity demand · consistent growth · begin with “There was”.",
+          "hint": "Recall the four-word noun phrase. Use an adjective before increase and finish with in."
+        },
+        {
+          "id": "p23-e08",
+          "before": "There was ",
+          "answer": "a steady increase in",
+          "after": " export volumes.",
+          "cue": "Export volumes · consistent growth · begin with “There was”.",
+          "hint": "Recall the four-word noun phrase. Use an adjective before increase and finish with in."
+        },
+        {
+          "id": "p23-e09",
+          "before": "There was ",
+          "answer": "a steady increase in",
+          "after": " employment.",
+          "cue": "Employment · consistent growth · begin with “There was”.",
+          "hint": "Recall the four-word noun phrase. Use an adjective before increase and finish with in."
+        },
+        {
+          "id": "p23-e10",
+          "before": "There was ",
+          "answer": "a steady increase in",
+          "after": " the recycling rate.",
+          "cue": "The recycling rate · consistent growth · begin with “There was”.",
+          "hint": "Recall the four-word noun phrase. Use an adjective before increase and finish with in."
+        }
+      ]
+    },
+    {
+      "id": "p24",
+      "category": "increases",
+      "title": "Describe gradual growth",
+      "templateBefore": "X ",
+      "key": "grew gradually",
+      "templateAfter": " over the period.",
+      "note": "“Gradually” describes growth occurring by small amounts over time.",
+      "examples": [
+        {
+          "id": "p24-e01",
+          "before": "The population ",
+          "answer": "grew gradually",
+          "after": " over the period.",
+          "cue": "The population · small increases over time · describe the period.",
+          "hint": "Use the past tense of grow followed by the adverb for a slow change in small steps."
+        },
+        {
+          "id": "p24-e02",
+          "before": "Demand for electricity ",
+          "answer": "grew gradually",
+          "after": " over the period.",
+          "cue": "Demand for electricity · small increases over time · describe the period.",
+          "hint": "Use the past tense of grow followed by the adverb for a slow change in small steps."
+        },
+        {
+          "id": "p24-e03",
+          "before": "Tourism ",
+          "answer": "grew gradually",
+          "after": " over the period.",
+          "cue": "Tourism · small increases over time · describe the period.",
+          "hint": "Use the past tense of grow followed by the adverb for a slow change in small steps."
+        },
+        {
+          "id": "p24-e04",
+          "before": "The local economy ",
+          "answer": "grew gradually",
+          "after": " over the period.",
+          "cue": "The local economy · small increases over time · describe the period.",
+          "hint": "Use the past tense of grow followed by the adverb for a slow change in small steps."
+        },
+        {
+          "id": "p24-e05",
+          "before": "Annual revenue ",
+          "answer": "grew gradually",
+          "after": " over the period.",
+          "cue": "Annual revenue · small increases over time · describe the period.",
+          "hint": "Use the past tense of grow followed by the adverb for a slow change in small steps."
+        },
+        {
+          "id": "p24-e06",
+          "before": "Industrial output ",
+          "answer": "grew gradually",
+          "after": " over the period.",
+          "cue": "Industrial output · small increases over time · describe the period.",
+          "hint": "Use the past tense of grow followed by the adverb for a slow change in small steps."
+        },
+        {
+          "id": "p24-e07",
+          "before": "Online sales ",
+          "answer": "grew gradually",
+          "after": " over the period.",
+          "cue": "Online sales · small increases over time · describe the period.",
+          "hint": "Use the past tense of grow followed by the adverb for a slow change in small steps."
+        },
+        {
+          "id": "p24-e08",
+          "before": "Export volumes ",
+          "answer": "grew gradually",
+          "after": " over the period.",
+          "cue": "Export volumes · small increases over time · describe the period.",
+          "hint": "Use the past tense of grow followed by the adverb for a slow change in small steps."
+        },
+        {
+          "id": "p24-e09",
+          "before": "The market for bicycles ",
+          "answer": "grew gradually",
+          "after": " over the period.",
+          "cue": "The market for bicycles · small increases over time · describe the period.",
+          "hint": "Use the past tense of grow followed by the adverb for a slow change in small steps."
+        },
+        {
+          "id": "p24-e10",
+          "before": "The number of visitors ",
+          "answer": "grew gradually",
+          "after": " over the period.",
+          "cue": "The number of visitors · small increases over time · describe the period.",
+          "hint": "Use the past tense of grow followed by the adverb for a slow change in small steps."
+        }
+      ]
+    },
+    {
+      "id": "p25",
+      "category": "increases",
+      "title": "Describe a doubling",
+      "templateBefore": "X ",
+      "key": "doubled",
+      "templateAfter": " between YEAR and YEAR.",
+      "note": "Use “doubled” when the final value is exactly twice the starting value.",
+      "examples": [
+        {
+          "id": "p25-e01",
+          "before": "Visitor numbers ",
+          "answer": "doubled",
+          "after": " between 2010 and 2020.",
+          "cue": "Visitor numbers · 2010: 200; 2020: 400 · final value is twice the starting value.",
+          "hint": "Use the single past-tense verb meaning became twice as large."
+        },
+        {
+          "id": "p25-e02",
+          "before": "Annual sales ",
+          "answer": "doubled",
+          "after": " between 2015 and 2020.",
+          "cue": "Annual sales · 2015: 500; 2020: 1,000 · final value is twice the starting value.",
+          "hint": "Use the single past-tense verb meaning became twice as large."
+        },
+        {
+          "id": "p25-e03",
+          "before": "The population ",
+          "answer": "doubled",
+          "after": " between 1990 and 2020.",
+          "cue": "The population · 1990: 10,000; 2020: 20,000 · final value is twice the starting value.",
+          "hint": "Use the single past-tense verb meaning became twice as large."
+        },
+        {
+          "id": "p25-e04",
+          "before": "The number of students ",
+          "answer": "doubled",
+          "after": " between 2000 and 2020.",
+          "cue": "The number of students · 2000: 800; 2020: 1,600 · final value is twice the starting value.",
+          "hint": "Use the single past-tense verb meaning became twice as large."
+        },
+        {
+          "id": "p25-e05",
+          "before": "Rail passenger numbers ",
+          "answer": "doubled",
+          "after": " between 2010 and 2020.",
+          "cue": "Rail passenger numbers · 2010: 300; 2020: 600 · final value is twice the starting value.",
+          "hint": "Use the single past-tense verb meaning became twice as large."
+        },
+        {
+          "id": "p25-e06",
+          "before": "Online orders ",
+          "answer": "doubled",
+          "after": " between 2015 and 2025.",
+          "cue": "Online orders · 2015: 1,000; 2025: 2,000 · final value is twice the starting value.",
+          "hint": "Use the single past-tense verb meaning became twice as large."
+        },
+        {
+          "id": "p25-e07",
+          "before": "The number of households ",
+          "answer": "doubled",
+          "after": " between 2000 and 2020.",
+          "cue": "The number of households · 2000: 5,000; 2020: 10,000 · final value is twice the starting value.",
+          "hint": "Use the single past-tense verb meaning became twice as large."
+        },
+        {
+          "id": "p25-e08",
+          "before": "Library loans ",
+          "answer": "doubled",
+          "after": " between 2012 and 2022.",
+          "cue": "Library loans · 2012: 400; 2022: 800 · final value is twice the starting value.",
+          "hint": "Use the single past-tense verb meaning became twice as large."
+        },
+        {
+          "id": "p25-e09",
+          "before": "Export volumes ",
+          "answer": "doubled",
+          "after": " between 2010 and 2020.",
+          "cue": "Export volumes · 2010: 250; 2020: 500 · final value is twice the starting value.",
+          "hint": "Use the single past-tense verb meaning became twice as large."
+        },
+        {
+          "id": "p25-e10",
+          "before": "The number of employees ",
+          "answer": "doubled",
+          "after": " between 2015 and 2020.",
+          "cue": "The number of employees · 2015: 150; 2020: 300 · final value is twice the starting value.",
+          "hint": "Use the single past-tense verb meaning became twice as large."
+        }
+      ]
+    },
+    {
+      "id": "p26",
+      "category": "decreases",
+      "title": "Give the start and end of a fall",
+      "templateBefore": "X ",
+      "key": "fell from A to B",
+      "templateAfter": ".",
+      "note": "Use “from” for the starting value and “to” for the lower final value. Include the dates when they are given.",
+      "examples": [
+        {
+          "id": "p26-e01",
+          "before": "The figure ",
+          "answer": "fell from 60% to 40%",
+          "after": " between 2010 and 2020.",
+          "cue": "Subject: The figure. Start: 60% in 2010. End: 40% in 2020. Use the starting-value and ending-value pattern.",
+          "hint": "Use a past-tense fall verb, then the preposition for the start and the preposition for the end."
+        },
+        {
+          "id": "p26-e02",
+          "before": "The number of visitors ",
+          "answer": "fell from 800 to 500",
+          "after": " between 2012 and 2018.",
+          "cue": "Subject: The number of visitors. Start: 800 in 2012. End: 500 in 2018. Use the starting-value and ending-value pattern.",
+          "hint": "Use a past-tense fall verb, then the preposition for the start and the preposition for the end."
+        },
+        {
+          "id": "p26-e03",
+          "before": "The unemployment rate ",
+          "answer": "fell from 10% to 6%",
+          "after": " between 2015 and 2020.",
+          "cue": "Subject: The unemployment rate. Start: 10% in 2015. End: 6% in 2020. Use the starting-value and ending-value pattern.",
+          "hint": "Use a past-tense fall verb, then the preposition for the start and the preposition for the end."
+        },
+        {
+          "id": "p26-e04",
+          "before": "Annual sales ",
+          "answer": "fell from 300 units to 200 units",
+          "after": " between 2011 and 2016.",
+          "cue": "Subject: Annual sales. Start: 300 units in 2011. End: 200 units in 2016. Use the starting-value and ending-value pattern.",
+          "hint": "Use a past-tense fall verb, then the preposition for the start and the preposition for the end."
+        },
+        {
+          "id": "p26-e05",
+          "before": "The price ",
+          "answer": "fell from 80 dollars to 50 dollars",
+          "after": " between 2017 and 2019.",
+          "cue": "Subject: The price. Start: 80 dollars in 2017. End: 50 dollars in 2019. Use the starting-value and ending-value pattern.",
+          "hint": "Use a past-tense fall verb, then the preposition for the start and the preposition for the end."
+        },
+        {
+          "id": "p26-e06",
+          "before": "The recycling rate ",
+          "answer": "fell from 75% to 65%",
+          "after": " between 2010 and 2015.",
+          "cue": "Subject: The recycling rate. Start: 75% in 2010. End: 65% in 2015. Use the starting-value and ending-value pattern.",
+          "hint": "Use a past-tense fall verb, then the preposition for the start and the preposition for the end."
+        },
+        {
+          "id": "p26-e07",
+          "before": "The population ",
+          "answer": "fell from 20,000 to 15,000",
+          "after": " between 2000 and 2010.",
+          "cue": "Subject: The population. Start: 20,000 in 2000. End: 15,000 in 2010. Use the starting-value and ending-value pattern.",
+          "hint": "Use a past-tense fall verb, then the preposition for the start and the preposition for the end."
+        },
+        {
+          "id": "p26-e08",
+          "before": "The share of bus journeys ",
+          "answer": "fell from 30% to 20%",
+          "after": " between 2014 and 2020.",
+          "cue": "Subject: The share of bus journeys. Start: 30% in 2014. End: 20% in 2020. Use the starting-value and ending-value pattern.",
+          "hint": "Use a past-tense fall verb, then the preposition for the start and the preposition for the end."
+        },
+        {
+          "id": "p26-e09",
+          "before": "Water use ",
+          "answer": "fell from 200 litres to 150 litres",
+          "after": " between 2013 and 2018.",
+          "cue": "Subject: Water use. Start: 200 litres in 2013. End: 150 litres in 2018. Use the starting-value and ending-value pattern.",
+          "hint": "Use a past-tense fall verb, then the preposition for the start and the preposition for the end."
+        },
+        {
+          "id": "p26-e10",
+          "before": "Monthly revenue ",
+          "answer": "fell from 90,000 dollars to 60,000 dollars",
+          "after": " between 2016 and 2021.",
+          "cue": "Subject: Monthly revenue. Start: 90,000 dollars in 2016. End: 60,000 dollars in 2021. Use the starting-value and ending-value pattern.",
+          "hint": "Use a past-tense fall verb, then the preposition for the start and the preposition for the end."
+        }
+      ]
+    },
+    {
+      "id": "p27",
+      "category": "decreases",
+      "title": "Give the size of a decrease",
+      "templateBefore": "X ",
+      "key": "decreased by A",
+      "templateAfter": ".",
+      "note": "Use “by” for the amount lost. For a difference between percentage values, use percentage points.",
+      "examples": [
+        {
+          "id": "p27-e01",
+          "before": "The share ",
+          "answer": "decreased by 20 percentage points",
+          "after": " between 2010 and 2020.",
+          "cue": "Subject: The share. Amount of the decrease: 20 percentage points. Period: 2010–2020.",
+          "hint": "The preposition after the verb introduces the amount of change, not the final level."
+        },
+        {
+          "id": "p27-e02",
+          "before": "Visitor numbers ",
+          "answer": "decreased by 300",
+          "after": " between 2012 and 2018.",
+          "cue": "Subject: Visitor numbers. Amount of the decrease: 300. Period: 2012–2018.",
+          "hint": "The preposition after the verb introduces the amount of change, not the final level."
+        },
+        {
+          "id": "p27-e03",
+          "before": "The unemployment rate ",
+          "answer": "decreased by 4 percentage points",
+          "after": " between 2015 and 2020.",
+          "cue": "Subject: The unemployment rate. Amount of the decrease: 4 percentage points. Period: 2015–2020.",
+          "hint": "The preposition after the verb introduces the amount of change, not the final level."
+        },
+        {
+          "id": "p27-e04",
+          "before": "Annual sales ",
+          "answer": "decreased by 100 units",
+          "after": " between 2011 and 2016.",
+          "cue": "Subject: Annual sales. Amount of the decrease: 100 units. Period: 2011–2016.",
+          "hint": "The preposition after the verb introduces the amount of change, not the final level."
+        },
+        {
+          "id": "p27-e05",
+          "before": "The price ",
+          "answer": "decreased by 30 dollars",
+          "after": " between 2017 and 2019.",
+          "cue": "Subject: The price. Amount of the decrease: 30 dollars. Period: 2017–2019.",
+          "hint": "The preposition after the verb introduces the amount of change, not the final level."
+        },
+        {
+          "id": "p27-e06",
+          "before": "The recycling rate ",
+          "answer": "decreased by 10 percentage points",
+          "after": " between 2010 and 2015.",
+          "cue": "Subject: The recycling rate. Amount of the decrease: 10 percentage points. Period: 2010–2015.",
+          "hint": "The preposition after the verb introduces the amount of change, not the final level."
+        },
+        {
+          "id": "p27-e07",
+          "before": "The population ",
+          "answer": "decreased by 5,000",
+          "after": " between 2000 and 2010.",
+          "cue": "Subject: The population. Amount of the decrease: 5,000. Period: 2000–2010.",
+          "hint": "The preposition after the verb introduces the amount of change, not the final level."
+        },
+        {
+          "id": "p27-e08",
+          "before": "The share of bus journeys ",
+          "answer": "decreased by 10 percentage points",
+          "after": " between 2014 and 2020.",
+          "cue": "Subject: The share of bus journeys. Amount of the decrease: 10 percentage points. Period: 2014–2020.",
+          "hint": "The preposition after the verb introduces the amount of change, not the final level."
+        },
+        {
+          "id": "p27-e09",
+          "before": "Water use ",
+          "answer": "decreased by 50 litres",
+          "after": " between 2013 and 2018.",
+          "cue": "Subject: Water use. Amount of the decrease: 50 litres. Period: 2013–2018.",
+          "hint": "The preposition after the verb introduces the amount of change, not the final level."
+        },
+        {
+          "id": "p27-e10",
+          "before": "Monthly revenue ",
+          "answer": "decreased by 30,000 dollars",
+          "after": " between 2016 and 2021.",
+          "cue": "Subject: Monthly revenue. Amount of the decrease: 30,000 dollars. Period: 2016–2021.",
+          "hint": "The preposition after the verb introduces the amount of change, not the final level."
+        }
+      ]
+    },
+    {
+      "id": "p28",
+      "category": "decreases",
+      "title": "Use a noun to describe a gradual fall",
+      "templateBefore": "There was ",
+      "key": "a gradual decline in",
+      "templateAfter": " X.",
+      "note": "Use adjective + noun in this structure: “a gradual decline”. “Gradual” means the decrease happened slowly over time.",
+      "examples": [
+        {
+          "id": "p28-e01",
+          "before": "There was ",
+          "answer": "a gradual decline in",
+          "after": " sales over the period.",
+          "cue": "Subject: sales. Change: a slow decrease. Period: over the period. Begin with “There was”.",
+          "hint": "After “There was”, use an article, an adjective, a noun, and the preposition that introduces the subject."
+        },
+        {
+          "id": "p28-e02",
+          "before": "There was ",
+          "answer": "a gradual decline in",
+          "after": " visitor numbers between 2010 and 2020.",
+          "cue": "Subject: visitor numbers. Change: a slow decrease. Period: between 2010 and 2020. Begin with “There was”.",
+          "hint": "After “There was”, use an article, an adjective, a noun, and the preposition that introduces the subject."
+        },
+        {
+          "id": "p28-e03",
+          "before": "There was ",
+          "answer": "a gradual decline in",
+          "after": " water use over the five years.",
+          "cue": "Subject: water use. Change: a slow decrease. Period: over the five years. Begin with “There was”.",
+          "hint": "After “There was”, use an article, an adjective, a noun, and the preposition that introduces the subject."
+        },
+        {
+          "id": "p28-e04",
+          "before": "There was ",
+          "answer": "a gradual decline in",
+          "after": " the unemployment rate between 2015 and 2020.",
+          "cue": "Subject: the unemployment rate. Change: a slow decrease. Period: between 2015 and 2020. Begin with “There was”.",
+          "hint": "After “There was”, use an article, an adjective, a noun, and the preposition that introduces the subject."
+        },
+        {
+          "id": "p28-e05",
+          "before": "There was ",
+          "answer": "a gradual decline in",
+          "after": " car use over the period.",
+          "cue": "Subject: car use. Change: a slow decrease. Period: over the period. Begin with “There was”.",
+          "hint": "After “There was”, use an article, an adjective, a noun, and the preposition that introduces the subject."
+        },
+        {
+          "id": "p28-e06",
+          "before": "There was ",
+          "answer": "a gradual decline in",
+          "after": " household spending between 2012 and 2018.",
+          "cue": "Subject: household spending. Change: a slow decrease. Period: between 2012 and 2018. Begin with “There was”.",
+          "hint": "After “There was”, use an article, an adjective, a noun, and the preposition that introduces the subject."
+        },
+        {
+          "id": "p28-e07",
+          "before": "There was ",
+          "answer": "a gradual decline in",
+          "after": " electricity consumption over the decade.",
+          "cue": "Subject: electricity consumption. Change: a slow decrease. Period: over the decade. Begin with “There was”.",
+          "hint": "After “There was”, use an article, an adjective, a noun, and the preposition that introduces the subject."
+        },
+        {
+          "id": "p28-e08",
+          "before": "There was ",
+          "answer": "a gradual decline in",
+          "after": " the population between 2000 and 2010.",
+          "cue": "Subject: the population. Change: a slow decrease. Period: between 2000 and 2010. Begin with “There was”.",
+          "hint": "After “There was”, use an article, an adjective, a noun, and the preposition that introduces the subject."
+        },
+        {
+          "id": "p28-e09",
+          "before": "There was ",
+          "answer": "a gradual decline in",
+          "after": " ticket prices over the six years.",
+          "cue": "Subject: ticket prices. Change: a slow decrease. Period: over the six years. Begin with “There was”.",
+          "hint": "After “There was”, use an article, an adjective, a noun, and the preposition that introduces the subject."
+        },
+        {
+          "id": "p28-e10",
+          "before": "There was ",
+          "answer": "a gradual decline in",
+          "after": " the share of coal between 2010 and 2020.",
+          "cue": "Subject: the share of coal. Change: a slow decrease. Period: between 2010 and 2020. Begin with “There was”.",
+          "hint": "After “There was”, use an article, an adjective, a noun, and the preposition that introduces the subject."
+        }
+      ]
+    },
+    {
+      "id": "p29",
+      "category": "decreases",
+      "title": "Describe a sharp drop",
+      "templateBefore": "X ",
+      "key": "dropped sharply",
+      "templateAfter": ".",
+      "note": "Use this for a large, steep fall. The adverb describes the verb, so write “sharply”, not “sharp”.",
+      "examples": [
+        {
+          "id": "p29-e01",
+          "before": "Sales ",
+          "answer": "dropped sharply",
+          "after": " between 2018 and 2019.",
+          "cue": "Subject: Sales. Change: a large, rapid fall. Time: between 2018 and 2019.",
+          "hint": "Use a past-tense verb for a fall, followed by an adverb describing a steep change."
+        },
+        {
+          "id": "p29-e02",
+          "before": "Visitor numbers ",
+          "answer": "dropped sharply",
+          "after": " in the final year.",
+          "cue": "Subject: Visitor numbers. Change: a large, rapid fall. Time: in the final year.",
+          "hint": "Use a past-tense verb for a fall, followed by an adverb describing a steep change."
+        },
+        {
+          "id": "p29-e03",
+          "before": "The price ",
+          "answer": "dropped sharply",
+          "after": " between June and July.",
+          "cue": "Subject: The price. Change: a large, rapid fall. Time: between June and July.",
+          "hint": "Use a past-tense verb for a fall, followed by an adverb describing a steep change."
+        },
+        {
+          "id": "p29-e04",
+          "before": "Demand ",
+          "answer": "dropped sharply",
+          "after": " at the end of the period.",
+          "cue": "Subject: Demand. Change: a large, rapid fall. Time: at the end of the period.",
+          "hint": "Use a past-tense verb for a fall, followed by an adverb describing a steep change."
+        },
+        {
+          "id": "p29-e05",
+          "before": "The employment rate ",
+          "answer": "dropped sharply",
+          "after": " between 2010 and 2011.",
+          "cue": "Subject: The employment rate. Change: a large, rapid fall. Time: between 2010 and 2011.",
+          "hint": "Use a past-tense verb for a fall, followed by an adverb describing a steep change."
+        },
+        {
+          "id": "p29-e06",
+          "before": "Factory output ",
+          "answer": "dropped sharply",
+          "after": " in 2015.",
+          "cue": "Subject: Factory output. Change: a large, rapid fall. Time: in 2015.",
+          "hint": "Use a past-tense verb for a fall, followed by an adverb describing a steep change."
+        },
+        {
+          "id": "p29-e07",
+          "before": "The number of passengers ",
+          "answer": "dropped sharply",
+          "after": " between March and April.",
+          "cue": "Subject: The number of passengers. Change: a large, rapid fall. Time: between March and April.",
+          "hint": "Use a past-tense verb for a fall, followed by an adverb describing a steep change."
+        },
+        {
+          "id": "p29-e08",
+          "before": "Revenue ",
+          "answer": "dropped sharply",
+          "after": " in the second year.",
+          "cue": "Subject: Revenue. Change: a large, rapid fall. Time: in the second year.",
+          "hint": "Use a past-tense verb for a fall, followed by an adverb describing a steep change."
+        },
+        {
+          "id": "p29-e09",
+          "before": "The share of coal ",
+          "answer": "dropped sharply",
+          "after": " between 2019 and 2020.",
+          "cue": "Subject: The share of coal. Change: a large, rapid fall. Time: between 2019 and 2020.",
+          "hint": "Use a past-tense verb for a fall, followed by an adverb describing a steep change."
+        },
+        {
+          "id": "p29-e10",
+          "before": "Car production ",
+          "answer": "dropped sharply",
+          "after": " in the final month.",
+          "cue": "Subject: Car production. Change: a large, rapid fall. Time: in the final month.",
+          "hint": "Use a past-tense verb for a fall, followed by an adverb describing a steep change."
+        }
+      ]
+    },
+    {
+      "id": "p30",
+      "category": "decreases",
+      "title": "Describe a fall to half",
+      "templateBefore": "X ",
+      "key": "halved",
+      "templateAfter": " over the period.",
+      "note": "Use “halved” when the final value is exactly half the initial value. It describes a 50% relative decrease.",
+      "examples": [
+        {
+          "id": "p30-e01",
+          "before": "Visitor numbers ",
+          "answer": "halved",
+          "after": " between 2010 and 2020.",
+          "cue": "Subject: Visitor numbers. Start: 200. End: 100. Period: between 2010 and 2020. Describe the change with one verb.",
+          "hint": "Use one past-tense verb meaning “became half its original value”."
+        },
+        {
+          "id": "p30-e02",
+          "before": "The price ",
+          "answer": "halved",
+          "after": " over the period.",
+          "cue": "Subject: The price. Start: 80 dollars. End: 40 dollars. Period: over the period. Describe the change with one verb.",
+          "hint": "Use one past-tense verb meaning “became half its original value”."
+        },
+        {
+          "id": "p30-e03",
+          "before": "Annual sales ",
+          "answer": "halved",
+          "after": " between 2012 and 2018.",
+          "cue": "Subject: Annual sales. Start: 600 units. End: 300 units. Period: between 2012 and 2018. Describe the change with one verb.",
+          "hint": "Use one past-tense verb meaning “became half its original value”."
+        },
+        {
+          "id": "p30-e04",
+          "before": "The unemployment rate ",
+          "answer": "halved",
+          "after": " over the decade.",
+          "cue": "Subject: The unemployment rate. Start: 12%. End: 6%. Period: over the decade. Describe the change with one verb.",
+          "hint": "Use one past-tense verb meaning “became half its original value”."
+        },
+        {
+          "id": "p30-e05",
+          "before": "The population ",
+          "answer": "halved",
+          "after": " between 2000 and 2020.",
+          "cue": "Subject: The population. Start: 20,000. End: 10,000. Period: between 2000 and 2020. Describe the change with one verb.",
+          "hint": "Use one past-tense verb meaning “became half its original value”."
+        },
+        {
+          "id": "p30-e06",
+          "before": "Monthly revenue ",
+          "answer": "halved",
+          "after": " over the period.",
+          "cue": "Subject: Monthly revenue. Start: 40,000 dollars. End: 20,000 dollars. Period: over the period. Describe the change with one verb.",
+          "hint": "Use one past-tense verb meaning “became half its original value”."
+        },
+        {
+          "id": "p30-e07",
+          "before": "Car use ",
+          "answer": "halved",
+          "after": " between 2010 and 2020.",
+          "cue": "Subject: Car use. Start: 50%. End: 25%. Period: between 2010 and 2020. Describe the change with one verb.",
+          "hint": "Use one past-tense verb meaning “became half its original value”."
+        },
+        {
+          "id": "p30-e08",
+          "before": "Water consumption ",
+          "answer": "halved",
+          "after": " over the five years.",
+          "cue": "Subject: Water consumption. Start: 100 litres. End: 50 litres. Period: over the five years. Describe the change with one verb.",
+          "hint": "Use one past-tense verb meaning “became half its original value”."
+        },
+        {
+          "id": "p30-e09",
+          "before": "The number of complaints ",
+          "answer": "halved",
+          "after": " between 2015 and 2020.",
+          "cue": "Subject: The number of complaints. Start: 80. End: 40. Period: between 2015 and 2020. Describe the change with one verb.",
+          "hint": "Use one past-tense verb meaning “became half its original value”."
+        },
+        {
+          "id": "p30-e10",
+          "before": "Factory output ",
+          "answer": "halved",
+          "after": " over the period.",
+          "cue": "Subject: Factory output. Start: 1,000 units. End: 500 units. Period: over the period. Describe the change with one verb.",
+          "hint": "Use one past-tense verb meaning “became half its original value”."
+        }
+      ]
+    },
+    {
+      "id": "p31",
+      "category": "stability",
+      "title": "Describe an exactly constant value",
+      "templateBefore": "X ",
+      "key": "remained unchanged at A",
+      "templateAfter": " throughout the period.",
+      "note": "Use this when every recorded value is the same. “At” introduces that fixed level.",
+      "examples": [
+        {
+          "id": "p31-e01",
+          "before": "The rate ",
+          "answer": "remained unchanged at 40%",
+          "after": " throughout the period.",
+          "cue": "Subject: The rate. Every observation has the value 40%. Cover the entire period.",
+          "hint": "Use the phrase for no change, followed by the preposition that gives a fixed level."
+        },
+        {
+          "id": "p31-e02",
+          "before": "The figure ",
+          "answer": "remained unchanged at 20",
+          "after": " throughout the period.",
+          "cue": "Subject: The figure. Every observation has the value 20. Cover the entire period.",
+          "hint": "Use the phrase for no change, followed by the preposition that gives a fixed level."
+        },
+        {
+          "id": "p31-e03",
+          "before": "The price ",
+          "answer": "remained unchanged at 50 dollars",
+          "after": " throughout the period.",
+          "cue": "Subject: The price. Every observation has the value 50 dollars. Cover the entire period.",
+          "hint": "Use the phrase for no change, followed by the preposition that gives a fixed level."
+        },
+        {
+          "id": "p31-e04",
+          "before": "Annual sales ",
+          "answer": "remained unchanged at 200 units",
+          "after": " throughout the period.",
+          "cue": "Subject: Annual sales. Every observation has the value 200 units. Cover the entire period.",
+          "hint": "Use the phrase for no change, followed by the preposition that gives a fixed level."
+        },
+        {
+          "id": "p31-e05",
+          "before": "The population ",
+          "answer": "remained unchanged at 10,000",
+          "after": " throughout the period.",
+          "cue": "Subject: The population. Every observation has the value 10,000. Cover the entire period.",
+          "hint": "Use the phrase for no change, followed by the preposition that gives a fixed level."
+        },
+        {
+          "id": "p31-e06",
+          "before": "The share of rail journeys ",
+          "answer": "remained unchanged at 25%",
+          "after": " throughout the period.",
+          "cue": "Subject: The share of rail journeys. Every observation has the value 25%. Cover the entire period.",
+          "hint": "Use the phrase for no change, followed by the preposition that gives a fixed level."
+        },
+        {
+          "id": "p31-e07",
+          "before": "Water use ",
+          "answer": "remained unchanged at 80 litres",
+          "after": " throughout the period.",
+          "cue": "Subject: Water use. Every observation has the value 80 litres. Cover the entire period.",
+          "hint": "Use the phrase for no change, followed by the preposition that gives a fixed level."
+        },
+        {
+          "id": "p31-e08",
+          "before": "The number of visitors ",
+          "answer": "remained unchanged at 500",
+          "after": " throughout the period.",
+          "cue": "Subject: The number of visitors. Every observation has the value 500. Cover the entire period.",
+          "hint": "Use the phrase for no change, followed by the preposition that gives a fixed level."
+        },
+        {
+          "id": "p31-e09",
+          "before": "Monthly revenue ",
+          "answer": "remained unchanged at 30,000 dollars",
+          "after": " throughout the period.",
+          "cue": "Subject: Monthly revenue. Every observation has the value 30,000 dollars. Cover the entire period.",
+          "hint": "Use the phrase for no change, followed by the preposition that gives a fixed level."
+        },
+        {
+          "id": "p31-e10",
+          "before": "The employment rate ",
+          "answer": "remained unchanged at 75%",
+          "after": " throughout the period.",
+          "cue": "Subject: The employment rate. Every observation has the value 75%. Cover the entire period.",
+          "hint": "Use the phrase for no change, followed by the preposition that gives a fixed level."
+        }
+      ]
+    },
+    {
+      "id": "p32",
+      "category": "stability",
+      "title": "Describe small changes around one level",
+      "templateBefore": "X ",
+      "key": "stayed roughly the same",
+      "templateAfter": " over the period.",
+      "note": "“Roughly” allows small variations. Do not use “exactly unchanged” if the values move a little.",
+      "examples": [
+        {
+          "id": "p32-e01",
+          "before": "The unemployment rate ",
+          "answer": "stayed roughly the same",
+          "after": " over the period.",
+          "cue": "Subject: The unemployment rate. Recorded values: 6%, 6.2%, 5.9%. Summarise their approximate stability over the period.",
+          "hint": "The phrase needs a word meaning “approximately” because the values are not identical."
+        },
+        {
+          "id": "p32-e02",
+          "before": "The number of visitors ",
+          "answer": "stayed roughly the same",
+          "after": " over the period.",
+          "cue": "Subject: The number of visitors. Recorded values: 500, 510, 495. Summarise their approximate stability over the period.",
+          "hint": "The phrase needs a word meaning “approximately” because the values are not identical."
+        },
+        {
+          "id": "p32-e03",
+          "before": "Sales ",
+          "answer": "stayed roughly the same",
+          "after": " over the period.",
+          "cue": "Subject: Sales. Recorded values: 200, 205, 198. Summarise their approximate stability over the period.",
+          "hint": "The phrase needs a word meaning “approximately” because the values are not identical."
+        },
+        {
+          "id": "p32-e04",
+          "before": "The share of bus journeys ",
+          "answer": "stayed roughly the same",
+          "after": " over the period.",
+          "cue": "Subject: The share of bus journeys. Recorded values: 30%, 31%, 29%. Summarise their approximate stability over the period.",
+          "hint": "The phrase needs a word meaning “approximately” because the values are not identical."
+        },
+        {
+          "id": "p32-e05",
+          "before": "The price ",
+          "answer": "stayed roughly the same",
+          "after": " over the period.",
+          "cue": "Subject: The price. Recorded values: 50, 51, 49 dollars. Summarise their approximate stability over the period.",
+          "hint": "The phrase needs a word meaning “approximately” because the values are not identical."
+        },
+        {
+          "id": "p32-e06",
+          "before": "Water use ",
+          "answer": "stayed roughly the same",
+          "after": " over the period.",
+          "cue": "Subject: Water use. Recorded values: 80, 82, 79 litres. Summarise their approximate stability over the period.",
+          "hint": "The phrase needs a word meaning “approximately” because the values are not identical."
+        },
+        {
+          "id": "p32-e07",
+          "before": "The population ",
+          "answer": "stayed roughly the same",
+          "after": " over the period.",
+          "cue": "Subject: The population. Recorded values: 10,000, 10,100, 9,950. Summarise their approximate stability over the period.",
+          "hint": "The phrase needs a word meaning “approximately” because the values are not identical."
+        },
+        {
+          "id": "p32-e08",
+          "before": "Monthly revenue ",
+          "answer": "stayed roughly the same",
+          "after": " over the period.",
+          "cue": "Subject: Monthly revenue. Recorded values: 30,000, 30,500, 29,800 dollars. Summarise their approximate stability over the period.",
+          "hint": "The phrase needs a word meaning “approximately” because the values are not identical."
+        },
+        {
+          "id": "p32-e09",
+          "before": "The employment rate ",
+          "answer": "stayed roughly the same",
+          "after": " over the period.",
+          "cue": "Subject: The employment rate. Recorded values: 75%, 76%, 74.5%. Summarise their approximate stability over the period.",
+          "hint": "The phrase needs a word meaning “approximately” because the values are not identical."
+        },
+        {
+          "id": "p32-e10",
+          "before": "Factory output ",
+          "answer": "stayed roughly the same",
+          "after": " over the period.",
+          "cue": "Subject: Factory output. Recorded values: 1,000, 1,020, 990 units. Summarise their approximate stability over the period.",
+          "hint": "The phrase needs a word meaning “approximately” because the values are not identical."
+        }
+      ]
+    },
+    {
+      "id": "p33",
+      "category": "stability",
+      "title": "Describe repeated ups and downs",
+      "templateBefore": "X ",
+      "key": "fluctuated between A and B",
+      "templateAfter": " over the period.",
+      "note": "Use this when the figure moves up and down repeatedly. Give the lower and upper values with “between … and …”.",
+      "examples": [
+        {
+          "id": "p33-e01",
+          "before": "The figure ",
+          "answer": "fluctuated between 20% and 30%",
+          "after": " over the period.",
+          "cue": "Subject: The figure. Successive values: 20%, 28%, 22%, 30%, 24%. Describe the ups and downs using the full range.",
+          "hint": "Use a verb for repeated changes of direction, followed by the paired range words."
+        },
+        {
+          "id": "p33-e02",
+          "before": "Sales ",
+          "answer": "fluctuated between 100 units and 150 units",
+          "after": " over the period.",
+          "cue": "Subject: Sales. Successive values: 100, 140, 110, 150, 120 units. Describe the ups and downs using the full range.",
+          "hint": "Use a verb for repeated changes of direction, followed by the paired range words."
+        },
+        {
+          "id": "p33-e03",
+          "before": "The unemployment rate ",
+          "answer": "fluctuated between 5% and 8%",
+          "after": " over the period.",
+          "cue": "Subject: The unemployment rate. Successive values: 5%, 7%, 6%, 8%, 5.5%. Describe the ups and downs using the full range.",
+          "hint": "Use a verb for repeated changes of direction, followed by the paired range words."
+        },
+        {
+          "id": "p33-e04",
+          "before": "The price ",
+          "answer": "fluctuated between 40 dollars and 60 dollars",
+          "after": " over the period.",
+          "cue": "Subject: The price. Successive values: 40, 55, 45, 60, 50 dollars. Describe the ups and downs using the full range.",
+          "hint": "Use a verb for repeated changes of direction, followed by the paired range words."
+        },
+        {
+          "id": "p33-e05",
+          "before": "Visitor numbers ",
+          "answer": "fluctuated between 200 and 400",
+          "after": " over the period.",
+          "cue": "Subject: Visitor numbers. Successive values: 200, 350, 250, 400, 300. Describe the ups and downs using the full range.",
+          "hint": "Use a verb for repeated changes of direction, followed by the paired range words."
+        },
+        {
+          "id": "p33-e06",
+          "before": "Water use ",
+          "answer": "fluctuated between 70 litres and 90 litres",
+          "after": " over the period.",
+          "cue": "Subject: Water use. Successive values: 70, 85, 75, 90, 80 litres. Describe the ups and downs using the full range.",
+          "hint": "Use a verb for repeated changes of direction, followed by the paired range words."
+        },
+        {
+          "id": "p33-e07",
+          "before": "The share of rail journeys ",
+          "answer": "fluctuated between 15% and 25%",
+          "after": " over the period.",
+          "cue": "Subject: The share of rail journeys. Successive values: 15%, 22%, 17%, 25%, 20%. Describe the ups and downs using the full range.",
+          "hint": "Use a verb for repeated changes of direction, followed by the paired range words."
+        },
+        {
+          "id": "p33-e08",
+          "before": "Factory output ",
+          "answer": "fluctuated between 500 units and 700 units",
+          "after": " over the period.",
+          "cue": "Subject: Factory output. Successive values: 500, 650, 550, 700, 600 units. Describe the ups and downs using the full range.",
+          "hint": "Use a verb for repeated changes of direction, followed by the paired range words."
+        },
+        {
+          "id": "p33-e09",
+          "before": "Monthly revenue ",
+          "answer": "fluctuated between 20,000 dollars and 30,000 dollars",
+          "after": " over the period.",
+          "cue": "Subject: Monthly revenue. Successive values: 20,000, 28,000, 22,000, 30,000, 25,000 dollars. Describe the ups and downs using the full range.",
+          "hint": "Use a verb for repeated changes of direction, followed by the paired range words."
+        },
+        {
+          "id": "p33-e10",
+          "before": "The employment rate ",
+          "answer": "fluctuated between 60% and 65%",
+          "after": " over the period.",
+          "cue": "Subject: The employment rate. Successive values: 60%, 64%, 61%, 65%, 62%. Describe the ups and downs using the full range.",
+          "hint": "Use a verb for repeated changes of direction, followed by the paired range words."
+        }
+      ]
+    },
+    {
+      "id": "p34",
+      "category": "stability",
+      "title": "Describe the start of a flat section",
+      "templateBefore": "X ",
+      "key": "levelled off at A",
+      "templateAfter": " in YEAR.",
+      "note": "Use “levelled off” when an increase or decrease is followed by a stable section.",
+      "examples": [
+        {
+          "id": "p34-e01",
+          "before": "Sales ",
+          "answer": "levelled off at 200 units",
+          "after": " in 2015.",
+          "cue": "Subject: Sales. Sequence: 100, 150, 200, 200, 200 units. The final flat section starts in 2015 and continues afterwards.",
+          "hint": "Use the two-word past-tense phrase for becoming stable after a change, then give the level."
+        },
+        {
+          "id": "p34-e02",
+          "before": "The price ",
+          "answer": "levelled off at 50 dollars",
+          "after": " in 2018.",
+          "cue": "Subject: The price. Sequence: 30, 40, 50, 50, 50 dollars. The final flat section starts in 2018 and continues afterwards.",
+          "hint": "Use the two-word past-tense phrase for becoming stable after a change, then give the level."
+        },
+        {
+          "id": "p34-e03",
+          "before": "Visitor numbers ",
+          "answer": "levelled off at 800",
+          "after": " in 2016.",
+          "cue": "Subject: Visitor numbers. Sequence: 400, 600, 800, 800, 800. The final flat section starts in 2016 and continues afterwards.",
+          "hint": "Use the two-word past-tense phrase for becoming stable after a change, then give the level."
+        },
+        {
+          "id": "p34-e04",
+          "before": "The unemployment rate ",
+          "answer": "levelled off at 6%",
+          "after": " in 2019.",
+          "cue": "Subject: The unemployment rate. Sequence: 10%, 8%, 6%, 6%, 6%. The final flat section starts in 2019 and continues afterwards.",
+          "hint": "Use the two-word past-tense phrase for becoming stable after a change, then give the level."
+        },
+        {
+          "id": "p34-e05",
+          "before": "The population ",
+          "answer": "levelled off at 20,000",
+          "after": " in 2010.",
+          "cue": "Subject: The population. Sequence: 10,000, 15,000, 20,000, 20,000, 20,000. The final flat section starts in 2010 and continues afterwards.",
+          "hint": "Use the two-word past-tense phrase for becoming stable after a change, then give the level."
+        },
+        {
+          "id": "p34-e06",
+          "before": "Water use ",
+          "answer": "levelled off at 100 litres",
+          "after": " in 2017.",
+          "cue": "Subject: Water use. Sequence: 60, 80, 100, 100, 100 litres. The final flat section starts in 2017 and continues afterwards.",
+          "hint": "Use the two-word past-tense phrase for becoming stable after a change, then give the level."
+        },
+        {
+          "id": "p34-e07",
+          "before": "Monthly revenue ",
+          "answer": "levelled off at 40,000 dollars",
+          "after": " in 2020.",
+          "cue": "Subject: Monthly revenue. Sequence: 20,000, 30,000, 40,000, 40,000, 40,000 dollars. The final flat section starts in 2020 and continues afterwards.",
+          "hint": "Use the two-word past-tense phrase for becoming stable after a change, then give the level."
+        },
+        {
+          "id": "p34-e08",
+          "before": "The share of coal ",
+          "answer": "levelled off at 20%",
+          "after": " in 2014.",
+          "cue": "Subject: The share of coal. Sequence: 40%, 30%, 20%, 20%, 20%. The final flat section starts in 2014 and continues afterwards.",
+          "hint": "Use the two-word past-tense phrase for becoming stable after a change, then give the level."
+        },
+        {
+          "id": "p34-e09",
+          "before": "Factory output ",
+          "answer": "levelled off at 1,000 units",
+          "after": " in 2012.",
+          "cue": "Subject: Factory output. Sequence: 600, 800, 1,000, 1,000, 1,000 units. The final flat section starts in 2012 and continues afterwards.",
+          "hint": "Use the two-word past-tense phrase for becoming stable after a change, then give the level."
+        },
+        {
+          "id": "p34-e10",
+          "before": "The employment rate ",
+          "answer": "levelled off at 80%",
+          "after": " in 2018.",
+          "cue": "Subject: The employment rate. Sequence: 60%, 70%, 80%, 80%, 80%. The final flat section starts in 2018 and continues afterwards.",
+          "hint": "Use the two-word past-tense phrase for becoming stable after a change, then give the level."
+        }
+      ]
+    },
+    {
+      "id": "p35",
+      "category": "stability",
+      "title": "Describe a return to the starting value",
+      "templateBefore": "X ",
+      "key": "returned to its initial level",
+      "templateAfter": " by YEAR.",
+      "note": "Use this when the figure changes and later reaches the same value as at the start. This template has a singular subject.",
+      "examples": [
+        {
+          "id": "p35-e01",
+          "before": "The figure ",
+          "answer": "returned to its initial level",
+          "after": " by 2020.",
+          "cue": "Subject: The figure. Start, middle and end: 40, 20, 40. Final year: 2020. Describe the return, without listing the figures.",
+          "hint": "Use a phrase meaning “went back to its starting value”."
+        },
+        {
+          "id": "p35-e02",
+          "before": "The unemployment rate ",
+          "answer": "returned to its initial level",
+          "after": " by 2019.",
+          "cue": "Subject: The unemployment rate. Start, middle and end: 6%, 10%, 6%. Final year: 2019. Describe the return, without listing the figures.",
+          "hint": "Use a phrase meaning “went back to its starting value”."
+        },
+        {
+          "id": "p35-e03",
+          "before": "The price ",
+          "answer": "returned to its initial level",
+          "after": " by 2018.",
+          "cue": "Subject: The price. Start, middle and end: 50, 80, 50 dollars. Final year: 2018. Describe the return, without listing the figures.",
+          "hint": "Use a phrase meaning “went back to its starting value”."
+        },
+        {
+          "id": "p35-e04",
+          "before": "The number of visitors ",
+          "answer": "returned to its initial level",
+          "after": " by 2021.",
+          "cue": "Subject: The number of visitors. Start, middle and end: 500, 300, 500. Final year: 2021. Describe the return, without listing the figures.",
+          "hint": "Use a phrase meaning “went back to its starting value”."
+        },
+        {
+          "id": "p35-e05",
+          "before": "The population ",
+          "answer": "returned to its initial level",
+          "after": " by 2020.",
+          "cue": "Subject: The population. Start, middle and end: 10,000, 8,000, 10,000. Final year: 2020. Describe the return, without listing the figures.",
+          "hint": "Use a phrase meaning “went back to its starting value”."
+        },
+        {
+          "id": "p35-e06",
+          "before": "The share of rail journeys ",
+          "answer": "returned to its initial level",
+          "after": " by 2017.",
+          "cue": "Subject: The share of rail journeys. Start, middle and end: 25%, 15%, 25%. Final year: 2017. Describe the return, without listing the figures.",
+          "hint": "Use a phrase meaning “went back to its starting value”."
+        },
+        {
+          "id": "p35-e07",
+          "before": "Water use ",
+          "answer": "returned to its initial level",
+          "after": " by 2016.",
+          "cue": "Subject: Water use. Start, middle and end: 80, 100, 80 litres. Final year: 2016. Describe the return, without listing the figures.",
+          "hint": "Use a phrase meaning “went back to its starting value”."
+        },
+        {
+          "id": "p35-e08",
+          "before": "Monthly revenue ",
+          "answer": "returned to its initial level",
+          "after": " by 2022.",
+          "cue": "Subject: Monthly revenue. Start, middle and end: 30,000, 20,000, 30,000 dollars. Final year: 2022. Describe the return, without listing the figures.",
+          "hint": "Use a phrase meaning “went back to its starting value”."
+        },
+        {
+          "id": "p35-e09",
+          "before": "The employment rate ",
+          "answer": "returned to its initial level",
+          "after": " by 2018.",
+          "cue": "Subject: The employment rate. Start, middle and end: 75%, 65%, 75%. Final year: 2018. Describe the return, without listing the figures.",
+          "hint": "Use a phrase meaning “went back to its starting value”."
+        },
+        {
+          "id": "p35-e10",
+          "before": "Factory output ",
+          "answer": "returned to its initial level",
+          "after": " by 2020.",
+          "cue": "Subject: Factory output. Start, middle and end: 1,000, 700, 1,000 units. Final year: 2020. Describe the return, without listing the figures.",
+          "hint": "Use a phrase meaning “went back to its starting value”."
+        }
+      ]
+    },
+    {
+      "id": "p36",
+      "category": "extremes",
+      "title": "Give the highest value with a noun phrase",
+      "templateBefore": "X ",
+      "key": "reached a peak of A",
+      "templateAfter": " in YEAR.",
+      "note": "Use “a peak of” before the highest recorded value in the period. State the year or time when it occurred.",
+      "examples": [
+        {
+          "id": "p36-e01",
+          "before": "Sales ",
+          "answer": "reached a peak of 500 units",
+          "after": " in 2015.",
+          "cue": "Subject: Sales. Highest recorded value: 500 units. Year: 2015. Use the noun “peak”.",
+          "hint": "The noun construction needs an article before “peak” and a preposition before the value."
+        },
+        {
+          "id": "p36-e02",
+          "before": "The unemployment rate ",
+          "answer": "reached a peak of 12%",
+          "after": " in 2010.",
+          "cue": "Subject: The unemployment rate. Highest recorded value: 12%. Year: 2010. Use the noun “peak”.",
+          "hint": "The noun construction needs an article before “peak” and a preposition before the value."
+        },
+        {
+          "id": "p36-e03",
+          "before": "Visitor numbers ",
+          "answer": "reached a peak of 2,000",
+          "after": " in 2018.",
+          "cue": "Subject: Visitor numbers. Highest recorded value: 2,000. Year: 2018. Use the noun “peak”.",
+          "hint": "The noun construction needs an article before “peak” and a preposition before the value."
+        },
+        {
+          "id": "p36-e04",
+          "before": "The price ",
+          "answer": "reached a peak of 100 dollars",
+          "after": " in 2017.",
+          "cue": "Subject: The price. Highest recorded value: 100 dollars. Year: 2017. Use the noun “peak”.",
+          "hint": "The noun construction needs an article before “peak” and a preposition before the value."
+        },
+        {
+          "id": "p36-e05",
+          "before": "Water use ",
+          "answer": "reached a peak of 250 litres",
+          "after": " in 2012.",
+          "cue": "Subject: Water use. Highest recorded value: 250 litres. Year: 2012. Use the noun “peak”.",
+          "hint": "The noun construction needs an article before “peak” and a preposition before the value."
+        },
+        {
+          "id": "p36-e06",
+          "before": "Factory output ",
+          "answer": "reached a peak of 5,000 units",
+          "after": " in 2020.",
+          "cue": "Subject: Factory output. Highest recorded value: 5,000 units. Year: 2020. Use the noun “peak”.",
+          "hint": "The noun construction needs an article before “peak” and a preposition before the value."
+        },
+        {
+          "id": "p36-e07",
+          "before": "The population ",
+          "answer": "reached a peak of 50,000",
+          "after": " in 2010.",
+          "cue": "Subject: The population. Highest recorded value: 50,000. Year: 2010. Use the noun “peak”.",
+          "hint": "The noun construction needs an article before “peak” and a preposition before the value."
+        },
+        {
+          "id": "p36-e08",
+          "before": "Monthly revenue ",
+          "answer": "reached a peak of 90,000 dollars",
+          "after": " in 2019.",
+          "cue": "Subject: Monthly revenue. Highest recorded value: 90,000 dollars. Year: 2019. Use the noun “peak”.",
+          "hint": "The noun construction needs an article before “peak” and a preposition before the value."
+        },
+        {
+          "id": "p36-e09",
+          "before": "The share of car journeys ",
+          "answer": "reached a peak of 65%",
+          "after": " in 2014.",
+          "cue": "Subject: The share of car journeys. Highest recorded value: 65%. Year: 2014. Use the noun “peak”.",
+          "hint": "The noun construction needs an article before “peak” and a preposition before the value."
+        },
+        {
+          "id": "p36-e10",
+          "before": "The employment rate ",
+          "answer": "reached a peak of 85%",
+          "after": " in 2021.",
+          "cue": "Subject: The employment rate. Highest recorded value: 85%. Year: 2021. Use the noun “peak”.",
+          "hint": "The noun construction needs an article before “peak” and a preposition before the value."
+        }
+      ]
+    },
+    {
+      "id": "p37",
+      "category": "extremes",
+      "title": "Give the highest value with a verb",
+      "templateBefore": "X ",
+      "key": "peaked at A",
+      "templateAfter": " in YEAR.",
+      "note": "Use “peaked at” with the value. Compare this verb pattern with the noun pattern “reached a peak of”.",
+      "examples": [
+        {
+          "id": "p37-e01",
+          "before": "The figure ",
+          "answer": "peaked at 70%",
+          "after": " in 2015.",
+          "cue": "Subject: The figure. Highest recorded value: 70%. Year: 2015. Use “peak” as a verb.",
+          "hint": "Make “peak” a past-tense verb, then add the preposition used for a level."
+        },
+        {
+          "id": "p37-e02",
+          "before": "Sales ",
+          "answer": "peaked at 800 units",
+          "after": " in 2018.",
+          "cue": "Subject: Sales. Highest recorded value: 800 units. Year: 2018. Use “peak” as a verb.",
+          "hint": "Make “peak” a past-tense verb, then add the preposition used for a level."
+        },
+        {
+          "id": "p37-e03",
+          "before": "The price ",
+          "answer": "peaked at 120 dollars",
+          "after": " in 2016.",
+          "cue": "Subject: The price. Highest recorded value: 120 dollars. Year: 2016. Use “peak” as a verb.",
+          "hint": "Make “peak” a past-tense verb, then add the preposition used for a level."
+        },
+        {
+          "id": "p37-e04",
+          "before": "Visitor numbers ",
+          "answer": "peaked at 3,000",
+          "after": " in 2020.",
+          "cue": "Subject: Visitor numbers. Highest recorded value: 3,000. Year: 2020. Use “peak” as a verb.",
+          "hint": "Make “peak” a past-tense verb, then add the preposition used for a level."
+        },
+        {
+          "id": "p37-e05",
+          "before": "The unemployment rate ",
+          "answer": "peaked at 9%",
+          "after": " in 2011.",
+          "cue": "Subject: The unemployment rate. Highest recorded value: 9%. Year: 2011. Use “peak” as a verb.",
+          "hint": "Make “peak” a past-tense verb, then add the preposition used for a level."
+        },
+        {
+          "id": "p37-e06",
+          "before": "Water use ",
+          "answer": "peaked at 180 litres",
+          "after": " in 2017.",
+          "cue": "Subject: Water use. Highest recorded value: 180 litres. Year: 2017. Use “peak” as a verb.",
+          "hint": "Make “peak” a past-tense verb, then add the preposition used for a level."
+        },
+        {
+          "id": "p37-e07",
+          "before": "Factory output ",
+          "answer": "peaked at 4,000 units",
+          "after": " in 2019.",
+          "cue": "Subject: Factory output. Highest recorded value: 4,000 units. Year: 2019. Use “peak” as a verb.",
+          "hint": "Make “peak” a past-tense verb, then add the preposition used for a level."
+        },
+        {
+          "id": "p37-e08",
+          "before": "The population ",
+          "answer": "peaked at 60,000",
+          "after": " in 2010.",
+          "cue": "Subject: The population. Highest recorded value: 60,000. Year: 2010. Use “peak” as a verb.",
+          "hint": "Make “peak” a past-tense verb, then add the preposition used for a level."
+        },
+        {
+          "id": "p37-e09",
+          "before": "Monthly revenue ",
+          "answer": "peaked at 100,000 dollars",
+          "after": " in 2021.",
+          "cue": "Subject: Monthly revenue. Highest recorded value: 100,000 dollars. Year: 2021. Use “peak” as a verb.",
+          "hint": "Make “peak” a past-tense verb, then add the preposition used for a level."
+        },
+        {
+          "id": "p37-e10",
+          "before": "The share of online sales ",
+          "answer": "peaked at 55%",
+          "after": " in 2022.",
+          "cue": "Subject: The share of online sales. Highest recorded value: 55%. Year: 2022. Use “peak” as a verb.",
+          "hint": "Make “peak” a past-tense verb, then add the preposition used for a level."
+        }
+      ]
+    },
+    {
+      "id": "p38",
+      "category": "extremes",
+      "title": "Identify the lowest point",
+      "templateBefore": "X ",
+      "key": "reached its lowest point at A",
+      "templateAfter": " in YEAR.",
+      "note": "Use this for the smallest value in the period. “At” introduces the value; “in” introduces the year.",
+      "examples": [
+        {
+          "id": "p38-e01",
+          "before": "The figure ",
+          "answer": "reached its lowest point at 20%",
+          "after": " in 2010.",
+          "cue": "Subject: The figure. Minimum recorded value: 20%. Year: 2010. Use the “lowest point” pattern.",
+          "hint": "Use a past-tense reaching verb, a possessive, and the phrase for the minimum point."
+        },
+        {
+          "id": "p38-e02",
+          "before": "The unemployment rate ",
+          "answer": "reached its lowest point at 3%",
+          "after": " in 2019.",
+          "cue": "Subject: The unemployment rate. Minimum recorded value: 3%. Year: 2019. Use the “lowest point” pattern.",
+          "hint": "Use a past-tense reaching verb, a possessive, and the phrase for the minimum point."
+        },
+        {
+          "id": "p38-e03",
+          "before": "The price ",
+          "answer": "reached its lowest point at 30 dollars",
+          "after": " in 2015.",
+          "cue": "Subject: The price. Minimum recorded value: 30 dollars. Year: 2015. Use the “lowest point” pattern.",
+          "hint": "Use a past-tense reaching verb, a possessive, and the phrase for the minimum point."
+        },
+        {
+          "id": "p38-e04",
+          "before": "The number of visitors ",
+          "answer": "reached its lowest point at 100",
+          "after": " in 2012.",
+          "cue": "Subject: The number of visitors. Minimum recorded value: 100. Year: 2012. Use the “lowest point” pattern.",
+          "hint": "Use a past-tense reaching verb, a possessive, and the phrase for the minimum point."
+        },
+        {
+          "id": "p38-e05",
+          "before": "The population ",
+          "answer": "reached its lowest point at 8,000",
+          "after": " in 2005.",
+          "cue": "Subject: The population. Minimum recorded value: 8,000. Year: 2005. Use the “lowest point” pattern.",
+          "hint": "Use a past-tense reaching verb, a possessive, and the phrase for the minimum point."
+        },
+        {
+          "id": "p38-e06",
+          "before": "The share of rail journeys ",
+          "answer": "reached its lowest point at 10%",
+          "after": " in 2017.",
+          "cue": "Subject: The share of rail journeys. Minimum recorded value: 10%. Year: 2017. Use the “lowest point” pattern.",
+          "hint": "Use a past-tense reaching verb, a possessive, and the phrase for the minimum point."
+        },
+        {
+          "id": "p38-e07",
+          "before": "Water use ",
+          "answer": "reached its lowest point at 50 litres",
+          "after": " in 2016.",
+          "cue": "Subject: Water use. Minimum recorded value: 50 litres. Year: 2016. Use the “lowest point” pattern.",
+          "hint": "Use a past-tense reaching verb, a possessive, and the phrase for the minimum point."
+        },
+        {
+          "id": "p38-e08",
+          "before": "Monthly revenue ",
+          "answer": "reached its lowest point at 10,000 dollars",
+          "after": " in 2018.",
+          "cue": "Subject: Monthly revenue. Minimum recorded value: 10,000 dollars. Year: 2018. Use the “lowest point” pattern.",
+          "hint": "Use a past-tense reaching verb, a possessive, and the phrase for the minimum point."
+        },
+        {
+          "id": "p38-e09",
+          "before": "The employment rate ",
+          "answer": "reached its lowest point at 55%",
+          "after": " in 2011.",
+          "cue": "Subject: The employment rate. Minimum recorded value: 55%. Year: 2011. Use the “lowest point” pattern.",
+          "hint": "Use a past-tense reaching verb, a possessive, and the phrase for the minimum point."
+        },
+        {
+          "id": "p38-e10",
+          "before": "Factory output ",
+          "answer": "reached its lowest point at 400 units",
+          "after": " in 2014.",
+          "cue": "Subject: Factory output. Minimum recorded value: 400 units. Year: 2014. Use the “lowest point” pattern.",
+          "hint": "Use a past-tense reaching verb, a possessive, and the phrase for the minimum point."
+        }
+      ]
+    },
+    {
+      "id": "p39",
+      "category": "extremes",
+      "title": "Name the category with the highest figure",
+      "templateBefore": "X ",
+      "key": "recorded the highest",
+      "templateAfter": " figure.",
+      "note": "Use this to identify the leading category. Compare all the relevant categories before choosing the highest one.",
+      "examples": [
+        {
+          "id": "p39-e01",
+          "before": "Canada ",
+          "answer": "recorded the highest",
+          "after": " figure.",
+          "cue": "Leading category: Canada. Practice values: Canada 50; Japan 30; France 20. Identify the leader without repeating the numbers.",
+          "hint": "Use a reporting verb in the past tense, followed by the superlative for the greatest value."
+        },
+        {
+          "id": "p39-e02",
+          "before": "Germany ",
+          "answer": "recorded the highest",
+          "after": " figure.",
+          "cue": "Leading category: Germany. Practice values: Germany 80; Spain 60; Italy 40. Identify the leader without repeating the numbers.",
+          "hint": "Use a reporting verb in the past tense, followed by the superlative for the greatest value."
+        },
+        {
+          "id": "p39-e03",
+          "before": "The IT industry ",
+          "answer": "recorded the highest",
+          "after": " figure.",
+          "cue": "Leading category: The IT industry. Practice values: IT 65%; education 50%; retail 20%. Identify the leader without repeating the numbers.",
+          "hint": "Use a reporting verb in the past tense, followed by the superlative for the greatest value."
+        },
+        {
+          "id": "p39-e04",
+          "before": "The north ",
+          "answer": "recorded the highest",
+          "after": " figure.",
+          "cue": "Leading category: The north. Practice values: north 70; south 45; east 30. Identify the leader without repeating the numbers.",
+          "hint": "Use a reporting verb in the past tense, followed by the superlative for the greatest value."
+        },
+        {
+          "id": "p39-e05",
+          "before": "City A ",
+          "answer": "recorded the highest",
+          "after": " figure.",
+          "cue": "Leading category: City A. Practice values: City A 900; City B 700; City C 500. Identify the leader without repeating the numbers.",
+          "hint": "Use a reporting verb in the past tense, followed by the superlative for the greatest value."
+        },
+        {
+          "id": "p39-e06",
+          "before": "Food ",
+          "answer": "recorded the highest",
+          "after": " figure.",
+          "cue": "Leading category: Food. Practice values: food 40%; housing 35%; travel 25%. Identify the leader without repeating the numbers.",
+          "hint": "Use a reporting verb in the past tense, followed by the superlative for the greatest value."
+        },
+        {
+          "id": "p39-e07",
+          "before": "The oldest age group ",
+          "answer": "recorded the highest",
+          "after": " figure.",
+          "cue": "Leading category: The oldest age group. Practice values: oldest group 60%; middle group 45%; youngest group 30%. Identify the leader without repeating the numbers.",
+          "hint": "Use a reporting verb in the past tense, followed by the superlative for the greatest value."
+        },
+        {
+          "id": "p39-e08",
+          "before": "The first factory ",
+          "answer": "recorded the highest",
+          "after": " figure.",
+          "cue": "Leading category: The first factory. Practice values: first factory 800; second factory 600; third factory 400. Identify the leader without repeating the numbers.",
+          "hint": "Use a reporting verb in the past tense, followed by the superlative for the greatest value."
+        },
+        {
+          "id": "p39-e09",
+          "before": "Online sales ",
+          "answer": "recorded the highest",
+          "after": " figure.",
+          "cue": "Leading category: Online sales. Practice values: online sales 75; shop sales 50; phone sales 20. Identify the leader without repeating the numbers.",
+          "hint": "Use a reporting verb in the past tense, followed by the superlative for the greatest value."
+        },
+        {
+          "id": "p39-e10",
+          "before": "Rail travel ",
+          "answer": "recorded the highest",
+          "after": " figure.",
+          "cue": "Leading category: Rail travel. Practice values: rail 300; bus 200; car 100. Identify the leader without repeating the numbers.",
+          "hint": "Use a reporting verb in the past tense, followed by the superlative for the greatest value."
+        }
+      ]
+    },
+    {
+      "id": "p40",
+      "category": "extremes",
+      "title": "Name the category with the lowest figure",
+      "templateBefore": "X ",
+      "key": "recorded the lowest",
+      "templateAfter": " figure.",
+      "note": "Use this to identify the smallest figure among the categories. “Lowest” is a superlative, so it takes “the”.",
+      "examples": [
+        {
+          "id": "p40-e01",
+          "before": "France ",
+          "answer": "recorded the lowest",
+          "after": " figure.",
+          "cue": "Category with the minimum: France. Practice values: Canada 50; Japan 30; France 20. Identify it without repeating the numbers.",
+          "hint": "Use a reporting verb in the past tense, followed by the superlative for the smallest value."
+        },
+        {
+          "id": "p40-e02",
+          "before": "Italy ",
+          "answer": "recorded the lowest",
+          "after": " figure.",
+          "cue": "Category with the minimum: Italy. Practice values: Germany 80; Spain 60; Italy 40. Identify it without repeating the numbers.",
+          "hint": "Use a reporting verb in the past tense, followed by the superlative for the smallest value."
+        },
+        {
+          "id": "p40-e03",
+          "before": "The retail industry ",
+          "answer": "recorded the lowest",
+          "after": " figure.",
+          "cue": "Category with the minimum: The retail industry. Practice values: IT 65%; education 50%; retail 20%. Identify it without repeating the numbers.",
+          "hint": "Use a reporting verb in the past tense, followed by the superlative for the smallest value."
+        },
+        {
+          "id": "p40-e04",
+          "before": "The east ",
+          "answer": "recorded the lowest",
+          "after": " figure.",
+          "cue": "Category with the minimum: The east. Practice values: north 70; south 45; east 30. Identify it without repeating the numbers.",
+          "hint": "Use a reporting verb in the past tense, followed by the superlative for the smallest value."
+        },
+        {
+          "id": "p40-e05",
+          "before": "City C ",
+          "answer": "recorded the lowest",
+          "after": " figure.",
+          "cue": "Category with the minimum: City C. Practice values: City A 900; City B 700; City C 500. Identify it without repeating the numbers.",
+          "hint": "Use a reporting verb in the past tense, followed by the superlative for the smallest value."
+        },
+        {
+          "id": "p40-e06",
+          "before": "Travel ",
+          "answer": "recorded the lowest",
+          "after": " figure.",
+          "cue": "Category with the minimum: Travel. Practice values: food 40%; housing 35%; travel 25%. Identify it without repeating the numbers.",
+          "hint": "Use a reporting verb in the past tense, followed by the superlative for the smallest value."
+        },
+        {
+          "id": "p40-e07",
+          "before": "The youngest age group ",
+          "answer": "recorded the lowest",
+          "after": " figure.",
+          "cue": "Category with the minimum: The youngest age group. Practice values: oldest group 60%; middle group 45%; youngest group 30%. Identify it without repeating the numbers.",
+          "hint": "Use a reporting verb in the past tense, followed by the superlative for the smallest value."
+        },
+        {
+          "id": "p40-e08",
+          "before": "The third factory ",
+          "answer": "recorded the lowest",
+          "after": " figure.",
+          "cue": "Category with the minimum: The third factory. Practice values: first factory 800; second factory 600; third factory 400. Identify it without repeating the numbers.",
+          "hint": "Use a reporting verb in the past tense, followed by the superlative for the smallest value."
+        },
+        {
+          "id": "p40-e09",
+          "before": "Phone sales ",
+          "answer": "recorded the lowest",
+          "after": " figure.",
+          "cue": "Category with the minimum: Phone sales. Practice values: online sales 75; shop sales 50; phone sales 20. Identify it without repeating the numbers.",
+          "hint": "Use a reporting verb in the past tense, followed by the superlative for the smallest value."
+        },
+        {
+          "id": "p40-e10",
+          "before": "Car travel ",
+          "answer": "recorded the lowest",
+          "after": " figure.",
+          "cue": "Category with the minimum: Car travel. Practice values: rail 300; bus 200; car 100. Identify it without repeating the numbers.",
+          "hint": "Use a reporting verb in the past tense, followed by the superlative for the smallest value."
+        }
+      ]
+    },
+    {
+      "id": "p41",
+      "category": "numbers",
+      "title": "Report a gap between percentages",
+      "templateBefore": "The difference between X and Y ",
+      "key": "was A percentage points",
+      "templateAfter": ".",
+      "note": "The gap between two percentage values is measured in percentage points. A relative percent change uses a different calculation.",
+      "examples": [
+        {
+          "id": "p41-e01",
+          "before": "The difference between the two figures ",
+          "answer": "was 5 percentage points",
+          "after": ".",
+          "cue": "Compare: the two figures. Values: 35% and 30%. The gap is 5 percentage points. Begin with “The difference between”.",
+          "hint": "After the singular subject “difference”, give the past-tense linking verb and the correct unit for the gap."
+        },
+        {
+          "id": "p41-e02",
+          "before": "The difference between the two rates ",
+          "answer": "was 10 percentage points",
+          "after": ".",
+          "cue": "Compare: the two rates. Values: 50% and 40%. The gap is 10 percentage points. Begin with “The difference between”.",
+          "hint": "After the singular subject “difference”, give the past-tense linking verb and the correct unit for the gap."
+        },
+        {
+          "id": "p41-e03",
+          "before": "The difference between Canada and Japan ",
+          "answer": "was 15 percentage points",
+          "after": ".",
+          "cue": "Compare: Canada and Japan. Values: rates of 60% and 45%. The gap is 15 percentage points. Begin with “The difference between”.",
+          "hint": "After the singular subject “difference”, give the past-tense linking verb and the correct unit for the gap."
+        },
+        {
+          "id": "p41-e04",
+          "before": "The difference between the two shares ",
+          "answer": "was 2 percentage points",
+          "after": ".",
+          "cue": "Compare: the two shares. Values: 28% and 26%. The gap is 2 percentage points. Begin with “The difference between”.",
+          "hint": "After the singular subject “difference”, give the past-tense linking verb and the correct unit for the gap."
+        },
+        {
+          "id": "p41-e05",
+          "before": "The difference between the first and second years ",
+          "answer": "was 8 percentage points",
+          "after": ".",
+          "cue": "Compare: the first and second years. Values: rates of 40% and 32%. The gap is 8 percentage points. Begin with “The difference between”.",
+          "hint": "After the singular subject “difference”, give the past-tense linking verb and the correct unit for the gap."
+        },
+        {
+          "id": "p41-e06",
+          "before": "The difference between City A and City B ",
+          "answer": "was 12 percentage points",
+          "after": ".",
+          "cue": "Compare: City A and City B. Values: rates of 70% and 58%. The gap is 12 percentage points. Begin with “The difference between”.",
+          "hint": "After the singular subject “difference”, give the past-tense linking verb and the correct unit for the gap."
+        },
+        {
+          "id": "p41-e07",
+          "before": "The difference between the two groups ",
+          "answer": "was 4 percentage points",
+          "after": ".",
+          "cue": "Compare: the two groups. Values: rates of 30% and 26%. The gap is 4 percentage points. Begin with “The difference between”.",
+          "hint": "After the singular subject “difference”, give the past-tense linking verb and the correct unit for the gap."
+        },
+        {
+          "id": "p41-e08",
+          "before": "The difference between the two countries ",
+          "answer": "was 20 percentage points",
+          "after": ".",
+          "cue": "Compare: the two countries. Values: rates of 80% and 60%. The gap is 20 percentage points. Begin with “The difference between”.",
+          "hint": "After the singular subject “difference”, give the past-tense linking verb and the correct unit for the gap."
+        },
+        {
+          "id": "p41-e09",
+          "before": "The difference between the start and end of the period ",
+          "answer": "was 6 percentage points",
+          "after": ".",
+          "cue": "Compare: the start and end of the period. Values: shares of 31% and 25%. The gap is 6 percentage points. Begin with “The difference between”.",
+          "hint": "After the singular subject “difference”, give the past-tense linking verb and the correct unit for the gap."
+        },
+        {
+          "id": "p41-e10",
+          "before": "The difference between the two categories ",
+          "answer": "was 3 percentage points",
+          "after": ".",
+          "cue": "Compare: the two categories. Values: shares of 23% and 20%. The gap is 3 percentage points. Begin with “The difference between”.",
+          "hint": "After the singular subject “difference”, give the past-tense linking verb and the correct unit for the gap."
+        }
+      ]
+    },
+    {
+      "id": "p42",
+      "category": "numbers",
+      "title": "Describe a share slightly below half",
+      "templateBefore": "X ",
+      "key": "accounted for just under half of",
+      "templateAfter": " the total.",
+      "note": "Use “just under half” for a share a little below 50%. This is an approximation, so avoid saying “exactly half”.",
+      "examples": [
+        {
+          "id": "p42-e01",
+          "before": "Food ",
+          "answer": "accounted for just under half of",
+          "after": " the total.",
+          "cue": "Category: Food. Share: 49%. Describe the share as an approximate fraction below one-half.",
+          "hint": "Use a share phrase and a short expression meaning “slightly less than half”."
+        },
+        {
+          "id": "p42-e02",
+          "before": "Housing ",
+          "answer": "accounted for just under half of",
+          "after": " the total.",
+          "cue": "Category: Housing. Share: 48%. Describe the share as an approximate fraction below one-half.",
+          "hint": "Use a share phrase and a short expression meaning “slightly less than half”."
+        },
+        {
+          "id": "p42-e03",
+          "before": "Car travel ",
+          "answer": "accounted for just under half of",
+          "after": " the total.",
+          "cue": "Category: Car travel. Share: 49.5%. Describe the share as an approximate fraction below one-half.",
+          "hint": "Use a share phrase and a short expression meaning “slightly less than half”."
+        },
+        {
+          "id": "p42-e04",
+          "before": "Online sales ",
+          "answer": "accounted for just under half of",
+          "after": " the total.",
+          "cue": "Category: Online sales. Share: 47%. Describe the share as an approximate fraction below one-half.",
+          "hint": "Use a share phrase and a short expression meaning “slightly less than half”."
+        },
+        {
+          "id": "p42-e05",
+          "before": "Electricity ",
+          "answer": "accounted for just under half of",
+          "after": " the total.",
+          "cue": "Category: Electricity. Share: 48.5%. Describe the share as an approximate fraction below one-half.",
+          "hint": "Use a share phrase and a short expression meaning “slightly less than half”."
+        },
+        {
+          "id": "p42-e06",
+          "before": "Retail ",
+          "answer": "accounted for just under half of",
+          "after": " the total.",
+          "cue": "Category: Retail. Share: 49%. Describe the share as an approximate fraction below one-half.",
+          "hint": "Use a share phrase and a short expression meaning “slightly less than half”."
+        },
+        {
+          "id": "p42-e07",
+          "before": "Rail travel ",
+          "answer": "accounted for just under half of",
+          "after": " the total.",
+          "cue": "Category: Rail travel. Share: 48%. Describe the share as an approximate fraction below one-half.",
+          "hint": "Use a share phrase and a short expression meaning “slightly less than half”."
+        },
+        {
+          "id": "p42-e08",
+          "before": "Gas ",
+          "answer": "accounted for just under half of",
+          "after": " the total.",
+          "cue": "Category: Gas. Share: 47.5%. Describe the share as an approximate fraction below one-half.",
+          "hint": "Use a share phrase and a short expression meaning “slightly less than half”."
+        },
+        {
+          "id": "p42-e09",
+          "before": "Domestic tourism ",
+          "answer": "accounted for just under half of",
+          "after": " the total.",
+          "cue": "Category: Domestic tourism. Share: 49.2%. Describe the share as an approximate fraction below one-half.",
+          "hint": "Use a share phrase and a short expression meaning “slightly less than half”."
+        },
+        {
+          "id": "p42-e10",
+          "before": "Other services ",
+          "answer": "accounted for just under half of",
+          "after": " the total.",
+          "cue": "Category: Other services. Share: 48.8%. Describe the share as an approximate fraction below one-half.",
+          "hint": "Use a share phrase and a short expression meaning “slightly less than half”."
+        }
+      ]
+    },
+    {
+      "id": "p43",
+      "category": "numbers",
+      "title": "Describe a share slightly above two-thirds",
+      "templateBefore": "X ",
+      "key": "accounted for just over two-thirds of",
+      "templateAfter": " the total.",
+      "note": "Two-thirds is about 66.7%. Use “just over” when the share is a little higher than that.",
+      "examples": [
+        {
+          "id": "p43-e01",
+          "before": "Public transport ",
+          "answer": "accounted for just over two-thirds of",
+          "after": " the total.",
+          "cue": "Category: Public transport. Share: 68%. Describe the share as a fraction slightly above two-thirds.",
+          "hint": "Choose the direction word for “slightly more than”, then the fraction named in the cue."
+        },
+        {
+          "id": "p43-e02",
+          "before": "Food and housing ",
+          "answer": "accounted for just over two-thirds of",
+          "after": " the total.",
+          "cue": "Category: Food and housing. Share: 67%. Describe the share as a fraction slightly above two-thirds.",
+          "hint": "Choose the direction word for “slightly more than”, then the fraction named in the cue."
+        },
+        {
+          "id": "p43-e03",
+          "before": "Online sales ",
+          "answer": "accounted for just over two-thirds of",
+          "after": " the total.",
+          "cue": "Category: Online sales. Share: 69%. Describe the share as a fraction slightly above two-thirds.",
+          "hint": "Choose the direction word for “slightly more than”, then the fraction named in the cue."
+        },
+        {
+          "id": "p43-e04",
+          "before": "Electricity ",
+          "answer": "accounted for just over two-thirds of",
+          "after": " the total.",
+          "cue": "Category: Electricity. Share: 67.5%. Describe the share as a fraction slightly above two-thirds.",
+          "hint": "Choose the direction word for “slightly more than”, then the fraction named in the cue."
+        },
+        {
+          "id": "p43-e05",
+          "before": "Domestic tourism ",
+          "answer": "accounted for just over two-thirds of",
+          "after": " the total.",
+          "cue": "Category: Domestic tourism. Share: 68.5%. Describe the share as a fraction slightly above two-thirds.",
+          "hint": "Choose the direction word for “slightly more than”, then the fraction named in the cue."
+        },
+        {
+          "id": "p43-e06",
+          "before": "Car travel ",
+          "answer": "accounted for just over two-thirds of",
+          "after": " the total.",
+          "cue": "Category: Car travel. Share: 67.2%. Describe the share as a fraction slightly above two-thirds.",
+          "hint": "Choose the direction word for “slightly more than”, then the fraction named in the cue."
+        },
+        {
+          "id": "p43-e07",
+          "before": "The service sector ",
+          "answer": "accounted for just over two-thirds of",
+          "after": " the total.",
+          "cue": "Category: The service sector. Share: 68%. Describe the share as a fraction slightly above two-thirds.",
+          "hint": "Choose the direction word for “slightly more than”, then the fraction named in the cue."
+        },
+        {
+          "id": "p43-e08",
+          "before": "Housing ",
+          "answer": "accounted for just over two-thirds of",
+          "after": " the total.",
+          "cue": "Category: Housing. Share: 69%. Describe the share as a fraction slightly above two-thirds.",
+          "hint": "Choose the direction word for “slightly more than”, then the fraction named in the cue."
+        },
+        {
+          "id": "p43-e09",
+          "before": "Rail transport ",
+          "answer": "accounted for just over two-thirds of",
+          "after": " the total.",
+          "cue": "Category: Rail transport. Share: 67%. Describe the share as a fraction slightly above two-thirds.",
+          "hint": "Choose the direction word for “slightly more than”, then the fraction named in the cue."
+        },
+        {
+          "id": "p43-e10",
+          "before": "Gas and coal ",
+          "answer": "accounted for just over two-thirds of",
+          "after": " the total.",
+          "cue": "Category: Gas and coal. Share: 68.2%. Describe the share as a fraction slightly above two-thirds.",
+          "hint": "Choose the direction word for “slightly more than”, then the fraction named in the cue."
+        }
+      ]
+    },
+    {
+      "id": "p44",
+      "category": "numbers",
+      "title": "Describe an approximate quarter",
+      "templateBefore": "X ",
+      "key": "represented roughly a quarter of",
+      "templateAfter": " the total.",
+      "note": "A quarter is 25%. Use “roughly” for values close to that figure.",
+      "examples": [
+        {
+          "id": "p44-e01",
+          "before": "Transport ",
+          "answer": "represented roughly a quarter of",
+          "after": " the total.",
+          "cue": "Category: Transport. Share: 24%. Describe it as an approximate fraction close to one-quarter.",
+          "hint": "Use a past-tense share verb, an approximation word, and the fraction for one out of four."
+        },
+        {
+          "id": "p44-e02",
+          "before": "Food ",
+          "answer": "represented roughly a quarter of",
+          "after": " the total.",
+          "cue": "Category: Food. Share: 26%. Describe it as an approximate fraction close to one-quarter.",
+          "hint": "Use a past-tense share verb, an approximation word, and the fraction for one out of four."
+        },
+        {
+          "id": "p44-e03",
+          "before": "Rail travel ",
+          "answer": "represented roughly a quarter of",
+          "after": " the total.",
+          "cue": "Category: Rail travel. Share: 23.5%. Describe it as an approximate fraction close to one-quarter.",
+          "hint": "Use a past-tense share verb, an approximation word, and the fraction for one out of four."
+        },
+        {
+          "id": "p44-e04",
+          "before": "Online sales ",
+          "answer": "represented roughly a quarter of",
+          "after": " the total.",
+          "cue": "Category: Online sales. Share: 24.5%. Describe it as an approximate fraction close to one-quarter.",
+          "hint": "Use a past-tense share verb, an approximation word, and the fraction for one out of four."
+        },
+        {
+          "id": "p44-e05",
+          "before": "Housing ",
+          "answer": "represented roughly a quarter of",
+          "after": " the total.",
+          "cue": "Category: Housing. Share: 26.5%. Describe it as an approximate fraction close to one-quarter.",
+          "hint": "Use a past-tense share verb, an approximation word, and the fraction for one out of four."
+        },
+        {
+          "id": "p44-e06",
+          "before": "Water ",
+          "answer": "represented roughly a quarter of",
+          "after": " the total.",
+          "cue": "Category: Water. Share: 23%. Describe it as an approximate fraction close to one-quarter.",
+          "hint": "Use a past-tense share verb, an approximation word, and the fraction for one out of four."
+        },
+        {
+          "id": "p44-e07",
+          "before": "Tourism ",
+          "answer": "represented roughly a quarter of",
+          "after": " the total.",
+          "cue": "Category: Tourism. Share: 27%. Describe it as an approximate fraction close to one-quarter.",
+          "hint": "Use a past-tense share verb, an approximation word, and the fraction for one out of four."
+        },
+        {
+          "id": "p44-e08",
+          "before": "Manufacturing ",
+          "answer": "represented roughly a quarter of",
+          "after": " the total.",
+          "cue": "Category: Manufacturing. Share: 25.5%. Describe it as an approximate fraction close to one-quarter.",
+          "hint": "Use a past-tense share verb, an approximation word, and the fraction for one out of four."
+        },
+        {
+          "id": "p44-e09",
+          "before": "Gas ",
+          "answer": "represented roughly a quarter of",
+          "after": " the total.",
+          "cue": "Category: Gas. Share: 24.8%. Describe it as an approximate fraction close to one-quarter.",
+          "hint": "Use a past-tense share verb, an approximation word, and the fraction for one out of four."
+        },
+        {
+          "id": "p44-e10",
+          "before": "Other causes ",
+          "answer": "represented roughly a quarter of",
+          "after": " the total.",
+          "cue": "Category: Other causes. Share: 25.2%. Describe it as an approximate fraction close to one-quarter.",
+          "hint": "Use a past-tense share verb, an approximation word, and the fraction for one out of four."
+        }
+      ]
+    },
+    {
+      "id": "p45",
+      "category": "numbers",
+      "title": "Compare figures using a multiple",
+      "templateBefore": "The figure for X ",
+      "key": "was A times as large as",
+      "templateAfter": " that for Y.",
+      "note": "Use “times as large as” for a ratio. A figure three times as large is 200% higher, not 300% higher.",
+      "examples": [
+        {
+          "id": "p45-e01",
+          "before": "The figure for A ",
+          "answer": "was three times as large as",
+          "after": " that for B.",
+          "cue": "Compare: A (300) and B (100). The first is 3 times the second. Start with “The figure for A”.",
+          "hint": "Put “as” on both sides of the adjective when expressing this ratio."
+        },
+        {
+          "id": "p45-e02",
+          "before": "The figure for Canada ",
+          "answer": "was four times as large as",
+          "after": " that for Japan.",
+          "cue": "Compare: Canada (80) and Japan (20). The first is 4 times the second. Start with “The figure for Canada”.",
+          "hint": "Put “as” on both sides of the adjective when expressing this ratio."
+        },
+        {
+          "id": "p45-e03",
+          "before": "The figure for City A ",
+          "answer": "was five times as large as",
+          "after": " that for City B.",
+          "cue": "Compare: City A (500) and City B (100). The first is 5 times the second. Start with “The figure for City A”.",
+          "hint": "Put “as” on both sides of the adjective when expressing this ratio."
+        },
+        {
+          "id": "p45-e04",
+          "before": "The figure for rail ",
+          "answer": "was three times as large as",
+          "after": " that for bus.",
+          "cue": "Compare: rail (150) and bus (50). The first is 3 times the second. Start with “The figure for rail”.",
+          "hint": "Put “as” on both sides of the adjective when expressing this ratio."
+        },
+        {
+          "id": "p45-e05",
+          "before": "The figure for the first year ",
+          "answer": "was four times as large as",
+          "after": " that for the final year.",
+          "cue": "Compare: the first year (400) and the final year (100). The first is 4 times the second. Start with “The figure for the first year”.",
+          "hint": "Put “as” on both sides of the adjective when expressing this ratio."
+        },
+        {
+          "id": "p45-e06",
+          "before": "The figure for Factory A ",
+          "answer": "was three times as large as",
+          "after": " that for Factory B.",
+          "cue": "Compare: Factory A (900) and Factory B (300). The first is 3 times the second. Start with “The figure for Factory A”.",
+          "hint": "Put “as” on both sides of the adjective when expressing this ratio."
+        },
+        {
+          "id": "p45-e07",
+          "before": "The figure for the north ",
+          "answer": "was five times as large as",
+          "after": " that for the south.",
+          "cue": "Compare: the north (250) and the south (50). The first is 5 times the second. Start with “The figure for the north”.",
+          "hint": "Put “as” on both sides of the adjective when expressing this ratio."
+        },
+        {
+          "id": "p45-e08",
+          "before": "The figure for online sales ",
+          "answer": "was four times as large as",
+          "after": " that for shop sales.",
+          "cue": "Compare: online sales (200) and shop sales (50). The first is 4 times the second. Start with “The figure for online sales”.",
+          "hint": "Put “as” on both sides of the adjective when expressing this ratio."
+        },
+        {
+          "id": "p45-e09",
+          "before": "The figure for Library A ",
+          "answer": "was three times as large as",
+          "after": " that for Library B.",
+          "cue": "Compare: Library A (600) and Library B (200). The first is 3 times the second. Start with “The figure for Library A”.",
+          "hint": "Put “as” on both sides of the adjective when expressing this ratio."
+        },
+        {
+          "id": "p45-e10",
+          "before": "The figure for Group A ",
+          "answer": "was five times as large as",
+          "after": " that for Group B.",
+          "cue": "Compare: Group A (100) and Group B (20). The first is 5 times the second. Start with “The figure for Group A”.",
+          "hint": "Put “as” on both sides of the adjective when expressing this ratio."
+        }
+      ]
+    },
+    {
+      "id": "p46",
+      "category": "linking",
+      "title": "Introduce the second-largest category",
+      "templateBefore": "X had the largest share, ",
+      "key": "followed by",
+      "templateAfter": " Y.",
+      "note": "Use “followed by” to name the next category in the ranking. It is followed by a noun phrase, not a complete new clause.",
+      "examples": [
+        {
+          "id": "p46-e01",
+          "before": "Food had the largest share, ",
+          "answer": "followed by",
+          "after": " housing.",
+          "cue": "Largest share: Food. Second-largest share: housing. Put the categories in this order in one sentence.",
+          "hint": "Use the two-word phrase that introduces the next item in a ranking."
+        },
+        {
+          "id": "p46-e02",
+          "before": "Housing had the largest share, ",
+          "answer": "followed by",
+          "after": " food.",
+          "cue": "Largest share: Housing. Second-largest share: food. Put the categories in this order in one sentence.",
+          "hint": "Use the two-word phrase that introduces the next item in a ranking."
+        },
+        {
+          "id": "p46-e03",
+          "before": "Car travel had the largest share, ",
+          "answer": "followed by",
+          "after": " rail travel.",
+          "cue": "Largest share: Car travel. Second-largest share: rail travel. Put the categories in this order in one sentence.",
+          "hint": "Use the two-word phrase that introduces the next item in a ranking."
+        },
+        {
+          "id": "p46-e04",
+          "before": "Electricity had the largest share, ",
+          "answer": "followed by",
+          "after": " gas.",
+          "cue": "Largest share: Electricity. Second-largest share: gas. Put the categories in this order in one sentence.",
+          "hint": "Use the two-word phrase that introduces the next item in a ranking."
+        },
+        {
+          "id": "p46-e05",
+          "before": "Online sales had the largest share, ",
+          "answer": "followed by",
+          "after": " shop sales.",
+          "cue": "Largest share: Online sales. Second-largest share: shop sales. Put the categories in this order in one sentence.",
+          "hint": "Use the two-word phrase that introduces the next item in a ranking."
+        },
+        {
+          "id": "p46-e06",
+          "before": "Manufacturing had the largest share, ",
+          "answer": "followed by",
+          "after": " tourism.",
+          "cue": "Largest share: Manufacturing. Second-largest share: tourism. Put the categories in this order in one sentence.",
+          "hint": "Use the two-word phrase that introduces the next item in a ranking."
+        },
+        {
+          "id": "p46-e07",
+          "before": "Rail transport had the largest share, ",
+          "answer": "followed by",
+          "after": " bus transport.",
+          "cue": "Largest share: Rail transport. Second-largest share: bus transport. Put the categories in this order in one sentence.",
+          "hint": "Use the two-word phrase that introduces the next item in a ranking."
+        },
+        {
+          "id": "p46-e08",
+          "before": "Domestic tourism had the largest share, ",
+          "answer": "followed by",
+          "after": " international tourism.",
+          "cue": "Largest share: Domestic tourism. Second-largest share: international tourism. Put the categories in this order in one sentence.",
+          "hint": "Use the two-word phrase that introduces the next item in a ranking."
+        },
+        {
+          "id": "p46-e09",
+          "before": "Over-grazing had the largest share, ",
+          "answer": "followed by",
+          "after": " deforestation.",
+          "cue": "Largest share: Over-grazing. Second-largest share: deforestation. Put the categories in this order in one sentence.",
+          "hint": "Use the two-word phrase that introduces the next item in a ranking."
+        },
+        {
+          "id": "p46-e10",
+          "before": "The service sector had the largest share, ",
+          "answer": "followed by",
+          "after": " industry.",
+          "cue": "Largest share: The service sector. Second-largest share: industry. Put the categories in this order in one sentence.",
+          "hint": "Use the two-word phrase that introduces the next item in a ranking."
+        }
+      ]
+    },
+    {
+      "id": "p47",
+      "category": "linking",
+      "title": "Give a combined share",
+      "templateBefore": "X and Y ",
+      "key": "had a combined share of",
+      "templateAfter": " Z% of the total.",
+      "note": "Use “had a combined share of” to report the joint proportion of two categories. The percentage belongs to both categories together.",
+      "examples": [
+        {
+          "id": "p47-e01",
+          "before": "Food and housing ",
+          "answer": "had a combined share of",
+          "after": " 65% of the total.",
+          "cue": "Categories, in order: Food; housing. Their joint contribution is 65% of the total. Use the combined-share noun pattern.",
+          "hint": "Begin the phrase with the past tense of “have”, then describe one joint share."
+        },
+        {
+          "id": "p47-e02",
+          "before": "Car travel and rail travel ",
+          "answer": "had a combined share of",
+          "after": " 70% of the total.",
+          "cue": "Categories, in order: Car travel; rail travel. Their joint contribution is 70% of the total. Use the combined-share noun pattern.",
+          "hint": "Begin the phrase with the past tense of “have”, then describe one joint share."
+        },
+        {
+          "id": "p47-e03",
+          "before": "Gas and coal ",
+          "answer": "had a combined share of",
+          "after": " 60% of the total.",
+          "cue": "Categories, in order: Gas; coal. Their joint contribution is 60% of the total. Use the combined-share noun pattern.",
+          "hint": "Begin the phrase with the past tense of “have”, then describe one joint share."
+        },
+        {
+          "id": "p47-e04",
+          "before": "Online sales and shop sales ",
+          "answer": "had a combined share of",
+          "after": " 80% of the total.",
+          "cue": "Categories, in order: Online sales; shop sales. Their joint contribution is 80% of the total. Use the combined-share noun pattern.",
+          "hint": "Begin the phrase with the past tense of “have”, then describe one joint share."
+        },
+        {
+          "id": "p47-e05",
+          "before": "Tourism and manufacturing ",
+          "answer": "had a combined share of",
+          "after": " 55% of the total.",
+          "cue": "Categories, in order: Tourism; manufacturing. Their joint contribution is 55% of the total. Use the combined-share noun pattern.",
+          "hint": "Begin the phrase with the past tense of “have”, then describe one joint share."
+        },
+        {
+          "id": "p47-e06",
+          "before": "Over-grazing and deforestation ",
+          "answer": "had a combined share of",
+          "after": " 65% of the total.",
+          "cue": "Categories, in order: Over-grazing; deforestation. Their joint contribution is 65% of the total. Use the combined-share noun pattern.",
+          "hint": "Begin the phrase with the past tense of “have”, then describe one joint share."
+        },
+        {
+          "id": "p47-e07",
+          "before": "Bus travel and walking ",
+          "answer": "had a combined share of",
+          "after": " 40% of the total.",
+          "cue": "Categories, in order: Bus travel; walking. Their joint contribution is 40% of the total. Use the combined-share noun pattern.",
+          "hint": "Begin the phrase with the past tense of “have”, then describe one joint share."
+        },
+        {
+          "id": "p47-e08",
+          "before": "Wind power and solar power ",
+          "answer": "had a combined share of",
+          "after": " 75% of the total.",
+          "cue": "Categories, in order: Wind power; solar power. Their joint contribution is 75% of the total. Use the combined-share noun pattern.",
+          "hint": "Begin the phrase with the past tense of “have”, then describe one joint share."
+        },
+        {
+          "id": "p47-e09",
+          "before": "Rent and transport ",
+          "answer": "had a combined share of",
+          "after": " 50% of the total.",
+          "cue": "Categories, in order: Rent; transport. Their joint contribution is 50% of the total. Use the combined-share noun pattern.",
+          "hint": "Begin the phrase with the past tense of “have”, then describe one joint share."
+        },
+        {
+          "id": "p47-e10",
+          "before": "Education and healthcare ",
+          "answer": "had a combined share of",
+          "after": " 45% of the total.",
+          "cue": "Categories, in order: Education; healthcare. Their joint contribution is 45% of the total. Use the combined-share noun pattern.",
+          "hint": "Begin the phrase with the past tense of “have”, then describe one joint share."
+        }
+      ]
+    },
+    {
+      "id": "p48",
+      "category": "linking",
+      "title": "Match two figures to two categories",
+      "templateBefore": "The figures for X and Y were A and B, ",
+      "key": "respectively",
+      "templateAfter": ".",
+      "note": "“Respectively” links the first figure to the first category and the second figure to the second category.",
+      "examples": [
+        {
+          "id": "p48-e01",
+          "before": "The figures for Canada and Japan were 35% and 30%, ",
+          "answer": "respectively",
+          "after": ".",
+          "cue": "First category: Canada, 35%. Second category: Japan, 30%. Use one sentence with the figures in the same order.",
+          "hint": "The final adverb means “in the order already mentioned”."
+        },
+        {
+          "id": "p48-e02",
+          "before": "The figures for City A and City B were 60% and 40%, ",
+          "answer": "respectively",
+          "after": ".",
+          "cue": "First category: City A, 60%. Second category: City B, 40%. Use one sentence with the figures in the same order.",
+          "hint": "The final adverb means “in the order already mentioned”."
+        },
+        {
+          "id": "p48-e03",
+          "before": "The figures for food and transport were 40% and 20%, ",
+          "answer": "respectively",
+          "after": ".",
+          "cue": "First category: food, 40%. Second category: transport, 20%. Use one sentence with the figures in the same order.",
+          "hint": "The final adverb means “in the order already mentioned”."
+        },
+        {
+          "id": "p48-e04",
+          "before": "The figures for rail and bus were 25% and 15%, ",
+          "answer": "respectively",
+          "after": ".",
+          "cue": "First category: rail, 25%. Second category: bus, 15%. Use one sentence with the figures in the same order.",
+          "hint": "The final adverb means “in the order already mentioned”."
+        },
+        {
+          "id": "p48-e05",
+          "before": "The figures for the north and the south were 70% and 55%, ",
+          "answer": "respectively",
+          "after": ".",
+          "cue": "First category: the north, 70%. Second category: the south, 55%. Use one sentence with the figures in the same order.",
+          "hint": "The final adverb means “in the order already mentioned”."
+        },
+        {
+          "id": "p48-e06",
+          "before": "The figures for online sales and shop sales were 45% and 35%, ",
+          "answer": "respectively",
+          "after": ".",
+          "cue": "First category: online sales, 45%. Second category: shop sales, 35%. Use one sentence with the figures in the same order.",
+          "hint": "The final adverb means “in the order already mentioned”."
+        },
+        {
+          "id": "p48-e07",
+          "before": "The figures for Group A and Group B were 80% and 65%, ",
+          "answer": "respectively",
+          "after": ".",
+          "cue": "First category: Group A, 80%. Second category: Group B, 65%. Use one sentence with the figures in the same order.",
+          "hint": "The final adverb means “in the order already mentioned”."
+        },
+        {
+          "id": "p48-e08",
+          "before": "The figures for gas and coal were 30% and 20%, ",
+          "answer": "respectively",
+          "after": ".",
+          "cue": "First category: gas, 30%. Second category: coal, 20%. Use one sentence with the figures in the same order.",
+          "hint": "The final adverb means “in the order already mentioned”."
+        },
+        {
+          "id": "p48-e09",
+          "before": "The figures for education and retail were 50% and 20%, ",
+          "answer": "respectively",
+          "after": ".",
+          "cue": "First category: education, 50%. Second category: retail, 20%. Use one sentence with the figures in the same order.",
+          "hint": "The final adverb means “in the order already mentioned”."
+        },
+        {
+          "id": "p48-e10",
+          "before": "The figures for housing and healthcare were 35% and 10%, ",
+          "answer": "respectively",
+          "after": ".",
+          "cue": "First category: housing, 35%. Second category: healthcare, 10%. Use one sentence with the figures in the same order.",
+          "hint": "The final adverb means “in the order already mentioned”."
+        }
+      ]
+    },
+    {
+      "id": "p49",
+      "category": "linking",
+      "title": "Start a sentence with a contrast",
+      "templateBefore": "",
+      "key": "By contrast,",
+      "templateAfter": " X …",
+      "note": "Use this at the start of a new sentence to introduce a clear difference from the previous sentence.",
+      "examples": [
+        {
+          "id": "p49-e01",
+          "before": "",
+          "answer": "By contrast,",
+          "after": " rail use declined.",
+          "cue": "Previous sentence: “Bus use increased.” Next statement: “Rail use declined.” Start the new sentence with a contrast connector.",
+          "hint": "Use the two-word connector for a contrasting statement, followed by a comma."
+        },
+        {
+          "id": "p49-e02",
+          "before": "",
+          "answer": "By contrast,",
+          "after": " employment fell in Japan.",
+          "cue": "Previous sentence: “Employment increased in Canada.” Next statement: “Employment fell in Japan.” Start the new sentence with a contrast connector.",
+          "hint": "Use the two-word connector for a contrasting statement, followed by a comma."
+        },
+        {
+          "id": "p49-e03",
+          "before": "",
+          "answer": "By contrast,",
+          "after": " shop sales decreased.",
+          "cue": "Previous sentence: “Online sales rose.” Next statement: “Shop sales decreased.” Start the new sentence with a contrast connector.",
+          "hint": "Use the two-word connector for a contrasting statement, followed by a comma."
+        },
+        {
+          "id": "p49-e04",
+          "before": "",
+          "answer": "By contrast,",
+          "after": " the south recorded a decrease.",
+          "cue": "Previous sentence: “The north recorded an increase.” Next statement: “The south recorded a decrease.” Start the new sentence with a contrast connector.",
+          "hint": "Use the two-word connector for a contrasting statement, followed by a comma."
+        },
+        {
+          "id": "p49-e05",
+          "before": "",
+          "answer": "By contrast,",
+          "after": " the price of electricity fell.",
+          "cue": "Previous sentence: “The price of gas rose.” Next statement: “The price of electricity fell.” Start the new sentence with a contrast connector.",
+          "hint": "Use the two-word connector for a contrasting statement, followed by a comma."
+        },
+        {
+          "id": "p49-e06",
+          "before": "",
+          "answer": "By contrast,",
+          "after": " visitor numbers fell in winter.",
+          "cue": "Previous sentence: “Visitor numbers grew in summer.” Next statement: “Visitor numbers fell in winter.” Start the new sentence with a contrast connector.",
+          "hint": "Use the two-word connector for a contrasting statement, followed by a comma."
+        },
+        {
+          "id": "p49-e07",
+          "before": "",
+          "answer": "By contrast,",
+          "after": " the second group showed a decline.",
+          "cue": "Previous sentence: “The first group showed an increase.” Next statement: “The second group showed a decline.” Start the new sentence with a contrast connector.",
+          "hint": "Use the two-word connector for a contrasting statement, followed by a comma."
+        },
+        {
+          "id": "p49-e08",
+          "before": "",
+          "answer": "By contrast,",
+          "after": " Factory B reduced its output.",
+          "cue": "Previous sentence: “Factory A increased its output.” Next statement: “Factory B reduced its output.” Start the new sentence with a contrast connector.",
+          "hint": "Use the two-word connector for a contrasting statement, followed by a comma."
+        },
+        {
+          "id": "p49-e09",
+          "before": "",
+          "answer": "By contrast,",
+          "after": " the share of car journeys declined.",
+          "cue": "Previous sentence: “The share of rail journeys rose.” Next statement: “The share of car journeys declined.” Start the new sentence with a contrast connector.",
+          "hint": "Use the two-word connector for a contrasting statement, followed by a comma."
+        },
+        {
+          "id": "p49-e10",
+          "before": "",
+          "answer": "By contrast,",
+          "after": " transport spending decreased.",
+          "cue": "Previous sentence: “Food spending increased.” Next statement: “Transport spending decreased.” Start the new sentence with a contrast connector.",
+          "hint": "Use the two-word connector for a contrasting statement, followed by a comma."
+        }
+      ]
+    },
+    {
+      "id": "p50",
+      "category": "linking",
+      "title": "Start a sentence with a similar trend",
+      "templateBefore": "",
+      "key": "Similarly,",
+      "templateAfter": " X …",
+      "note": "Use this to introduce another category with a comparable pattern. Both statements should support the similarity.",
+      "examples": [
+        {
+          "id": "p50-e01",
+          "before": "",
+          "answer": "Similarly,",
+          "after": " employment increased in France.",
+          "cue": "Previous sentence: “Employment increased in Canada.” Next statement: “Employment increased in France.” Start the new sentence with a similarity connector.",
+          "hint": "Use the single adverb that introduces a similar pattern, followed by a comma."
+        },
+        {
+          "id": "p50-e02",
+          "before": "",
+          "answer": "Similarly,",
+          "after": " rail use increased.",
+          "cue": "Previous sentence: “Bus use rose.” Next statement: “Rail use increased.” Start the new sentence with a similarity connector.",
+          "hint": "Use the single adverb that introduces a similar pattern, followed by a comma."
+        },
+        {
+          "id": "p50-e03",
+          "before": "",
+          "answer": "Similarly,",
+          "after": " shop sales increased.",
+          "cue": "Previous sentence: “Online sales grew.” Next statement: “Shop sales increased.” Start the new sentence with a similarity connector.",
+          "hint": "Use the single adverb that introduces a similar pattern, followed by a comma."
+        },
+        {
+          "id": "p50-e04",
+          "before": "",
+          "answer": "Similarly,",
+          "after": " the south recorded a decrease.",
+          "cue": "Previous sentence: “The north recorded a decline.” Next statement: “The south recorded a decrease.” Start the new sentence with a similarity connector.",
+          "hint": "Use the single adverb that introduces a similar pattern, followed by a comma."
+        },
+        {
+          "id": "p50-e05",
+          "before": "",
+          "answer": "Similarly,",
+          "after": " the price of electricity declined.",
+          "cue": "Previous sentence: “The price of gas fell.” Next statement: “The price of electricity declined.” Start the new sentence with a similarity connector.",
+          "hint": "Use the single adverb that introduces a similar pattern, followed by a comma."
+        },
+        {
+          "id": "p50-e06",
+          "before": "",
+          "answer": "Similarly,",
+          "after": " visitor numbers increased in summer.",
+          "cue": "Previous sentence: “Visitor numbers rose in spring.” Next statement: “Visitor numbers increased in summer.” Start the new sentence with a similarity connector.",
+          "hint": "Use the single adverb that introduces a similar pattern, followed by a comma."
+        },
+        {
+          "id": "p50-e07",
+          "before": "",
+          "answer": "Similarly,",
+          "after": " the second group showed little change.",
+          "cue": "Previous sentence: “The first group remained stable.” Next statement: “The second group showed little change.” Start the new sentence with a similarity connector.",
+          "hint": "Use the single adverb that introduces a similar pattern, followed by a comma."
+        },
+        {
+          "id": "p50-e08",
+          "before": "",
+          "answer": "Similarly,",
+          "after": " Factory B produced more goods.",
+          "cue": "Previous sentence: “Factory A increased its output.” Next statement: “Factory B produced more goods.” Start the new sentence with a similarity connector.",
+          "hint": "Use the single adverb that introduces a similar pattern, followed by a comma."
+        },
+        {
+          "id": "p50-e09",
+          "before": "",
+          "answer": "Similarly,",
+          "after": " the share of walking increased.",
+          "cue": "Previous sentence: “The share of cycling rose.” Next statement: “The share of walking increased.” Start the new sentence with a similarity connector.",
+          "hint": "Use the single adverb that introduces a similar pattern, followed by a comma."
+        },
+        {
+          "id": "p50-e10",
+          "before": "",
+          "answer": "Similarly,",
+          "after": " transport spending decreased.",
+          "cue": "Previous sentence: “Food spending declined.” Next statement: “Transport spending decreased.” Start the new sentence with a similarity connector.",
+          "hint": "Use the single adverb that introduces a similar pattern, followed by a comma."
+        }
+      ]
+    }
+  ]
+};
