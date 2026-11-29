@@ -1,6 +1,7 @@
-// 50 core sentence patterns, with 10 typed practice sentences per pattern.
+// 100 core sentence patterns, with 10 typed practice sentences per pattern.
+// Content revision 3; existing pattern IDs and browser progress schema are preserved.
 window.CHART_PATTERNS_DATA = {
-  "version": 2,
+  "version": 3,
   "patterns": [
     {
       "id": "p01",
@@ -4549,6 +4550,4556 @@ window.CHART_PATTERNS_DATA = {
           "after": " transport spending decreased.",
           "cue": "Previous sentence: “Food spending declined.” Next statement: “Transport spending decreased.” Start the new sentence with a similarity connector.",
           "hint": "Use the single adverb that introduces a similar pattern, followed by a comma."
+        }
+      ]
+    },
+    {
+      "id": "p51",
+      "category": "overviews",
+      "title": "Describe the main downward direction",
+      "templateBefore": "X ",
+      "key": "showed a downward trend",
+      "templateAfter": ".",
+      "note": "A downward trend is an overall fall over time. Small temporary rises can occur within it. Use this for a time series, not a single-year comparison.",
+      "examples": [
+        {
+          "id": "p51-e01",
+          "before": "Overall, coal consumption ",
+          "answer": "showed a downward trend",
+          "after": " over the period.",
+          "cue": "Begin with “Overall,”. Subject: coal consumption. Main feature: an overall decrease across the period. End with “over the period”.",
+          "hint": "Use a past-tense reporting verb and a noun phrase for an overall fall."
+        },
+        {
+          "id": "p51-e02",
+          "before": "Overall, the unemployment rate ",
+          "answer": "showed a downward trend",
+          "after": " over the period.",
+          "cue": "Begin with “Overall,”. Subject: the unemployment rate. Main feature: an overall decrease across the period. End with “over the period”.",
+          "hint": "Use a past-tense reporting verb and a noun phrase for an overall fall."
+        },
+        {
+          "id": "p51-e03",
+          "before": "Overall, the proportion of degraded land ",
+          "answer": "showed a downward trend",
+          "after": " over the period.",
+          "cue": "Begin with “Overall,”. Subject: the proportion of degraded land. Main feature: an overall decrease across the period. End with “over the period”.",
+          "hint": "Use a past-tense reporting verb and a noun phrase for an overall fall."
+        },
+        {
+          "id": "p51-e04",
+          "before": "Overall, the number of road accidents ",
+          "answer": "showed a downward trend",
+          "after": " over the period.",
+          "cue": "Begin with “Overall,”. Subject: the number of road accidents. Main feature: an overall decrease across the period. End with “over the period”.",
+          "hint": "Use a past-tense reporting verb and a noun phrase for an overall fall."
+        },
+        {
+          "id": "p51-e05",
+          "before": "Overall, water use per household ",
+          "answer": "showed a downward trend",
+          "after": " over the period.",
+          "cue": "Begin with “Overall,”. Subject: water use per household. Main feature: an overall decrease across the period. End with “over the period”.",
+          "hint": "Use a past-tense reporting verb and a noun phrase for an overall fall."
+        },
+        {
+          "id": "p51-e06",
+          "before": "Overall, the share of journeys made by car ",
+          "answer": "showed a downward trend",
+          "after": " over the period.",
+          "cue": "Begin with “Overall,”. Subject: the share of journeys made by car. Main feature: an overall decrease across the period. End with “over the period”.",
+          "hint": "Use a past-tense reporting verb and a noun phrase for an overall fall."
+        },
+        {
+          "id": "p51-e07",
+          "before": "Overall, the amount of waste sent to landfill ",
+          "answer": "showed a downward trend",
+          "after": " over the period.",
+          "cue": "Begin with “Overall,”. Subject: the amount of waste sent to landfill. Main feature: an overall decrease across the period. End with “over the period”.",
+          "hint": "Use a past-tense reporting verb and a noun phrase for an overall fall."
+        },
+        {
+          "id": "p51-e08",
+          "before": "Overall, the number of cinema visitors ",
+          "answer": "showed a downward trend",
+          "after": " over the period.",
+          "cue": "Begin with “Overall,”. Subject: the number of cinema visitors. Main feature: an overall decrease across the period. End with “over the period”.",
+          "hint": "Use a past-tense reporting verb and a noun phrase for an overall fall."
+        },
+        {
+          "id": "p51-e09",
+          "before": "Overall, average household size ",
+          "answer": "showed a downward trend",
+          "after": " over the period.",
+          "cue": "Begin with “Overall,”. Subject: average household size. Main feature: an overall decrease across the period. End with “over the period”.",
+          "hint": "Use a past-tense reporting verb and a noun phrase for an overall fall."
+        },
+        {
+          "id": "p51-e10",
+          "before": "Overall, paper consumption ",
+          "answer": "showed a downward trend",
+          "after": " over the period.",
+          "cue": "Begin with “Overall,”. Subject: paper consumption. Main feature: an overall decrease across the period. End with “over the period”.",
+          "hint": "Use a past-tense reporting verb and a noun phrase for an overall fall."
+        }
+      ]
+    },
+    {
+      "id": "p52",
+      "category": "increases",
+      "title": "Describe a sharp rise",
+      "templateBefore": "X ",
+      "key": "rose sharply",
+      "templateAfter": ".",
+      "note": "Rose sharply describes a steep rise over a short interval. Match both the size and speed of the change to the graph.",
+      "examples": [
+        {
+          "id": "p52-e01",
+          "before": "Sales ",
+          "answer": "rose sharply",
+          "after": " from $100,000 to $180,000 in one year.",
+          "cue": "Subject: Sales. A large, rapid increase; start: $100,000; end: $180,000. Time: in one year. Give both values and the time.",
+          "hint": "Use the simple past of rise, then an adverb meaning steeply."
+        },
+        {
+          "id": "p52-e02",
+          "before": "Visitor numbers ",
+          "answer": "rose sharply",
+          "after": " from 200 to 500 between 2018 and 2019.",
+          "cue": "Subject: Visitor numbers. A large, rapid increase; start: 200; end: 500. Time: between 2018 and 2019. Give both values and the time.",
+          "hint": "Use the simple past of rise, then an adverb meaning steeply."
+        },
+        {
+          "id": "p52-e03",
+          "before": "Electricity demand ",
+          "answer": "rose sharply",
+          "after": " from 400 MWh to 700 MWh in January.",
+          "cue": "Subject: Electricity demand. A large, rapid increase; start: 400 MWh; end: 700 MWh. Time: in January. Give both values and the time.",
+          "hint": "Use the simple past of rise, then an adverb meaning steeply."
+        },
+        {
+          "id": "p52-e04",
+          "before": "The number of applications ",
+          "answer": "rose sharply",
+          "after": " from 300 to 900 in six months.",
+          "cue": "Subject: The number of applications. A large, rapid increase; start: 300; end: 900. Time: in six months. Give both values and the time.",
+          "hint": "Use the simple past of rise, then an adverb meaning steeply."
+        },
+        {
+          "id": "p52-e05",
+          "before": "Bus fares ",
+          "answer": "rose sharply",
+          "after": " from $2 to $3 in 2020.",
+          "cue": "Subject: Bus fares. A large, rapid increase; start: $2; end: $3. Time: in 2020. Give both values and the time.",
+          "hint": "Use the simple past of rise, then an adverb meaning steeply."
+        },
+        {
+          "id": "p52-e06",
+          "before": "The unemployment rate ",
+          "answer": "rose sharply",
+          "after": " from 4% to 9% in one year.",
+          "cue": "Subject: The unemployment rate. A large, rapid increase; start: 4%; end: 9%. Time: in one year. Give both values and the time.",
+          "hint": "Use the simple past of rise, then an adverb meaning steeply."
+        },
+        {
+          "id": "p52-e07",
+          "before": "Online orders ",
+          "answer": "rose sharply",
+          "after": " from 500 to 1,200 between March and April.",
+          "cue": "Subject: Online orders. A large, rapid increase; start: 500; end: 1,200. Time: between March and April. Give both values and the time.",
+          "hint": "Use the simple past of rise, then an adverb meaning steeply."
+        },
+        {
+          "id": "p52-e08",
+          "before": "Average monthly rent ",
+          "answer": "rose sharply",
+          "after": " from $800 to $1,200 in 2017.",
+          "cue": "Subject: Average monthly rent. A large, rapid increase; start: $800; end: $1,200. Time: in 2017. Give both values and the time.",
+          "hint": "Use the simple past of rise, then an adverb meaning steeply."
+        },
+        {
+          "id": "p52-e09",
+          "before": "The proportion of electric cars ",
+          "answer": "rose sharply",
+          "after": " from 10% to 25% between 2021 and 2022.",
+          "cue": "Subject: The proportion of electric cars. A large, rapid increase; start: 10%; end: 25%. Time: between 2021 and 2022. Give both values and the time.",
+          "hint": "Use the simple past of rise, then an adverb meaning steeply."
+        },
+        {
+          "id": "p52-e10",
+          "before": "The number of train journeys ",
+          "answer": "rose sharply",
+          "after": " from 2,000 to 4,500 between June and July.",
+          "cue": "Subject: The number of train journeys. A large, rapid increase; start: 2,000; end: 4,500. Time: between June and July. Give both values and the time.",
+          "hint": "Use the simple past of rise, then an adverb meaning steeply."
+        }
+      ]
+    },
+    {
+      "id": "p53",
+      "category": "increases",
+      "title": "Describe a consistent rise",
+      "templateBefore": "X ",
+      "key": "increased steadily",
+      "templateAfter": ".",
+      "note": "Steadily means at a consistent pace. It does not necessarily mean slowly or by a small amount.",
+      "examples": [
+        {
+          "id": "p53-e01",
+          "before": "The number of visitors ",
+          "answer": "increased steadily",
+          "after": " from 100 to 180 between 2010 and 2014.",
+          "cue": "Subject: The number of visitors. Annual values from 2010 to 2014: 100, 120, 140, 160, 180. Describe the consistent rise and give both endpoints: 100 and 180.",
+          "hint": "Use a past-tense increase verb followed by the adverb for a consistent pace."
+        },
+        {
+          "id": "p53-e02",
+          "before": "Annual sales ",
+          "answer": "increased steadily",
+          "after": " from $20,000 to $40,000 between 2010 and 2014.",
+          "cue": "Subject: Annual sales. Annual values from 2010 to 2014: $20,000, $25,000, $30,000, $35,000, $40,000. Describe the consistent rise and give both endpoints: $20,000 and $40,000.",
+          "hint": "Use a past-tense increase verb followed by the adverb for a consistent pace."
+        },
+        {
+          "id": "p53-e03",
+          "before": "The recycling rate ",
+          "answer": "increased steadily",
+          "after": " from 20% to 40% between 2010 and 2014.",
+          "cue": "Subject: The recycling rate. Annual values from 2010 to 2014: 20%, 25%, 30%, 35%, 40%. Describe the consistent rise and give both endpoints: 20% and 40%.",
+          "hint": "Use a past-tense increase verb followed by the adverb for a consistent pace."
+        },
+        {
+          "id": "p53-e04",
+          "before": "The population ",
+          "answer": "increased steadily",
+          "after": " from 10,000 to 14,000 between 2010 and 2014.",
+          "cue": "Subject: The population. Annual values from 2010 to 2014: 10,000, 11,000, 12,000, 13,000, 14,000. Describe the consistent rise and give both endpoints: 10,000 and 14,000.",
+          "hint": "Use a past-tense increase verb followed by the adverb for a consistent pace."
+        },
+        {
+          "id": "p53-e05",
+          "before": "Water consumption ",
+          "answer": "increased steadily",
+          "after": " from 200 litres to 280 litres between 2010 and 2014.",
+          "cue": "Subject: Water consumption. Annual values from 2010 to 2014: 200, 220, 240, 260, 280 litres. Describe the consistent rise and give both endpoints: 200 litres and 280 litres.",
+          "hint": "Use a past-tense increase verb followed by the adverb for a consistent pace."
+        },
+        {
+          "id": "p53-e06",
+          "before": "The number of employees ",
+          "answer": "increased steadily",
+          "after": " from 50 to 70 between 2010 and 2014.",
+          "cue": "Subject: The number of employees. Annual values from 2010 to 2014: 50, 55, 60, 65, 70. Describe the consistent rise and give both endpoints: 50 and 70.",
+          "hint": "Use a past-tense increase verb followed by the adverb for a consistent pace."
+        },
+        {
+          "id": "p53-e07",
+          "before": "Wheat production ",
+          "answer": "increased steadily",
+          "after": " from 1,000 tonnes to 1,400 tonnes between 2010 and 2014.",
+          "cue": "Subject: Wheat production. Annual values from 2010 to 2014: 1,000, 1,100, 1,200, 1,300, 1,400 tonnes. Describe the consistent rise and give both endpoints: 1,000 tonnes and 1,400 tonnes.",
+          "hint": "Use a past-tense increase verb followed by the adverb for a consistent pace."
+        },
+        {
+          "id": "p53-e08",
+          "before": "Average weekly earnings ",
+          "answer": "increased steadily",
+          "after": " from $400 to $480 between 2010 and 2014.",
+          "cue": "Subject: Average weekly earnings. Annual values from 2010 to 2014: $400, $420, $440, $460, $480. Describe the consistent rise and give both endpoints: $400 and $480.",
+          "hint": "Use a past-tense increase verb followed by the adverb for a consistent pace."
+        },
+        {
+          "id": "p53-e09",
+          "before": "The number of train journeys ",
+          "answer": "increased steadily",
+          "after": " from 2,000 to 3,000 between 2010 and 2014.",
+          "cue": "Subject: The number of train journeys. Annual values from 2010 to 2014: 2,000, 2,250, 2,500, 2,750, 3,000. Describe the consistent rise and give both endpoints: 2,000 and 3,000.",
+          "hint": "Use a past-tense increase verb followed by the adverb for a consistent pace."
+        },
+        {
+          "id": "p53-e10",
+          "before": "The proportion of households with internet access ",
+          "answer": "increased steadily",
+          "after": " from 40% to 60% between 2010 and 2014.",
+          "cue": "Subject: The proportion of households with internet access. Annual values from 2010 to 2014: 40%, 45%, 50%, 55%, 60%. Describe the consistent rise and give both endpoints: 40% and 60%.",
+          "hint": "Use a past-tense increase verb followed by the adverb for a consistent pace."
+        }
+      ]
+    },
+    {
+      "id": "p54",
+      "category": "increases",
+      "title": "Give the final value of a climb",
+      "templateBefore": "X ",
+      "key": "climbed to A",
+      "templateAfter": ".",
+      "note": "Climbed is an alternative to rose or increased. To introduces the final value, not the amount added.",
+      "examples": [
+        {
+          "id": "p54-e01",
+          "before": "Annual sales ",
+          "answer": "climbed to $80,000",
+          "after": " in 2020.",
+          "cue": "Subject: Annual sales. Start: $50,000. Final value in 2020: $80,000. Report only the final value and year.",
+          "hint": "Use a past-tense rise verb beginning with c, the preposition for the final level, and the target value."
+        },
+        {
+          "id": "p54-e02",
+          "before": "The number of students ",
+          "answer": "climbed to 850",
+          "after": " in 2020.",
+          "cue": "Subject: The number of students. Start: 600. Final value in 2020: 850. Report only the final value and year.",
+          "hint": "Use a past-tense rise verb beginning with c, the preposition for the final level, and the target value."
+        },
+        {
+          "id": "p54-e03",
+          "before": "The recycling rate ",
+          "answer": "climbed to 50%",
+          "after": " in 2020.",
+          "cue": "Subject: The recycling rate. Start: 35%. Final value in 2020: 50%. Report only the final value and year.",
+          "hint": "Use a past-tense rise verb beginning with c, the preposition for the final level, and the target value."
+        },
+        {
+          "id": "p54-e04",
+          "before": "The population ",
+          "answer": "climbed to 28,000",
+          "after": " in 2020.",
+          "cue": "Subject: The population. Start: 20,000. Final value in 2020: 28,000. Report only the final value and year.",
+          "hint": "Use a past-tense rise verb beginning with c, the preposition for the final level, and the target value."
+        },
+        {
+          "id": "p54-e05",
+          "before": "Rice production ",
+          "answer": "climbed to 650 tonnes",
+          "after": " in 2020.",
+          "cue": "Subject: Rice production. Start: 400 tonnes. Final value in 2020: 650 tonnes. Report only the final value and year.",
+          "hint": "Use a past-tense rise verb beginning with c, the preposition for the final level, and the target value."
+        },
+        {
+          "id": "p54-e06",
+          "before": "Average monthly spending ",
+          "answer": "climbed to $1,500",
+          "after": " in 2020.",
+          "cue": "Subject: Average monthly spending. Start: $1,200. Final value in 2020: $1,500. Report only the final value and year.",
+          "hint": "Use a past-tense rise verb beginning with c, the preposition for the final level, and the target value."
+        },
+        {
+          "id": "p54-e07",
+          "before": "The number of rail passengers ",
+          "answer": "climbed to 18,000",
+          "after": " in 2020.",
+          "cue": "Subject: The number of rail passengers. Start: 12,000. Final value in 2020: 18,000. Report only the final value and year.",
+          "hint": "Use a past-tense rise verb beginning with c, the preposition for the final level, and the target value."
+        },
+        {
+          "id": "p54-e08",
+          "before": "The share of renewable energy ",
+          "answer": "climbed to 25%",
+          "after": " in 2020.",
+          "cue": "Subject: The share of renewable energy. Start: 15%. Final value in 2020: 25%. Report only the final value and year.",
+          "hint": "Use a past-tense rise verb beginning with c, the preposition for the final level, and the target value."
+        },
+        {
+          "id": "p54-e09",
+          "before": "The average house price ",
+          "answer": "climbed to $260,000",
+          "after": " in 2020.",
+          "cue": "Subject: The average house price. Start: $200,000. Final value in 2020: $260,000. Report only the final value and year.",
+          "hint": "Use a past-tense rise verb beginning with c, the preposition for the final level, and the target value."
+        },
+        {
+          "id": "p54-e10",
+          "before": "Water demand ",
+          "answer": "climbed to 1,100 cubic metres",
+          "after": " in 2020.",
+          "cue": "Subject: Water demand. Start: 900 cubic metres. Final value in 2020: 1,100 cubic metres. Report only the final value and year.",
+          "hint": "Use a past-tense rise verb beginning with c, the preposition for the final level, and the target value."
+        }
+      ]
+    },
+    {
+      "id": "p55",
+      "category": "increases",
+      "title": "Describe an increase after a fall",
+      "templateBefore": "X ",
+      "key": "recovered to A",
+      "templateAfter": ".",
+      "note": "Recovered means rose again after a decline. The final level can remain below the earlier high. To gives the recovery level.",
+      "examples": [
+        {
+          "id": "p55-e01",
+          "before": "Annual sales ",
+          "answer": "recovered to $70,000",
+          "after": " by 2020.",
+          "cue": "Subject: Annual sales. Earlier value: $80,000; then a fall to $50,000; final value by 2020: $70,000. Describe the recovery, giving only its final level and time.",
+          "hint": "Use the past-tense verb for rising again after a decline, then the final-value preposition and level."
+        },
+        {
+          "id": "p55-e02",
+          "before": "Visitor numbers ",
+          "answer": "recovered to 500",
+          "after": " by 2020.",
+          "cue": "Subject: Visitor numbers. Earlier value: 600; then a fall to 300; final value by 2020: 500. Describe the recovery, giving only its final level and time.",
+          "hint": "Use the past-tense verb for rising again after a decline, then the final-value preposition and level."
+        },
+        {
+          "id": "p55-e03",
+          "before": "The employment rate ",
+          "answer": "recovered to 70%",
+          "after": " by 2020.",
+          "cue": "Subject: The employment rate. Earlier value: 75%; then a fall to 60%; final value by 2020: 70%. Describe the recovery, giving only its final level and time.",
+          "hint": "Use the past-tense verb for rising again after a decline, then the final-value preposition and level."
+        },
+        {
+          "id": "p55-e04",
+          "before": "Wheat production ",
+          "answer": "recovered to 800 tonnes",
+          "after": " by 2020.",
+          "cue": "Subject: Wheat production. Earlier value: 900 tonnes; then a fall to 600 tonnes; final value by 2020: 800 tonnes. Describe the recovery, giving only its final level and time.",
+          "hint": "Use the past-tense verb for rising again after a decline, then the final-value preposition and level."
+        },
+        {
+          "id": "p55-e05",
+          "before": "The share price ",
+          "answer": "recovered to $18",
+          "after": " by 2020.",
+          "cue": "Subject: The share price. Earlier value: $20; then a fall to $12; final value by 2020: $18. Describe the recovery, giving only its final level and time.",
+          "hint": "Use the past-tense verb for rising again after a decline, then the final-value preposition and level."
+        },
+        {
+          "id": "p55-e06",
+          "before": "Monthly exports ",
+          "answer": "recovered to $3 million",
+          "after": " by 2020.",
+          "cue": "Subject: Monthly exports. Earlier value: $4 million; then a fall to $2 million; final value by 2020: $3 million. Describe the recovery, giving only its final level and time.",
+          "hint": "Use the past-tense verb for rising again after a decline, then the final-value preposition and level."
+        },
+        {
+          "id": "p55-e07",
+          "before": "The number of flights ",
+          "answer": "recovered to 800",
+          "after": " by 2020.",
+          "cue": "Subject: The number of flights. Earlier value: 1,000; then a fall to 400; final value by 2020: 800. Describe the recovery, giving only its final level and time.",
+          "hint": "Use the past-tense verb for rising again after a decline, then the final-value preposition and level."
+        },
+        {
+          "id": "p55-e08",
+          "before": "Average weekly earnings ",
+          "answer": "recovered to $550",
+          "after": " by 2020.",
+          "cue": "Subject: Average weekly earnings. Earlier value: $600; then a fall to $450; final value by 2020: $550. Describe the recovery, giving only its final level and time.",
+          "hint": "Use the past-tense verb for rising again after a decline, then the final-value preposition and level."
+        },
+        {
+          "id": "p55-e09",
+          "before": "Hotel occupancy ",
+          "answer": "recovered to 65%",
+          "after": " by 2020.",
+          "cue": "Subject: Hotel occupancy. Earlier value: 80%; then a fall to 40%; final value by 2020: 65%. Describe the recovery, giving only its final level and time.",
+          "hint": "Use the past-tense verb for rising again after a decline, then the final-value preposition and level."
+        },
+        {
+          "id": "p55-e10",
+          "before": "The volume of freight ",
+          "answer": "recovered to 450 tonnes",
+          "after": " by 2020.",
+          "cue": "Subject: The volume of freight. Earlier value: 500 tonnes; then a fall to 300 tonnes; final value by 2020: 450 tonnes. Describe the recovery, giving only its final level and time.",
+          "hint": "Use the past-tense verb for rising again after a decline, then the final-value preposition and level."
+        }
+      ]
+    },
+    {
+      "id": "p56",
+      "category": "increases",
+      "title": "Describe an increase to three times the original",
+      "templateBefore": "X ",
+      "key": "tripled",
+      "templateAfter": ".",
+      "note": "Tripled means became three times the starting value. For example, 100 to 300 is a 200% increase, not a 300% increase.",
+      "examples": [
+        {
+          "id": "p56-e01",
+          "before": "The number of visitors ",
+          "answer": "tripled",
+          "after": " between 2010 and 2020.",
+          "cue": "Subject: The number of visitors. 2010: 100; 2020: 300. Use one verb for becoming three times as large; give the period without listing the values.",
+          "hint": "Use one past-tense verb meaning became three times as large."
+        },
+        {
+          "id": "p56-e02",
+          "before": "Annual revenue ",
+          "answer": "tripled",
+          "after": " between 2010 and 2020.",
+          "cue": "Subject: Annual revenue. 2010: $20,000; 2020: $60,000. Use one verb for becoming three times as large; give the period without listing the values.",
+          "hint": "Use one past-tense verb meaning became three times as large."
+        },
+        {
+          "id": "p56-e03",
+          "before": "The area used for organic farming ",
+          "answer": "tripled",
+          "after": " between 2010 and 2020.",
+          "cue": "Subject: The area used for organic farming. 2010: 200 hectares; 2020: 600 hectares. Use one verb for becoming three times as large; give the period without listing the values.",
+          "hint": "Use one past-tense verb meaning became three times as large."
+        },
+        {
+          "id": "p56-e04",
+          "before": "The number of subscribers ",
+          "answer": "tripled",
+          "after": " between 2010 and 2020.",
+          "cue": "Subject: The number of subscribers. 2010: 5,000; 2020: 15,000. Use one verb for becoming three times as large; give the period without listing the values.",
+          "hint": "Use one past-tense verb meaning became three times as large."
+        },
+        {
+          "id": "p56-e05",
+          "before": "Solar energy production ",
+          "answer": "tripled",
+          "after": " between 2010 and 2020.",
+          "cue": "Subject: Solar energy production. 2010: 40 MWh; 2020: 120 MWh. Use one verb for becoming three times as large; give the period without listing the values.",
+          "hint": "Use one past-tense verb meaning became three times as large."
+        },
+        {
+          "id": "p56-e06",
+          "before": "The number of electric cars ",
+          "answer": "tripled",
+          "after": " between 2010 and 2020.",
+          "cue": "Subject: The number of electric cars. 2010: 400; 2020: 1,200. Use one verb for becoming three times as large; give the period without listing the values.",
+          "hint": "Use one past-tense verb meaning became three times as large."
+        },
+        {
+          "id": "p56-e07",
+          "before": "Annual exports ",
+          "answer": "tripled",
+          "after": " between 2010 and 2020.",
+          "cue": "Subject: Annual exports. 2010: $2 million; 2020: $6 million. Use one verb for becoming three times as large; give the period without listing the values.",
+          "hint": "Use one past-tense verb meaning became three times as large."
+        },
+        {
+          "id": "p56-e08",
+          "before": "The number of international students ",
+          "answer": "tripled",
+          "after": " between 2010 and 2020.",
+          "cue": "Subject: The number of international students. 2010: 800; 2020: 2,400. Use one verb for becoming three times as large; give the period without listing the values.",
+          "hint": "Use one past-tense verb meaning became three times as large."
+        },
+        {
+          "id": "p56-e09",
+          "before": "The amount of recycled paper ",
+          "answer": "tripled",
+          "after": " between 2010 and 2020.",
+          "cue": "Subject: The amount of recycled paper. 2010: 50 tonnes; 2020: 150 tonnes. Use one verb for becoming three times as large; give the period without listing the values.",
+          "hint": "Use one past-tense verb meaning became three times as large."
+        },
+        {
+          "id": "p56-e10",
+          "before": "The share of online sales ",
+          "answer": "tripled",
+          "after": " between 2010 and 2020.",
+          "cue": "Subject: The share of online sales. 2010: 10%; 2020: 30%. Use one verb for becoming three times as large; give the period without listing the values.",
+          "hint": "Use one past-tense verb meaning became three times as large."
+        }
+      ]
+    },
+    {
+      "id": "p57",
+      "category": "decreases",
+      "title": "Describe a consistent decline",
+      "templateBefore": "X ",
+      "key": "declined steadily",
+      "templateAfter": ".",
+      "note": "Declined steadily means decreased at a consistent pace. It describes the shape of the fall, not necessarily a small change.",
+      "examples": [
+        {
+          "id": "p57-e01",
+          "before": "Coal consumption ",
+          "answer": "declined steadily",
+          "after": " from 500 tonnes to 300 tonnes between 2016 and 2020.",
+          "cue": "Subject: Coal consumption. Annual values from 2016 to 2020: 500, 450, 400, 350, 300 tonnes. Give the consistent fall and both endpoints: 500 tonnes and 300 tonnes.",
+          "hint": "Use a past-tense decrease verb beginning with d, then the adverb for a consistent pace."
+        },
+        {
+          "id": "p57-e02",
+          "before": "The unemployment rate ",
+          "answer": "declined steadily",
+          "after": " from 10% to 6% between 2016 and 2020.",
+          "cue": "Subject: The unemployment rate. Annual values from 2016 to 2020: 10%, 9%, 8%, 7%, 6%. Give the consistent fall and both endpoints: 10% and 6%.",
+          "hint": "Use a past-tense decrease verb beginning with d, then the adverb for a consistent pace."
+        },
+        {
+          "id": "p57-e03",
+          "before": "Visitor numbers ",
+          "answer": "declined steadily",
+          "after": " from 900 to 500 between 2016 and 2020.",
+          "cue": "Subject: Visitor numbers. Annual values from 2016 to 2020: 900, 800, 700, 600, 500. Give the consistent fall and both endpoints: 900 and 500.",
+          "hint": "Use a past-tense decrease verb beginning with d, then the adverb for a consistent pace."
+        },
+        {
+          "id": "p57-e04",
+          "before": "Paper use ",
+          "answer": "declined steadily",
+          "after": " from 200 tonnes to 120 tonnes between 2016 and 2020.",
+          "cue": "Subject: Paper use. Annual values from 2016 to 2020: 200, 180, 160, 140, 120 tonnes. Give the consistent fall and both endpoints: 200 tonnes and 120 tonnes.",
+          "hint": "Use a past-tense decrease verb beginning with d, then the adverb for a consistent pace."
+        },
+        {
+          "id": "p57-e05",
+          "before": "The share of car journeys ",
+          "answer": "declined steadily",
+          "after": " from 60% to 40% between 2016 and 2020.",
+          "cue": "Subject: The share of car journeys. Annual values from 2016 to 2020: 60%, 55%, 50%, 45%, 40%. Give the consistent fall and both endpoints: 60% and 40%.",
+          "hint": "Use a past-tense decrease verb beginning with d, then the adverb for a consistent pace."
+        },
+        {
+          "id": "p57-e06",
+          "before": "Annual sales ",
+          "answer": "declined steadily",
+          "after": " from $50,000 to $30,000 between 2016 and 2020.",
+          "cue": "Subject: Annual sales. Annual values from 2016 to 2020: $50,000, $45,000, $40,000, $35,000, $30,000. Give the consistent fall and both endpoints: $50,000 and $30,000.",
+          "hint": "Use a past-tense decrease verb beginning with d, then the adverb for a consistent pace."
+        },
+        {
+          "id": "p57-e07",
+          "before": "Water use per person ",
+          "answer": "declined steadily",
+          "after": " from 180 litres to 140 litres between 2016 and 2020.",
+          "cue": "Subject: Water use per person. Annual values from 2016 to 2020: 180, 170, 160, 150, 140 litres. Give the consistent fall and both endpoints: 180 litres and 140 litres.",
+          "hint": "Use a past-tense decrease verb beginning with d, then the adverb for a consistent pace."
+        },
+        {
+          "id": "p57-e08",
+          "before": "The number of complaints ",
+          "answer": "declined steadily",
+          "after": " from 80 to 40 between 2016 and 2020.",
+          "cue": "Subject: The number of complaints. Annual values from 2016 to 2020: 80, 70, 60, 50, 40. Give the consistent fall and both endpoints: 80 and 40.",
+          "hint": "Use a past-tense decrease verb beginning with d, then the adverb for a consistent pace."
+        },
+        {
+          "id": "p57-e09",
+          "before": "Average household size ",
+          "answer": "declined steadily",
+          "after": " from 3.2 people to 2.8 people between 2016 and 2020.",
+          "cue": "Subject: Average household size. Annual values from 2016 to 2020: 3.2, 3.1, 3.0, 2.9, 2.8 people. Give the consistent fall and both endpoints: 3.2 people and 2.8 people.",
+          "hint": "Use a past-tense decrease verb beginning with d, then the adverb for a consistent pace."
+        },
+        {
+          "id": "p57-e10",
+          "before": "The proportion of degraded land ",
+          "answer": "declined steadily",
+          "after": " from 24% to 16% between 2016 and 2020.",
+          "cue": "Subject: The proportion of degraded land. Annual values from 2016 to 2020: 24%, 22%, 20%, 18%, 16%. Give the consistent fall and both endpoints: 24% and 16%.",
+          "hint": "Use a past-tense decrease verb beginning with d, then the adverb for a consistent pace."
+        }
+      ]
+    },
+    {
+      "id": "p58",
+      "category": "decreases",
+      "title": "Describe a small fall",
+      "templateBefore": "X ",
+      "key": "fell slightly",
+      "templateAfter": ".",
+      "note": "Slightly means by a small amount. Fell is the simple past of fall; do not write falled.",
+      "examples": [
+        {
+          "id": "p58-e01",
+          "before": "The recycling rate ",
+          "answer": "fell slightly",
+          "after": " from 51% to 50% in 2019.",
+          "cue": "Subject: The recycling rate. During 2019: 51% to 50%. Describe a small fall and include both values and the year.",
+          "hint": "Use the simple past of fall and the adverb for a small amount of change."
+        },
+        {
+          "id": "p58-e02",
+          "before": "Annual sales ",
+          "answer": "fell slightly",
+          "after": " from $100,000 to $98,000 in 2019.",
+          "cue": "Subject: Annual sales. During 2019: $100,000 to $98,000. Describe a small fall and include both values and the year.",
+          "hint": "Use the simple past of fall and the adverb for a small amount of change."
+        },
+        {
+          "id": "p58-e03",
+          "before": "Visitor numbers ",
+          "answer": "fell slightly",
+          "after": " from 500 to 490 in 2019.",
+          "cue": "Subject: Visitor numbers. During 2019: 500 to 490. Describe a small fall and include both values and the year.",
+          "hint": "Use the simple past of fall and the adverb for a small amount of change."
+        },
+        {
+          "id": "p58-e04",
+          "before": "Average monthly rent ",
+          "answer": "fell slightly",
+          "after": " from $1,000 to $980 in 2019.",
+          "cue": "Subject: Average monthly rent. During 2019: $1,000 to $980. Describe a small fall and include both values and the year.",
+          "hint": "Use the simple past of fall and the adverb for a small amount of change."
+        },
+        {
+          "id": "p58-e05",
+          "before": "Water consumption ",
+          "answer": "fell slightly",
+          "after": " from 300 litres to 295 litres in 2019.",
+          "cue": "Subject: Water consumption. During 2019: 300 litres to 295 litres. Describe a small fall and include both values and the year.",
+          "hint": "Use the simple past of fall and the adverb for a small amount of change."
+        },
+        {
+          "id": "p58-e06",
+          "before": "The employment rate ",
+          "answer": "fell slightly",
+          "after": " from 75% to 74% in 2019.",
+          "cue": "Subject: The employment rate. During 2019: 75% to 74%. Describe a small fall and include both values and the year.",
+          "hint": "Use the simple past of fall and the adverb for a small amount of change."
+        },
+        {
+          "id": "p58-e07",
+          "before": "The number of students ",
+          "answer": "fell slightly",
+          "after": " from 800 to 790 in 2019.",
+          "cue": "Subject: The number of students. During 2019: 800 to 790. Describe a small fall and include both values and the year.",
+          "hint": "Use the simple past of fall and the adverb for a small amount of change."
+        },
+        {
+          "id": "p58-e08",
+          "before": "Average weekly earnings ",
+          "answer": "fell slightly",
+          "after": " from $600 to $590 in 2019.",
+          "cue": "Subject: Average weekly earnings. During 2019: $600 to $590. Describe a small fall and include both values and the year.",
+          "hint": "Use the simple past of fall and the adverb for a small amount of change."
+        },
+        {
+          "id": "p58-e09",
+          "before": "Wheat production ",
+          "answer": "fell slightly",
+          "after": " from 1,000 tonnes to 980 tonnes in 2019.",
+          "cue": "Subject: Wheat production. During 2019: 1,000 tonnes to 980 tonnes. Describe a small fall and include both values and the year.",
+          "hint": "Use the simple past of fall and the adverb for a small amount of change."
+        },
+        {
+          "id": "p58-e10",
+          "before": "The share of bus journeys ",
+          "answer": "fell slightly",
+          "after": " from 30% to 29% in 2019.",
+          "cue": "Subject: The share of bus journeys. During 2019: 30% to 29%. Describe a small fall and include both values and the year.",
+          "hint": "Use the simple past of fall and the adverb for a small amount of change."
+        }
+      ]
+    },
+    {
+      "id": "p59",
+      "category": "decreases",
+      "title": "Give the final value of a drop",
+      "templateBefore": "X ",
+      "key": "dropped to A",
+      "templateAfter": ".",
+      "note": "Dropped describes a decrease. To gives the final value; by would give the amount of the decrease.",
+      "examples": [
+        {
+          "id": "p59-e01",
+          "before": "Annual sales ",
+          "answer": "dropped to $60,000",
+          "after": " in 2018.",
+          "cue": "Subject: Annual sales. Start: $90,000. Final value in 2018: $60,000. Report only the final value and year.",
+          "hint": "Use the past-tense drop verb, the final-value preposition, and the supplied final value."
+        },
+        {
+          "id": "p59-e02",
+          "before": "Visitor numbers ",
+          "answer": "dropped to 450",
+          "after": " in 2018.",
+          "cue": "Subject: Visitor numbers. Start: 700. Final value in 2018: 450. Report only the final value and year.",
+          "hint": "Use the past-tense drop verb, the final-value preposition, and the supplied final value."
+        },
+        {
+          "id": "p59-e03",
+          "before": "The unemployment rate ",
+          "answer": "dropped to 6%",
+          "after": " in 2018.",
+          "cue": "Subject: The unemployment rate. Start: 9%. Final value in 2018: 6%. Report only the final value and year.",
+          "hint": "Use the past-tense drop verb, the final-value preposition, and the supplied final value."
+        },
+        {
+          "id": "p59-e04",
+          "before": "Coal consumption ",
+          "answer": "dropped to 500 tonnes",
+          "after": " in 2018.",
+          "cue": "Subject: Coal consumption. Start: 800 tonnes. Final value in 2018: 500 tonnes. Report only the final value and year.",
+          "hint": "Use the past-tense drop verb, the final-value preposition, and the supplied final value."
+        },
+        {
+          "id": "p59-e05",
+          "before": "The share of car journeys ",
+          "answer": "dropped to 55%",
+          "after": " in 2018.",
+          "cue": "Subject: The share of car journeys. Start: 70%. Final value in 2018: 55%. Report only the final value and year.",
+          "hint": "Use the past-tense drop verb, the final-value preposition, and the supplied final value."
+        },
+        {
+          "id": "p59-e06",
+          "before": "The number of complaints ",
+          "answer": "dropped to 90",
+          "after": " in 2018.",
+          "cue": "Subject: The number of complaints. Start: 150. Final value in 2018: 90. Report only the final value and year.",
+          "hint": "Use the past-tense drop verb, the final-value preposition, and the supplied final value."
+        },
+        {
+          "id": "p59-e07",
+          "before": "Water use per household ",
+          "answer": "dropped to 320 litres",
+          "after": " in 2018.",
+          "cue": "Subject: Water use per household. Start: 400 litres. Final value in 2018: 320 litres. Report only the final value and year.",
+          "hint": "Use the past-tense drop verb, the final-value preposition, and the supplied final value."
+        },
+        {
+          "id": "p59-e08",
+          "before": "Average monthly spending ",
+          "answer": "dropped to $1,500",
+          "after": " in 2018.",
+          "cue": "Subject: Average monthly spending. Start: $1,800. Final value in 2018: $1,500. Report only the final value and year.",
+          "hint": "Use the past-tense drop verb, the final-value preposition, and the supplied final value."
+        },
+        {
+          "id": "p59-e09",
+          "before": "The proportion of degraded land ",
+          "answer": "dropped to 12%",
+          "after": " in 2018.",
+          "cue": "Subject: The proportion of degraded land. Start: 18%. Final value in 2018: 12%. Report only the final value and year.",
+          "hint": "Use the past-tense drop verb, the final-value preposition, and the supplied final value."
+        },
+        {
+          "id": "p59-e10",
+          "before": "The number of factory workers ",
+          "answer": "dropped to 420",
+          "after": " in 2018.",
+          "cue": "Subject: The number of factory workers. Start: 600. Final value in 2018: 420. Report only the final value and year.",
+          "hint": "Use the past-tense drop verb, the final-value preposition, and the supplied final value."
+        }
+      ]
+    },
+    {
+      "id": "p60",
+      "category": "stability",
+      "title": "Describe a temporary small fall",
+      "templateBefore": "X ",
+      "key": "dipped before recovering",
+      "templateAfter": " to A.",
+      "note": "Dipped describes a small, temporary fall. Before recovering shows that the value subsequently rose again. A single dip is not repeated fluctuation.",
+      "examples": [
+        {
+          "id": "p60-e01",
+          "before": "Sales ",
+          "answer": "dipped before recovering",
+          "after": " to $50,000 by 2020.",
+          "cue": "Subject: Sales. Sequence: $50,000, then a small fall to $47,000, then $50,000 by 2020. Describe the dip and recovery; give only the final value and time.",
+          "hint": "Use the past-tense verb for a small temporary fall, then a time connector followed by an -ing form."
+        },
+        {
+          "id": "p60-e02",
+          "before": "Visitor numbers ",
+          "answer": "dipped before recovering",
+          "after": " to 500 by 2020.",
+          "cue": "Subject: Visitor numbers. Sequence: 500, then a small fall to 470, then 500 by 2020. Describe the dip and recovery; give only the final value and time.",
+          "hint": "Use the past-tense verb for a small temporary fall, then a time connector followed by an -ing form."
+        },
+        {
+          "id": "p60-e03",
+          "before": "The recycling rate ",
+          "answer": "dipped before recovering",
+          "after": " to 40% by 2020.",
+          "cue": "Subject: The recycling rate. Sequence: 40%, then a small fall to 38%, then 40% by 2020. Describe the dip and recovery; give only the final value and time.",
+          "hint": "Use the past-tense verb for a small temporary fall, then a time connector followed by an -ing form."
+        },
+        {
+          "id": "p60-e04",
+          "before": "The share price ",
+          "answer": "dipped before recovering",
+          "after": " to $20 by 2020.",
+          "cue": "Subject: The share price. Sequence: $20, then a small fall to $19, then $20 by 2020. Describe the dip and recovery; give only the final value and time.",
+          "hint": "Use the past-tense verb for a small temporary fall, then a time connector followed by an -ing form."
+        },
+        {
+          "id": "p60-e05",
+          "before": "Hotel occupancy ",
+          "answer": "dipped before recovering",
+          "after": " to 70% by 2020.",
+          "cue": "Subject: Hotel occupancy. Sequence: 70%, then a small fall to 66%, then 70% by 2020. Describe the dip and recovery; give only the final value and time.",
+          "hint": "Use the past-tense verb for a small temporary fall, then a time connector followed by an -ing form."
+        },
+        {
+          "id": "p60-e06",
+          "before": "Average weekly earnings ",
+          "answer": "dipped before recovering",
+          "after": " to $600 by 2020.",
+          "cue": "Subject: Average weekly earnings. Sequence: $600, then a small fall to $580, then $600 by 2020. Describe the dip and recovery; give only the final value and time.",
+          "hint": "Use the past-tense verb for a small temporary fall, then a time connector followed by an -ing form."
+        },
+        {
+          "id": "p60-e07",
+          "before": "Wheat production ",
+          "answer": "dipped before recovering",
+          "after": " to 800 tonnes by 2020.",
+          "cue": "Subject: Wheat production. Sequence: 800 tonnes, then a small fall to 760 tonnes, then 800 tonnes by 2020. Describe the dip and recovery; give only the final value and time.",
+          "hint": "Use the past-tense verb for a small temporary fall, then a time connector followed by an -ing form."
+        },
+        {
+          "id": "p60-e08",
+          "before": "The number of subscribers ",
+          "answer": "dipped before recovering",
+          "after": " to 2,000 by 2020.",
+          "cue": "Subject: The number of subscribers. Sequence: 2,000, then a small fall to 1,900, then 2,000 by 2020. Describe the dip and recovery; give only the final value and time.",
+          "hint": "Use the past-tense verb for a small temporary fall, then a time connector followed by an -ing form."
+        },
+        {
+          "id": "p60-e09",
+          "before": "Electricity demand ",
+          "answer": "dipped before recovering",
+          "after": " to 400 MWh by 2020.",
+          "cue": "Subject: Electricity demand. Sequence: 400 MWh, then a small fall to 380 MWh, then 400 MWh by 2020. Describe the dip and recovery; give only the final value and time.",
+          "hint": "Use the past-tense verb for a small temporary fall, then a time connector followed by an -ing form."
+        },
+        {
+          "id": "p60-e10",
+          "before": "The employment rate ",
+          "answer": "dipped before recovering",
+          "after": " to 80% by 2020.",
+          "cue": "Subject: The employment rate. Sequence: 80%, then a small fall to 78%, then 80% by 2020. Describe the dip and recovery; give only the final value and time.",
+          "hint": "Use the past-tense verb for a small temporary fall, then a time connector followed by an -ing form."
+        }
+      ]
+    },
+    {
+      "id": "p61",
+      "category": "introductions",
+      "title": "Use another verb to introduce a chart",
+      "templateBefore": "The chart ",
+      "key": "illustrates",
+      "templateAfter": " X.",
+      "note": "Illustrates means shows or presents information. Use the present tense to describe what a chart contains, even when its data refers to the past.",
+      "examples": [
+        {
+          "id": "p61-e01",
+          "before": "The chart ",
+          "answer": "illustrates",
+          "after": " the main causes of land degradation.",
+          "cue": "Subject: The chart. Topic: the main causes of land degradation. Introduce the information with the reporting verb from this pattern.",
+          "hint": "Use the present-tense reporting verb beginning with i; the singular subject needs an -s ending."
+        },
+        {
+          "id": "p61-e02",
+          "before": "The chart ",
+          "answer": "illustrates",
+          "after": " changes in the population of a city.",
+          "cue": "Subject: The chart. Topic: changes in the population of a city. Introduce the information with the reporting verb from this pattern.",
+          "hint": "Use the present-tense reporting verb beginning with i; the singular subject needs an -s ending."
+        },
+        {
+          "id": "p61-e03",
+          "before": "The chart ",
+          "answer": "illustrates",
+          "after": " the proportion of households with internet access.",
+          "cue": "Subject: The chart. Topic: the proportion of households with internet access. Introduce the information with the reporting verb from this pattern.",
+          "hint": "Use the present-tense reporting verb beginning with i; the singular subject needs an -s ending."
+        },
+        {
+          "id": "p61-e04",
+          "before": "The chart ",
+          "answer": "illustrates",
+          "after": " average monthly rainfall in four cities.",
+          "cue": "Subject: The chart. Topic: average monthly rainfall in four cities. Introduce the information with the reporting verb from this pattern.",
+          "hint": "Use the present-tense reporting verb beginning with i; the singular subject needs an -s ending."
+        },
+        {
+          "id": "p61-e05",
+          "before": "The chart ",
+          "answer": "illustrates",
+          "after": " how commuters travelled to work.",
+          "cue": "Subject: The chart. Topic: how commuters travelled to work. Introduce the information with the reporting verb from this pattern.",
+          "hint": "Use the present-tense reporting verb beginning with i; the singular subject needs an -s ending."
+        },
+        {
+          "id": "p61-e06",
+          "before": "The chart ",
+          "answer": "illustrates",
+          "after": " the amount of waste recycled each year.",
+          "cue": "Subject: The chart. Topic: the amount of waste recycled each year. Introduce the information with the reporting verb from this pattern.",
+          "hint": "Use the present-tense reporting verb beginning with i; the singular subject needs an -s ending."
+        },
+        {
+          "id": "p61-e07",
+          "before": "The chart ",
+          "answer": "illustrates",
+          "after": " the share of spending on different goods.",
+          "cue": "Subject: The chart. Topic: the share of spending on different goods. Introduce the information with the reporting verb from this pattern.",
+          "hint": "Use the present-tense reporting verb beginning with i; the singular subject needs an -s ending."
+        },
+        {
+          "id": "p61-e08",
+          "before": "The chart ",
+          "answer": "illustrates",
+          "after": " the number of visitors to three museums.",
+          "cue": "Subject: The chart. Topic: the number of visitors to three museums. Introduce the information with the reporting verb from this pattern.",
+          "hint": "Use the present-tense reporting verb beginning with i; the singular subject needs an -s ending."
+        },
+        {
+          "id": "p61-e09",
+          "before": "The chart ",
+          "answer": "illustrates",
+          "after": " electricity consumption over ten years.",
+          "cue": "Subject: The chart. Topic: electricity consumption over ten years. Introduce the information with the reporting verb from this pattern.",
+          "hint": "Use the present-tense reporting verb beginning with i; the singular subject needs an -s ending."
+        },
+        {
+          "id": "p61-e10",
+          "before": "The chart ",
+          "answer": "illustrates",
+          "after": " the area of agricultural land in three regions.",
+          "cue": "Subject: The chart. Topic: the area of agricultural land in three regions. Introduce the information with the reporting verb from this pattern.",
+          "hint": "Use the present-tense reporting verb beginning with i; the singular subject needs an -s ending."
+        }
+      ]
+    },
+    {
+      "id": "p62",
+      "category": "stability",
+      "title": "Describe repeated changes around a level",
+      "templateBefore": "X ",
+      "key": "fluctuated around A",
+      "templateAfter": ".",
+      "note": "Fluctuated around means repeatedly rose above and fell below an approximate level. Around gives the central level; between gives two limits.",
+      "examples": [
+        {
+          "id": "p62-e01",
+          "before": "Visitor numbers ",
+          "answer": "fluctuated around 100",
+          "after": " over the period.",
+          "cue": "Subject: Visitor numbers. Successive values: 95, 105, 98, 103, 97. Approximate central level: 100. Summarise the repeated ups and downs over the period using that central level.",
+          "hint": "Use the verb for repeated ups and downs, then the preposition for an approximate central level and its value."
+        },
+        {
+          "id": "p62-e02",
+          "before": "The unemployment rate ",
+          "answer": "fluctuated around 6%",
+          "after": " over the period.",
+          "cue": "Subject: The unemployment rate. Successive values: 5.8%, 6.2%, 5.9%, 6.1%, 5.8%. Approximate central level: 6%. Summarise the repeated ups and downs over the period using that central level.",
+          "hint": "Use the verb for repeated ups and downs, then the preposition for an approximate central level and its value."
+        },
+        {
+          "id": "p62-e03",
+          "before": "Monthly sales ",
+          "answer": "fluctuated around $20,000",
+          "after": " over the period.",
+          "cue": "Subject: Monthly sales. Successive values: $19,000, $21,000, $19,500, $20,500, $19,800. Approximate central level: $20,000. Summarise the repeated ups and downs over the period using that central level.",
+          "hint": "Use the verb for repeated ups and downs, then the preposition for an approximate central level and its value."
+        },
+        {
+          "id": "p62-e04",
+          "before": "Hotel occupancy ",
+          "answer": "fluctuated around 70%",
+          "after": " over the period.",
+          "cue": "Subject: Hotel occupancy. Successive values: 68%, 72%, 69%, 71%, 68%. Approximate central level: 70%. Summarise the repeated ups and downs over the period using that central level.",
+          "hint": "Use the verb for repeated ups and downs, then the preposition for an approximate central level and its value."
+        },
+        {
+          "id": "p62-e05",
+          "before": "Electricity demand ",
+          "answer": "fluctuated around 500 MWh",
+          "after": " over the period.",
+          "cue": "Subject: Electricity demand. Successive values: 480, 520, 490, 510, 485 MWh. Approximate central level: 500 MWh. Summarise the repeated ups and downs over the period using that central level.",
+          "hint": "Use the verb for repeated ups and downs, then the preposition for an approximate central level and its value."
+        },
+        {
+          "id": "p62-e06",
+          "before": "The share price ",
+          "answer": "fluctuated around $30",
+          "after": " over the period.",
+          "cue": "Subject: The share price. Successive values: $28, $32, $29, $31, $28. Approximate central level: $30. Summarise the repeated ups and downs over the period using that central level.",
+          "hint": "Use the verb for repeated ups and downs, then the preposition for an approximate central level and its value."
+        },
+        {
+          "id": "p62-e07",
+          "before": "Water consumption ",
+          "answer": "fluctuated around 250 litres",
+          "after": " over the period.",
+          "cue": "Subject: Water consumption. Successive values: 240, 260, 245, 255, 242 litres. Approximate central level: 250 litres. Summarise the repeated ups and downs over the period using that central level.",
+          "hint": "Use the verb for repeated ups and downs, then the preposition for an approximate central level and its value."
+        },
+        {
+          "id": "p62-e08",
+          "before": "The number of complaints ",
+          "answer": "fluctuated around 40",
+          "after": " over the period.",
+          "cue": "Subject: The number of complaints. Successive values: 38, 42, 39, 41, 37. Approximate central level: 40. Summarise the repeated ups and downs over the period using that central level.",
+          "hint": "Use the verb for repeated ups and downs, then the preposition for an approximate central level and its value."
+        },
+        {
+          "id": "p62-e09",
+          "before": "Average monthly spending ",
+          "answer": "fluctuated around $1,500",
+          "after": " over the period.",
+          "cue": "Subject: Average monthly spending. Successive values: $1,450, $1,550, $1,480, $1,520, $1,460. Approximate central level: $1,500. Summarise the repeated ups and downs over the period using that central level.",
+          "hint": "Use the verb for repeated ups and downs, then the preposition for an approximate central level and its value."
+        },
+        {
+          "id": "p62-e10",
+          "before": "The recycling rate ",
+          "answer": "fluctuated around 50%",
+          "after": " over the period.",
+          "cue": "Subject: The recycling rate. Successive values: 48%, 52%, 49%, 51%, 48%. Approximate central level: 50%. Summarise the repeated ups and downs over the period using that central level.",
+          "hint": "Use the verb for repeated ups and downs, then the preposition for an approximate central level and its value."
+        }
+      ]
+    },
+    {
+      "id": "p63",
+      "category": "degree",
+      "title": "Describe a small increase",
+      "templateBefore": "X ",
+      "key": "increased slightly",
+      "templateAfter": ".",
+      "note": "Slightly means by a small amount. Use this adverb after an increase verb; use slight before the noun increase.",
+      "examples": [
+        {
+          "id": "p63-e01",
+          "before": "The recycling rate ",
+          "answer": "increased slightly",
+          "after": " from 50% to 51% in 2019.",
+          "cue": "Subject: The recycling rate. During 2019: 50% to 51%. Describe a small increase and include both values and the year.",
+          "hint": "Use a past-tense increase verb followed by the adverb for a small amount of change."
+        },
+        {
+          "id": "p63-e02",
+          "before": "Annual sales ",
+          "answer": "increased slightly",
+          "after": " from $100,000 to $102,000 in 2019.",
+          "cue": "Subject: Annual sales. During 2019: $100,000 to $102,000. Describe a small increase and include both values and the year.",
+          "hint": "Use a past-tense increase verb followed by the adverb for a small amount of change."
+        },
+        {
+          "id": "p63-e03",
+          "before": "Visitor numbers ",
+          "answer": "increased slightly",
+          "after": " from 500 to 510 in 2019.",
+          "cue": "Subject: Visitor numbers. During 2019: 500 to 510. Describe a small increase and include both values and the year.",
+          "hint": "Use a past-tense increase verb followed by the adverb for a small amount of change."
+        },
+        {
+          "id": "p63-e04",
+          "before": "Average monthly rent ",
+          "answer": "increased slightly",
+          "after": " from $1,000 to $1,020 in 2019.",
+          "cue": "Subject: Average monthly rent. During 2019: $1,000 to $1,020. Describe a small increase and include both values and the year.",
+          "hint": "Use a past-tense increase verb followed by the adverb for a small amount of change."
+        },
+        {
+          "id": "p63-e05",
+          "before": "Water consumption ",
+          "answer": "increased slightly",
+          "after": " from 300 litres to 305 litres in 2019.",
+          "cue": "Subject: Water consumption. During 2019: 300 litres to 305 litres. Describe a small increase and include both values and the year.",
+          "hint": "Use a past-tense increase verb followed by the adverb for a small amount of change."
+        },
+        {
+          "id": "p63-e06",
+          "before": "The employment rate ",
+          "answer": "increased slightly",
+          "after": " from 74% to 75% in 2019.",
+          "cue": "Subject: The employment rate. During 2019: 74% to 75%. Describe a small increase and include both values and the year.",
+          "hint": "Use a past-tense increase verb followed by the adverb for a small amount of change."
+        },
+        {
+          "id": "p63-e07",
+          "before": "The number of students ",
+          "answer": "increased slightly",
+          "after": " from 800 to 810 in 2019.",
+          "cue": "Subject: The number of students. During 2019: 800 to 810. Describe a small increase and include both values and the year.",
+          "hint": "Use a past-tense increase verb followed by the adverb for a small amount of change."
+        },
+        {
+          "id": "p63-e08",
+          "before": "Average weekly earnings ",
+          "answer": "increased slightly",
+          "after": " from $600 to $610 in 2019.",
+          "cue": "Subject: Average weekly earnings. During 2019: $600 to $610. Describe a small increase and include both values and the year.",
+          "hint": "Use a past-tense increase verb followed by the adverb for a small amount of change."
+        },
+        {
+          "id": "p63-e09",
+          "before": "Wheat production ",
+          "answer": "increased slightly",
+          "after": " from 1,000 tonnes to 1,020 tonnes in 2019.",
+          "cue": "Subject: Wheat production. During 2019: 1,000 tonnes to 1,020 tonnes. Describe a small increase and include both values and the year.",
+          "hint": "Use a past-tense increase verb followed by the adverb for a small amount of change."
+        },
+        {
+          "id": "p63-e10",
+          "before": "The share of bus journeys ",
+          "answer": "increased slightly",
+          "after": " from 29% to 30% in 2019.",
+          "cue": "Subject: The share of bus journeys. During 2019: 29% to 30%. Describe a small increase and include both values and the year.",
+          "hint": "Use a past-tense increase verb followed by the adverb for a small amount of change."
+        }
+      ]
+    },
+    {
+      "id": "p64",
+      "category": "degree",
+      "title": "Describe a large increase",
+      "templateBefore": "X ",
+      "key": "rose considerably",
+      "templateAfter": ".",
+      "note": "Considerably means by a large amount. It describes the size of a rise, without necessarily saying it happened quickly.",
+      "examples": [
+        {
+          "id": "p64-e01",
+          "before": "Annual sales ",
+          "answer": "rose considerably",
+          "after": " from $40,000 to $70,000 between 2010 and 2020.",
+          "cue": "Subject: Annual sales. 2010: $40,000; 2020: $70,000. Describe a large increase and include both endpoints and the period.",
+          "hint": "Use the simple past of rise, then the adverb meaning by a large amount."
+        },
+        {
+          "id": "p64-e02",
+          "before": "Visitor numbers ",
+          "answer": "rose considerably",
+          "after": " from 300 to 650 between 2010 and 2020.",
+          "cue": "Subject: Visitor numbers. 2010: 300; 2020: 650. Describe a large increase and include both endpoints and the period.",
+          "hint": "Use the simple past of rise, then the adverb meaning by a large amount."
+        },
+        {
+          "id": "p64-e03",
+          "before": "The recycling rate ",
+          "answer": "rose considerably",
+          "after": " from 20% to 45% between 2010 and 2020.",
+          "cue": "Subject: The recycling rate. 2010: 20%; 2020: 45%. Describe a large increase and include both endpoints and the period.",
+          "hint": "Use the simple past of rise, then the adverb meaning by a large amount."
+        },
+        {
+          "id": "p64-e04",
+          "before": "Average monthly rent ",
+          "answer": "rose considerably",
+          "after": " from $600 to $1,000 between 2010 and 2020.",
+          "cue": "Subject: Average monthly rent. 2010: $600; 2020: $1,000. Describe a large increase and include both endpoints and the period.",
+          "hint": "Use the simple past of rise, then the adverb meaning by a large amount."
+        },
+        {
+          "id": "p64-e05",
+          "before": "Water consumption ",
+          "answer": "rose considerably",
+          "after": " from 200 litres to 350 litres between 2010 and 2020.",
+          "cue": "Subject: Water consumption. 2010: 200 litres; 2020: 350 litres. Describe a large increase and include both endpoints and the period.",
+          "hint": "Use the simple past of rise, then the adverb meaning by a large amount."
+        },
+        {
+          "id": "p64-e06",
+          "before": "The number of students ",
+          "answer": "rose considerably",
+          "after": " from 500 to 900 between 2010 and 2020.",
+          "cue": "Subject: The number of students. 2010: 500; 2020: 900. Describe a large increase and include both endpoints and the period.",
+          "hint": "Use the simple past of rise, then the adverb meaning by a large amount."
+        },
+        {
+          "id": "p64-e07",
+          "before": "Wheat production ",
+          "answer": "rose considerably",
+          "after": " from 400 tonnes to 750 tonnes between 2010 and 2020.",
+          "cue": "Subject: Wheat production. 2010: 400 tonnes; 2020: 750 tonnes. Describe a large increase and include both endpoints and the period.",
+          "hint": "Use the simple past of rise, then the adverb meaning by a large amount."
+        },
+        {
+          "id": "p64-e08",
+          "before": "The share of renewable energy ",
+          "answer": "rose considerably",
+          "after": " from 10% to 30% between 2010 and 2020.",
+          "cue": "Subject: The share of renewable energy. 2010: 10%; 2020: 30%. Describe a large increase and include both endpoints and the period.",
+          "hint": "Use the simple past of rise, then the adverb meaning by a large amount."
+        },
+        {
+          "id": "p64-e09",
+          "before": "The population ",
+          "answer": "rose considerably",
+          "after": " from 20,000 to 35,000 between 2010 and 2020.",
+          "cue": "Subject: The population. 2010: 20,000; 2020: 35,000. Describe a large increase and include both endpoints and the period.",
+          "hint": "Use the simple past of rise, then the adverb meaning by a large amount."
+        },
+        {
+          "id": "p64-e10",
+          "before": "The number of train journeys ",
+          "answer": "rose considerably",
+          "after": " from 1,000 to 1,800 between 2010 and 2020.",
+          "cue": "Subject: The number of train journeys. 2010: 1,000; 2020: 1,800. Describe a large increase and include both endpoints and the period.",
+          "hint": "Use the simple past of rise, then the adverb meaning by a large amount."
+        }
+      ]
+    },
+    {
+      "id": "p65",
+      "category": "degree",
+      "title": "Describe fast growth",
+      "templateBefore": "X ",
+      "key": "grew rapidly",
+      "templateAfter": ".",
+      "note": "Rapidly describes speed: the change happens in a short time. Grew is the simple past of grow.",
+      "examples": [
+        {
+          "id": "p65-e01",
+          "before": "Online sales ",
+          "answer": "grew rapidly",
+          "after": " from $100,000 to $180,000 in just one year.",
+          "cue": "Subject: Online sales. A fast rise from $100,000 to $180,000 in just one year. Include both values and that time phrase.",
+          "hint": "Use the simple past of grow and the adverb meaning quickly."
+        },
+        {
+          "id": "p65-e02",
+          "before": "The city population ",
+          "answer": "grew rapidly",
+          "after": " from 100,000 to 140,000 in just one year.",
+          "cue": "Subject: The city population. A fast rise from 100,000 to 140,000 in just one year. Include both values and that time phrase.",
+          "hint": "Use the simple past of grow and the adverb meaning quickly."
+        },
+        {
+          "id": "p65-e03",
+          "before": "The number of subscribers ",
+          "answer": "grew rapidly",
+          "after": " from 2,000 to 5,000 in just one year.",
+          "cue": "Subject: The number of subscribers. A fast rise from 2,000 to 5,000 in just one year. Include both values and that time phrase.",
+          "hint": "Use the simple past of grow and the adverb meaning quickly."
+        },
+        {
+          "id": "p65-e04",
+          "before": "Demand for solar panels ",
+          "answer": "grew rapidly",
+          "after": " from 500 units to 900 units in just one year.",
+          "cue": "Subject: Demand for solar panels. A fast rise from 500 units to 900 units in just one year. Include both values and that time phrase.",
+          "hint": "Use the simple past of grow and the adverb meaning quickly."
+        },
+        {
+          "id": "p65-e05",
+          "before": "The delivery fleet ",
+          "answer": "grew rapidly",
+          "after": " from 100 vehicles to 180 vehicles in just one year.",
+          "cue": "Subject: The delivery fleet. A fast rise from 100 vehicles to 180 vehicles in just one year. Include both values and that time phrase.",
+          "hint": "Use the simple past of grow and the adverb meaning quickly."
+        },
+        {
+          "id": "p65-e06",
+          "before": "Internet traffic ",
+          "answer": "grew rapidly",
+          "after": " from 200 terabytes to 400 terabytes in just one year.",
+          "cue": "Subject: Internet traffic. A fast rise from 200 terabytes to 400 terabytes in just one year. Include both values and that time phrase.",
+          "hint": "Use the simple past of grow and the adverb meaning quickly."
+        },
+        {
+          "id": "p65-e07",
+          "before": "Tourism revenue ",
+          "answer": "grew rapidly",
+          "after": " from $3 million to $5 million in just one year.",
+          "cue": "Subject: Tourism revenue. A fast rise from $3 million to $5 million in just one year. Include both values and that time phrase.",
+          "hint": "Use the simple past of grow and the adverb meaning quickly."
+        },
+        {
+          "id": "p65-e08",
+          "before": "Student enrolment ",
+          "answer": "grew rapidly",
+          "after": " from 1,000 to 1,600 in just one year.",
+          "cue": "Subject: Student enrolment. A fast rise from 1,000 to 1,600 in just one year. Include both values and that time phrase.",
+          "hint": "Use the simple past of grow and the adverb meaning quickly."
+        },
+        {
+          "id": "p65-e09",
+          "before": "Export earnings ",
+          "answer": "grew rapidly",
+          "after": " from $4 million to $7 million in just one year.",
+          "cue": "Subject: Export earnings. A fast rise from $4 million to $7 million in just one year. Include both values and that time phrase.",
+          "hint": "Use the simple past of grow and the adverb meaning quickly."
+        },
+        {
+          "id": "p65-e10",
+          "before": "The area used for organic farming ",
+          "answer": "grew rapidly",
+          "after": " from 300 hectares to 550 hectares in just one year.",
+          "cue": "Subject: The area used for organic farming. A fast rise from 300 hectares to 550 hectares in just one year. Include both values and that time phrase.",
+          "hint": "Use the simple past of grow and the adverb meaning quickly."
+        }
+      ]
+    },
+    {
+      "id": "p66",
+      "category": "degree",
+      "title": "Describe a sizeable increase",
+      "templateBefore": "X ",
+      "key": "increased significantly",
+      "templateAfter": ".",
+      "note": "Significantly means by a sizeable amount here. This wording makes no claim about statistical significance or a statistical test.",
+      "examples": [
+        {
+          "id": "p66-e01",
+          "before": "The number of visitors ",
+          "answer": "increased significantly",
+          "after": " from 400 to 700 between 2012 and 2022.",
+          "cue": "Subject: The number of visitors. 2012: 400; 2022: 700. Describe the sizeable increase, including both endpoints and the period. No statistical test is reported.",
+          "hint": "Use a past-tense increase verb followed by the adverb for a sizeable change, beginning with s."
+        },
+        {
+          "id": "p66-e02",
+          "before": "Annual revenue ",
+          "answer": "increased significantly",
+          "after": " from $60,000 to $100,000 between 2012 and 2022.",
+          "cue": "Subject: Annual revenue. 2012: $60,000; 2022: $100,000. Describe the sizeable increase, including both endpoints and the period. No statistical test is reported.",
+          "hint": "Use a past-tense increase verb followed by the adverb for a sizeable change, beginning with s."
+        },
+        {
+          "id": "p66-e03",
+          "before": "The recycling rate ",
+          "answer": "increased significantly",
+          "after": " from 25% to 45% between 2012 and 2022.",
+          "cue": "Subject: The recycling rate. 2012: 25%; 2022: 45%. Describe the sizeable increase, including both endpoints and the period. No statistical test is reported.",
+          "hint": "Use a past-tense increase verb followed by the adverb for a sizeable change, beginning with s."
+        },
+        {
+          "id": "p66-e04",
+          "before": "Average monthly rent ",
+          "answer": "increased significantly",
+          "after": " from $700 to $1,100 between 2012 and 2022.",
+          "cue": "Subject: Average monthly rent. 2012: $700; 2022: $1,100. Describe the sizeable increase, including both endpoints and the period. No statistical test is reported.",
+          "hint": "Use a past-tense increase verb followed by the adverb for a sizeable change, beginning with s."
+        },
+        {
+          "id": "p66-e05",
+          "before": "The number of employees ",
+          "answer": "increased significantly",
+          "after": " from 80 to 140 between 2012 and 2022.",
+          "cue": "Subject: The number of employees. 2012: 80; 2022: 140. Describe the sizeable increase, including both endpoints and the period. No statistical test is reported.",
+          "hint": "Use a past-tense increase verb followed by the adverb for a sizeable change, beginning with s."
+        },
+        {
+          "id": "p66-e06",
+          "before": "Electricity production ",
+          "answer": "increased significantly",
+          "after": " from 500 MWh to 800 MWh between 2012 and 2022.",
+          "cue": "Subject: Electricity production. 2012: 500 MWh; 2022: 800 MWh. Describe the sizeable increase, including both endpoints and the period. No statistical test is reported.",
+          "hint": "Use a past-tense increase verb followed by the adverb for a sizeable change, beginning with s."
+        },
+        {
+          "id": "p66-e07",
+          "before": "The share of online purchases ",
+          "answer": "increased significantly",
+          "after": " from 15% to 35% between 2012 and 2022.",
+          "cue": "Subject: The share of online purchases. 2012: 15%; 2022: 35%. Describe the sizeable increase, including both endpoints and the period. No statistical test is reported.",
+          "hint": "Use a past-tense increase verb followed by the adverb for a sizeable change, beginning with s."
+        },
+        {
+          "id": "p66-e08",
+          "before": "Water demand ",
+          "answer": "increased significantly",
+          "after": " from 300 cubic metres to 500 cubic metres between 2012 and 2022.",
+          "cue": "Subject: Water demand. 2012: 300 cubic metres; 2022: 500 cubic metres. Describe the sizeable increase, including both endpoints and the period. No statistical test is reported.",
+          "hint": "Use a past-tense increase verb followed by the adverb for a sizeable change, beginning with s."
+        },
+        {
+          "id": "p66-e09",
+          "before": "The number of international students ",
+          "answer": "increased significantly",
+          "after": " from 600 to 1,000 between 2012 and 2022.",
+          "cue": "Subject: The number of international students. 2012: 600; 2022: 1,000. Describe the sizeable increase, including both endpoints and the period. No statistical test is reported.",
+          "hint": "Use a past-tense increase verb followed by the adverb for a sizeable change, beginning with s."
+        },
+        {
+          "id": "p66-e10",
+          "before": "The area of protected forest ",
+          "answer": "increased significantly",
+          "after": " from 1,000 hectares to 1,700 hectares between 2012 and 2022.",
+          "cue": "Subject: The area of protected forest. 2012: 1,000 hectares; 2022: 1,700 hectares. Describe the sizeable increase, including both endpoints and the period. No statistical test is reported.",
+          "hint": "Use a past-tense increase verb followed by the adverb for a sizeable change, beginning with s."
+        }
+      ]
+    },
+    {
+      "id": "p67",
+      "category": "degree",
+      "title": "Describe a very large fall",
+      "templateBefore": "X ",
+      "key": "fell dramatically",
+      "templateAfter": ".",
+      "note": "Dramatically means by a very large or striking amount. Reserve it for a clearly large change in the data.",
+      "examples": [
+        {
+          "id": "p67-e01",
+          "before": "Annual sales ",
+          "answer": "fell dramatically",
+          "after": " from $100,000 to $30,000 between 2019 and 2020.",
+          "cue": "Subject: Annual sales. 2019: $100,000; 2020: $30,000. Describe a very large fall and include both values and the period.",
+          "hint": "Use the simple past of fall, then the adverb for a very large change."
+        },
+        {
+          "id": "p67-e02",
+          "before": "Visitor numbers ",
+          "answer": "fell dramatically",
+          "after": " from 1,000 to 200 between 2019 and 2020.",
+          "cue": "Subject: Visitor numbers. 2019: 1,000; 2020: 200. Describe a very large fall and include both values and the period.",
+          "hint": "Use the simple past of fall, then the adverb for a very large change."
+        },
+        {
+          "id": "p67-e03",
+          "before": "Coal consumption ",
+          "answer": "fell dramatically",
+          "after": " from 900 tonnes to 300 tonnes between 2019 and 2020.",
+          "cue": "Subject: Coal consumption. 2019: 900 tonnes; 2020: 300 tonnes. Describe a very large fall and include both values and the period.",
+          "hint": "Use the simple past of fall, then the adverb for a very large change."
+        },
+        {
+          "id": "p67-e04",
+          "before": "The share price ",
+          "answer": "fell dramatically",
+          "after": " from $40 to $10 between 2019 and 2020.",
+          "cue": "Subject: The share price. 2019: $40; 2020: $10. Describe a very large fall and include both values and the period.",
+          "hint": "Use the simple past of fall, then the adverb for a very large change."
+        },
+        {
+          "id": "p67-e05",
+          "before": "Hotel occupancy ",
+          "answer": "fell dramatically",
+          "after": " from 90% to 30% between 2019 and 2020.",
+          "cue": "Subject: Hotel occupancy. 2019: 90%; 2020: 30%. Describe a very large fall and include both values and the period.",
+          "hint": "Use the simple past of fall, then the adverb for a very large change."
+        },
+        {
+          "id": "p67-e06",
+          "before": "The number of flights ",
+          "answer": "fell dramatically",
+          "after": " from 1,200 to 300 between 2019 and 2020.",
+          "cue": "Subject: The number of flights. 2019: 1,200; 2020: 300. Describe a very large fall and include both values and the period.",
+          "hint": "Use the simple past of fall, then the adverb for a very large change."
+        },
+        {
+          "id": "p67-e07",
+          "before": "Export revenue ",
+          "answer": "fell dramatically",
+          "after": " from $8 million to $2 million between 2019 and 2020.",
+          "cue": "Subject: Export revenue. 2019: $8 million; 2020: $2 million. Describe a very large fall and include both values and the period.",
+          "hint": "Use the simple past of fall, then the adverb for a very large change."
+        },
+        {
+          "id": "p67-e08",
+          "before": "Water reserves ",
+          "answer": "fell dramatically",
+          "after": " from 600 cubic metres to 150 cubic metres between 2019 and 2020.",
+          "cue": "Subject: Water reserves. 2019: 600 cubic metres; 2020: 150 cubic metres. Describe a very large fall and include both values and the period.",
+          "hint": "Use the simple past of fall, then the adverb for a very large change."
+        },
+        {
+          "id": "p67-e09",
+          "before": "The number of factory workers ",
+          "answer": "fell dramatically",
+          "after": " from 800 to 250 between 2019 and 2020.",
+          "cue": "Subject: The number of factory workers. 2019: 800; 2020: 250. Describe a very large fall and include both values and the period.",
+          "hint": "Use the simple past of fall, then the adverb for a very large change."
+        },
+        {
+          "id": "p67-e10",
+          "before": "The share of journeys made by car ",
+          "answer": "fell dramatically",
+          "after": " from 75% to 25% between 2019 and 2020.",
+          "cue": "Subject: The share of journeys made by car. 2019: 75%; 2020: 25%. Describe a very large fall and include both values and the period.",
+          "hint": "Use the simple past of fall, then the adverb for a very large change."
+        }
+      ]
+    },
+    {
+      "id": "p68",
+      "category": "degree",
+      "title": "Use a noun phrase for a small rise",
+      "templateBefore": "There was ",
+      "key": "a slight rise in",
+      "templateAfter": " X.",
+      "note": "Use slight before the noun rise. In introduces the measure that increased; of would introduce the amount of the rise.",
+      "examples": [
+        {
+          "id": "p68-e01",
+          "before": "There was ",
+          "answer": "a slight rise in",
+          "after": " sales in 2019.",
+          "cue": "Begin with “There was”. Measure: sales. Change: a small increase. Time: in 2019. Use a noun phrase.",
+          "hint": "After “There was”, use an article, an adjective for a small change, the noun rise, and the measure preposition."
+        },
+        {
+          "id": "p68-e02",
+          "before": "There was ",
+          "answer": "a slight rise in",
+          "after": " visitor numbers in 2019.",
+          "cue": "Begin with “There was”. Measure: visitor numbers. Change: a small increase. Time: in 2019. Use a noun phrase.",
+          "hint": "After “There was”, use an article, an adjective for a small change, the noun rise, and the measure preposition."
+        },
+        {
+          "id": "p68-e03",
+          "before": "There was ",
+          "answer": "a slight rise in",
+          "after": " the recycling rate in 2019.",
+          "cue": "Begin with “There was”. Measure: the recycling rate. Change: a small increase. Time: in 2019. Use a noun phrase.",
+          "hint": "After “There was”, use an article, an adjective for a small change, the noun rise, and the measure preposition."
+        },
+        {
+          "id": "p68-e04",
+          "before": "There was ",
+          "answer": "a slight rise in",
+          "after": " average monthly rent in 2019.",
+          "cue": "Begin with “There was”. Measure: average monthly rent. Change: a small increase. Time: in 2019. Use a noun phrase.",
+          "hint": "After “There was”, use an article, an adjective for a small change, the noun rise, and the measure preposition."
+        },
+        {
+          "id": "p68-e05",
+          "before": "There was ",
+          "answer": "a slight rise in",
+          "after": " water consumption in 2019.",
+          "cue": "Begin with “There was”. Measure: water consumption. Change: a small increase. Time: in 2019. Use a noun phrase.",
+          "hint": "After “There was”, use an article, an adjective for a small change, the noun rise, and the measure preposition."
+        },
+        {
+          "id": "p68-e06",
+          "before": "There was ",
+          "answer": "a slight rise in",
+          "after": " the employment rate in 2019.",
+          "cue": "Begin with “There was”. Measure: the employment rate. Change: a small increase. Time: in 2019. Use a noun phrase.",
+          "hint": "After “There was”, use an article, an adjective for a small change, the noun rise, and the measure preposition."
+        },
+        {
+          "id": "p68-e07",
+          "before": "There was ",
+          "answer": "a slight rise in",
+          "after": " student enrolment in 2019.",
+          "cue": "Begin with “There was”. Measure: student enrolment. Change: a small increase. Time: in 2019. Use a noun phrase.",
+          "hint": "After “There was”, use an article, an adjective for a small change, the noun rise, and the measure preposition."
+        },
+        {
+          "id": "p68-e08",
+          "before": "There was ",
+          "answer": "a slight rise in",
+          "after": " average weekly earnings in 2019.",
+          "cue": "Begin with “There was”. Measure: average weekly earnings. Change: a small increase. Time: in 2019. Use a noun phrase.",
+          "hint": "After “There was”, use an article, an adjective for a small change, the noun rise, and the measure preposition."
+        },
+        {
+          "id": "p68-e09",
+          "before": "There was ",
+          "answer": "a slight rise in",
+          "after": " wheat production in 2019.",
+          "cue": "Begin with “There was”. Measure: wheat production. Change: a small increase. Time: in 2019. Use a noun phrase.",
+          "hint": "After “There was”, use an article, an adjective for a small change, the noun rise, and the measure preposition."
+        },
+        {
+          "id": "p68-e10",
+          "before": "There was ",
+          "answer": "a slight rise in",
+          "after": " the share of bus journeys in 2019.",
+          "cue": "Begin with “There was”. Measure: the share of bus journeys. Change: a small increase. Time: in 2019. Use a noun phrase.",
+          "hint": "After “There was”, use an article, an adjective for a small change, the noun rise, and the measure preposition."
+        }
+      ]
+    },
+    {
+      "id": "p69",
+      "category": "degree",
+      "title": "Use a noun phrase for a steep fall",
+      "templateBefore": "There was ",
+      "key": "a sharp fall in",
+      "templateAfter": " X.",
+      "note": "Sharp describes a steep change. Use adjective + noun after There was, then in before the measure.",
+      "examples": [
+        {
+          "id": "p69-e01",
+          "before": "There was ",
+          "answer": "a sharp fall in",
+          "after": " sales between 2019 and 2020.",
+          "cue": "Begin with “There was”. Measure: sales. Change: a large, rapid decrease. Time: between 2019 and 2020. Use a noun phrase.",
+          "hint": "Use an article, an adjective meaning steep, the noun fall, and the preposition that introduces the measure."
+        },
+        {
+          "id": "p69-e02",
+          "before": "There was ",
+          "answer": "a sharp fall in",
+          "after": " visitor numbers between 2019 and 2020.",
+          "cue": "Begin with “There was”. Measure: visitor numbers. Change: a large, rapid decrease. Time: between 2019 and 2020. Use a noun phrase.",
+          "hint": "Use an article, an adjective meaning steep, the noun fall, and the preposition that introduces the measure."
+        },
+        {
+          "id": "p69-e03",
+          "before": "There was ",
+          "answer": "a sharp fall in",
+          "after": " coal consumption between 2019 and 2020.",
+          "cue": "Begin with “There was”. Measure: coal consumption. Change: a large, rapid decrease. Time: between 2019 and 2020. Use a noun phrase.",
+          "hint": "Use an article, an adjective meaning steep, the noun fall, and the preposition that introduces the measure."
+        },
+        {
+          "id": "p69-e04",
+          "before": "There was ",
+          "answer": "a sharp fall in",
+          "after": " the share price between 2019 and 2020.",
+          "cue": "Begin with “There was”. Measure: the share price. Change: a large, rapid decrease. Time: between 2019 and 2020. Use a noun phrase.",
+          "hint": "Use an article, an adjective meaning steep, the noun fall, and the preposition that introduces the measure."
+        },
+        {
+          "id": "p69-e05",
+          "before": "There was ",
+          "answer": "a sharp fall in",
+          "after": " hotel occupancy between 2019 and 2020.",
+          "cue": "Begin with “There was”. Measure: hotel occupancy. Change: a large, rapid decrease. Time: between 2019 and 2020. Use a noun phrase.",
+          "hint": "Use an article, an adjective meaning steep, the noun fall, and the preposition that introduces the measure."
+        },
+        {
+          "id": "p69-e06",
+          "before": "There was ",
+          "answer": "a sharp fall in",
+          "after": " the number of flights between 2019 and 2020.",
+          "cue": "Begin with “There was”. Measure: the number of flights. Change: a large, rapid decrease. Time: between 2019 and 2020. Use a noun phrase.",
+          "hint": "Use an article, an adjective meaning steep, the noun fall, and the preposition that introduces the measure."
+        },
+        {
+          "id": "p69-e07",
+          "before": "There was ",
+          "answer": "a sharp fall in",
+          "after": " export revenue between 2019 and 2020.",
+          "cue": "Begin with “There was”. Measure: export revenue. Change: a large, rapid decrease. Time: between 2019 and 2020. Use a noun phrase.",
+          "hint": "Use an article, an adjective meaning steep, the noun fall, and the preposition that introduces the measure."
+        },
+        {
+          "id": "p69-e08",
+          "before": "There was ",
+          "answer": "a sharp fall in",
+          "after": " water reserves between 2019 and 2020.",
+          "cue": "Begin with “There was”. Measure: water reserves. Change: a large, rapid decrease. Time: between 2019 and 2020. Use a noun phrase.",
+          "hint": "Use an article, an adjective meaning steep, the noun fall, and the preposition that introduces the measure."
+        },
+        {
+          "id": "p69-e09",
+          "before": "There was ",
+          "answer": "a sharp fall in",
+          "after": " the number of factory workers between 2019 and 2020.",
+          "cue": "Begin with “There was”. Measure: the number of factory workers. Change: a large, rapid decrease. Time: between 2019 and 2020. Use a noun phrase.",
+          "hint": "Use an article, an adjective meaning steep, the noun fall, and the preposition that introduces the measure."
+        },
+        {
+          "id": "p69-e10",
+          "before": "There was ",
+          "answer": "a sharp fall in",
+          "after": " the share of car journeys between 2019 and 2020.",
+          "cue": "Begin with “There was”. Measure: the share of car journeys. Change: a large, rapid decrease. Time: between 2019 and 2020. Use a noun phrase.",
+          "hint": "Use an article, an adjective meaning steep, the noun fall, and the preposition that introduces the measure."
+        }
+      ]
+    },
+    {
+      "id": "p70",
+      "category": "degree",
+      "title": "Use a noun phrase for a large rise",
+      "templateBefore": "There was ",
+      "key": "a substantial increase in",
+      "templateAfter": " X.",
+      "note": "Substantial means large in size or amount. Use substantial before the noun increase and substantially after a verb.",
+      "examples": [
+        {
+          "id": "p70-e01",
+          "before": "There was ",
+          "answer": "a substantial increase in",
+          "after": " the number of visitors between 2010 and 2020.",
+          "cue": "Begin with “There was”. Measure: the number of visitors. Change: a large increase. Time: between 2010 and 2020. Use a noun phrase.",
+          "hint": "Use an article, an adjective meaning large beginning with s, the noun increase, and the measure preposition."
+        },
+        {
+          "id": "p70-e02",
+          "before": "There was ",
+          "answer": "a substantial increase in",
+          "after": " annual revenue between 2010 and 2020.",
+          "cue": "Begin with “There was”. Measure: annual revenue. Change: a large increase. Time: between 2010 and 2020. Use a noun phrase.",
+          "hint": "Use an article, an adjective meaning large beginning with s, the noun increase, and the measure preposition."
+        },
+        {
+          "id": "p70-e03",
+          "before": "There was ",
+          "answer": "a substantial increase in",
+          "after": " the recycling rate between 2010 and 2020.",
+          "cue": "Begin with “There was”. Measure: the recycling rate. Change: a large increase. Time: between 2010 and 2020. Use a noun phrase.",
+          "hint": "Use an article, an adjective meaning large beginning with s, the noun increase, and the measure preposition."
+        },
+        {
+          "id": "p70-e04",
+          "before": "There was ",
+          "answer": "a substantial increase in",
+          "after": " average monthly rent between 2010 and 2020.",
+          "cue": "Begin with “There was”. Measure: average monthly rent. Change: a large increase. Time: between 2010 and 2020. Use a noun phrase.",
+          "hint": "Use an article, an adjective meaning large beginning with s, the noun increase, and the measure preposition."
+        },
+        {
+          "id": "p70-e05",
+          "before": "There was ",
+          "answer": "a substantial increase in",
+          "after": " the number of employees between 2010 and 2020.",
+          "cue": "Begin with “There was”. Measure: the number of employees. Change: a large increase. Time: between 2010 and 2020. Use a noun phrase.",
+          "hint": "Use an article, an adjective meaning large beginning with s, the noun increase, and the measure preposition."
+        },
+        {
+          "id": "p70-e06",
+          "before": "There was ",
+          "answer": "a substantial increase in",
+          "after": " electricity production between 2010 and 2020.",
+          "cue": "Begin with “There was”. Measure: electricity production. Change: a large increase. Time: between 2010 and 2020. Use a noun phrase.",
+          "hint": "Use an article, an adjective meaning large beginning with s, the noun increase, and the measure preposition."
+        },
+        {
+          "id": "p70-e07",
+          "before": "There was ",
+          "answer": "a substantial increase in",
+          "after": " the share of online purchases between 2010 and 2020.",
+          "cue": "Begin with “There was”. Measure: the share of online purchases. Change: a large increase. Time: between 2010 and 2020. Use a noun phrase.",
+          "hint": "Use an article, an adjective meaning large beginning with s, the noun increase, and the measure preposition."
+        },
+        {
+          "id": "p70-e08",
+          "before": "There was ",
+          "answer": "a substantial increase in",
+          "after": " water demand between 2010 and 2020.",
+          "cue": "Begin with “There was”. Measure: water demand. Change: a large increase. Time: between 2010 and 2020. Use a noun phrase.",
+          "hint": "Use an article, an adjective meaning large beginning with s, the noun increase, and the measure preposition."
+        },
+        {
+          "id": "p70-e09",
+          "before": "There was ",
+          "answer": "a substantial increase in",
+          "after": " the number of international students between 2010 and 2020.",
+          "cue": "Begin with “There was”. Measure: the number of international students. Change: a large increase. Time: between 2010 and 2020. Use a noun phrase.",
+          "hint": "Use an article, an adjective meaning large beginning with s, the noun increase, and the measure preposition."
+        },
+        {
+          "id": "p70-e10",
+          "before": "There was ",
+          "answer": "a substantial increase in",
+          "after": " the area of protected forest between 2010 and 2020.",
+          "cue": "Begin with “There was”. Measure: the area of protected forest. Change: a large increase. Time: between 2010 and 2020. Use a noun phrase.",
+          "hint": "Use an article, an adjective meaning large beginning with s, the noun increase, and the measure preposition."
+        }
+      ]
+    },
+    {
+      "id": "p71",
+      "category": "time",
+      "title": "Refer to the whole time span",
+      "templateBefore": "X changed ",
+      "key": "over the period",
+      "templateAfter": ".",
+      "note": "Over the period refers to the full time span shown in the chart. Use the past tense for a completed period.",
+      "examples": [
+        {
+          "id": "p71-e01",
+          "before": "The number of visitors rose from 100 to 300 ",
+          "answer": "over the period",
+          "after": ".",
+          "cue": "Subject: The number of visitors. Change: rise; start: 100; finish: 300. Use the opening “The number of visitors rose from 100 to 300” and finish with the phrase for the whole time span.",
+          "hint": "Use the three-word time phrase beginning with over."
+        },
+        {
+          "id": "p71-e02",
+          "before": "The recycling rate increased from 20% to 40% ",
+          "answer": "over the period",
+          "after": ".",
+          "cue": "Subject: The recycling rate. Change: increase; start: 20%; finish: 40%. Use the opening “The recycling rate increased from 20% to 40%” and finish with the phrase for the whole time span.",
+          "hint": "Use the three-word time phrase beginning with over."
+        },
+        {
+          "id": "p71-e03",
+          "before": "Coal consumption fell from 500 to 300 tonnes ",
+          "answer": "over the period",
+          "after": ".",
+          "cue": "Subject: Coal consumption. Change: fall; start: 500 tonnes; finish: 300 tonnes. Use the opening “Coal consumption fell from 500 to 300 tonnes” and finish with the phrase for the whole time span.",
+          "hint": "Use the three-word time phrase beginning with over."
+        },
+        {
+          "id": "p71-e04",
+          "before": "Annual sales grew from $30,000 to $50,000 ",
+          "answer": "over the period",
+          "after": ".",
+          "cue": "Subject: Annual sales. Change: growth; start: $30,000; finish: $50,000. Use the opening “Annual sales grew from $30,000 to $50,000” and finish with the phrase for the whole time span.",
+          "hint": "Use the three-word time phrase beginning with over."
+        },
+        {
+          "id": "p71-e05",
+          "before": "The population increased from 10,000 to 15,000 ",
+          "answer": "over the period",
+          "after": ".",
+          "cue": "Subject: The population. Change: increase; start: 10,000; finish: 15,000. Use the opening “The population increased from 10,000 to 15,000” and finish with the phrase for the whole time span.",
+          "hint": "Use the three-word time phrase beginning with over."
+        },
+        {
+          "id": "p71-e06",
+          "before": "The unemployment rate declined from 8% to 5% ",
+          "answer": "over the period",
+          "after": ".",
+          "cue": "Subject: The unemployment rate. Change: decline; start: 8%; finish: 5%. Use the opening “The unemployment rate declined from 8% to 5%” and finish with the phrase for the whole time span.",
+          "hint": "Use the three-word time phrase beginning with over."
+        },
+        {
+          "id": "p71-e07",
+          "before": "Water consumption fell from 400 to 300 litres ",
+          "answer": "over the period",
+          "after": ".",
+          "cue": "Subject: Water consumption. Change: fall; start: 400 litres; finish: 300 litres. Use the opening “Water consumption fell from 400 to 300 litres” and finish with the phrase for the whole time span.",
+          "hint": "Use the three-word time phrase beginning with over."
+        },
+        {
+          "id": "p71-e08",
+          "before": "Student enrolment rose from 600 to 900 ",
+          "answer": "over the period",
+          "after": ".",
+          "cue": "Subject: Student enrolment. Change: rise; start: 600; finish: 900. Use the opening “Student enrolment rose from 600 to 900” and finish with the phrase for the whole time span.",
+          "hint": "Use the three-word time phrase beginning with over."
+        },
+        {
+          "id": "p71-e09",
+          "before": "The share of online sales increased from 15% to 35% ",
+          "answer": "over the period",
+          "after": ".",
+          "cue": "Subject: The share of online sales. Change: increase; start: 15%; finish: 35%. Use the opening “The share of online sales increased from 15% to 35%” and finish with the phrase for the whole time span.",
+          "hint": "Use the three-word time phrase beginning with over."
+        },
+        {
+          "id": "p71-e10",
+          "before": "Wheat production grew from 700 to 1,000 tonnes ",
+          "answer": "over the period",
+          "after": ".",
+          "cue": "Subject: Wheat production. Change: growth; start: 700 tonnes; finish: 1,000 tonnes. Use the opening “Wheat production grew from 700 to 1,000 tonnes” and finish with the phrase for the whole time span.",
+          "hint": "Use the three-word time phrase beginning with over."
+        }
+      ]
+    },
+    {
+      "id": "p72",
+      "category": "time",
+      "title": "Identify the starting point",
+      "templateBefore": "X stood at A ",
+      "key": "at the beginning of the period",
+      "templateAfter": ".",
+      "note": "At the beginning of the period identifies the first point in time. At marks a point; during describes time within a period.",
+      "examples": [
+        {
+          "id": "p72-e01",
+          "before": "The unemployment rate stood at 8% ",
+          "answer": "at the beginning of the period",
+          "after": ".",
+          "cue": "Subject: The unemployment rate. First recorded value: 8%. Start with “The unemployment rate stood at 8%” and end with the phrase identifying the starting point.",
+          "hint": "Begin with at and use the noun for the start of a time span."
+        },
+        {
+          "id": "p72-e02",
+          "before": "Visitor numbers stood at 200 ",
+          "answer": "at the beginning of the period",
+          "after": ".",
+          "cue": "Subject: Visitor numbers. First recorded value: 200. Start with “Visitor numbers stood at 200” and end with the phrase identifying the starting point.",
+          "hint": "Begin with at and use the noun for the start of a time span."
+        },
+        {
+          "id": "p72-e03",
+          "before": "Annual sales stood at $40,000 ",
+          "answer": "at the beginning of the period",
+          "after": ".",
+          "cue": "Subject: Annual sales. First recorded value: $40,000. Start with “Annual sales stood at $40,000” and end with the phrase identifying the starting point.",
+          "hint": "Begin with at and use the noun for the start of a time span."
+        },
+        {
+          "id": "p72-e04",
+          "before": "The population stood at 15,000 ",
+          "answer": "at the beginning of the period",
+          "after": ".",
+          "cue": "Subject: The population. First recorded value: 15,000. Start with “The population stood at 15,000” and end with the phrase identifying the starting point.",
+          "hint": "Begin with at and use the noun for the start of a time span."
+        },
+        {
+          "id": "p72-e05",
+          "before": "The recycling rate stood at 25% ",
+          "answer": "at the beginning of the period",
+          "after": ".",
+          "cue": "Subject: The recycling rate. First recorded value: 25%. Start with “The recycling rate stood at 25%” and end with the phrase identifying the starting point.",
+          "hint": "Begin with at and use the noun for the start of a time span."
+        },
+        {
+          "id": "p72-e06",
+          "before": "Average monthly rent stood at $800 ",
+          "answer": "at the beginning of the period",
+          "after": ".",
+          "cue": "Subject: Average monthly rent. First recorded value: $800. Start with “Average monthly rent stood at $800” and end with the phrase identifying the starting point.",
+          "hint": "Begin with at and use the noun for the start of a time span."
+        },
+        {
+          "id": "p72-e07",
+          "before": "Wheat production stood at 600 tonnes ",
+          "answer": "at the beginning of the period",
+          "after": ".",
+          "cue": "Subject: Wheat production. First recorded value: 600 tonnes. Start with “Wheat production stood at 600 tonnes” and end with the phrase identifying the starting point.",
+          "hint": "Begin with at and use the noun for the start of a time span."
+        },
+        {
+          "id": "p72-e08",
+          "before": "The number of students stood at 500 ",
+          "answer": "at the beginning of the period",
+          "after": ".",
+          "cue": "Subject: The number of students. First recorded value: 500. Start with “The number of students stood at 500” and end with the phrase identifying the starting point.",
+          "hint": "Begin with at and use the noun for the start of a time span."
+        },
+        {
+          "id": "p72-e09",
+          "before": "The share of renewable energy stood at 10% ",
+          "answer": "at the beginning of the period",
+          "after": ".",
+          "cue": "Subject: The share of renewable energy. First recorded value: 10%. Start with “The share of renewable energy stood at 10%” and end with the phrase identifying the starting point.",
+          "hint": "Begin with at and use the noun for the start of a time span."
+        },
+        {
+          "id": "p72-e10",
+          "before": "Water consumption stood at 300 litres ",
+          "answer": "at the beginning of the period",
+          "after": ".",
+          "cue": "Subject: Water consumption. First recorded value: 300 litres. Start with “Water consumption stood at 300 litres” and end with the phrase identifying the starting point.",
+          "hint": "Begin with at and use the noun for the start of a time span."
+        }
+      ]
+    },
+    {
+      "id": "p73",
+      "category": "time",
+      "title": "Report a level reached by the final point",
+      "templateBefore": "X had reached A ",
+      "key": "by the end of the period",
+      "templateAfter": ".",
+      "note": "By the end means no later than the final point. Had reached is useful for describing a level attained by that past time.",
+      "examples": [
+        {
+          "id": "p73-e01",
+          "before": "Visitor numbers had reached 400 ",
+          "answer": "by the end of the period",
+          "after": ".",
+          "cue": "Subject: Visitor numbers. Level attained no later than the final point: 400. Begin with “Visitor numbers had reached 400” and add the phrase for the final time limit.",
+          "hint": "Begin with the preposition meaning no later than, then name the final point of the time span."
+        },
+        {
+          "id": "p73-e02",
+          "before": "Annual sales had reached $70,000 ",
+          "answer": "by the end of the period",
+          "after": ".",
+          "cue": "Subject: Annual sales. Level attained no later than the final point: $70,000. Begin with “Annual sales had reached $70,000” and add the phrase for the final time limit.",
+          "hint": "Begin with the preposition meaning no later than, then name the final point of the time span."
+        },
+        {
+          "id": "p73-e03",
+          "before": "The population had reached 25,000 ",
+          "answer": "by the end of the period",
+          "after": ".",
+          "cue": "Subject: The population. Level attained no later than the final point: 25,000. Begin with “The population had reached 25,000” and add the phrase for the final time limit.",
+          "hint": "Begin with the preposition meaning no later than, then name the final point of the time span."
+        },
+        {
+          "id": "p73-e04",
+          "before": "The recycling rate had reached 50% ",
+          "answer": "by the end of the period",
+          "after": ".",
+          "cue": "Subject: The recycling rate. Level attained no later than the final point: 50%. Begin with “The recycling rate had reached 50%” and add the phrase for the final time limit.",
+          "hint": "Begin with the preposition meaning no later than, then name the final point of the time span."
+        },
+        {
+          "id": "p73-e05",
+          "before": "Average monthly rent had reached $1,100 ",
+          "answer": "by the end of the period",
+          "after": ".",
+          "cue": "Subject: Average monthly rent. Level attained no later than the final point: $1,100. Begin with “Average monthly rent had reached $1,100” and add the phrase for the final time limit.",
+          "hint": "Begin with the preposition meaning no later than, then name the final point of the time span."
+        },
+        {
+          "id": "p73-e06",
+          "before": "Wheat production had reached 900 tonnes ",
+          "answer": "by the end of the period",
+          "after": ".",
+          "cue": "Subject: Wheat production. Level attained no later than the final point: 900 tonnes. Begin with “Wheat production had reached 900 tonnes” and add the phrase for the final time limit.",
+          "hint": "Begin with the preposition meaning no later than, then name the final point of the time span."
+        },
+        {
+          "id": "p73-e07",
+          "before": "The number of students had reached 800 ",
+          "answer": "by the end of the period",
+          "after": ".",
+          "cue": "Subject: The number of students. Level attained no later than the final point: 800. Begin with “The number of students had reached 800” and add the phrase for the final time limit.",
+          "hint": "Begin with the preposition meaning no later than, then name the final point of the time span."
+        },
+        {
+          "id": "p73-e08",
+          "before": "The share of renewable energy had reached 30% ",
+          "answer": "by the end of the period",
+          "after": ".",
+          "cue": "Subject: The share of renewable energy. Level attained no later than the final point: 30%. Begin with “The share of renewable energy had reached 30%” and add the phrase for the final time limit.",
+          "hint": "Begin with the preposition meaning no later than, then name the final point of the time span."
+        },
+        {
+          "id": "p73-e09",
+          "before": "Water consumption had reached 350 litres ",
+          "answer": "by the end of the period",
+          "after": ".",
+          "cue": "Subject: Water consumption. Level attained no later than the final point: 350 litres. Begin with “Water consumption had reached 350 litres” and add the phrase for the final time limit.",
+          "hint": "Begin with the preposition meaning no later than, then name the final point of the time span."
+        },
+        {
+          "id": "p73-e10",
+          "before": "The number of train journeys had reached 2,000 ",
+          "answer": "by the end of the period",
+          "after": ".",
+          "cue": "Subject: The number of train journeys. Level attained no later than the final point: 2,000. Begin with “The number of train journeys had reached 2,000” and add the phrase for the final time limit.",
+          "hint": "Begin with the preposition meaning no later than, then name the final point of the time span."
+        }
+      ]
+    },
+    {
+      "id": "p74",
+      "category": "time",
+      "title": "Give the two boundaries of a period",
+      "templateBefore": "X changed ",
+      "key": "between YEAR and YEAR",
+      "templateAfter": ".",
+      "note": "Use between with and: between 2010 and 2020. Use from with to: from 2010 to 2020. Do not mix the pairs.",
+      "examples": [
+        {
+          "id": "p74-e01",
+          "before": "Visitor numbers doubled ",
+          "answer": "between 2009 and 2019",
+          "after": ".",
+          "cue": "Subject: Visitor numbers. Change: 100 to 200. First year: 2009; last year: 2019. Begin with “Visitor numbers doubled” and give both time boundaries using between.",
+          "hint": "Use the paired boundary words from the pattern, with the earlier year first."
+        },
+        {
+          "id": "p74-e02",
+          "before": "Annual sales increased ",
+          "answer": "between 2012 and 2018",
+          "after": ".",
+          "cue": "Subject: Annual sales. Change: a rise. First year: 2012; last year: 2018. Begin with “Annual sales increased” and give both time boundaries using between.",
+          "hint": "Use the paired boundary words from the pattern, with the earlier year first."
+        },
+        {
+          "id": "p74-e03",
+          "before": "The recycling rate rose ",
+          "answer": "between 2005 and 2015",
+          "after": ".",
+          "cue": "Subject: The recycling rate. Change: a rise. First year: 2005; last year: 2015. Begin with “The recycling rate rose” and give both time boundaries using between.",
+          "hint": "Use the paired boundary words from the pattern, with the earlier year first."
+        },
+        {
+          "id": "p74-e04",
+          "before": "Coal consumption declined ",
+          "answer": "between 2014 and 2022",
+          "after": ".",
+          "cue": "Subject: Coal consumption. Change: a fall. First year: 2014; last year: 2022. Begin with “Coal consumption declined” and give both time boundaries using between.",
+          "hint": "Use the paired boundary words from the pattern, with the earlier year first."
+        },
+        {
+          "id": "p74-e05",
+          "before": "The population grew ",
+          "answer": "between 1990 and 2000",
+          "after": ".",
+          "cue": "Subject: The population. Change: growth. First year: 1990; last year: 2000. Begin with “The population grew” and give both time boundaries using between.",
+          "hint": "Use the paired boundary words from the pattern, with the earlier year first."
+        },
+        {
+          "id": "p74-e06",
+          "before": "Average monthly rent increased ",
+          "answer": "between 2016 and 2021",
+          "after": ".",
+          "cue": "Subject: Average monthly rent. Change: a rise. First year: 2016; last year: 2021. Begin with “Average monthly rent increased” and give both time boundaries using between.",
+          "hint": "Use the paired boundary words from the pattern, with the earlier year first."
+        },
+        {
+          "id": "p74-e07",
+          "before": "Wheat production fell ",
+          "answer": "between 2011 and 2019",
+          "after": ".",
+          "cue": "Subject: Wheat production. Change: a fall. First year: 2011; last year: 2019. Begin with “Wheat production fell” and give both time boundaries using between.",
+          "hint": "Use the paired boundary words from the pattern, with the earlier year first."
+        },
+        {
+          "id": "p74-e08",
+          "before": "The number of students tripled ",
+          "answer": "between 2000 and 2010",
+          "after": ".",
+          "cue": "Subject: The number of students. Change: 300 to 900. First year: 2000; last year: 2010. Begin with “The number of students tripled” and give both time boundaries using between.",
+          "hint": "Use the paired boundary words from the pattern, with the earlier year first."
+        },
+        {
+          "id": "p74-e09",
+          "before": "The unemployment rate decreased ",
+          "answer": "between 2013 and 2017",
+          "after": ".",
+          "cue": "Subject: The unemployment rate. Change: a fall. First year: 2013; last year: 2017. Begin with “The unemployment rate decreased” and give both time boundaries using between.",
+          "hint": "Use the paired boundary words from the pattern, with the earlier year first."
+        },
+        {
+          "id": "p74-e10",
+          "before": "The share of renewable energy rose ",
+          "answer": "between 2008 and 2023",
+          "after": ".",
+          "cue": "Subject: The share of renewable energy. Change: a rise. First year: 2008; last year: 2023. Begin with “The share of renewable energy rose” and give both time boundaries using between.",
+          "hint": "Use the paired boundary words from the pattern, with the earlier year first."
+        }
+      ]
+    },
+    {
+      "id": "p75",
+      "category": "time",
+      "title": "Report a forecast shown in the chart",
+      "templateBefore": "X ",
+      "key": "is projected to reach",
+      "templateAfter": " A by YEAR.",
+      "note": "Use this only when the chart explicitly presents a projection or forecast. It reports the chart’s estimate, not your own prediction or a guaranteed result.",
+      "examples": [
+        {
+          "id": "p75-e01",
+          "before": "The population ",
+          "answer": "is projected to reach",
+          "after": " 50,000 by 2030.",
+          "cue": "The chart explicitly labels this as a forecast. Subject: The population. Projected value: 50,000. Target year: 2030. Report the projection using “by” before the year.",
+          "hint": "Use a present passive forecast phrase followed by an infinitive. The chart supplies the prediction."
+        },
+        {
+          "id": "p75-e02",
+          "before": "Annual revenue ",
+          "answer": "is projected to reach",
+          "after": " $2 million by 2035.",
+          "cue": "The chart explicitly labels this as a forecast. Subject: Annual revenue. Projected value: $2 million. Target year: 2035. Report the projection using “by” before the year.",
+          "hint": "Use a present passive forecast phrase followed by an infinitive. The chart supplies the prediction."
+        },
+        {
+          "id": "p75-e03",
+          "before": "The recycling rate ",
+          "answer": "is projected to reach",
+          "after": " 65% by 2030.",
+          "cue": "The chart explicitly labels this as a forecast. Subject: The recycling rate. Projected value: 65%. Target year: 2030. Report the projection using “by” before the year.",
+          "hint": "Use a present passive forecast phrase followed by an infinitive. The chart supplies the prediction."
+        },
+        {
+          "id": "p75-e04",
+          "before": "The number of visitors ",
+          "answer": "is projected to reach",
+          "after": " 800,000 by 2040.",
+          "cue": "The chart explicitly labels this as a forecast. Subject: The number of visitors. Projected value: 800,000. Target year: 2040. Report the projection using “by” before the year.",
+          "hint": "Use a present passive forecast phrase followed by an infinitive. The chart supplies the prediction."
+        },
+        {
+          "id": "p75-e05",
+          "before": "Electricity demand ",
+          "answer": "is projected to reach",
+          "after": " 900 MWh by 2032.",
+          "cue": "The chart explicitly labels this as a forecast. Subject: Electricity demand. Projected value: 900 MWh. Target year: 2032. Report the projection using “by” before the year.",
+          "hint": "Use a present passive forecast phrase followed by an infinitive. The chart supplies the prediction."
+        },
+        {
+          "id": "p75-e06",
+          "before": "Average monthly rent ",
+          "answer": "is projected to reach",
+          "after": " $1,500 by 2030.",
+          "cue": "The chart explicitly labels this as a forecast. Subject: Average monthly rent. Projected value: $1,500. Target year: 2030. Report the projection using “by” before the year.",
+          "hint": "Use a present passive forecast phrase followed by an infinitive. The chart supplies the prediction."
+        },
+        {
+          "id": "p75-e07",
+          "before": "The share of renewable energy ",
+          "answer": "is projected to reach",
+          "after": " 45% by 2040.",
+          "cue": "The chart explicitly labels this as a forecast. Subject: The share of renewable energy. Projected value: 45%. Target year: 2040. Report the projection using “by” before the year.",
+          "hint": "Use a present passive forecast phrase followed by an infinitive. The chart supplies the prediction."
+        },
+        {
+          "id": "p75-e08",
+          "before": "Water demand ",
+          "answer": "is projected to reach",
+          "after": " 2,000 cubic metres by 2035.",
+          "cue": "The chart explicitly labels this as a forecast. Subject: Water demand. Projected value: 2,000 cubic metres. Target year: 2035. Report the projection using “by” before the year.",
+          "hint": "Use a present passive forecast phrase followed by an infinitive. The chart supplies the prediction."
+        },
+        {
+          "id": "p75-e09",
+          "before": "Student enrolment ",
+          "answer": "is projected to reach",
+          "after": " 4,000 by 2031.",
+          "cue": "The chart explicitly labels this as a forecast. Subject: Student enrolment. Projected value: 4,000. Target year: 2031. Report the projection using “by” before the year.",
+          "hint": "Use a present passive forecast phrase followed by an infinitive. The chart supplies the prediction."
+        },
+        {
+          "id": "p75-e10",
+          "before": "The area of protected forest ",
+          "answer": "is projected to reach",
+          "after": " 3,000 hectares by 2045.",
+          "cue": "The chart explicitly labels this as a forecast. Subject: The area of protected forest. Projected value: 3,000 hectares. Target year: 2045. Report the projection using “by” before the year.",
+          "hint": "Use a present passive forecast phrase followed by an infinitive. The chart supplies the prediction."
+        }
+      ]
+    },
+    {
+      "id": "p76",
+      "category": "measures",
+      "title": "Report a value at a particular time",
+      "templateBefore": "X ",
+      "key": "stood at A",
+      "templateAfter": " in YEAR.",
+      "note": "“Stood at” gives the value at a particular time. Use “at” for the level; this phrase does not itself describe an increase or decrease.",
+      "examples": [
+        {
+          "id": "p76-e01",
+          "before": "The recycling rate ",
+          "answer": "stood at 45%",
+          "after": " in 2020.",
+          "cue": "The recycling rate · 2020: 45% · report its value in that year.",
+          "hint": "Use the past form of stand, followed by at and the stated value."
+        },
+        {
+          "id": "p76-e02",
+          "before": "The unemployment rate ",
+          "answer": "stood at 6%",
+          "after": " in 2015.",
+          "cue": "The unemployment rate · 2015: 6% · report its value in that year.",
+          "hint": "Use the past form of stand, followed by at and the stated value."
+        },
+        {
+          "id": "p76-e03",
+          "before": "The number of museum visitors ",
+          "answer": "stood at 12,000",
+          "after": " in 2018.",
+          "cue": "The number of museum visitors · 2018: 12,000 · report its value in that year.",
+          "hint": "Use the past form of stand, followed by at and the stated value."
+        },
+        {
+          "id": "p76-e04",
+          "before": "Annual electricity consumption ",
+          "answer": "stood at 80 million kWh",
+          "after": " in 2010.",
+          "cue": "Annual electricity consumption · 2010: 80 million kWh · report its value in that year.",
+          "hint": "Use the past form of stand, followed by at and the stated value."
+        },
+        {
+          "id": "p76-e05",
+          "before": "The proportion of degraded land ",
+          "answer": "stood at 23%",
+          "after": " in 2019.",
+          "cue": "The proportion of degraded land · 2019: 23% · report its value in that year.",
+          "hint": "Use the past form of stand, followed by at and the stated value."
+        },
+        {
+          "id": "p76-e06",
+          "before": "Average monthly rent ",
+          "answer": "stood at $1,200",
+          "after": " in 2021.",
+          "cue": "Average monthly rent · 2021: $1,200 · report its value in that year.",
+          "hint": "Use the past form of stand, followed by at and the stated value."
+        },
+        {
+          "id": "p76-e07",
+          "before": "The population of the town ",
+          "answer": "stood at 45,000",
+          "after": " in 2016.",
+          "cue": "The population of the town · 2016: 45,000 · report its value in that year.",
+          "hint": "Use the past form of stand, followed by at and the stated value."
+        },
+        {
+          "id": "p76-e08",
+          "before": "The share of rail journeys ",
+          "answer": "stood at 30%",
+          "after": " in 2022.",
+          "cue": "The share of rail journeys · 2022: 30% · report its value in that year.",
+          "hint": "Use the past form of stand, followed by at and the stated value."
+        },
+        {
+          "id": "p76-e09",
+          "before": "Total annual expenditure ",
+          "answer": "stood at $2 million",
+          "after": " in 2017.",
+          "cue": "Total annual expenditure · 2017: $2 million · report its value in that year.",
+          "hint": "Use the past form of stand, followed by at and the stated value."
+        },
+        {
+          "id": "p76-e10",
+          "before": "Average daily water use ",
+          "answer": "stood at 150 litres per person",
+          "after": " in 2014.",
+          "cue": "Average daily water use · 2014: 150 litres per person · report its value in that year.",
+          "hint": "Use the past form of stand, followed by at and the stated value."
+        }
+      ]
+    },
+    {
+      "id": "p77",
+      "category": "measures",
+      "title": "Use number with countable things",
+      "templateBefore": "In YEAR, ",
+      "key": "the number of",
+      "templateAfter": " X was A.",
+      "note": "Use “the number of” with plural countable nouns, such as visitors or cars. The main subject is the singular noun “number”, so write “the number of visitors was”.",
+      "examples": [
+        {
+          "id": "p77-e01",
+          "before": "In 2020, ",
+          "answer": "the number of",
+          "after": " museum visitors was 12,000.",
+          "cue": "2020 · museum visitors: 12,000 · begin “In 2020,” and end with “was 12,000”.",
+          "hint": "Use the three-word phrase for how many countable things there are."
+        },
+        {
+          "id": "p77-e02",
+          "before": "In 2019, ",
+          "answer": "the number of",
+          "after": " international students was 8,500.",
+          "cue": "2019 · international students: 8,500 · begin “In 2019,” and end with “was 8,500”.",
+          "hint": "Use the three-word phrase for how many countable things there are."
+        },
+        {
+          "id": "p77-e03",
+          "before": "In 2015, ",
+          "answer": "the number of",
+          "after": " households with internet access was 24,000.",
+          "cue": "2015 · households with internet access: 24,000 · begin “In 2015,” and end with “was 24,000”.",
+          "hint": "Use the three-word phrase for how many countable things there are."
+        },
+        {
+          "id": "p77-e04",
+          "before": "In 2021, ",
+          "answer": "the number of",
+          "after": " rail passengers was 350,000.",
+          "cue": "2021 · rail passengers: 350,000 · begin “In 2021,” and end with “was 350,000”.",
+          "hint": "Use the three-word phrase for how many countable things there are."
+        },
+        {
+          "id": "p77-e05",
+          "before": "In 2018, ",
+          "answer": "the number of",
+          "after": " employees in manufacturing was 6,200.",
+          "cue": "2018 · employees in manufacturing: 6,200 · begin “In 2018,” and end with “was 6,200”.",
+          "hint": "Use the three-word phrase for how many countable things there are."
+        },
+        {
+          "id": "p77-e06",
+          "before": "In 2022, ",
+          "answer": "the number of",
+          "after": " electric cars sold was 4,800.",
+          "cue": "2022 · electric cars sold: 4,800 · begin “In 2022,” and end with “was 4,800”.",
+          "hint": "Use the three-word phrase for how many countable things there are."
+        },
+        {
+          "id": "p77-e07",
+          "before": "In 2017, ",
+          "answer": "the number of",
+          "after": " new homes built was 1,500.",
+          "cue": "2017 · new homes built: 1,500 · begin “In 2017,” and end with “was 1,500”.",
+          "hint": "Use the three-word phrase for how many countable things there are."
+        },
+        {
+          "id": "p77-e08",
+          "before": "In 2016, ",
+          "answer": "the number of",
+          "after": " daily bus journeys was 900.",
+          "cue": "2016 · daily bus journeys: 900 · begin “In 2016,” and end with “was 900”.",
+          "hint": "Use the three-word phrase for how many countable things there are."
+        },
+        {
+          "id": "p77-e09",
+          "before": "In 2010, ",
+          "answer": "the number of",
+          "after": " people living in the town was 45,000.",
+          "cue": "2010 · people living in the town: 45,000 · begin “In 2010,” and end with “was 45,000”.",
+          "hint": "Use the three-word phrase for how many countable things there are."
+        },
+        {
+          "id": "p77-e10",
+          "before": "In 2014, ",
+          "answer": "the number of",
+          "after": " tourists visiting the island was 76,000.",
+          "cue": "2014 · tourists visiting the island: 76,000 · begin “In 2014,” and end with “was 76,000”.",
+          "hint": "Use the three-word phrase for how many countable things there are."
+        }
+      ]
+    },
+    {
+      "id": "p78",
+      "category": "measures",
+      "title": "Use amount with uncountable things",
+      "templateBefore": "In YEAR, ",
+      "key": "the amount of",
+      "templateAfter": " X was A.",
+      "note": "Use “the amount of” with uncountable nouns, such as water, waste, money or energy. Use “the number of” for countable items such as bottles or households.",
+      "examples": [
+        {
+          "id": "p78-e01",
+          "before": "In 2020, ",
+          "answer": "the amount of",
+          "after": " water consumed was 500,000 litres.",
+          "cue": "2020 · water consumed: 500,000 litres · begin “In 2020,” and end with “was 500,000 litres”.",
+          "hint": "Use the three-word phrase for how much of an uncountable thing there is."
+        },
+        {
+          "id": "p78-e02",
+          "before": "In 2015, ",
+          "answer": "the amount of",
+          "after": " electricity generated was 80 million kWh.",
+          "cue": "2015 · electricity generated: 80 million kWh · begin “In 2015,” and end with “was 80 million kWh”.",
+          "hint": "Use the three-word phrase for how much of an uncountable thing there is."
+        },
+        {
+          "id": "p78-e03",
+          "before": "In 2018, ",
+          "answer": "the amount of",
+          "after": " waste recycled was 12,000 tonnes.",
+          "cue": "2018 · waste recycled: 12,000 tonnes · begin “In 2018,” and end with “was 12,000 tonnes”.",
+          "hint": "Use the three-word phrase for how much of an uncountable thing there is."
+        },
+        {
+          "id": "p78-e04",
+          "before": "In 2021, ",
+          "answer": "the amount of",
+          "after": " money spent on transport was $3 million.",
+          "cue": "2021 · money spent on transport: $3 million · begin “In 2021,” and end with “was $3 million”.",
+          "hint": "Use the three-word phrase for how much of an uncountable thing there is."
+        },
+        {
+          "id": "p78-e05",
+          "before": "In 2010, ",
+          "answer": "the amount of",
+          "after": " coal imported was 400,000 tonnes.",
+          "cue": "2010 · coal imported: 400,000 tonnes · begin “In 2010,” and end with “was 400,000 tonnes”.",
+          "hint": "Use the three-word phrase for how much of an uncountable thing there is."
+        },
+        {
+          "id": "p78-e06",
+          "before": "In 2017, ",
+          "answer": "the amount of",
+          "after": " food wasted was 900 tonnes.",
+          "cue": "2017 · food wasted: 900 tonnes · begin “In 2017,” and end with “was 900 tonnes”.",
+          "hint": "Use the three-word phrase for how much of an uncountable thing there is."
+        },
+        {
+          "id": "p78-e07",
+          "before": "In 2016, ",
+          "answer": "the amount of",
+          "after": " oil consumed was 2 million barrels.",
+          "cue": "2016 · oil consumed: 2 million barrels · begin “In 2016,” and end with “was 2 million barrels”.",
+          "hint": "Use the three-word phrase for how much of an uncountable thing there is."
+        },
+        {
+          "id": "p78-e08",
+          "before": "In 2019, ",
+          "answer": "the amount of",
+          "after": " gas produced was 6 million cubic metres.",
+          "cue": "2019 · gas produced: 6 million cubic metres · begin “In 2019,” and end with “was 6 million cubic metres”.",
+          "hint": "Use the three-word phrase for how much of an uncountable thing there is."
+        },
+        {
+          "id": "p78-e09",
+          "before": "In 2014, ",
+          "answer": "the amount of",
+          "after": " paper collected was 250 tonnes.",
+          "cue": "2014 · paper collected: 250 tonnes · begin “In 2014,” and end with “was 250 tonnes”.",
+          "hint": "Use the three-word phrase for how much of an uncountable thing there is."
+        },
+        {
+          "id": "p78-e10",
+          "before": "In 2022, ",
+          "answer": "the amount of",
+          "after": " energy used was 15 million kWh.",
+          "cue": "2022 · energy used: 15 million kWh · begin “In 2022,” and end with “was 15 million kWh”.",
+          "hint": "Use the three-word phrase for how much of an uncountable thing there is."
+        }
+      ]
+    },
+    {
+      "id": "p79",
+      "category": "measures",
+      "title": "Describe a share with proportion",
+      "templateBefore": "In YEAR, ",
+      "key": "the proportion of",
+      "templateAfter": " X was A%.",
+      "note": "“Proportion” means a part of a whole. It can be expressed as a percentage or fraction; it is not the same as the absolute number of people or items.",
+      "examples": [
+        {
+          "id": "p79-e01",
+          "before": "In 2020, ",
+          "answer": "the proportion of",
+          "after": " residents who cycled to work was 20%.",
+          "cue": "2020 · share of residents who cycled to work: 20% · begin “In 2020,” and report the share.",
+          "hint": "Use the three-word phrase beginning with the that means the share of a whole."
+        },
+        {
+          "id": "p79-e02",
+          "before": "In 2021, ",
+          "answer": "the proportion of",
+          "after": " households with internet access was 85%.",
+          "cue": "2021 · share of households with internet access: 85% · begin “In 2021,” and report the share.",
+          "hint": "Use the three-word phrase beginning with the that means the share of a whole."
+        },
+        {
+          "id": "p79-e03",
+          "before": "In 2018, ",
+          "answer": "the proportion of",
+          "after": " students studying science was 30%.",
+          "cue": "2018 · share of students studying science: 30% · begin “In 2018,” and report the share.",
+          "hint": "Use the three-word phrase beginning with the that means the share of a whole."
+        },
+        {
+          "id": "p79-e04",
+          "before": "In 2015, ",
+          "answer": "the proportion of",
+          "after": " farmland affected by erosion was 18%.",
+          "cue": "2015 · share of farmland affected by erosion: 18% · begin “In 2015,” and report the share.",
+          "hint": "Use the three-word phrase beginning with the that means the share of a whole."
+        },
+        {
+          "id": "p79-e05",
+          "before": "In 2019, ",
+          "answer": "the proportion of",
+          "after": " commuters using buses was 35%.",
+          "cue": "2019 · share of commuters using buses: 35% · begin “In 2019,” and report the share.",
+          "hint": "Use the three-word phrase beginning with the that means the share of a whole."
+        },
+        {
+          "id": "p79-e06",
+          "before": "In 2016, ",
+          "answer": "the proportion of",
+          "after": " electricity generated from wind was 12%.",
+          "cue": "2016 · share of electricity generated from wind: 12% · begin “In 2016,” and report the share.",
+          "hint": "Use the three-word phrase beginning with the that means the share of a whole."
+        },
+        {
+          "id": "p79-e07",
+          "before": "In 2010, ",
+          "answer": "the proportion of",
+          "after": " waste sent to landfill was 40%.",
+          "cue": "2010 · share of waste sent to landfill: 40% · begin “In 2010,” and report the share.",
+          "hint": "Use the three-word phrase beginning with the that means the share of a whole."
+        },
+        {
+          "id": "p79-e08",
+          "before": "In 2017, ",
+          "answer": "the proportion of",
+          "after": " employees working part-time was 25%.",
+          "cue": "2017 · share of employees working part-time: 25% · begin “In 2017,” and report the share.",
+          "hint": "Use the three-word phrase beginning with the that means the share of a whole."
+        },
+        {
+          "id": "p79-e09",
+          "before": "In 2014, ",
+          "answer": "the proportion of",
+          "after": " tourists travelling by air was 70%.",
+          "cue": "2014 · share of tourists travelling by air: 70% · begin “In 2014,” and report the share.",
+          "hint": "Use the three-word phrase beginning with the that means the share of a whole."
+        },
+        {
+          "id": "p79-e10",
+          "before": "In 2022, ",
+          "answer": "the proportion of",
+          "after": " adults attending evening classes was 15%.",
+          "cue": "2022 · share of adults attending evening classes: 15% · begin “In 2022,” and report the share.",
+          "hint": "Use the three-word phrase beginning with the that means the share of a whole."
+        }
+      ]
+    },
+    {
+      "id": "p80",
+      "category": "measures",
+      "title": "Name a share measured out of 100",
+      "templateBefore": "In YEAR, ",
+      "key": "the percentage of",
+      "templateAfter": " X was A%.",
+      "note": "A percentage expresses a share out of 100. “The percentage of households with internet access was 60%” describes a share; “the number of households with internet access was 600” describes a count.",
+      "examples": [
+        {
+          "id": "p80-e01",
+          "before": "In 2020, ",
+          "answer": "the percentage of",
+          "after": " land affected by degradation was 23%.",
+          "cue": "2020 · share out of 100 for land affected by degradation: 23% · begin “In 2020,”.",
+          "hint": "Use the three-word phrase for a share expressed out of 100."
+        },
+        {
+          "id": "p80-e02",
+          "before": "In 2015, ",
+          "answer": "the percentage of",
+          "after": " households owning a car was 72%.",
+          "cue": "2015 · share out of 100 for households owning a car: 72% · begin “In 2015,”.",
+          "hint": "Use the three-word phrase for a share expressed out of 100."
+        },
+        {
+          "id": "p80-e03",
+          "before": "In 2018, ",
+          "answer": "the percentage of",
+          "after": " students completing the course was 88%.",
+          "cue": "2018 · share out of 100 for students completing the course: 88% · begin “In 2018,”.",
+          "hint": "Use the three-word phrase for a share expressed out of 100."
+        },
+        {
+          "id": "p80-e04",
+          "before": "In 2021, ",
+          "answer": "the percentage of",
+          "after": " workers using public transport was 42%.",
+          "cue": "2021 · share out of 100 for workers using public transport: 42% · begin “In 2021,”.",
+          "hint": "Use the three-word phrase for a share expressed out of 100."
+        },
+        {
+          "id": "p80-e05",
+          "before": "In 2010, ",
+          "answer": "the percentage of",
+          "after": " electricity generated from coal was 55%.",
+          "cue": "2010 · share out of 100 for electricity generated from coal: 55% · begin “In 2010,”.",
+          "hint": "Use the three-word phrase for a share expressed out of 100."
+        },
+        {
+          "id": "p80-e06",
+          "before": "In 2017, ",
+          "answer": "the percentage of",
+          "after": " waste that was recycled was 36%.",
+          "cue": "2017 · share out of 100 for waste that was recycled: 36% · begin “In 2017,”.",
+          "hint": "Use the three-word phrase for a share expressed out of 100."
+        },
+        {
+          "id": "p80-e07",
+          "before": "In 2016, ",
+          "answer": "the percentage of",
+          "after": " residents aged over 65 was 19%.",
+          "cue": "2016 · share out of 100 for residents aged over 65: 19% · begin “In 2016,”.",
+          "hint": "Use the three-word phrase for a share expressed out of 100."
+        },
+        {
+          "id": "p80-e08",
+          "before": "In 2019, ",
+          "answer": "the percentage of",
+          "after": " businesses selling online was 64%.",
+          "cue": "2019 · share out of 100 for businesses selling online: 64% · begin “In 2019,”.",
+          "hint": "Use the three-word phrase for a share expressed out of 100."
+        },
+        {
+          "id": "p80-e09",
+          "before": "In 2014, ",
+          "answer": "the percentage of",
+          "after": " journeys made on foot was 11%.",
+          "cue": "2014 · share out of 100 for journeys made on foot: 11% · begin “In 2014,”.",
+          "hint": "Use the three-word phrase for a share expressed out of 100."
+        },
+        {
+          "id": "p80-e10",
+          "before": "In 2022, ",
+          "answer": "the percentage of",
+          "after": " homes using solar power was 27%.",
+          "cue": "2022 · share out of 100 for homes using solar power: 27% · begin “In 2022,”.",
+          "hint": "Use the three-word phrase for a share expressed out of 100."
+        }
+      ]
+    },
+    {
+      "id": "p81",
+      "category": "measures",
+      "title": "Report an average",
+      "templateBefore": "",
+      "key": "On average,",
+      "templateAfter": " X ...",
+      "note": "“On average” describes a mean value across the group. It does not mean every person or household had that exact value. Use it only when an average is provided or can be calculated from the data.",
+      "examples": [
+        {
+          "id": "p81-e01",
+          "before": "",
+          "answer": "On average,",
+          "after": " households spent $500 per month on food.",
+          "cue": "Report the mean · households; monthly spending on food: $500 · put the average phrase at the beginning.",
+          "hint": "Begin with the two-word phrase for a mean value, followed by a comma."
+        },
+        {
+          "id": "p81-e02",
+          "before": "",
+          "answer": "On average,",
+          "after": " commuters spent 45 minutes travelling to work each day.",
+          "cue": "Report the mean · commuters; daily time spent travelling to work: 45 minutes · put the average phrase at the beginning.",
+          "hint": "Begin with the two-word phrase for a mean value, followed by a comma."
+        },
+        {
+          "id": "p81-e03",
+          "before": "",
+          "answer": "On average,",
+          "after": " students studied for 12 hours per week.",
+          "cue": "Report the mean · students; weekly study time: 12 hours · put the average phrase at the beginning.",
+          "hint": "Begin with the two-word phrase for a mean value, followed by a comma."
+        },
+        {
+          "id": "p81-e04",
+          "before": "",
+          "answer": "On average,",
+          "after": " visitors stayed for four nights.",
+          "cue": "Report the mean · visitors; length of stay: four nights · put the average phrase at the beginning.",
+          "hint": "Begin with the two-word phrase for a mean value, followed by a comma."
+        },
+        {
+          "id": "p81-e05",
+          "before": "",
+          "answer": "On average,",
+          "after": " residents used 150 litres of water per day.",
+          "cue": "Report the mean · residents; daily water use: 150 litres · put the average phrase at the beginning.",
+          "hint": "Begin with the two-word phrase for a mean value, followed by a comma."
+        },
+        {
+          "id": "p81-e06",
+          "before": "",
+          "answer": "On average,",
+          "after": " employees worked 38 hours per week.",
+          "cue": "Report the mean · employees; weekly working time: 38 hours · put the average phrase at the beginning.",
+          "hint": "Begin with the two-word phrase for a mean value, followed by a comma."
+        },
+        {
+          "id": "p81-e07",
+          "before": "",
+          "answer": "On average,",
+          "after": " families owned two cars.",
+          "cue": "Report the mean · families; car ownership: two cars · put the average phrase at the beginning.",
+          "hint": "Begin with the two-word phrase for a mean value, followed by a comma."
+        },
+        {
+          "id": "p81-e08",
+          "before": "",
+          "answer": "On average,",
+          "after": " tourists spent $900 per trip.",
+          "cue": "Report the mean · tourists; spending per trip: $900 · put the average phrase at the beginning.",
+          "hint": "Begin with the two-word phrase for a mean value, followed by a comma."
+        },
+        {
+          "id": "p81-e09",
+          "before": "",
+          "answer": "On average,",
+          "after": " adults read six books per year.",
+          "cue": "Report the mean · adults; annual reading: six books · put the average phrase at the beginning.",
+          "hint": "Begin with the two-word phrase for a mean value, followed by a comma."
+        },
+        {
+          "id": "p81-e10",
+          "before": "",
+          "answer": "On average,",
+          "after": " households generated 8 kg of waste per week.",
+          "cue": "Report the mean · households; weekly waste generation: 8 kg · put the average phrase at the beginning.",
+          "hint": "Begin with the two-word phrase for a mean value, followed by a comma."
+        }
+      ]
+    },
+    {
+      "id": "p82",
+      "category": "measures",
+      "title": "Express a figure per person",
+      "templateBefore": "X ",
+      "key": "per capita",
+      "templateAfter": " was A in YEAR.",
+      "note": "“Per capita” means per person. It is not the total for the country or group. Keep the units and time scale shown in the chart, such as litres per person per day.",
+      "examples": [
+        {
+          "id": "p82-e01",
+          "before": "Electricity consumption ",
+          "answer": "per capita",
+          "after": " was 4,000 kWh in 2020.",
+          "cue": "2020 · electricity consumption per person: 4,000 kWh · put the two-word per-person phrase after “Electricity consumption”.",
+          "hint": "Use the two-word Latin phrase meaning per person."
+        },
+        {
+          "id": "p82-e02",
+          "before": "Water consumption ",
+          "answer": "per capita",
+          "after": " was 150 litres per day in 2015.",
+          "cue": "2015 · water consumption per person: 150 litres per day · put the two-word per-person phrase after “Water consumption”.",
+          "hint": "Use the two-word Latin phrase meaning per person."
+        },
+        {
+          "id": "p82-e03",
+          "before": "Annual food expenditure ",
+          "answer": "per capita",
+          "after": " was $3,000 in 2018.",
+          "cue": "2018 · annual food expenditure per person: $3,000 · put the two-word per-person phrase after “Annual food expenditure”.",
+          "hint": "Use the two-word Latin phrase meaning per person."
+        },
+        {
+          "id": "p82-e04",
+          "before": "Annual waste generation ",
+          "answer": "per capita",
+          "after": " was 450 kg in 2021.",
+          "cue": "2021 · annual waste generation per person: 450 kg · put the two-word per-person phrase after “Annual waste generation”.",
+          "hint": "Use the two-word Latin phrase meaning per person."
+        },
+        {
+          "id": "p82-e05",
+          "before": "Annual carbon emissions ",
+          "answer": "per capita",
+          "after": " were 6 tonnes in 2010.",
+          "cue": "2010 · annual carbon emissions per person: 6 tonnes · put the two-word per-person phrase after “Annual carbon emissions”.",
+          "hint": "Use the two-word Latin phrase meaning per person."
+        },
+        {
+          "id": "p82-e06",
+          "before": "Annual healthcare expenditure ",
+          "answer": "per capita",
+          "after": " was $2,500 in 2017.",
+          "cue": "2017 · annual healthcare expenditure per person: $2,500 · put the two-word per-person phrase after “Annual healthcare expenditure”.",
+          "hint": "Use the two-word Latin phrase meaning per person."
+        },
+        {
+          "id": "p82-e07",
+          "before": "Annual income ",
+          "answer": "per capita",
+          "after": " was $35,000 in 2016.",
+          "cue": "2016 · annual income per person: $35,000 · put the two-word per-person phrase after “Annual income”.",
+          "hint": "Use the two-word Latin phrase meaning per person."
+        },
+        {
+          "id": "p82-e08",
+          "before": "Annual energy consumption ",
+          "answer": "per capita",
+          "after": " was 20,000 kWh in 2019.",
+          "cue": "2019 · annual energy consumption per person: 20,000 kWh · put the two-word per-person phrase after “Annual energy consumption”.",
+          "hint": "Use the two-word Latin phrase meaning per person."
+        },
+        {
+          "id": "p82-e09",
+          "before": "Annual paper consumption ",
+          "answer": "per capita",
+          "after": " was 50 kg in 2014.",
+          "cue": "2014 · annual paper consumption per person: 50 kg · put the two-word per-person phrase after “Annual paper consumption”.",
+          "hint": "Use the two-word Latin phrase meaning per person."
+        },
+        {
+          "id": "p82-e10",
+          "before": "Annual public transport spending ",
+          "answer": "per capita",
+          "after": " was $600 in 2022.",
+          "cue": "2022 · annual public transport spending per person: $600 · put the two-word per-person phrase after “Annual public transport spending”.",
+          "hint": "Use the two-word Latin phrase meaning per person."
+        }
+      ]
+    },
+    {
+      "id": "p83",
+      "category": "measures",
+      "title": "Name the total quantity used",
+      "templateBefore": "",
+      "key": "Total consumption",
+      "templateAfter": " of X was A in YEAR.",
+      "note": "“Consumption” means the quantity used. “Total consumption” gives the combined amount for the whole group, rather than the amount per person. Keep the chart’s units.",
+      "examples": [
+        {
+          "id": "p83-e01",
+          "before": "",
+          "answer": "Total consumption",
+          "after": " of electricity was 80 million kWh in 2020.",
+          "cue": "2020 · combined quantity of electricity used: 80 million kWh · begin with the phrase for the total quantity used.",
+          "hint": "Begin with total and the noun meaning the quantity used."
+        },
+        {
+          "id": "p83-e02",
+          "before": "",
+          "answer": "Total consumption",
+          "after": " of water was 5 million litres in 2015.",
+          "cue": "2015 · combined quantity of water used: 5 million litres · begin with the phrase for the total quantity used.",
+          "hint": "Begin with total and the noun meaning the quantity used."
+        },
+        {
+          "id": "p83-e03",
+          "before": "",
+          "answer": "Total consumption",
+          "after": " of coal was 2 million tonnes in 2018.",
+          "cue": "2018 · combined quantity of coal used: 2 million tonnes · begin with the phrase for the total quantity used.",
+          "hint": "Begin with total and the noun meaning the quantity used."
+        },
+        {
+          "id": "p83-e04",
+          "before": "",
+          "answer": "Total consumption",
+          "after": " of oil was 3 million barrels in 2021.",
+          "cue": "2021 · combined quantity of oil used: 3 million barrels · begin with the phrase for the total quantity used.",
+          "hint": "Begin with total and the noun meaning the quantity used."
+        },
+        {
+          "id": "p83-e05",
+          "before": "",
+          "answer": "Total consumption",
+          "after": " of natural gas was 9 million cubic metres in 2010.",
+          "cue": "2010 · combined quantity of natural gas used: 9 million cubic metres · begin with the phrase for the total quantity used.",
+          "hint": "Begin with total and the noun meaning the quantity used."
+        },
+        {
+          "id": "p83-e06",
+          "before": "",
+          "answer": "Total consumption",
+          "after": " of rice was 600,000 tonnes in 2017.",
+          "cue": "2017 · combined quantity of rice used: 600,000 tonnes · begin with the phrase for the total quantity used.",
+          "hint": "Begin with total and the noun meaning the quantity used."
+        },
+        {
+          "id": "p83-e07",
+          "before": "",
+          "answer": "Total consumption",
+          "after": " of sugar was 120,000 tonnes in 2016.",
+          "cue": "2016 · combined quantity of sugar used: 120,000 tonnes · begin with the phrase for the total quantity used.",
+          "hint": "Begin with total and the noun meaning the quantity used."
+        },
+        {
+          "id": "p83-e08",
+          "before": "",
+          "answer": "Total consumption",
+          "after": " of paper was 45,000 tonnes in 2019.",
+          "cue": "2019 · combined quantity of paper used: 45,000 tonnes · begin with the phrase for the total quantity used.",
+          "hint": "Begin with total and the noun meaning the quantity used."
+        },
+        {
+          "id": "p83-e09",
+          "before": "",
+          "answer": "Total consumption",
+          "after": " of petrol was 7 million litres in 2014.",
+          "cue": "2014 · combined quantity of petrol used: 7 million litres · begin with the phrase for the total quantity used.",
+          "hint": "Begin with total and the noun meaning the quantity used."
+        },
+        {
+          "id": "p83-e10",
+          "before": "",
+          "answer": "Total consumption",
+          "after": " of milk was 900,000 litres in 2022.",
+          "cue": "2022 · combined quantity of milk used: 900,000 litres · begin with the phrase for the total quantity used.",
+          "hint": "Begin with total and the noun meaning the quantity used."
+        }
+      ]
+    },
+    {
+      "id": "p84",
+      "category": "measures",
+      "title": "Use expenditure for money spent",
+      "templateBefore": "",
+      "key": "Expenditure on",
+      "templateAfter": " X was A in YEAR.",
+      "note": "“Expenditure” means money spent. Use “expenditure on” a category, such as food or education. It is normally uncountable in this pattern, so do not add an -s.",
+      "examples": [
+        {
+          "id": "p84-e01",
+          "before": "",
+          "answer": "Expenditure on",
+          "after": " food was $6,000 per household in 2020.",
+          "cue": "2020 · spending on food: $6,000 per household · begin with the formal noun for spending and its preposition.",
+          "hint": "Use the noun meaning spending, followed by on."
+        },
+        {
+          "id": "p84-e02",
+          "before": "",
+          "answer": "Expenditure on",
+          "after": " transport was $2,400 per household in 2015.",
+          "cue": "2015 · spending on transport: $2,400 per household · begin with the formal noun for spending and its preposition.",
+          "hint": "Use the noun meaning spending, followed by on."
+        },
+        {
+          "id": "p84-e03",
+          "before": "",
+          "answer": "Expenditure on",
+          "after": " healthcare was $8 million in 2018.",
+          "cue": "2018 · spending on healthcare: $8 million · begin with the formal noun for spending and its preposition.",
+          "hint": "Use the noun meaning spending, followed by on."
+        },
+        {
+          "id": "p84-e04",
+          "before": "",
+          "answer": "Expenditure on",
+          "after": " education was $12 million in 2021.",
+          "cue": "2021 · spending on education: $12 million · begin with the formal noun for spending and its preposition.",
+          "hint": "Use the noun meaning spending, followed by on."
+        },
+        {
+          "id": "p84-e05",
+          "before": "",
+          "answer": "Expenditure on",
+          "after": " housing was $15,000 per household in 2010.",
+          "cue": "2010 · spending on housing: $15,000 per household · begin with the formal noun for spending and its preposition.",
+          "hint": "Use the noun meaning spending, followed by on."
+        },
+        {
+          "id": "p84-e06",
+          "before": "",
+          "answer": "Expenditure on",
+          "after": " leisure was $1,800 per household in 2017.",
+          "cue": "2017 · spending on leisure: $1,800 per household · begin with the formal noun for spending and its preposition.",
+          "hint": "Use the noun meaning spending, followed by on."
+        },
+        {
+          "id": "p84-e07",
+          "before": "",
+          "answer": "Expenditure on",
+          "after": " road maintenance was $3 million in 2016.",
+          "cue": "2016 · spending on road maintenance: $3 million · begin with the formal noun for spending and its preposition.",
+          "hint": "Use the noun meaning spending, followed by on."
+        },
+        {
+          "id": "p84-e08",
+          "before": "",
+          "answer": "Expenditure on",
+          "after": " public transport was $5 million in 2019.",
+          "cue": "2019 · spending on public transport: $5 million · begin with the formal noun for spending and its preposition.",
+          "hint": "Use the noun meaning spending, followed by on."
+        },
+        {
+          "id": "p84-e09",
+          "before": "",
+          "answer": "Expenditure on",
+          "after": " clothing was $900 per household in 2014.",
+          "cue": "2014 · spending on clothing: $900 per household · begin with the formal noun for spending and its preposition.",
+          "hint": "Use the noun meaning spending, followed by on."
+        },
+        {
+          "id": "p84-e10",
+          "before": "",
+          "answer": "Expenditure on",
+          "after": " electricity was $1,200 per household in 2022.",
+          "cue": "2022 · spending on electricity: $1,200 per household · begin with the formal noun for spending and its preposition.",
+          "hint": "Use the noun meaning spending, followed by on."
+        }
+      ]
+    },
+    {
+      "id": "p85",
+      "category": "comparisons",
+      "title": "Describe a large difference",
+      "templateBefore": "The figure for X ",
+      "key": "was considerably higher than",
+      "templateAfter": " that for Y.",
+      "note": "“Considerably higher” means higher by a large amount. Use this only when the size of the gap supports it, and compare figures measured in the same units.",
+      "examples": [
+        {
+          "id": "p85-e01",
+          "before": "The figure for Canada ",
+          "answer": "was considerably higher than",
+          "after": " that for Japan.",
+          "cue": "Canada: 70%; Japan: 30% · report a large difference · begin “The figure for Canada” and use “that for Japan”.",
+          "hint": "Use was, the adverb meaning by a large amount, and higher than."
+        },
+        {
+          "id": "p85-e02",
+          "before": "The figure for Region A ",
+          "answer": "was considerably higher than",
+          "after": " that for Region B.",
+          "cue": "Region A: 35%; Region B: 12% · report a large difference · begin “The figure for Region A” and use “that for Region B”.",
+          "hint": "Use was, the adverb meaning by a large amount, and higher than."
+        },
+        {
+          "id": "p85-e03",
+          "before": "The figure for the city ",
+          "answer": "was considerably higher than",
+          "after": " that for the countryside.",
+          "cue": "the city: 80%; the countryside: 25% · report a large difference · begin “The figure for the city” and use “that for the countryside”.",
+          "hint": "Use was, the adverb meaning by a large amount, and higher than."
+        },
+        {
+          "id": "p85-e04",
+          "before": "The figure for rail travel ",
+          "answer": "was considerably higher than",
+          "after": " that for bus travel.",
+          "cue": "rail travel: 65%; bus travel: 20% · report a large difference · begin “The figure for rail travel” and use “that for bus travel”.",
+          "hint": "Use was, the adverb meaning by a large amount, and higher than."
+        },
+        {
+          "id": "p85-e05",
+          "before": "The figure for food ",
+          "answer": "was considerably higher than",
+          "after": " that for clothing.",
+          "cue": "food: 45%; clothing: 10% · report a large difference · begin “The figure for food” and use “that for clothing”.",
+          "hint": "Use was, the adverb meaning by a large amount, and higher than."
+        },
+        {
+          "id": "p85-e06",
+          "before": "The figure for manufacturing ",
+          "answer": "was considerably higher than",
+          "after": " that for agriculture.",
+          "cue": "manufacturing: 60%; agriculture: 15% · report a large difference · begin “The figure for manufacturing” and use “that for agriculture”.",
+          "hint": "Use was, the adverb meaning by a large amount, and higher than."
+        },
+        {
+          "id": "p85-e07",
+          "before": "The figure for online sales ",
+          "answer": "was considerably higher than",
+          "after": " that for shop sales.",
+          "cue": "online sales: 75%; shop sales: 25% · report a large difference · begin “The figure for online sales” and use “that for shop sales”.",
+          "hint": "Use was, the adverb meaning by a large amount, and higher than."
+        },
+        {
+          "id": "p85-e08",
+          "before": "The figure for Group A ",
+          "answer": "was considerably higher than",
+          "after": " that for Group B.",
+          "cue": "Group A: 90%; Group B: 40% · report a large difference · begin “The figure for Group A” and use “that for Group B”.",
+          "hint": "Use was, the adverb meaning by a large amount, and higher than."
+        },
+        {
+          "id": "p85-e09",
+          "before": "The figure for electricity ",
+          "answer": "was considerably higher than",
+          "after": " that for gas.",
+          "cue": "electricity: 68%; gas: 22% · report a large difference · begin “The figure for electricity” and use “that for gas”.",
+          "hint": "Use was, the adverb meaning by a large amount, and higher than."
+        },
+        {
+          "id": "p85-e10",
+          "before": "The figure for Country A ",
+          "answer": "was considerably higher than",
+          "after": " that for Country B.",
+          "cue": "Country A: 85%; Country B: 35% · report a large difference · begin “The figure for Country A” and use “that for Country B”.",
+          "hint": "Use was, the adverb meaning by a large amount, and higher than."
+        }
+      ]
+    },
+    {
+      "id": "p86",
+      "category": "comparisons",
+      "title": "Describe a small difference",
+      "templateBefore": "The figure for X ",
+      "key": "was slightly lower than",
+      "templateAfter": " that for Y.",
+      "note": "“Slightly lower” means lower by a small amount. “Slightly” modifies the comparative adjective “lower”; do not write “slight lower”.",
+      "examples": [
+        {
+          "id": "p86-e01",
+          "before": "The figure for Canada ",
+          "answer": "was slightly lower than",
+          "after": " that for Japan.",
+          "cue": "Canada: 34%; Japan: 35% · report a small difference · begin “The figure for Canada” and use “that for Japan”.",
+          "hint": "Use was, the adverb meaning by a small amount, and lower than."
+        },
+        {
+          "id": "p86-e02",
+          "before": "The figure for Region A ",
+          "answer": "was slightly lower than",
+          "after": " that for Region B.",
+          "cue": "Region A: 21%; Region B: 23% · report a small difference · begin “The figure for Region A” and use “that for Region B”.",
+          "hint": "Use was, the adverb meaning by a small amount, and lower than."
+        },
+        {
+          "id": "p86-e03",
+          "before": "The figure for the city ",
+          "answer": "was slightly lower than",
+          "after": " that for the countryside.",
+          "cue": "the city: 48%; the countryside: 50% · report a small difference · begin “The figure for the city” and use “that for the countryside”.",
+          "hint": "Use was, the adverb meaning by a small amount, and lower than."
+        },
+        {
+          "id": "p86-e04",
+          "before": "The figure for rail travel ",
+          "answer": "was slightly lower than",
+          "after": " that for bus travel.",
+          "cue": "rail travel: 39%; bus travel: 40% · report a small difference · begin “The figure for rail travel” and use “that for bus travel”.",
+          "hint": "Use was, the adverb meaning by a small amount, and lower than."
+        },
+        {
+          "id": "p86-e05",
+          "before": "The figure for food ",
+          "answer": "was slightly lower than",
+          "after": " that for clothing.",
+          "cue": "food: 18%; clothing: 20% · report a small difference · begin “The figure for food” and use “that for clothing”.",
+          "hint": "Use was, the adverb meaning by a small amount, and lower than."
+        },
+        {
+          "id": "p86-e06",
+          "before": "The figure for manufacturing ",
+          "answer": "was slightly lower than",
+          "after": " that for agriculture.",
+          "cue": "manufacturing: 57%; agriculture: 59% · report a small difference · begin “The figure for manufacturing” and use “that for agriculture”.",
+          "hint": "Use was, the adverb meaning by a small amount, and lower than."
+        },
+        {
+          "id": "p86-e07",
+          "before": "The figure for online sales ",
+          "answer": "was slightly lower than",
+          "after": " that for shop sales.",
+          "cue": "online sales: 63%; shop sales: 65% · report a small difference · begin “The figure for online sales” and use “that for shop sales”.",
+          "hint": "Use was, the adverb meaning by a small amount, and lower than."
+        },
+        {
+          "id": "p86-e08",
+          "before": "The figure for Group A ",
+          "answer": "was slightly lower than",
+          "after": " that for Group B.",
+          "cue": "Group A: 72%; Group B: 74% · report a small difference · begin “The figure for Group A” and use “that for Group B”.",
+          "hint": "Use was, the adverb meaning by a small amount, and lower than."
+        },
+        {
+          "id": "p86-e09",
+          "before": "The figure for electricity ",
+          "answer": "was slightly lower than",
+          "after": " that for gas.",
+          "cue": "electricity: 28%; gas: 30% · report a small difference · begin “The figure for electricity” and use “that for gas”.",
+          "hint": "Use was, the adverb meaning by a small amount, and lower than."
+        },
+        {
+          "id": "p86-e10",
+          "before": "The figure for Country A ",
+          "answer": "was slightly lower than",
+          "after": " that for Country B.",
+          "cue": "Country A: 84%; Country B: 85% · report a small difference · begin “The figure for Country A” and use “that for Country B”.",
+          "hint": "Use was, the adverb meaning by a small amount, and lower than."
+        }
+      ]
+    },
+    {
+      "id": "p87",
+      "category": "comparisons",
+      "title": "Compare values that are close",
+      "templateBefore": "The figure for X ",
+      "key": "was approximately the same as",
+      "templateAfter": " that for Y.",
+      "note": "“Approximately the same” means the values are close, but not necessarily identical. Use “exactly the same” only for equal values.",
+      "examples": [
+        {
+          "id": "p87-e01",
+          "before": "The figure for Canada ",
+          "answer": "was approximately the same as",
+          "after": " that for Japan.",
+          "cue": "Canada: 39%; Japan: 40% · report approximate equality · begin “The figure for Canada” and use “that for Japan”.",
+          "hint": "Use was, the adverb meaning about, and the same as."
+        },
+        {
+          "id": "p87-e02",
+          "before": "The figure for Region A ",
+          "answer": "was approximately the same as",
+          "after": " that for Region B.",
+          "cue": "Region A: 51%; Region B: 50% · report approximate equality · begin “The figure for Region A” and use “that for Region B”.",
+          "hint": "Use was, the adverb meaning about, and the same as."
+        },
+        {
+          "id": "p87-e03",
+          "before": "The figure for the city ",
+          "answer": "was approximately the same as",
+          "after": " that for the countryside.",
+          "cue": "the city: 69%; the countryside: 70% · report approximate equality · begin “The figure for the city” and use “that for the countryside”.",
+          "hint": "Use was, the adverb meaning about, and the same as."
+        },
+        {
+          "id": "p87-e04",
+          "before": "The figure for rail travel ",
+          "answer": "was approximately the same as",
+          "after": " that for bus travel.",
+          "cue": "rail travel: 29%; bus travel: 30% · report approximate equality · begin “The figure for rail travel” and use “that for bus travel”.",
+          "hint": "Use was, the adverb meaning about, and the same as."
+        },
+        {
+          "id": "p87-e05",
+          "before": "The figure for food ",
+          "answer": "was approximately the same as",
+          "after": " that for clothing.",
+          "cue": "food: 24%; clothing: 25% · report approximate equality · begin “The figure for food” and use “that for clothing”.",
+          "hint": "Use was, the adverb meaning about, and the same as."
+        },
+        {
+          "id": "p87-e06",
+          "before": "The figure for manufacturing ",
+          "answer": "was approximately the same as",
+          "after": " that for agriculture.",
+          "cue": "manufacturing: 61%; agriculture: 60% · report approximate equality · begin “The figure for manufacturing” and use “that for agriculture”.",
+          "hint": "Use was, the adverb meaning about, and the same as."
+        },
+        {
+          "id": "p87-e07",
+          "before": "The figure for online sales ",
+          "answer": "was approximately the same as",
+          "after": " that for shop sales.",
+          "cue": "online sales: 79%; shop sales: 80% · report approximate equality · begin “The figure for online sales” and use “that for shop sales”.",
+          "hint": "Use was, the adverb meaning about, and the same as."
+        },
+        {
+          "id": "p87-e08",
+          "before": "The figure for Group A ",
+          "answer": "was approximately the same as",
+          "after": " that for Group B.",
+          "cue": "Group A: 44%; Group B: 45% · report approximate equality · begin “The figure for Group A” and use “that for Group B”.",
+          "hint": "Use was, the adverb meaning about, and the same as."
+        },
+        {
+          "id": "p87-e09",
+          "before": "The figure for electricity ",
+          "answer": "was approximately the same as",
+          "after": " that for gas.",
+          "cue": "electricity: 34%; gas: 35% · report approximate equality · begin “The figure for electricity” and use “that for gas”.",
+          "hint": "Use was, the adverb meaning about, and the same as."
+        },
+        {
+          "id": "p87-e10",
+          "before": "The figure for Country A ",
+          "answer": "was approximately the same as",
+          "after": " that for Country B.",
+          "cue": "Country A: 89%; Country B: 90% · report approximate equality · begin “The figure for Country A” and use “that for Country B”.",
+          "hint": "Use was, the adverb meaning about, and the same as."
+        }
+      ]
+    },
+    {
+      "id": "p88",
+      "category": "comparisons",
+      "title": "Compare figures in a one-to-two ratio",
+      "templateBefore": "The figure for X ",
+      "key": "was half as high as",
+      "templateAfter": " that for Y.",
+      "note": "“Half as high as” means the first value is exactly 50% of the second. For example, 20% is half of 40%; the gap is 20 percentage points.",
+      "examples": [
+        {
+          "id": "p88-e01",
+          "before": "The figure for Canada ",
+          "answer": "was half as high as",
+          "after": " that for Japan.",
+          "cue": "Canada: 20%; Japan: 40% · the first value is half the second · begin “The figure for Canada” and use “that for Japan”.",
+          "hint": "Use the one-to-two comparison with half and both occurrences of as."
+        },
+        {
+          "id": "p88-e02",
+          "before": "The figure for Region A ",
+          "answer": "was half as high as",
+          "after": " that for Region B.",
+          "cue": "Region A: 15%; Region B: 30% · the first value is half the second · begin “The figure for Region A” and use “that for Region B”.",
+          "hint": "Use the one-to-two comparison with half and both occurrences of as."
+        },
+        {
+          "id": "p88-e03",
+          "before": "The figure for the city ",
+          "answer": "was half as high as",
+          "after": " that for the countryside.",
+          "cue": "the city: 30%; the countryside: 60% · the first value is half the second · begin “The figure for the city” and use “that for the countryside”.",
+          "hint": "Use the one-to-two comparison with half and both occurrences of as."
+        },
+        {
+          "id": "p88-e04",
+          "before": "The figure for rail travel ",
+          "answer": "was half as high as",
+          "after": " that for bus travel.",
+          "cue": "rail travel: 25%; bus travel: 50% · the first value is half the second · begin “The figure for rail travel” and use “that for bus travel”.",
+          "hint": "Use the one-to-two comparison with half and both occurrences of as."
+        },
+        {
+          "id": "p88-e05",
+          "before": "The figure for food ",
+          "answer": "was half as high as",
+          "after": " that for clothing.",
+          "cue": "food: 10%; clothing: 20% · the first value is half the second · begin “The figure for food” and use “that for clothing”.",
+          "hint": "Use the one-to-two comparison with half and both occurrences of as."
+        },
+        {
+          "id": "p88-e06",
+          "before": "The figure for manufacturing ",
+          "answer": "was half as high as",
+          "after": " that for agriculture.",
+          "cue": "manufacturing: 35%; agriculture: 70% · the first value is half the second · begin “The figure for manufacturing” and use “that for agriculture”.",
+          "hint": "Use the one-to-two comparison with half and both occurrences of as."
+        },
+        {
+          "id": "p88-e07",
+          "before": "The figure for online sales ",
+          "answer": "was half as high as",
+          "after": " that for shop sales.",
+          "cue": "online sales: 40%; shop sales: 80% · the first value is half the second · begin “The figure for online sales” and use “that for shop sales”.",
+          "hint": "Use the one-to-two comparison with half and both occurrences of as."
+        },
+        {
+          "id": "p88-e08",
+          "before": "The figure for Group A ",
+          "answer": "was half as high as",
+          "after": " that for Group B.",
+          "cue": "Group A: 45%; Group B: 90% · the first value is half the second · begin “The figure for Group A” and use “that for Group B”.",
+          "hint": "Use the one-to-two comparison with half and both occurrences of as."
+        },
+        {
+          "id": "p88-e09",
+          "before": "The figure for electricity ",
+          "answer": "was half as high as",
+          "after": " that for gas.",
+          "cue": "electricity: 12%; gas: 24% · the first value is half the second · begin “The figure for electricity” and use “that for gas”.",
+          "hint": "Use the one-to-two comparison with half and both occurrences of as."
+        },
+        {
+          "id": "p88-e10",
+          "before": "The figure for Country A ",
+          "answer": "was half as high as",
+          "after": " that for Country B.",
+          "cue": "Country A: 18%; Country B: 36% · the first value is half the second · begin “The figure for Country A” and use “that for Country B”.",
+          "hint": "Use the one-to-two comparison with half and both occurrences of as."
+        }
+      ]
+    },
+    {
+      "id": "p89",
+      "category": "comparisons",
+      "title": "Describe a change in ranking",
+      "templateBefore": "X ",
+      "key": "overtook",
+      "templateAfter": " Y in YEAR.",
+      "note": "“Overtook” means became higher than something that was previously ahead. Use it for a change over time, not merely because one value is higher in a single-year chart.",
+      "examples": [
+        {
+          "id": "p89-e01",
+          "before": "Online sales ",
+          "answer": "overtook",
+          "after": " shop sales in 2020.",
+          "cue": "The chart explicitly marks a crossover in 2020: Online sales moved from below shop sales to above shop sales · report that change in ranking.",
+          "hint": "Use the past tense of overtake, meaning moved ahead of the other figure."
+        },
+        {
+          "id": "p89-e02",
+          "before": "Car use ",
+          "answer": "overtook",
+          "after": " bus use in 2015.",
+          "cue": "The chart explicitly marks a crossover in 2015: Car use moved from below bus use to above bus use · report that change in ranking.",
+          "hint": "Use the past tense of overtake, meaning moved ahead of the other figure."
+        },
+        {
+          "id": "p89-e03",
+          "before": "The urban population ",
+          "answer": "overtook",
+          "after": " the rural population in 2018.",
+          "cue": "The chart explicitly marks a crossover in 2018: The urban population moved from below the rural population to above the rural population · report that change in ranking.",
+          "hint": "Use the past tense of overtake, meaning moved ahead of the other figure."
+        },
+        {
+          "id": "p89-e04",
+          "before": "Wind power generation ",
+          "answer": "overtook",
+          "after": " coal power generation in 2021.",
+          "cue": "The chart explicitly marks a crossover in 2021: Wind power generation moved from below coal power generation to above coal power generation · report that change in ranking.",
+          "hint": "Use the past tense of overtake, meaning moved ahead of the other figure."
+        },
+        {
+          "id": "p89-e05",
+          "before": "Rail passenger numbers ",
+          "answer": "overtook",
+          "after": " bus passenger numbers in 2010.",
+          "cue": "The chart explicitly marks a crossover in 2010: Rail passenger numbers moved from below bus passenger numbers to above bus passenger numbers · report that change in ranking.",
+          "hint": "Use the past tense of overtake, meaning moved ahead of the other figure."
+        },
+        {
+          "id": "p89-e06",
+          "before": "Exports ",
+          "answer": "overtook",
+          "after": " imports in 2017.",
+          "cue": "The chart explicitly marks a crossover in 2017: Exports moved from below imports to above imports · report that change in ranking.",
+          "hint": "Use the past tense of overtake, meaning moved ahead of the other figure."
+        },
+        {
+          "id": "p89-e07",
+          "before": "Mobile internet use ",
+          "answer": "overtook",
+          "after": " desktop internet use in 2016.",
+          "cue": "The chart explicitly marks a crossover in 2016: Mobile internet use moved from below desktop internet use to above desktop internet use · report that change in ranking.",
+          "hint": "Use the past tense of overtake, meaning moved ahead of the other figure."
+        },
+        {
+          "id": "p89-e08",
+          "before": "Spending on housing ",
+          "answer": "overtook",
+          "after": " spending on food in 2019.",
+          "cue": "The chart explicitly marks a crossover in 2019: Spending on housing moved from below spending on food to above spending on food · report that change in ranking.",
+          "hint": "Use the past tense of overtake, meaning moved ahead of the other figure."
+        },
+        {
+          "id": "p89-e09",
+          "before": "Visitor numbers at Museum A ",
+          "answer": "overtook",
+          "after": " visitor numbers at Museum B in 2014.",
+          "cue": "The chart explicitly marks a crossover in 2014: Visitor numbers at Museum A moved from below visitor numbers at Museum B to above visitor numbers at Museum B · report that change in ranking.",
+          "hint": "Use the past tense of overtake, meaning moved ahead of the other figure."
+        },
+        {
+          "id": "p89-e10",
+          "before": "The recycling rate in City A ",
+          "answer": "overtook",
+          "after": " the recycling rate in City B in 2022.",
+          "cue": "The chart explicitly marks a crossover in 2022: The recycling rate in City A moved from below the recycling rate in City B to above the recycling rate in City B · report that change in ranking.",
+          "hint": "Use the past tense of overtake, meaning moved ahead of the other figure."
+        }
+      ]
+    },
+    {
+      "id": "p90",
+      "category": "comparisons",
+      "title": "Say that a difference became larger",
+      "templateBefore": "The gap between X and Y ",
+      "key": "widened",
+      "templateAfter": " between YEAR and YEAR.",
+      "note": "“Widened” means the difference became larger. Compare the gaps at two times: two rising figures do not automatically mean a widening gap.",
+      "examples": [
+        {
+          "id": "p90-e01",
+          "before": "The gap between the two recycling rates ",
+          "answer": "widened",
+          "after": " between 2010 and 2020.",
+          "cue": "Gap between the two recycling rates · 2010: 5 percentage points; 2020: 15 percentage points · describe the gap becoming larger and include both years.",
+          "hint": "Use the past-tense verb meaning became wider or larger."
+        },
+        {
+          "id": "p90-e02",
+          "before": "The gap between urban and rural incomes ",
+          "answer": "widened",
+          "after": " between 2011 and 2021.",
+          "cue": "Gap between urban and rural incomes · 2011: $2,000; 2021: $5,000 · describe the gap becoming larger and include both years.",
+          "hint": "Use the past-tense verb meaning became wider or larger."
+        },
+        {
+          "id": "p90-e03",
+          "before": "The gap between bus and rail passenger numbers ",
+          "answer": "widened",
+          "after": " between 2012 and 2022.",
+          "cue": "Gap between bus and rail passenger numbers · 2012: 10,000; 2022: 30,000 · describe the gap becoming larger and include both years.",
+          "hint": "Use the past-tense verb meaning became wider or larger."
+        },
+        {
+          "id": "p90-e04",
+          "before": "The gap between food and transport spending ",
+          "answer": "widened",
+          "after": " between 2005 and 2015.",
+          "cue": "Gap between food and transport spending · 2005: $100; 2015: $300 · describe the gap becoming larger and include both years.",
+          "hint": "Use the past-tense verb meaning became wider or larger."
+        },
+        {
+          "id": "p90-e05",
+          "before": "The gap between imports and exports ",
+          "answer": "widened",
+          "after": " between 2008 and 2018.",
+          "cue": "Gap between imports and exports · 2008: $1 million; 2018: $4 million · describe the gap becoming larger and include both years.",
+          "hint": "Use the past-tense verb meaning became wider or larger."
+        },
+        {
+          "id": "p90-e06",
+          "before": "The gap between the two unemployment rates ",
+          "answer": "widened",
+          "after": " between 2007 and 2017.",
+          "cue": "Gap between the two unemployment rates · 2007: 1 percentage point; 2017: 4 percentage points · describe the gap becoming larger and include both years.",
+          "hint": "Use the past-tense verb meaning became wider or larger."
+        },
+        {
+          "id": "p90-e07",
+          "before": "The gap between online and shop sales ",
+          "answer": "widened",
+          "after": " between 2009 and 2019.",
+          "cue": "Gap between online and shop sales · 2009: $20,000; 2019: $60,000 · describe the gap becoming larger and include both years.",
+          "hint": "Use the past-tense verb meaning became wider or larger."
+        },
+        {
+          "id": "p90-e08",
+          "before": "The gap between the populations of City A and City B ",
+          "answer": "widened",
+          "after": " between 2006 and 2016.",
+          "cue": "Gap between the populations of City A and City B · 2006: 5,000; 2016: 12,000 · describe the gap becoming larger and include both years.",
+          "hint": "Use the past-tense verb meaning became wider or larger."
+        },
+        {
+          "id": "p90-e09",
+          "before": "The gap between electricity and gas consumption ",
+          "answer": "widened",
+          "after": " between 2004 and 2014.",
+          "cue": "Gap between electricity and gas consumption · 2004: 10 million kWh; 2014: 25 million kWh · describe the gap becoming larger and include both years.",
+          "hint": "Use the past-tense verb meaning became wider or larger."
+        },
+        {
+          "id": "p90-e10",
+          "before": "The gap between male and female employment rates ",
+          "answer": "widened",
+          "after": " between 2003 and 2013.",
+          "cue": "Gap between male and female employment rates · 2003: 2 percentage points; 2013: 6 percentage points · describe the gap becoming larger and include both years.",
+          "hint": "Use the past-tense verb meaning became wider or larger."
+        }
+      ]
+    },
+    {
+      "id": "p91",
+      "category": "comparisons",
+      "title": "Say that a difference became smaller",
+      "templateBefore": "The gap between X and Y ",
+      "key": "narrowed",
+      "templateAfter": " between YEAR and YEAR.",
+      "note": "“Narrowed” means the difference became smaller. The figures do not have to become equal; the distance between them simply decreases.",
+      "examples": [
+        {
+          "id": "p91-e01",
+          "before": "The gap between the two recycling rates ",
+          "answer": "narrowed",
+          "after": " between 2010 and 2020.",
+          "cue": "Gap between the two recycling rates · 2010: 15 percentage points; 2020: 5 percentage points · describe the gap becoming smaller and include both years.",
+          "hint": "Use the past-tense verb meaning became narrower or smaller."
+        },
+        {
+          "id": "p91-e02",
+          "before": "The gap between urban and rural incomes ",
+          "answer": "narrowed",
+          "after": " between 2011 and 2021.",
+          "cue": "Gap between urban and rural incomes · 2011: $5,000; 2021: $2,000 · describe the gap becoming smaller and include both years.",
+          "hint": "Use the past-tense verb meaning became narrower or smaller."
+        },
+        {
+          "id": "p91-e03",
+          "before": "The gap between bus and rail passenger numbers ",
+          "answer": "narrowed",
+          "after": " between 2012 and 2022.",
+          "cue": "Gap between bus and rail passenger numbers · 2012: 30,000; 2022: 10,000 · describe the gap becoming smaller and include both years.",
+          "hint": "Use the past-tense verb meaning became narrower or smaller."
+        },
+        {
+          "id": "p91-e04",
+          "before": "The gap between food and transport spending ",
+          "answer": "narrowed",
+          "after": " between 2005 and 2015.",
+          "cue": "Gap between food and transport spending · 2005: $300; 2015: $100 · describe the gap becoming smaller and include both years.",
+          "hint": "Use the past-tense verb meaning became narrower or smaller."
+        },
+        {
+          "id": "p91-e05",
+          "before": "The gap between imports and exports ",
+          "answer": "narrowed",
+          "after": " between 2008 and 2018.",
+          "cue": "Gap between imports and exports · 2008: $4 million; 2018: $1 million · describe the gap becoming smaller and include both years.",
+          "hint": "Use the past-tense verb meaning became narrower or smaller."
+        },
+        {
+          "id": "p91-e06",
+          "before": "The gap between the two unemployment rates ",
+          "answer": "narrowed",
+          "after": " between 2007 and 2017.",
+          "cue": "Gap between the two unemployment rates · 2007: 4 percentage points; 2017: 1 percentage point · describe the gap becoming smaller and include both years.",
+          "hint": "Use the past-tense verb meaning became narrower or smaller."
+        },
+        {
+          "id": "p91-e07",
+          "before": "The gap between online and shop sales ",
+          "answer": "narrowed",
+          "after": " between 2009 and 2019.",
+          "cue": "Gap between online and shop sales · 2009: $60,000; 2019: $20,000 · describe the gap becoming smaller and include both years.",
+          "hint": "Use the past-tense verb meaning became narrower or smaller."
+        },
+        {
+          "id": "p91-e08",
+          "before": "The gap between the populations of City A and City B ",
+          "answer": "narrowed",
+          "after": " between 2006 and 2016.",
+          "cue": "Gap between the populations of City A and City B · 2006: 12,000; 2016: 5,000 · describe the gap becoming smaller and include both years.",
+          "hint": "Use the past-tense verb meaning became narrower or smaller."
+        },
+        {
+          "id": "p91-e09",
+          "before": "The gap between electricity and gas consumption ",
+          "answer": "narrowed",
+          "after": " between 2004 and 2014.",
+          "cue": "Gap between electricity and gas consumption · 2004: 25 million kWh; 2014: 10 million kWh · describe the gap becoming smaller and include both years.",
+          "hint": "Use the past-tense verb meaning became narrower or smaller."
+        },
+        {
+          "id": "p91-e10",
+          "before": "The gap between male and female employment rates ",
+          "answer": "narrowed",
+          "after": " between 2003 and 2013.",
+          "cue": "Gap between male and female employment rates · 2003: 6 percentage points; 2013: 2 percentage points · describe the gap becoming smaller and include both years.",
+          "hint": "Use the past-tense verb meaning became narrower or smaller."
+        }
+      ]
+    },
+    {
+      "id": "p92",
+      "category": "proportions",
+      "title": "Use constituted to describe a share",
+      "templateBefore": "X ",
+      "key": "constituted",
+      "templateAfter": " Y% of the total.",
+      "note": "“Constituted” means made up or accounted for. Write “X constituted 30% of the total”, not “X constituted of 30%”.",
+      "examples": [
+        {
+          "id": "p92-e01",
+          "before": "Rail journeys ",
+          "answer": "constituted",
+          "after": " 25% of all journeys in 2020.",
+          "cue": "2020 · Rail journeys made up 25% of all journeys · report its share with the one-word past-tense verb.",
+          "hint": "Use the past-tense verb beginning with c that means made up."
+        },
+        {
+          "id": "p92-e02",
+          "before": "Renewable energy ",
+          "answer": "constituted",
+          "after": " 30% of total electricity production in 2015.",
+          "cue": "2015 · Renewable energy made up 30% of total electricity production · report its share with the one-word past-tense verb.",
+          "hint": "Use the past-tense verb beginning with c that means made up."
+        },
+        {
+          "id": "p92-e03",
+          "before": "Manufacturing ",
+          "answer": "constituted",
+          "after": " 20% of total economic output in 2018.",
+          "cue": "2018 · Manufacturing made up 20% of total economic output · report its share with the one-word past-tense verb.",
+          "hint": "Use the past-tense verb beginning with c that means made up."
+        },
+        {
+          "id": "p92-e04",
+          "before": "Online purchases ",
+          "answer": "constituted",
+          "after": " 40% of all purchases in 2021.",
+          "cue": "2021 · Online purchases made up 40% of all purchases · report its share with the one-word past-tense verb.",
+          "hint": "Use the past-tense verb beginning with c that means made up."
+        },
+        {
+          "id": "p92-e05",
+          "before": "Food spending ",
+          "answer": "constituted",
+          "after": " 28% of household expenditure in 2010.",
+          "cue": "2010 · Food spending made up 28% of household expenditure · report its share with the one-word past-tense verb.",
+          "hint": "Use the past-tense verb beginning with c that means made up."
+        },
+        {
+          "id": "p92-e06",
+          "before": "International students ",
+          "answer": "constituted",
+          "after": " 15% of the student population in 2017.",
+          "cue": "2017 · International students made up 15% of the student population · report its share with the one-word past-tense verb.",
+          "hint": "Use the past-tense verb beginning with c that means made up."
+        },
+        {
+          "id": "p92-e07",
+          "before": "Cars ",
+          "answer": "constituted",
+          "after": " 65% of all registered vehicles in 2016.",
+          "cue": "2016 · Cars made up 65% of all registered vehicles · report its share with the one-word past-tense verb.",
+          "hint": "Use the past-tense verb beginning with c that means made up."
+        },
+        {
+          "id": "p92-e08",
+          "before": "Recycled materials ",
+          "answer": "constituted",
+          "after": " 35% of the total waste collected in 2019.",
+          "cue": "2019 · Recycled materials made up 35% of the total waste collected · report its share with the one-word past-tense verb.",
+          "hint": "Use the past-tense verb beginning with c that means made up."
+        },
+        {
+          "id": "p92-e09",
+          "before": "Exports to Country A ",
+          "answer": "constituted",
+          "after": " 22% of total exports in 2014.",
+          "cue": "2014 · Exports to Country A made up 22% of total exports · report its share with the one-word past-tense verb.",
+          "hint": "Use the past-tense verb beginning with c that means made up."
+        },
+        {
+          "id": "p92-e10",
+          "before": "Solar power ",
+          "answer": "constituted",
+          "after": " 12% of the energy mix in 2022.",
+          "cue": "2022 · Solar power made up 12% of the energy mix · report its share with the one-word past-tense verb.",
+          "hint": "Use the past-tense verb beginning with c that means made up."
+        }
+      ]
+    },
+    {
+      "id": "p93",
+      "category": "proportions",
+      "title": "Describe more than half",
+      "templateBefore": "",
+      "key": "The majority of",
+      "templateAfter": " X ...",
+      "note": "“The majority of” means more than 50%. The largest category is not always a majority: a leading share of 40% is still less than half.",
+      "examples": [
+        {
+          "id": "p93-e01",
+          "before": "",
+          "answer": "The majority of",
+          "after": " households had internet access in 2020.",
+          "cue": "2020 · 80% of households had internet access · describe this as more than half, without including the percentage.",
+          "hint": "Begin with the three-word phrase that means more than half of."
+        },
+        {
+          "id": "p93-e02",
+          "before": "",
+          "answer": "The majority of",
+          "after": " commuters travelled by car in 2015.",
+          "cue": "2015 · 63% of commuters travelled by car · describe this as more than half, without including the percentage.",
+          "hint": "Begin with the three-word phrase that means more than half of."
+        },
+        {
+          "id": "p93-e03",
+          "before": "",
+          "answer": "The majority of",
+          "after": " students studied full-time in 2018.",
+          "cue": "2018 · 75% of students studied full-time · describe this as more than half, without including the percentage.",
+          "hint": "Begin with the three-word phrase that means more than half of."
+        },
+        {
+          "id": "p93-e04",
+          "before": "",
+          "answer": "The majority of",
+          "after": " tourists arrived by air in 2021.",
+          "cue": "2021 · 68% of tourists arrived by air · describe this as more than half, without including the percentage.",
+          "hint": "Begin with the three-word phrase that means more than half of."
+        },
+        {
+          "id": "p93-e05",
+          "before": "",
+          "answer": "The majority of",
+          "after": " adults owned a smartphone in 2010.",
+          "cue": "2010 · 85% of adults owned a smartphone · describe this as more than half, without including the percentage.",
+          "hint": "Begin with the three-word phrase that means more than half of."
+        },
+        {
+          "id": "p93-e06",
+          "before": "",
+          "answer": "The majority of",
+          "after": " employees worked in the service sector in 2017.",
+          "cue": "2017 · 62% of employees worked in the service sector · describe this as more than half, without including the percentage.",
+          "hint": "Begin with the three-word phrase that means more than half of."
+        },
+        {
+          "id": "p93-e07",
+          "before": "",
+          "answer": "The majority of",
+          "after": " residents lived in urban areas in 2016.",
+          "cue": "2016 · 71% of residents lived in urban areas · describe this as more than half, without including the percentage.",
+          "hint": "Begin with the three-word phrase that means more than half of."
+        },
+        {
+          "id": "p93-e08",
+          "before": "",
+          "answer": "The majority of",
+          "after": " businesses sold products online in 2019.",
+          "cue": "2019 · 58% of businesses sold products online · describe this as more than half, without including the percentage.",
+          "hint": "Begin with the three-word phrase that means more than half of."
+        },
+        {
+          "id": "p93-e09",
+          "before": "",
+          "answer": "The majority of",
+          "after": " visitors came from overseas in 2014.",
+          "cue": "2014 · 65% of visitors came from overseas · describe this as more than half, without including the percentage.",
+          "hint": "Begin with the three-word phrase that means more than half of."
+        },
+        {
+          "id": "p93-e10",
+          "before": "",
+          "answer": "The majority of",
+          "after": " homes used gas for heating in 2022.",
+          "cue": "2022 · 54% of homes used gas for heating · describe this as more than half, without including the percentage.",
+          "hint": "Begin with the three-word phrase that means more than half of."
+        }
+      ]
+    },
+    {
+      "id": "p94",
+      "category": "proportions",
+      "title": "Describe less than half",
+      "templateBefore": "",
+      "key": "A minority of",
+      "templateAfter": " X ...",
+      "note": "“A minority of” means less than 50%. It does not by itself mean the smallest category, and it does not specify an exact percentage.",
+      "examples": [
+        {
+          "id": "p94-e01",
+          "before": "",
+          "answer": "A minority of",
+          "after": " households owned an electric car in 2020.",
+          "cue": "2020 · 12% of households owned an electric car · describe this as less than half, without including the percentage.",
+          "hint": "Begin with the three-word phrase that means less than half of."
+        },
+        {
+          "id": "p94-e02",
+          "before": "",
+          "answer": "A minority of",
+          "after": " commuters cycled to work in 2015.",
+          "cue": "2015 · 18% of commuters cycled to work · describe this as less than half, without including the percentage.",
+          "hint": "Begin with the three-word phrase that means less than half of."
+        },
+        {
+          "id": "p94-e03",
+          "before": "",
+          "answer": "A minority of",
+          "after": " students studied part-time in 2018.",
+          "cue": "2018 · 25% of students studied part-time · describe this as less than half, without including the percentage.",
+          "hint": "Begin with the three-word phrase that means less than half of."
+        },
+        {
+          "id": "p94-e04",
+          "before": "",
+          "answer": "A minority of",
+          "after": " tourists arrived by train in 2021.",
+          "cue": "2021 · 16% of tourists arrived by train · describe this as less than half, without including the percentage.",
+          "hint": "Begin with the three-word phrase that means less than half of."
+        },
+        {
+          "id": "p94-e05",
+          "before": "",
+          "answer": "A minority of",
+          "after": " adults attended evening classes in 2010.",
+          "cue": "2010 · 22% of adults attended evening classes · describe this as less than half, without including the percentage.",
+          "hint": "Begin with the three-word phrase that means less than half of."
+        },
+        {
+          "id": "p94-e06",
+          "before": "",
+          "answer": "A minority of",
+          "after": " employees worked from home in 2017.",
+          "cue": "2017 · 30% of employees worked from home · describe this as less than half, without including the percentage.",
+          "hint": "Begin with the three-word phrase that means less than half of."
+        },
+        {
+          "id": "p94-e07",
+          "before": "",
+          "answer": "A minority of",
+          "after": " residents lived in rural areas in 2016.",
+          "cue": "2016 · 29% of residents lived in rural areas · describe this as less than half, without including the percentage.",
+          "hint": "Begin with the three-word phrase that means less than half of."
+        },
+        {
+          "id": "p94-e08",
+          "before": "",
+          "answer": "A minority of",
+          "after": " businesses exported their products in 2019.",
+          "cue": "2019 · 35% of businesses exported their products · describe this as less than half, without including the percentage.",
+          "hint": "Begin with the three-word phrase that means less than half of."
+        },
+        {
+          "id": "p94-e09",
+          "before": "",
+          "answer": "A minority of",
+          "after": " visitors stayed for more than a week in 2014.",
+          "cue": "2014 · 20% of visitors stayed for more than a week · describe this as less than half, without including the percentage.",
+          "hint": "Begin with the three-word phrase that means less than half of."
+        },
+        {
+          "id": "p94-e10",
+          "before": "",
+          "answer": "A minority of",
+          "after": " homes used solar power in 2022.",
+          "cue": "2022 · 15% of homes used solar power · describe this as less than half, without including the percentage.",
+          "hint": "Begin with the three-word phrase that means less than half of."
+        }
+      ]
+    },
+    {
+      "id": "p95",
+      "category": "numbers",
+      "title": "Give an approximate value",
+      "templateBefore": "X was ",
+      "key": "approximately",
+      "templateAfter": " A.",
+      "note": "“Approximately” means about. It can describe a value slightly above or below the rounded figure. Keep the rounding accurate and retain the correct units.",
+      "examples": [
+        {
+          "id": "p95-e01",
+          "before": "The recycling rate was ",
+          "answer": "approximately",
+          "after": " 40% in 2020.",
+          "cue": "2020 · The recycling rate: 39.8% · round to 40%, beginning “The recycling rate was”.",
+          "hint": "Use the adverb beginning with a that means about."
+        },
+        {
+          "id": "p95-e02",
+          "before": "The population was ",
+          "answer": "approximately",
+          "after": " 50,000 in 2015.",
+          "cue": "2015 · The population: 49,900 · round to 50,000, beginning “The population was”.",
+          "hint": "Use the adverb beginning with a that means about."
+        },
+        {
+          "id": "p95-e03",
+          "before": "Annual expenditure was ",
+          "answer": "approximately",
+          "after": " $2 million in 2018.",
+          "cue": "2018 · Annual expenditure: $2.02 million · round to $2 million, beginning “Annual expenditure was”.",
+          "hint": "Use the adverb beginning with a that means about."
+        },
+        {
+          "id": "p95-e04",
+          "before": "The unemployment rate was ",
+          "answer": "approximately",
+          "after": " 6% in 2021.",
+          "cue": "2021 · The unemployment rate: 6.1% · round to 6%, beginning “The unemployment rate was”.",
+          "hint": "Use the adverb beginning with a that means about."
+        },
+        {
+          "id": "p95-e05",
+          "before": "Visitor numbers reached ",
+          "answer": "approximately",
+          "after": " 10,000 in 2010.",
+          "cue": "2010 · Visitor numbers: 10,100 · round to 10,000, beginning “Visitor numbers reached”.",
+          "hint": "Use the adverb beginning with a that means about."
+        },
+        {
+          "id": "p95-e06",
+          "before": "The share of bus journeys was ",
+          "answer": "approximately",
+          "after": " 30% in 2017.",
+          "cue": "2017 · The share of bus journeys: 29.7% · round to 30%, beginning “The share of bus journeys was”.",
+          "hint": "Use the adverb beginning with a that means about."
+        },
+        {
+          "id": "p95-e07",
+          "before": "Water use reached ",
+          "answer": "approximately",
+          "after": " 500,000 litres in 2016.",
+          "cue": "2016 · Water use: 498,000 litres · round to 500,000 litres, beginning “Water use reached”.",
+          "hint": "Use the adverb beginning with a that means about."
+        },
+        {
+          "id": "p95-e08",
+          "before": "The number of students was ",
+          "answer": "approximately",
+          "after": " 8,000 in 2019.",
+          "cue": "2019 · The number of students: 8,050 · round to 8,000, beginning “The number of students was”.",
+          "hint": "Use the adverb beginning with a that means about."
+        },
+        {
+          "id": "p95-e09",
+          "before": "Electricity consumption was ",
+          "answer": "approximately",
+          "after": " 80 million kWh in 2014.",
+          "cue": "2014 · Electricity consumption: 79.6 million kWh · round to 80 million kWh, beginning “Electricity consumption was”.",
+          "hint": "Use the adverb beginning with a that means about."
+        },
+        {
+          "id": "p95-e10",
+          "before": "The proportion of degraded land was ",
+          "answer": "approximately",
+          "after": " 20% in 2022.",
+          "cue": "2022 · The proportion of degraded land: 20.2% · round to 20%, beginning “The proportion of degraded land was”.",
+          "hint": "Use the adverb beginning with a that means about."
+        }
+      ]
+    },
+    {
+      "id": "p96",
+      "category": "numbers",
+      "title": "Describe a value just below a target",
+      "templateBefore": "X reached ",
+      "key": "nearly",
+      "templateAfter": " A.",
+      "note": "“Nearly” means almost, but not quite. Use it for a value just below the stated figure; a value of 52% is not “nearly 50%”.",
+      "examples": [
+        {
+          "id": "p96-e01",
+          "before": "The recycling rate reached ",
+          "answer": "nearly",
+          "after": " 50% in 2020.",
+          "cue": "2020 · The recycling rate: 48% · describe it as just below 50%, beginning “The recycling rate reached”.",
+          "hint": "Use the one-word adverb meaning almost, but less than the stated value."
+        },
+        {
+          "id": "p96-e02",
+          "before": "The population reached ",
+          "answer": "nearly",
+          "after": " 100,000 in 2015.",
+          "cue": "2015 · The population: 98,000 · describe it as just below 100,000, beginning “The population reached”.",
+          "hint": "Use the one-word adverb meaning almost, but less than the stated value."
+        },
+        {
+          "id": "p96-e03",
+          "before": "Annual expenditure reached ",
+          "answer": "nearly",
+          "after": " $5 million in 2018.",
+          "cue": "2018 · Annual expenditure: $4.9 million · describe it as just below $5 million, beginning “Annual expenditure reached”.",
+          "hint": "Use the one-word adverb meaning almost, but less than the stated value."
+        },
+        {
+          "id": "p96-e04",
+          "before": "The unemployment rate reached ",
+          "answer": "nearly",
+          "after": " 10% in 2021.",
+          "cue": "2021 · The unemployment rate: 9.8% · describe it as just below 10%, beginning “The unemployment rate reached”.",
+          "hint": "Use the one-word adverb meaning almost, but less than the stated value."
+        },
+        {
+          "id": "p96-e05",
+          "before": "Visitor numbers reached ",
+          "answer": "nearly",
+          "after": " 20,000 in 2010.",
+          "cue": "2010 · Visitor numbers: 19,500 · describe it as just below 20,000, beginning “Visitor numbers reached”.",
+          "hint": "Use the one-word adverb meaning almost, but less than the stated value."
+        },
+        {
+          "id": "p96-e06",
+          "before": "The share of rail journeys reached ",
+          "answer": "nearly",
+          "after": " 40% in 2017.",
+          "cue": "2017 · The share of rail journeys: 39% · describe it as just below 40%, beginning “The share of rail journeys reached”.",
+          "hint": "Use the one-word adverb meaning almost, but less than the stated value."
+        },
+        {
+          "id": "p96-e07",
+          "before": "Water use reached ",
+          "answer": "nearly",
+          "after": " 1 million litres in 2016.",
+          "cue": "2016 · Water use: 980,000 litres · describe it as just below 1 million litres, beginning “Water use reached”.",
+          "hint": "Use the one-word adverb meaning almost, but less than the stated value."
+        },
+        {
+          "id": "p96-e08",
+          "before": "The number of students reached ",
+          "answer": "nearly",
+          "after": " 12,000 in 2019.",
+          "cue": "2019 · The number of students: 11,800 · describe it as just below 12,000, beginning “The number of students reached”.",
+          "hint": "Use the one-word adverb meaning almost, but less than the stated value."
+        },
+        {
+          "id": "p96-e09",
+          "before": "Electricity consumption reached ",
+          "answer": "nearly",
+          "after": " 90 million kWh in 2014.",
+          "cue": "2014 · Electricity consumption: 88 million kWh · describe it as just below 90 million kWh, beginning “Electricity consumption reached”.",
+          "hint": "Use the one-word adverb meaning almost, but less than the stated value."
+        },
+        {
+          "id": "p96-e10",
+          "before": "The proportion of degraded land reached ",
+          "answer": "nearly",
+          "after": " 25% in 2022.",
+          "cue": "2022 · The proportion of degraded land: 24% · describe it as just below 25%, beginning “The proportion of degraded land reached”.",
+          "hint": "Use the one-word adverb meaning almost, but less than the stated value."
+        }
+      ]
+    },
+    {
+      "id": "p97",
+      "category": "numbers",
+      "title": "Describe a value slightly above a target",
+      "templateBefore": "X stood at ",
+      "key": "just over",
+      "templateAfter": " A.",
+      "note": "“Just over” means a little more than the stated figure. Use “just under” or “nearly” for a value a little below it.",
+      "examples": [
+        {
+          "id": "p97-e01",
+          "before": "The recycling rate stood at ",
+          "answer": "just over",
+          "after": " 50% in 2020.",
+          "cue": "2020 · The recycling rate: 52% · describe it as slightly above 50%, beginning “The recycling rate stood at”.",
+          "hint": "Use the two-word phrase meaning a little more than."
+        },
+        {
+          "id": "p97-e02",
+          "before": "The population stood at ",
+          "answer": "just over",
+          "after": " 100,000 in 2015.",
+          "cue": "2015 · The population: 102,000 · describe it as slightly above 100,000, beginning “The population stood at”.",
+          "hint": "Use the two-word phrase meaning a little more than."
+        },
+        {
+          "id": "p97-e03",
+          "before": "Annual expenditure stood at ",
+          "answer": "just over",
+          "after": " $5 million in 2018.",
+          "cue": "2018 · Annual expenditure: $5.1 million · describe it as slightly above $5 million, beginning “Annual expenditure stood at”.",
+          "hint": "Use the two-word phrase meaning a little more than."
+        },
+        {
+          "id": "p97-e04",
+          "before": "The unemployment rate stood at ",
+          "answer": "just over",
+          "after": " 10% in 2021.",
+          "cue": "2021 · The unemployment rate: 10.2% · describe it as slightly above 10%, beginning “The unemployment rate stood at”.",
+          "hint": "Use the two-word phrase meaning a little more than."
+        },
+        {
+          "id": "p97-e05",
+          "before": "Visitor numbers stood at ",
+          "answer": "just over",
+          "after": " 20,000 in 2010.",
+          "cue": "2010 · Visitor numbers: 20,500 · describe it as slightly above 20,000, beginning “Visitor numbers stood at”.",
+          "hint": "Use the two-word phrase meaning a little more than."
+        },
+        {
+          "id": "p97-e06",
+          "before": "The share of rail journeys stood at ",
+          "answer": "just over",
+          "after": " 40% in 2017.",
+          "cue": "2017 · The share of rail journeys: 41% · describe it as slightly above 40%, beginning “The share of rail journeys stood at”.",
+          "hint": "Use the two-word phrase meaning a little more than."
+        },
+        {
+          "id": "p97-e07",
+          "before": "Water use stood at ",
+          "answer": "just over",
+          "after": " 1 million litres in 2016.",
+          "cue": "2016 · Water use: 1.02 million litres · describe it as slightly above 1 million litres, beginning “Water use stood at”.",
+          "hint": "Use the two-word phrase meaning a little more than."
+        },
+        {
+          "id": "p97-e08",
+          "before": "The number of students stood at ",
+          "answer": "just over",
+          "after": " 12,000 in 2019.",
+          "cue": "2019 · The number of students: 12,200 · describe it as slightly above 12,000, beginning “The number of students stood at”.",
+          "hint": "Use the two-word phrase meaning a little more than."
+        },
+        {
+          "id": "p97-e09",
+          "before": "Electricity consumption stood at ",
+          "answer": "just over",
+          "after": " 90 million kWh in 2014.",
+          "cue": "2014 · Electricity consumption: 92 million kWh · describe it as slightly above 90 million kWh, beginning “Electricity consumption stood at”.",
+          "hint": "Use the two-word phrase meaning a little more than."
+        },
+        {
+          "id": "p97-e10",
+          "before": "The proportion of degraded land stood at ",
+          "answer": "just over",
+          "after": " 25% in 2022.",
+          "cue": "2022 · The proportion of degraded land: 26% · describe it as slightly above 25%, beginning “The proportion of degraded land stood at”.",
+          "hint": "Use the two-word phrase meaning a little more than."
+        }
+      ]
+    },
+    {
+      "id": "p98",
+      "category": "causes",
+      "title": "Report a leading cause shown in the chart",
+      "templateBefore": "X ",
+      "key": "was the main cause of",
+      "templateAfter": " Y.",
+      "note": "Use this only when the chart explicitly identifies causes. “Main” means the largest contribution; it does not necessarily mean more than half. Do not invent explanations from a trend alone.",
+      "examples": [
+        {
+          "id": "p98-e01",
+          "before": "Over-grazing ",
+          "answer": "was the main cause of",
+          "after": " land degradation in Region A.",
+          "cue": "The chart explicitly identifies over-grazing as the leading cause of land degradation in Region A · report that finding in the past tense.",
+          "hint": "Use was, the phrase for the leading cause, and of."
+        },
+        {
+          "id": "p98-e02",
+          "before": "Deforestation ",
+          "answer": "was the main cause of",
+          "after": " land degradation in Region B.",
+          "cue": "The chart explicitly identifies deforestation as the leading cause of land degradation in Region B · report that finding in the past tense.",
+          "hint": "Use was, the phrase for the leading cause, and of."
+        },
+        {
+          "id": "p98-e03",
+          "before": "Over-cultivation ",
+          "answer": "was the main cause of",
+          "after": " soil degradation in Region C.",
+          "cue": "The chart explicitly identifies over-cultivation as the leading cause of soil degradation in Region C · report that finding in the past tense.",
+          "hint": "Use was, the phrase for the leading cause, and of."
+        },
+        {
+          "id": "p98-e04",
+          "before": "Traffic congestion ",
+          "answer": "was the main cause of",
+          "after": " bus delays.",
+          "cue": "The chart explicitly identifies traffic congestion as the leading cause of bus delays · report that finding in the past tense.",
+          "hint": "Use was, the phrase for the leading cause, and of."
+        },
+        {
+          "id": "p98-e05",
+          "before": "Equipment failure ",
+          "answer": "was the main cause of",
+          "after": " factory stoppages.",
+          "cue": "The chart explicitly identifies equipment failure as the leading cause of factory stoppages · report that finding in the past tense.",
+          "hint": "Use was, the phrase for the leading cause, and of."
+        },
+        {
+          "id": "p98-e06",
+          "before": "A shortage of staff ",
+          "answer": "was the main cause of",
+          "after": " appointment cancellations.",
+          "cue": "The chart explicitly identifies a shortage of staff as the leading cause of appointment cancellations · report that finding in the past tense.",
+          "hint": "Use was, the phrase for the leading cause, and of."
+        },
+        {
+          "id": "p98-e07",
+          "before": "Heavy rainfall ",
+          "answer": "was the main cause of",
+          "after": " road closures.",
+          "cue": "The chart explicitly identifies heavy rainfall as the leading cause of road closures · report that finding in the past tense.",
+          "hint": "Use was, the phrase for the leading cause, and of."
+        },
+        {
+          "id": "p98-e08",
+          "before": "Mechanical failure ",
+          "answer": "was the main cause of",
+          "after": " train delays.",
+          "cue": "The chart explicitly identifies mechanical failure as the leading cause of train delays · report that finding in the past tense.",
+          "hint": "Use was, the phrase for the leading cause, and of."
+        },
+        {
+          "id": "p98-e09",
+          "before": "Illness ",
+          "answer": "was the main cause of",
+          "after": " employee absence.",
+          "cue": "The chart explicitly identifies illness as the leading cause of employee absence · report that finding in the past tense.",
+          "hint": "Use was, the phrase for the leading cause, and of."
+        },
+        {
+          "id": "p98-e10",
+          "before": "Human error ",
+          "answer": "was the main cause of",
+          "after": " recorded production errors.",
+          "cue": "The chart explicitly identifies human error as the leading cause of recorded production errors · report that finding in the past tense.",
+          "hint": "Use was, the phrase for the leading cause, and of."
+        }
+      ]
+    },
+    {
+      "id": "p99",
+      "category": "causes",
+      "title": "Attribute a share to a stated cause",
+      "templateBefore": "X ",
+      "key": "was responsible for",
+      "templateAfter": " Y% of the total.",
+      "note": "In a chart of causes, “was responsible for” means caused or accounted for a stated share of the effect. Use it only when that causal relationship is explicitly given.",
+      "examples": [
+        {
+          "id": "p99-e01",
+          "before": "Over-grazing ",
+          "answer": "was responsible for",
+          "after": " 35% of the recorded land degradation.",
+          "cue": "The chart explicitly attributes 35% of the recorded land degradation to over-grazing · report this stated cause and its share.",
+          "hint": "Use was and the two-word phrase ending in for that attributes the effect to a cause."
+        },
+        {
+          "id": "p99-e02",
+          "before": "Deforestation ",
+          "answer": "was responsible for",
+          "after": " 30% of the recorded land degradation.",
+          "cue": "The chart explicitly attributes 30% of the recorded land degradation to deforestation · report this stated cause and its share.",
+          "hint": "Use was and the two-word phrase ending in for that attributes the effect to a cause."
+        },
+        {
+          "id": "p99-e03",
+          "before": "Over-cultivation ",
+          "answer": "was responsible for",
+          "after": " 28% of the recorded soil degradation.",
+          "cue": "The chart explicitly attributes 28% of the recorded soil degradation to over-cultivation · report this stated cause and its share.",
+          "hint": "Use was and the two-word phrase ending in for that attributes the effect to a cause."
+        },
+        {
+          "id": "p99-e04",
+          "before": "Traffic congestion ",
+          "answer": "was responsible for",
+          "after": " 45% of bus delays.",
+          "cue": "The chart explicitly attributes 45% of bus delays to traffic congestion · report this stated cause and its share.",
+          "hint": "Use was and the two-word phrase ending in for that attributes the effect to a cause."
+        },
+        {
+          "id": "p99-e05",
+          "before": "Equipment failure ",
+          "answer": "was responsible for",
+          "after": " 40% of factory stoppages.",
+          "cue": "The chart explicitly attributes 40% of factory stoppages to equipment failure · report this stated cause and its share.",
+          "hint": "Use was and the two-word phrase ending in for that attributes the effect to a cause."
+        },
+        {
+          "id": "p99-e06",
+          "before": "Staff absence ",
+          "answer": "was responsible for",
+          "after": " 18% of appointment cancellations.",
+          "cue": "The chart explicitly attributes 18% of appointment cancellations to staff absence · report this stated cause and its share.",
+          "hint": "Use was and the two-word phrase ending in for that attributes the effect to a cause."
+        },
+        {
+          "id": "p99-e07",
+          "before": "Heavy rainfall ",
+          "answer": "was responsible for",
+          "after": " 25% of road closures.",
+          "cue": "The chart explicitly attributes 25% of road closures to heavy rainfall · report this stated cause and its share.",
+          "hint": "Use was and the two-word phrase ending in for that attributes the effect to a cause."
+        },
+        {
+          "id": "p99-e08",
+          "before": "Mechanical failure ",
+          "answer": "was responsible for",
+          "after": " 32% of train delays.",
+          "cue": "The chart explicitly attributes 32% of train delays to mechanical failure · report this stated cause and its share.",
+          "hint": "Use was and the two-word phrase ending in for that attributes the effect to a cause."
+        },
+        {
+          "id": "p99-e09",
+          "before": "Illness ",
+          "answer": "was responsible for",
+          "after": " 60% of employee absences.",
+          "cue": "The chart explicitly attributes 60% of employee absences to illness · report this stated cause and its share.",
+          "hint": "Use was and the two-word phrase ending in for that attributes the effect to a cause."
+        },
+        {
+          "id": "p99-e10",
+          "before": "Human error ",
+          "answer": "was responsible for",
+          "after": " 22% of recorded production errors.",
+          "cue": "The chart explicitly attributes 22% of recorded production errors to human error · report this stated cause and its share.",
+          "hint": "Use was and the two-word phrase ending in for that attributes the effect to a cause."
+        }
+      ]
+    },
+    {
+      "id": "p100",
+      "category": "causes",
+      "title": "Describe the part that experienced an effect",
+      "templateBefore": "X% of the land ",
+      "key": "was affected by",
+      "templateAfter": " Y.",
+      "note": "“Was affected by” describes something that experienced an effect. Use it only when the chart gives that relationship. The singular phrase “20% of the land” takes “was”; a plural subject such as “20% of households” takes “were”.",
+      "examples": [
+        {
+          "id": "p100-e01",
+          "before": "20% of agricultural land ",
+          "answer": "was affected by",
+          "after": " erosion.",
+          "cue": "The chart explicitly states that 20% of agricultural land experienced the effects of erosion · begin with “20% of agricultural land” and use a passive phrase.",
+          "hint": "Use was, the past participle of affect, and by."
+        },
+        {
+          "id": "p100-e02",
+          "before": "15% of forest land ",
+          "answer": "was affected by",
+          "after": " fire.",
+          "cue": "The chart explicitly states that 15% of forest land experienced the effects of fire · begin with “15% of forest land” and use a passive phrase.",
+          "hint": "Use was, the past participle of affect, and by."
+        },
+        {
+          "id": "p100-e03",
+          "before": "10% of the urban area ",
+          "answer": "was affected by",
+          "after": " flooding.",
+          "cue": "The chart explicitly states that 10% of the urban area experienced the effects of flooding · begin with “10% of the urban area” and use a passive phrase.",
+          "hint": "Use was, the past participle of affect, and by."
+        },
+        {
+          "id": "p100-e04",
+          "before": "8% of the road network ",
+          "answer": "was affected by",
+          "after": " landslides.",
+          "cue": "The chart explicitly states that 8% of the road network experienced the effects of landslides · begin with “8% of the road network” and use a passive phrase.",
+          "hint": "Use was, the past participle of affect, and by."
+        },
+        {
+          "id": "p100-e05",
+          "before": "25% of the coastline ",
+          "answer": "was affected by",
+          "after": " erosion.",
+          "cue": "The chart explicitly states that 25% of the coastline experienced the effects of erosion · begin with “25% of the coastline” and use a passive phrase.",
+          "hint": "Use was, the past participle of affect, and by."
+        },
+        {
+          "id": "p100-e06",
+          "before": "12% of the wheat crop ",
+          "answer": "was affected by",
+          "after": " disease.",
+          "cue": "The chart explicitly states that 12% of the wheat crop experienced the effects of disease · begin with “12% of the wheat crop” and use a passive phrase.",
+          "hint": "Use was, the past participle of affect, and by."
+        },
+        {
+          "id": "p100-e07",
+          "before": "30% of grazing land ",
+          "answer": "was affected by",
+          "after": " drought.",
+          "cue": "The chart explicitly states that 30% of grazing land experienced the effects of drought · begin with “30% of grazing land” and use a passive phrase.",
+          "hint": "Use was, the past participle of affect, and by."
+        },
+        {
+          "id": "p100-e08",
+          "before": "5% of total production ",
+          "answer": "was affected by",
+          "after": " equipment failure.",
+          "cue": "The chart explicitly states that 5% of total production experienced the effects of equipment failure · begin with “5% of total production” and use a passive phrase.",
+          "hint": "Use was, the past participle of affect, and by."
+        },
+        {
+          "id": "p100-e09",
+          "before": "18% of irrigated land ",
+          "answer": "was affected by",
+          "after": " salinity.",
+          "cue": "The chart explicitly states that 18% of irrigated land experienced the effects of salinity · begin with “18% of irrigated land” and use a passive phrase.",
+          "hint": "Use was, the past participle of affect, and by."
+        },
+        {
+          "id": "p100-e10",
+          "before": "7% of the housing stock ",
+          "answer": "was affected by",
+          "after": " power cuts.",
+          "cue": "The chart explicitly states that 7% of the housing stock experienced the effects of power cuts · begin with “7% of the housing stock” and use a passive phrase.",
+          "hint": "Use was, the past participle of affect, and by."
         }
       ]
     }

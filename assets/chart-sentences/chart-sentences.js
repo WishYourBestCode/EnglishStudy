@@ -11,7 +11,11 @@
     ['stability', 'Stability and fluctuations'],
     ['extremes', 'Peaks and lowest points'],
     ['numbers', 'Numbers, fractions and differences'],
-    ['linking', 'Linking and grouping information']
+    ['linking', 'Linking and grouping information'],
+    ['degree', 'Degree and speed of change'],
+    ['time', 'Time periods and projections'],
+    ['measures', 'Data words and measurements'],
+    ['causes', 'Causes and effects shown in a chart']
   ];
   const TITLES = Object.fromEntries(CATEGORIES);
   const MODES = { phrase: 'Fill the phrase', sentence: 'Write the sentence' };
@@ -64,7 +68,7 @@
       if (correct || wrong || shown) state.records[key] = { attempts: correct + wrong + shown, correct, wrong, shown, needsReview: Boolean(r.needsReview) };
     }
     const s = raw.session;
-    if (!s || !Array.isArray(s.keys) || s.keys.length > 1000) return state;
+    if (!s || !Array.isArray(s.keys) || s.keys.length > validKeys.size) return state;
     const keys = [...new Set(s.keys.filter(key => validKeys.has(key)))];
     if (!keys.length) return state;
     const answers = {};
@@ -162,7 +166,8 @@
   if (typeof document === 'undefined') return;
 
   const bank = window.CHART_PATTERNS_DATA;
-  if (!bank || !Array.isArray(bank.patterns) || bank.patterns.length !== 50) {
+  if (!bank || !Array.isArray(bank.patterns) || !bank.patterns.length ||
+      bank.patterns.some(p => !Array.isArray(p.examples) || p.examples.length !== 10 || !Object.hasOwn(TITLES, p.category))) {
     const warning = document.getElementById('storage-notice');
     if (warning) { warning.hidden = false; warning.textContent = 'The practice exercises could not load. You can still read the sentence list. Please refresh to try the exercises.'; }
     return;
@@ -177,7 +182,7 @@
   function reviewKeys() { return Object.keys(state.records).filter(key => state.records[key].needsReview); }
   function updateHeader() {
     const tried = patterns.filter(p => patternStats(p, state.records).tried > 0).length;
-    document.getElementById('header-progress').textContent = `${tried}/50 patterns practised`;
+    document.getElementById('header-progress').textContent = `${tried}/${patterns.length} patterns practised`;
     const el = document.querySelector('[data-view="review"]'); if (el) el.textContent = `Review (${reviewKeys().length})`;
     const resume = document.querySelector('.resume-button');
     if (resume) { resume.hidden = !state.session || state.session.complete; if (state.session) resume.textContent = `Continue saved round (${state.session.index + 1}/${state.session.keys.length})`; }
@@ -203,7 +208,7 @@
   function renderList() {
     const visible = visiblePatterns(patterns, state.filters);
     document.getElementById('pattern-list').innerHTML = listHTML(visible, state.records, state.filters.hideExamples, revealedExamples);
-    document.getElementById('list-count').textContent = `${visible.length} of 50 patterns · ${visible.length * 10} practice sentences`;
+    document.getElementById('list-count').textContent = `${visible.length} of ${patterns.length} patterns · ${visible.reduce((total, p) => total + p.examples.length, 0)} practice sentences`;
     document.querySelectorAll('[data-category]').forEach(el => el.setAttribute('aria-pressed', String(el.dataset.category === state.filters.category)));
     const el = document.querySelector('[data-action="practice-visible"]'); if (el) el.disabled = !visible.length;
   }
