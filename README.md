@@ -1,8 +1,10 @@
 # EnglishStudy
 
-Open `index.html` for the study library. The homepage highlights eight study resources, including separate IELTS Reading and Writing practice, workplace English, vocabulary, essay typing, and IT support commands. Additional subject lessons remain in `lessons/`. The included pages work when opened from an extracted folder with their companion assets.
+Open `index.html` for the study library. The homepage highlights nine study resources, including separate IELTS Reading and Writing practice, workplace English, vocabulary, essay typing, and IT support commands. Additional subject lessons remain in `lessons/`. The included pages work when opened from an extracted folder with their companion assets.
 
 ## IELTS Reading and Writing study guide
+
+- `land-degradation-typing.html`: simplified, pie-chart-only Task 1 report with paragraph navigation, full-answer typing, live accuracy and speed feedback. The full test also contains a regional table.
 
 - `ielts-reading.html`: six complete Reading tests (four Academic and two General Training), 240 answer fields, browser-saved progress, and answer checking against the uploaded guide's keys.
 - `ielts-writing.html`: twelve Writing tasks with original prompts and charts, word counts, separately saved drafts, and source model/candidate answers. Writing is not automatically graded.
