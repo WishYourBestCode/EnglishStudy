@@ -388,6 +388,35 @@ h1{font-size:clamp(29px,4vw,45px);line-height:1.12;margin:13px 0 9px;letter-spac
 .review-practice .paragraph-box{margin-top:14px}
 .review-progress{font-size:14px;color:var(--muted)}
 .review-feedback-note{margin-top:9px;color:#536078}
+.review-start{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:22px;align-items:center;padding:20px;border:1px solid #d9e0fa;border-radius:17px;background:var(--accent-soft)}
+.review-start h3{margin:0 0 7px;font-size:21px}
+.review-start .study-count{margin:0;font-size:17px;font-weight:800;color:var(--accent-dark)}
+.review-scope{margin:8px 0 0;font-size:13px;color:#536078}
+.review-quiz-controls{display:flex;gap:10px;align-items:end;flex-wrap:wrap}
+.review-quiz-controls .field{min-width:140px}
+.review-details{margin-top:20px;border:1px solid var(--line);border-radius:14px;padding:14px}
+.review-details summary{cursor:pointer;font-weight:800;color:var(--accent-dark)}
+.review-details .review-list{max-height:65vh;overflow-y:scroll;scrollbar-gutter:stable;scrollbar-color:var(--accent-dark) #edf0f8;padding-right:10px}
+.review-details .review-list::-webkit-scrollbar{width:12px}
+.review-details .review-list::-webkit-scrollbar-track{background:#edf0f8;border-radius:8px}
+.review-details .review-list::-webkit-scrollbar-thumb{background:var(--accent-dark);border:3px solid #edf0f8;border-radius:8px}
+.review-round-top{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:12px}
+.review-round-top h3{margin:0;font-size:23px}
+.review-round-stats{display:flex;gap:10px 24px;flex-wrap:wrap;margin:12px 0 20px;font-size:14px;color:#536078}
+.review-round-stats b{color:var(--ink)}
+.review-question-title{font-size:21px;margin:20px 0 6px}
+.review-meaning{margin:0;color:#536078}
+.review-answer-details{border:1px solid var(--line);border-radius:13px;background:#fff;padding:14px;margin-top:12px;font-size:14px;overflow-wrap:anywhere}
+.review-answer-details p{margin:6px 0}
+.review-answer-details .example{margin-top:12px}
+.review-original{color:var(--muted)}
+.review-practice .progress-track{height:9px}
+.review-practice .feedback{font-size:18px}
+.review-practice .inline-blank[readonly]{cursor:default}
+.review-summary-list{margin-top:20px}
+.review-summary-list summary{cursor:pointer;font-weight:800}
+.review-summary-list ul{display:grid;gap:8px;padding-left:22px}
+.review-summary-note{color:#536078}
 .toast{
   position:fixed;
   left:50%;
@@ -430,6 +459,9 @@ h1{font-size:clamp(29px,4vw,45px);line-height:1.12;margin:13px 0 9px;letter-spac
   .summary-meaning{grid-column:2/-1}
   .detail-grid{grid-template-columns:1fr}
   .finish-score{grid-template-columns:1fr 1fr}
+  .review-start{grid-template-columns:1fr;padding:16px;gap:15px}
+  .review-quiz-controls .field{flex:1}
+  .review-practice{padding:16px}
 }
 @media(max-width:440px){
   .controls,.button-row,.study-toolbar{grid-template-columns:1fr}
@@ -574,13 +606,34 @@ h1{font-size:clamp(29px,4vw,45px);line-height:1.12;margin:13px 0 9px;letter-spac
 
     <section id="reviewView" class="view-card hidden">
       <h2>Mistake Review</h2>
-      <p>Incorrect and revealed answers are saved here. Practise them again without resetting your quiz score. A phrase leaves the review list only after you type the correct answer in review practice.</p>
+      <p>Turn your incorrect and revealed answers into a quiz. Your paragraph quiz score stays the same. A phrase leaves this list only after you type and check the correct answer here.</p>
       <div id="reviewOverview">
-        <div id="reviewCount" class="study-count" aria-live="polite"></div>
-        <div id="reviewList" class="review-list"></div>
+        <div class="review-start">
+          <div>
+            <h3>Quiz your saved mistakes</h3>
+            <p id="reviewCount" class="study-count" aria-live="polite"></p>
+            <p class="review-scope">Questions come from all your saved mistakes, regardless of the phrase range or category above. Each round is shuffled.</p>
+          </div>
+          <div class="review-quiz-controls">
+            <div class="field">
+              <label for="reviewQuizSize">Questions</label>
+              <select id="reviewQuizSize">
+                <option value="5">5 questions</option>
+                <option value="10" selected>10 questions</option>
+                <option value="20">20 questions</option>
+                <option value="all">All saved mistakes</option>
+              </select>
+            </div>
+            <button id="startMistakeQuizButton" class="action dark" onclick="startMistakePractice()">Start Mistake Quiz →</button>
+          </div>
+        </div>
+        <details id="reviewDetails" class="review-details">
+          <summary id="reviewDetailsTitle">Study saved mistakes and explanations</summary>
+          <div id="reviewList" class="review-list" tabindex="0" role="region" aria-label="Saved mistakes and explanations"></div>
+        </details>
         <div id="reviewButtons" class="button-row"></div>
       </div>
-      <section id="reviewPractice" class="review-practice hidden" aria-label="Practise mistakes"></section>
+      <section id="reviewPractice" class="review-practice hidden" tabindex="-1" aria-label="Mistake quiz"></section>
     </section>
   </main>
 
@@ -602,6 +655,7 @@ let results=new Map();
 let mistakeBank=new Map();
 let reviewQueue=[];
 let reviewIndex=0;
+let reviewFinished=false;
 let activeView="practice";
 let toastTimer=null;
 
@@ -743,6 +797,7 @@ function resetProgress(){
   results.clear();
   mistakeBank.clear();
   reviewQueue=[];
+  reviewFinished=false;
   quizGroups=[];
   currentGroupIndex=0;
   try{localStorage.removeItem(PROGRESS_KEY);localStorage.removeItem(MISTAKE_KEY);}catch(_){}
@@ -778,6 +833,7 @@ function startQuiz(customItems=null){
   currentGroupIndex=0;
   results.clear();
   reviewQueue=[];
+  reviewFinished=false;
   saveProgress();
   switchView("practice");
   document.getElementById("welcomeCard").classList.add("hidden");
@@ -1102,15 +1158,25 @@ function renderReview(){
   const practising=reviewQueue.length>0;
   overview.classList.toggle("hidden",practising);
   practice.classList.toggle("hidden",!practising);
-  if(practising){renderMistakePractice();return;}
+  if(practising){
+    if(reviewFinished)renderReviewSummary();
+    else renderMistakePractice();
+    return;
+  }
   const list=[...mistakeBank.values()].sort((a,b)=>a.id-b.id);
   const container=document.getElementById("reviewList");
   const buttons=document.getElementById("reviewButtons");
-  document.getElementById("reviewCount").textContent=list.length+
-    " phrase"+(list.length===1?"":"s")+" remaining to practise";
+  document.getElementById("reviewCount").textContent=list.length
+    ?list.length+" saved phrase"+(list.length===1?"":"s")+" ready to practise"
+    :"No saved mistakes. Try a paragraph quiz to build your review list.";
+  document.getElementById("startMistakeQuizButton").disabled=!list.length;
+  document.getElementById("reviewQuizSize").disabled=!list.length;
+  document.getElementById("reviewDetails").classList.toggle("hidden",!list.length);
+  document.getElementById("reviewDetailsTitle").textContent="Study saved mistakes and explanations ("+list.length+")";
+  buttons.innerHTML='<button class="action ghost" onclick="switchView(\'practice\')">Return to Paragraph Quiz</button>'+
+    '<button class="action ghost" onclick="switchView(\'study\')">Open Detailed Word List</button>';
   if(!list.length){
-    container.innerHTML='<div class="empty-state">No mistakes to review. Complete a quiz, or keep practising new phrases.</div>';
-    buttons.innerHTML='<button class="action ghost" onclick="switchView(\'practice\')">Return to Quiz</button>';
+    container.innerHTML="";
     return;
   }
   container.innerHTML=list.map(r=>{
@@ -1125,84 +1191,117 @@ function renderReview(){
       (item.warning?'<div class="warning-box"><b>Usage note:</b> '+escapeHtml(item.warning)+'</div>':'')+
     '</article>';
   }).join("");
-  buttons.innerHTML='<button class="action primary" onclick="startMistakePractice()">Practise These Phrases</button>'+
-    '<button class="action ghost" onclick="switchView(\'study\')">Study Full Explanations</button>'+
-    '<button class="action ghost" onclick="switchView(\'practice\')">Return to Quiz</button>';
 }
 function retryMistakes(){startMistakePractice();}
-function startMistakePractice(){
-  const items=[...mistakeBank.values()].sort((a,b)=>a.id-b.id);
+function startMistakePractice(customIds=null){
+  // Review has its own queue and score; never call startQuiz or saveProgress here.
+  const allowed=Array.isArray(customIds)?new Set(customIds):null;
+  let items=[...mistakeBank.values()].filter(r=>!allowed||allowed.has(r.id));
   if(!items.length){
+    reviewQueue=[];
+    reviewIndex=0;
+    reviewFinished=false;
     switchView("review");
-    showToast("No saved mistakes remain. Great work!");
+    showToast(allowed?"No unfinished phrases remain in that round.":"No saved mistakes remain. Great work!");
     return;
   }
-  reviewQueue=items.map(r=>({item:r.item,answer:"",status:""}));
+  items=shuffle(items);
+  const size=document.getElementById("reviewQuizSize").value;
+  if(!allowed&&size!=="all")items=items.slice(0,Math.max(1,parseInt(size,10)||10));
+  reviewQueue=items.map(r=>({item:r.item,answer:"",status:"",firstResult:"",savedStatus:r.status,savedResponse:r.response||""}));
   reviewIndex=0;
+  reviewFinished=false;
   switchView("review");
+  document.getElementById("reviewView").scrollIntoView({behavior:"smooth",block:"start"});
+  focusReviewAnswer();
+}
+function reviewTotals(){
+  const total=reviewQueue.length;
+  const attempted=reviewQueue.filter(e=>e.firstResult).length;
+  const firstCorrect=reviewQueue.filter(e=>e.firstResult==="correct").length;
+  const mastered=reviewQueue.filter(e=>e.status==="correct").length;
+  const remaining=reviewQueue.filter(e=>mistakeBank.has(e.item.id)).length;
+  return {total,attempted,firstCorrect,mastered,remaining,skipped:total-attempted};
+}
+function focusReviewAnswer(){
+  const input=document.getElementById("reviewAnswer");
+  if(input)input.focus({preventScroll:true});
+}
+function reviewAnswerDetails(entry){
+  const item=entry.item;
+  const previous=entry.savedStatus==="revealed"
+    ?"You previously used Show Answer for this phrase."
+    :'Your saved mistake: “'+escapeHtml(entry.savedResponse||"(blank)")+'”.';
+  return '<div class="review-answer-details">'+
+    '<p class="review-original">'+previous+'</p>'+
+    '<p><b>Correct phrase:</b> '+escapeHtml(item.pair)+'</p>'+
+    '<p><b>Meaning:</b> '+escapeHtml(item.meaning)+'.</p>'+
+    '<p><b>Pattern:</b> '+escapeHtml(item.pattern)+'</p>'+
+    '<p class="example"><b>Example:</b> '+markedExample(item)+'</p>'+
+    '<p><b>Remember:</b> '+escapeHtml(item.memory)+'</p>'+
+    (item.warning?'<div class="warning-box"><b>Usage note:</b> '+escapeHtml(item.warning)+'</div>':'')+
+    '</div>';
 }
 function renderMistakePractice(){
-  if(!reviewQueue.length)return;
+  if(!reviewQueue.length||reviewFinished)return;
   const entry=reviewQueue[reviewIndex];
   const item=entry.item;
   const parts=item.cloze.split(/\[\[.*?\]\]/);
   const width=Math.max(68,Math.min(145,item.prep.length*18+45));
-  const mastered=reviewQueue.filter(e=>e.status==="correct").length;
+  const totals=reviewTotals();
   const correct=entry.status==="correct";
   const wrong=entry.status==="wrong";
   const revealed=entry.status==="revealed";
   let feedback="";
   if(correct){
-    feedback='<div class="feedback good">Correct! You mastered this phrase.</div>';
+    feedback='<div class="feedback good">'+(entry.firstResult==="correct"?'Correct on your first try!':'Correct — you fixed this mistake!')+
+      ' Removed from your saved mistakes.</div>'+reviewAnswerDetails(entry);
   }else if(wrong||revealed){
     feedback='<div class="feedback '+(wrong?'bad':'info')+'">'+
       (wrong?'Not quite. ':'Answer revealed. ')+'Correct answer: '+escapeHtml(item.prep)+'.</div>'+
-      '<div class="review-feedback-note">'+escapeHtml(item.memory)+'</div>';
+      '<p class="review-feedback-note">Type the correct word and check it to remove this phrase from your saved mistakes. Your first-try score will stay the same.</p>'+
+      reviewAnswerDetails(entry);
   }else{
-    feedback='<div class="feedback info">Type the missing paired word, then check your answer.</div>';
+    feedback='<div class="feedback info">Type the missing word, then press Enter or Check Answer.</div>';
   }
   const practice=document.getElementById("reviewPractice");
   practice.innerHTML=
-    '<div class="review-progress">Phrase '+(reviewIndex+1)+' of '+reviewQueue.length+
-    ' · '+mastered+' mastered in this round · '+mistakeBank.size+' still saved</div>'+
-    '<h3>#'+item.id+' — '+escapeHtml(item.head)+' ___</h3>'+
-    '<p>'+escapeHtml(item.meaning)+'</p>'+
+    '<div class="review-round-top"><h3>Mistake Quiz</h3><span class="category-badge">Question '+(reviewIndex+1)+' of '+totals.total+'</span></div>'+
+    '<div class="progress-track" role="progressbar" aria-label="Questions checked" aria-valuemin="0" aria-valuemax="'+totals.total+'" aria-valuenow="'+totals.attempted+'">'+
+      '<div class="progress-bar" style="width:'+(totals.attempted/totals.total*100)+'%"></div></div>'+
+    '<div class="review-round-stats"><span>Checked <b>'+totals.attempted+'/'+totals.total+'</b></span><span>Correct first try <b>'+totals.firstCorrect+'</b></span><span>Mastered this round <b>'+totals.mastered+'</b></span><span>Still saved <b>'+mistakeBank.size+'</b></span></div>'+
+    '<h4 class="review-question-title">#'+item.id+' — '+escapeHtml(item.head)+' ___</h4>'+
     '<div class="paragraph-box">'+escapeHtml(parts[0])+
       '<span class="blank-wrap"><input id="reviewAnswer" class="inline-blank '+(entry.status||'')+
         '" style="width:'+width+'px" aria-label="Missing paired word for '+escapeHtml(item.head)+
-        '" autocomplete="off" autocapitalize="none" spellcheck="false" value="'+escapeHtml(entry.answer)+
-        '" oninput="updateReviewInput(this)" onkeydown="if(event.key===\'Enter\'){event.preventDefault();checkReviewAnswer()}">'+
+        '" aria-describedby="reviewFeedback" autocomplete="off" autocapitalize="none" spellcheck="false" value="'+escapeHtml(entry.answer)+
+        '" '+(correct?'readonly ':'')+'oninput="updateReviewInput(this)" onkeydown="if(event.key===\'Enter\'){event.preventDefault();'+(correct?'nextReviewMistake()':'checkReviewAnswer()')+'}">'+
       '</span>'+escapeHtml(parts[1]||"")+'</div>'+
-    feedback+
+    '<div id="reviewFeedback" role="status" aria-live="polite">'+feedback+'</div>'+
     '<div class="button-row">'+
       '<button class="action ghost" onclick="previousReviewMistake()" '+(reviewIndex===0?'disabled':'')+'>← Previous</button>'+
-      '<button class="action primary" onclick="checkReviewAnswer()">Check Answer</button>'+
-      '<button class="action ghost" onclick="revealReviewAnswer()">Show Answer</button>'+
-      '<button class="action ghost" onclick="nextReviewMistake()">'+
-        (reviewIndex===reviewQueue.length-1?'Finish Review':'Next →')+'</button>'+
-      '<button class="action ghost" onclick="stopMistakePractice()">Back to Review List</button>'+
-    '</div>';
+      '<button class="action dark" onclick="checkReviewAnswer()" '+(correct?'disabled':'')+'>Check Answer</button>'+
+      '<button class="action ghost" onclick="revealReviewAnswer()" '+(correct?'disabled':'')+'>Show Answer</button>'+
+      '<button id="nextReviewButton" class="action '+(correct?'dark':'ghost')+'" onclick="nextReviewMistake()">'+
+        (reviewIndex===reviewQueue.length-1?'Finish Mistake Quiz':'Next →')+'</button>'+
+    '</div><div class="button-row"><button class="action small ghost" onclick="stopMistakePractice()">Back to Mistake List</button></div>'+
+    '<p class="review-scope">Your paragraph quiz score stays the same. Unfinished phrases remain saved for another round.</p>';
 }
 function updateReviewInput(input){
+  if(!reviewQueue.length||reviewFinished)return;
   const entry=reviewQueue[reviewIndex];
+  if(entry.status==="correct")return;
   entry.answer=input.value;
   if(entry.status){
-    // Previously mastered phrases must be checked again after an edit.
-    if(entry.status==="correct" && normalize(entry.answer)!==normalize(entry.item.prep)){
-      trackMistake(entry.item.id,entry.item,"wrong",entry.answer);
-    }
     entry.status="";
     input.className="inline-blank";
-    const practice=document.getElementById("reviewPractice");
-    const feedback=practice.querySelector(".feedback");
-    if(feedback){feedback.className="feedback info";feedback.textContent="Answer edited. Check again.";}
-    const detail=practice.querySelector(".review-feedback-note");
-    if(detail)detail.textContent="";
+    document.getElementById("reviewFeedback").innerHTML='<div class="feedback info">Answer edited. Check it again.</div>';
   }
 }
 function checkReviewAnswer(){
-  if(!reviewQueue.length)return;
+  if(!reviewQueue.length||reviewFinished)return;
   const entry=reviewQueue[reviewIndex];
+  if(entry.status==="correct")return;
   const input=document.getElementById("reviewAnswer");
   if(!input||!input.value.trim()){
     showToast("Type a word before checking, or choose Show Answer.");
@@ -1218,37 +1317,73 @@ function checkReviewAnswer(){
     entry.status="wrong";
     trackMistake(entry.item.id,entry.item,"wrong",entry.answer);
   }
+  if(!entry.firstResult)entry.firstResult=entry.status;
   renderMistakePractice();
+  focusReviewAnswer();
 }
 function revealReviewAnswer(){
-  if(!reviewQueue.length)return;
+  if(!reviewQueue.length||reviewFinished)return;
   const entry=reviewQueue[reviewIndex];
-  if(entry.status!=="correct"){
-    entry.status="revealed";
-    trackMistake(entry.item.id,entry.item,"revealed",entry.answer);
-  }
+  if(entry.status==="correct")return;
+  const input=document.getElementById("reviewAnswer");
+  if(input)entry.answer=input.value;
+  entry.status="revealed";
+  if(!entry.firstResult)entry.firstResult="revealed";
+  trackMistake(entry.item.id,entry.item,"revealed",entry.answer);
   renderMistakePractice();
+  focusReviewAnswer();
 }
 function previousReviewMistake(){
-  if(reviewIndex===0)return;
+  if(!reviewQueue.length||reviewFinished||reviewIndex===0)return;
   reviewIndex--;
   renderMistakePractice();
+  focusReviewAnswer();
 }
 function nextReviewMistake(){
+  if(!reviewQueue.length||reviewFinished)return;
   if(reviewIndex<reviewQueue.length-1){
     reviewIndex++;
     renderMistakePractice();
+    focusReviewAnswer();
   }else{
-    const mastered=reviewQueue.filter(e=>e.status==="correct").length;
-    const total=reviewQueue.length;
-    stopMistakePractice();
-    showToast("Review finished: "+mastered+"/"+total+" mastered. "+mistakeBank.size+" still saved.");
+    reviewFinished=true;
+    renderReviewSummary();
+    document.getElementById("reviewPractice").focus({preventScroll:true});
   }
+}
+function renderReviewSummary(){
+  const totals=reviewTotals();
+  const score=totals.total?Math.round(totals.firstCorrect/totals.total*100):0;
+  const corrected=reviewQueue.filter(e=>e.status==="correct"&&e.firstResult!=="correct").length;
+  document.getElementById("reviewPractice").innerHTML=
+    '<h3>Mistake Quiz Complete</h3>'+
+    '<p>You mastered <b>'+totals.mastered+' of '+totals.total+'</b> phrases in this round. '+mistakeBank.size+' phrase'+(mistakeBank.size===1?'':'s')+' remain in your saved mistakes.</p>'+
+    '<div class="finish-score">'+
+      '<div class="score-box">First-try score<b>'+totals.firstCorrect+'/'+totals.total+' ('+score+'%)</b></div>'+
+      '<div class="score-box">Corrected after help<b>'+corrected+'</b></div>'+
+      '<div class="score-box">Still to practise in this round<b>'+totals.remaining+'</b></div>'+
+      '<div class="score-box">Not checked<b>'+totals.skipped+'</b></div>'+
+    '</div><p class="review-summary-note">The first-try score includes every question in this round. Checking again cannot increase it. Typing a correct answer after help still clears that phrase from your saved mistakes. Your paragraph quiz score stays the same.</p>'+
+    '<div class="button-row">'+
+      '<button class="action dark" onclick="retryReviewRound()" '+(totals.remaining?'':'disabled')+'>Retry Remaining '+totals.remaining+'</button>'+
+      '<button class="action ghost" onclick="startMistakePractice()" '+(mistakeBank.size?'':'disabled')+'>New Mistake Quiz</button>'+
+      '<button class="action ghost" onclick="stopMistakePractice()">Back to Mistake List</button>'+
+    '</div><details class="review-summary-list"><summary>See this round’s answers</summary><ul>'+
+      reviewQueue.map(entry=>'<li><b>#'+entry.item.id+' — '+escapeHtml(entry.item.pair)+'</b>: '+
+        (entry.status==="correct"?(entry.firstResult==="correct"?'Correct first try':'Corrected after help'):entry.firstResult?'Still to practise':'Not checked')+
+        '<br>'+escapeHtml(entry.item.memory)+'</li>').join('')+
+    '</ul></details>';
+}
+function retryReviewRound(){
+  const ids=reviewQueue.filter(entry=>mistakeBank.has(entry.item.id)).map(entry=>entry.item.id);
+  startMistakePractice(ids);
 }
 function stopMistakePractice(){
   reviewQueue=[];
   reviewIndex=0;
+  reviewFinished=false;
   renderReview();
+  document.getElementById("reviewView").scrollIntoView({behavior:"smooth",block:"start"});
 }
 function showToast(message){
   const toast=document.getElementById("toast");
