@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#174f49">
+  <meta name="description" content="A practical Windows IT support command guide: Windows tools, CMD and PowerShell, with examples, troubleshooting paths and command practice.">
+  <title>Windows IT support commands · EnglishStudy</title>
+  <link rel="stylesheet" href="../../assets/it-support/commands.css">
+  <script src="../../assets/it-support/commands-data.js" defer></script>
+  <script src="../../assets/it-support/commands.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#reference">Skip to command list</a>
+  <header class="site-header"><div class="shell masthead">
+    <a class="brand" href="../../index.html"><svg aria-hidden="true" width="34" height="34" viewBox="0 0 36 36" fill="none"><rect width="36" height="36" rx="9" fill="currentColor"/><path d="M7.5 9.5c3.8-.8 7.3.1 10.5 2.1 3.2-2 6.7-2.9 10.5-2.1v16.2c-3.8-.7-7.3 0-10.5 2-3.2-2-6.7-2.7-10.5-2zM18 11.6v16.1" stroke="#faf6e9" stroke-width="1.7" stroke-linejoin="round"/></svg>EnglishStudy</a>
+    <a class="back-link" href="../../index.html">← All lessons</a>
+  </div></header>
+  <main class="shell">
+    <section class="intro" aria-labelledby="page-title">
+      <div><p class="eyebrow">IT support · Field guide</p><h1 id="page-title">Windows commands<br>for everyday support<span class="dot">.</span></h1><p class="intro-copy">Find the right command, understand its output, and practise the essentials. Windows tools, CMD and PowerShell in one working reference.</p></div>
+      <div class="guide-stamp" aria-label="Guide contents"><span class="stamp-number">{{COMMAND_COUNT}}</span><span>commands &amp; tools</span><span class="stamp-rule"></span><strong>{{TOP_COUNT}} to learn first</strong><span>Updated 4 Dec 2026</span></div>
+    </section>
+    <nav class="section-nav" aria-label="Guide sections"><a href="#learn-first">01 · Learn first</a><a href="#reference">02 · Command list</a><a href="#workflows">03 · Troubleshooting</a><a href="#practice" class="js-only">04 · Practice</a><button type="button" id="print-guide" class="print-button js-only">Print guide</button></nav>
+
+    <section id="learn-first" class="section quick-section" aria-labelledby="quick-title">
+      <div class="section-heading"><div><p class="eyebrow">01 / Start here</p><h2 id="quick-title">Build your daily toolkit.</h2></div><button class="button primary js-only" type="button" id="learn-first-button">Show the first {{TOP_COUNT}} →</button></div>
+      <p class="section-copy">Start with these commands. Learn what question each one answers before memorising extra switches.</p>
+      {{QUICK_START}}
+      <details class="setup"><summary>Choose the right window &amp; read the command labels</summary><div class="setup-inner"><div class="shell-explain"><div><h3>Windows Run</h3><p>Press <kbd>Win</kbd> + <kbd>R</kbd> and enter the tool name. These entries open Windows tools or Settings pages.</p></div><div><h3>CMD</h3><p>Open Command Prompt for the CMD examples. Native tools often work in PowerShell too, but environment variables and aliases can differ.</p></div><div><h3>PowerShell</h3><p>The examples use built-in Windows PowerShell 5.1 as their baseline. Additional modules and prerequisites are marked on each entry.</p></div></div><p><strong>Administrator</strong> means open the specified shell with “Run as administrator.” <strong>Changes settings</strong> and <strong>Disruptive</strong> identify actions that can affect users; read their notes first.</p><p>Example names and addresses are fictional. Replace them with the correct target. Copy buttons copy text; this page does not run Windows commands.</p></div></details>
+      {{SHELL_NOTES}}
+    </section>
+
+    <section id="reference" class="section" aria-labelledby="reference-title">
+      <div class="section-heading"><div><p class="eyebrow">02 / Find a command</p><h2 id="reference-title" tabindex="-1">The command list.</h2></div><span class="section-count">{{COMMAND_COUNT}} entries</span></div>
+      <div class="filter-panel js-only" id="filter-panel">
+        <div class="filter-fields"><label class="search-field" for="command-search"><span>Search commands, tasks or output</span><input type="search" id="command-search" placeholder="Try: serial number, DNS, printer, access denied…" autocomplete="off"></label><label for="category-filter"><span>Topic</span><select id="category-filter"><option value="">All topics</option></select></label><label for="shell-filter"><span>Window</span><select id="shell-filter"><option value="">All windows</option><option>Windows Run</option><option>CMD</option><option>PowerShell</option></select></label></div>
+        <div class="filter-bottom"><div class="filter-chips" role="group" aria-label="Command collections"><button type="button" class="chip" id="top-filter" aria-pressed="false">Learn first <span>{{TOP_COUNT}}</span></button><button type="button" class="chip" id="saved-filter" aria-pressed="false">Saved <span id="saved-count">0</span></button></div><div class="filter-actions"><button type="button" class="text-button" id="expand-details">Expand details</button><button type="button" class="text-button" id="clear-filters">Clear filters</button></div></div>
+        <p class="result-count" id="result-count" role="status" aria-live="polite"></p>
+      </div>
+      <noscript><p class="notice">The complete reference is available below. Enable JavaScript for search, saved commands, copy buttons and practice.</p></noscript>
+      <div id="command-list" class="command-list">{{COMMAND_LIST}}</div>
+      <div id="empty-state" class="empty-state" hidden><h3>No commands match those filters.</h3><p>Try a broader word, change the window, or clear the filters.</p><button class="button primary" id="empty-reset" type="button">Show all commands</button></div>
+    </section>
+
+    <section id="workflows" class="section" aria-labelledby="workflow-title"><div class="section-heading"><div><p class="eyebrow">03 / Put commands to work</p><h2 id="workflow-title">Follow the problem.</h2></div></div><p class="section-copy">Choose a troubleshooting path. Check the evidence at each step before changing settings.</p><div class="workflow-grid">{{WORKFLOWS}}</div></section>
+
+    <section id="practice" class="section practice-section js-only" aria-labelledby="practice-title"><div class="section-heading"><div><p class="eyebrow">04 / Recall the essentials</p><h2 id="practice-title">Which command would you use?</h2></div><span class="section-count" id="review-count">0 to review</span></div><p class="section-copy">Practise the commands and decisions from this guide. Your first checked answer counts. Missed questions stay in review until you answer them correctly in a new round.</p>
+      <div class="practice-controls"><label for="quiz-mode"><span>Practice set</span><select id="quiz-mode"><option value="all">All questions</option><option value="mistakes">Review mistakes</option></select></label><label class="check-label"><input type="checkbox" id="shuffle-quiz"> Shuffle questions</label><button class="button primary" id="start-quiz" type="button">Start a round</button></div>
+      <p id="quiz-notice" class="notice" role="status" aria-live="polite"></p>
+      <div id="quiz-idle" class="quiz-idle"><span aria-hidden="true" class="idle-mark">&gt;_</span><div><h3>Read it. Recall it. Use it.</h3><p>Choose a set and start a round. Answers and explanations come from the command list above.</p></div></div>
+      <div id="quiz-active" class="quiz-card" hidden><div class="quiz-top"><span id="question-position"></span><span id="round-score"></span></div><form id="quiz-form"><fieldset><legend id="question-text" tabindex="-1"></legend><div id="quiz-options" class="quiz-options"></div></fieldset><div class="check-row"><button type="submit" class="button primary" id="check-answer">Check answer</button><span id="answer-message" role="status" aria-live="polite"></span></div></form><div class="answer-explanation" id="answer-explanation" hidden><h3 id="explanation-title"></h3><p id="explanation-text"></p><a id="question-command" href="#reference">Review this command →</a></div><div class="quiz-navigation"><button class="button" type="button" id="previous-question">← Previous</button><button class="button" type="button" id="next-question">Next →</button></div></div>
+      <div id="quiz-summary" class="quiz-summary" hidden><p class="eyebrow">Round complete</p><h3 id="summary-score"></h3><p id="summary-detail"></p><div class="summary-actions"><button class="button primary" type="button" id="review-mistakes">Review mistakes</button><button class="button" type="button" id="restart-quiz">Practise all again</button></div></div>
+      <p class="storage-note" id="storage-note">Saved commands and mistakes stay in this browser. They do not sync between devices.</p>
+    </section>
+  </main>
+  <footer class="shell end-mark"><span>EnglishStudy · IT support notes</span><span>Microsoft sources are linked with each command.</span><a href="windows-domain-dns.html">Domain &amp; DNS reference →</a></footer>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

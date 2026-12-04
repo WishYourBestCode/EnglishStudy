@@ -1,6 +1,17 @@
 # EnglishStudy
 
-Open `index.html` for the study library. The homepage highlights ten study resources, including separate IELTS Reading and Writing practice, chart sentence patterns, workplace English, vocabulary, essay typing, and IT support commands. Additional subject lessons remain in `lessons/`. The included pages work when opened from an extracted folder with their companion assets.
+Open `index.html` for the study library. The homepage highlights eleven study resources, including separate IELTS Reading and Writing practice, chart sentence patterns, workplace English, vocabulary, essay typing, and IT support commands. Additional subject lessons remain in `lessons/`. The included pages work when opened from an extracted folder with their companion assets.
+
+## Windows, CMD and PowerShell for IT support
+
+- [Interactive guide](https://wishyourbestcode.github.io/EnglishStudy/lessons/it-support/windows-cmd-powershell.html): 110 commands and Windows tools, with 20 priority commands, 30 practice questions and 8 troubleshooting paths. Linked from the homepage and existing domain/DNS page.
+- [Full Markdown reference](docs/it-support-commands.md): complete explanations, examples, permissions, interpretation, troubleshooting paths, answer key and official Microsoft documentation links.
+- The entire command list is present in the HTML for reading without JavaScript. Search by task or output, filter by topic/window, save commands, copy individual examples, expand details, and print the full guide.
+- Quiz questions test the listed commands and their meaning. First checked answers are fixed within a round; incorrect questions remain in review until answered correctly in a new round. Navigation is manual; rounds can be shuffled.
+- Saved commands and mistakes use the browser key `englishstudy-it-support-v1`. They do not sync across devices. Storage failure leaves the reference and session practice usable.
+- Examples target Windows 11 with Windows PowerShell 5.1 as the baseline. Optional modules and directory rights are marked. Fictional domains, addresses and accounts must be replaced. The page copies text only; it does not execute commands.
+- Content lives in `assets/it-support/commands-data.js`; presentation uses `page-template.html`, `commands.css` and `commands.js` in that folder. After editing content or the template, run `python3 scripts/build-it-support.py` to regenerate both the static HTML and Markdown reference. No package installation or build service is required.
+- Commands were reviewed against Microsoft documentation. The web interactions are distinct from executing the commands on a Windows endpoint; validate environment-specific actions in an authorized lab or support session.
 
 ## IELTS chart sentence patterns and typing practice
 
@@ -34,3 +45,4 @@ Open `index.html` for the study library. The homepage highlights ten study resou
 To make a lesson available on every device, upload a standalone HTML file under `lessons/<subject>/`. For example, `lessons/grammar/past-perfect.html` appears as “Past perfect” under “Grammar” after GitHub Pages rebuilds. The catalog uses standard GitHub Pages branch publishing with Jekyll. Keep the HTML file free of YAML front matter and use hyphens between words in folder and file names.
 
 For personal study, use **Add a lesson** on the homepage. Files and links you save there stay in the browser and browser profile where you added them.
+
