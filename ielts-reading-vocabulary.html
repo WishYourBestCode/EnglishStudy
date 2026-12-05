@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#174f49">
+  <title>IELTS Reading Vocabulary · EnglishStudy</title>
+  <link rel="stylesheet" href="study.css">
+  <link rel="stylesheet" href="assets/reading-vocab/styles.css">
+  <script defer src="assets/reading-vocab/data.js"></script>
+  <script defer src="assets/reading-vocab/app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to vocabulary</a>
+  <header class="site-header">
+    <div class="vocab-shell masthead">
+      <a class="brand" href="index.html">EnglishStudy</a>
+      <nav class="vocab-nav" aria-label="English study pages">
+        <a href="index.html">All lessons</a>
+        <a href="ielts-reading.html">Reading tests</a>
+        <a href="vocabulary.html">500 pairing phrases</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="vocab-shell">
+    <section class="vocab-intro" aria-labelledby="page-title">
+      <div>
+        <p class="eyebrow">Words from your reading collection</p>
+        <h1 id="page-title">IELTS Reading<br>Vocabulary<span class="dot">.</span></h1>
+        <p class="vocab-intro-copy">Understand the words, recognise the meaning, then try them in context. Study with simple English and Korean, one passage at a time.</p>
+      </div>
+      <div class="start-note">
+        <span class="start-note-label">A small place to start</span>
+        <strong>One passage. Ten words.</strong>
+        <p>Read the list first. Hide the meanings to recall them, then try a short quiz. Your mistakes become your next practice set.</p>
+        <a href="assets/reading-vocab/word-list.csv" download>Download the word list <span aria-hidden="true">↓</span></a>
+      </div>
+    </section>
+    <noscript><div class="vocab-empty">Enable JavaScript for quizzes and flashcards. You can still <a href="assets/reading-vocab/word-list.csv" download>download the complete word list</a> or <a href="https://github.com/WishYourBestCode/EnglishStudy/blob/main/docs/ielts-reading-vocabulary.md">read the word list on GitHub</a>.</div></noscript>
+    <div id="load-state" class="vocab-empty" role="status">Loading your reading words…</div>
+    <div id="vocab-app" hidden>
+      <div class="vocab-stats" aria-label="Vocabulary progress">
+        <div><strong id="total-count">0</strong><span>study entries</span></div>
+        <div><strong id="core-count">0</strong><span>high priority</span></div>
+        <div><strong id="known-count">0</strong><span>marked known</span></div>
+        <div><strong id="mistake-count">0</strong><span>saved mistakes</span></div>
+      </div>
+      <section class="vocab-filters" aria-label="Choose words to study">
+        <div class="filter-row">
+          <label>Reading test<select id="test-filter"><option value="all">All reading tests</option></select></label>
+          <label class="passage-filter">Passage or section<select id="passage-filter"><option value="all">All passages and sections</option></select></label>
+          <label>Priority<select id="priority-filter"><option value="all">All vocabulary</option><option value="core">High priority only</option><option value="extra">Extra vocabulary</option></select></label>
+          <label>Study status<select id="progress-filter"><option value="all">All words</option><option value="new">Not marked yet</option><option value="review">Marked for review</option><option value="known">Marked known</option></select></label>
+        </div>
+        <div class="filter-bottom">
+          <label class="search-field"><span class="visually-hidden">Search vocabulary</span><input id="word-search" type="search" placeholder="Search a word, meaning, or Korean translation…" autocomplete="off"></label>
+          <button type="button" id="clear-filters" class="vocab-button subtle">Clear filters</button>
+          <span id="filtered-count" class="small-copy" aria-live="polite"></span>
+        </div>
+      </section>
+      <nav class="vocab-tabs" role="tablist" aria-label="Vocabulary study modes">
+        <button id="tab-list" type="button" role="tab" aria-selected="true" aria-controls="panel-list" data-tab="list">Word list</button>
+        <button id="tab-flash" type="button" role="tab" aria-selected="false" aria-controls="panel-flash" tabindex="-1" data-tab="flash">Flashcards</button>
+        <button id="tab-quiz" type="button" role="tab" aria-selected="false" aria-controls="panel-quiz" tabindex="-1" data-tab="quiz">Practice quiz</button>
+        <button id="tab-mistakes" type="button" role="tab" aria-selected="false" aria-controls="panel-mistakes" tabindex="-1" data-tab="mistakes">Mistakes <span id="mistakes-badge">0</span></button>
+      </nav>
+      <p id="app-notice" class="app-notice" role="status" aria-live="polite" hidden></p>
+      <section id="panel-list" class="vocab-panel" role="tabpanel" aria-labelledby="tab-list">
+        <div class="panel-heading"><div><p class="section-kicker">Look, understand, recall</p><h2>Your reading word list</h2></div><button type="button" id="toggle-meanings" class="vocab-button" aria-pressed="false">Hide meanings</button></div>
+        <p class="small-copy">Each entry includes its meaning in the passage. Open “Reading context” to see the source. Use Know and Review to organise your study.</p>
+        <div id="word-list"></div>
+        <div id="list-pagination" class="vocab-pagination" aria-label="Word list pages"></div>
+      </section>
+      <section id="panel-flash" class="vocab-panel" role="tabpanel" aria-labelledby="tab-flash" hidden>
+        <div class="panel-heading"><div><p class="section-kicker">Remember before revealing</p><h2>Flashcards</h2></div><button type="button" id="shuffle-flash" class="vocab-button">Shuffle cards</button></div>
+        <div id="flash-content"></div>
+      </section>
+      <section id="panel-quiz" class="vocab-panel" role="tabpanel" aria-labelledby="tab-quiz" hidden>
+        <div class="panel-heading"><div><p class="section-kicker">Put your words to work</p><h2>Practice quiz</h2></div></div>
+        <p class="small-copy">Fill the gaps in reading contexts, or choose the closest meaning. Your first checked answer counts. Hints help you recall; revealed answers earn no points.</p>
+        <div id="quiz-settings" class="quiz-settings">
+          <label>Practice type<select id="quiz-kind"><option value="typed">Type the missing words</option><option value="meaning">Choose the meaning</option></select></label>
+          <label>Number of words<select id="quiz-length"><option value="5">5 words</option><option value="10" selected>10 words</option><option value="20">20 words</option><option value="40">40 words</option><option value="all">All matching words</option></select></label>
+          <label>Help with typed answers<select id="quiz-help"><option value="guided">Guided — full word bank</option><option value="recall">Recall — first-letter hints</option><option value="challenge">Challenge — no word bank</option></select></label>
+          <label>Order<select id="quiz-order"><option value="random">Shuffle words</option><option value="passage">Passage order</option></select></label>
+          <button type="button" id="start-quiz" class="vocab-button primary">Start practice</button>
+        </div>
+        <div id="quiz-content"><div class="quiz-welcome"><strong>Study first, then try a short quiz.</strong><p>Use the filters above to focus on a reading passage or your high-priority words.</p></div></div>
+      </section>
+      <section id="panel-mistakes" class="vocab-panel" role="tabpanel" aria-labelledby="tab-mistakes" hidden>
+        <div class="panel-heading"><div><p class="section-kicker">A second chance to remember</p><h2>Mistake review</h2></div><button type="button" id="start-review" class="vocab-button primary">Practise saved mistakes</button></div>
+        <p class="small-copy">Incorrect and revealed answers stay here until you answer correctly in this review practice. Starting a new quiz or marking a word known does not remove it. This tab shows all saved mistakes, regardless of the filters above.</p>
+        <div id="review-content"></div>
+      </section>
+      <footer class="vocab-footer">
+        <p id="storage-status" class="small-copy" role="status"></p>
+        <div><a href="assets/reading-vocab/word-list.csv" download>Download vocabulary CSV</a><a href="https://github.com/WishYourBestCode/EnglishStudy/blob/main/docs/ielts-reading-vocabulary.md">Word list on GitHub</a><button type="button" id="reset-progress" class="text-button">Reset vocabulary progress</button></div>
+        <p class="small-copy">EnglishStudy · Meanings describe the reading context. Practice scores measure these exercises, not an official IELTS band.</p>
+      </footer>
+    </div>
+  </main>
+</body>
+</html>

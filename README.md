@@ -1,6 +1,19 @@
 # EnglishStudy
 
-Open `index.html` for the study library. The homepage highlights eleven study resources, including separate IELTS Reading and Writing practice, chart sentence patterns, workplace English, vocabulary, essay typing, and IT support commands. Additional subject lessons remain in `lessons/`. The included pages work when opened from an extracted folder with their companion assets.
+Open `index.html` for the study library. The homepage highlights twelve study resources, including IELTS Reading vocabulary and quizzes, separate Reading and Writing practice, chart sentence patterns, workplace English, vocabulary, essay typing, and IT support commands. Additional subject lessons remain in `lessons/`. The included pages work when opened from an extracted folder with their companion assets.
+
+## IELTS Reading vocabulary — new word list and quizzes
+
+- [Open the interactive study page](https://wishyourbestcode.github.io/EnglishStudy/ielts-reading-vocabulary.html), [browse the full word list on GitHub](docs/ielts-reading-vocabulary.md), or [download the English/Korean CSV](assets/reading-vocab/word-list.csv).
+- **661 study entries**: 541 Academic entries and 120 General Training entries across 18 passage/section groups. The collection includes 448 high-priority entries and 213 extra entries; three repeated terms keep their separate context-specific senses.
+- Vocabulary is collected from the repository's four Academic Reading tests and two General Training Reading tests. Each entry has a simple English meaning, a Korean equivalent, a priority level, an original source example and a link to its PDF page. Core/extra labels are study priorities, not official IELTS frequency levels.
+- The word list is the starting view. Filter by test or passage, search in English or Korean, listen to pronunciation when the browser supports it, and mark words for study.
+- Typed sentence blanks follow the existing 500-phrase page's practice style, with guided support, hints, answer checking and manual Previous/Next controls. Definition quizzes and flashcards provide other ways to practise.
+- Wrong and revealed answers go into a separate persistent mistake bank. Starting another quiz does not clear it. First-attempt scores stay fixed; correct answers in dedicated mistake practice clear those items.
+- Source page links use the PDF's file-page numbering, one lower than the printed footer labels. Study excerpts repair a few obvious extraction errors; the existing PDF and Reading tests are unchanged.
+- Curated definitions live in `assets/reading-vocab/terms.json`. Run `python3 scripts/build-reading-vocabulary.py` to verify source matches and regenerate `data.js`, the CSV and the Markdown list. The page loads its companion scripts and styles from `assets/reading-vocab/` without a build service.
+- Word marks and mistakes save under `englishstudy-ielts-reading-vocabulary-v1` in this browser. They do not sync between devices. If storage is blocked, the page reports that progress will last only while it remains open. Existing pages keep their separate progress.
+- Run `node scripts/test-reading-vocabulary.cjs` for dependency-free checks of the data contracts, filtering, first-attempt scoring, answer reveal, navigation, mistake clearing, persistence and blocked-storage fallback.
 
 ## Windows, CMD and PowerShell for IT support
 
