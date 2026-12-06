@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#174f49">
+<title>Annual HR conference · Workplace English typing practice</title>
+<style>
+:root{color-scheme:light;--ink:#193b37;--green:#174f49;--paper:#faf7ef;--line:#d7ded6}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.65 system-ui,sans-serif}main{max-width:1000px;margin:auto;padding:28px 24px 64px}a{color:var(--green)}.eyebrow{font-size:.75rem;text-transform:uppercase;letter-spacing:.16em;font-weight:700;margin:36px 0 8px}h1{font:clamp(2rem,5vw,3.6rem)/1.12 Georgia,serif;margin:0 0 16px}h2{font-size:1rem;margin:0 0 14px}.intro{max-width:680px;color:#4e635e}.controls{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin:26px 0 18px}select,button,textarea{font:inherit}select,button{border:1px solid var(--line);border-radius:8px;padding:10px 14px;background:white;color:var(--ink)}button{cursor:pointer;font-weight:600}button.primary{background:var(--green);color:white;border-color:var(--green)}button:disabled{opacity:.45;cursor:default}:focus-visible{outline:3px solid #b27526;outline-offset:3px}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:20px 0}.stat{border:1px solid var(--line);border-radius:12px;padding:14px 18px;background:#fffdf8}.stat strong{display:block;font-size:1.7rem;font-variant-numeric:tabular-nums}.stat span{font-size:.8rem;color:#52665f}.panel{background:white;border:1px solid var(--line);border-radius:14px;padding:24px;margin-top:20px}#reference{font:19px/1.95 Georgia,serif;overflow-wrap:anywhere;max-height:360px;overflow:auto;padding:4px}.correct{color:#1d6551;background:#eaf5ed}.wrong{color:#9d2020;background:#ffe2de;text-decoration:underline wavy}.current{border-bottom:3px solid #b27526;background:#fff2c9}.legend,.hint{font-size:.85rem;color:#52665f}.legend{margin-bottom:0}label[for=typing]{display:block;font-weight:650;margin-bottom:10px}textarea{display:block;width:100%;min-height:210px;border:1px solid #879c92;border-radius:8px;padding:16px;line-height:1.7;resize:vertical;background:#fffefb;color:#193b37}progress{width:100%;height:10px;accent-color:var(--green)}#message{min-height:1.7em;font-weight:600}footer{font-size:.8rem;color:#52665f;margin-top:30px}noscript p{padding:20px;background:#ffe2de}@media(max-width:550px){main{padding:20px 16px 40px}.stats{grid-template-columns:repeat(2,1fr)}.panel{padding:16px}.controls select{width:100%}#reference{max-height:280px}}
+
+.typing-navigation{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:18px;padding-top:18px;border-top:1px solid var(--line)}
+.typing-navigation .hint{flex:1;min-width:140px;text-align:center;margin:0}
+.typing-navigation button{min-height:46px}
+@media(max-width:550px){.typing-navigation .hint{flex-basis:100%;order:-1}.typing-navigation button{flex:1}}
+#reference{white-space:pre-wrap}.mistake-summary{margin:8px 0 0;font-size:.9rem;color:#52665f}.mistake-summary strong{font-variant-numeric:tabular-nums}
+</style>
+</head>
+<body><main>
+<a href="index.html">← EnglishStudy library</a>
+<p class="eyebrow">Workplace English · Type and learn</p>
+<h1>Annual HR conference</h1>
+<p class="intro">Practise your exact business email in full or one sentence at a time. Pay special attention to spelling, possessive adjectives, and verb forms.</p>
+<noscript><p>Enable JavaScript to use the timer and typing test.</p></noscript>
+<div class="controls"><label for="mode">Practice</label><select id="mode"><option value="all" selected>Full email</option><option value="0">1 · Greeting</option><option value="1">2 · Conference date</option><option value="2">3 · Time and duration</option><option value="3">4 · Importance of attending</option><option value="4">5 · Presentation request</option><option value="5">6 · Closing</option></select><button id="restart" type="button">Restart</button><button id="previous" type="button" disabled>← Previous</button>
+<button class="primary" id="next" type="button">Next section →</button></div>
+<div class="stats" aria-label="Typing statistics"><div class="stat"><strong id="wpm">0</strong><span>Words / minute</span></div><div class="stat"><strong id="accuracy">—</strong><span>Current text accuracy</span></div><div class="stat"><strong id="elapsed">0:00</strong><span>Elapsed time</span></div><div class="stat"><strong id="completion">0%</strong><span>Correct characters</span></div></div>
+<progress id="progress" value="0" max="100" aria-label="Correct characters progress"></progress>
+<p class="mistake-summary">Mistakes entered: <strong id="mistakes">0</strong> · Includes corrected mistakes.</p>
+<section class="panel" aria-labelledby="reference-title"><h2 id="reference-title">Text to type <span id="word-count"></span></h2><div id="reference" tabindex="0" aria-label="Reference email text"></div><p class="legend">Green = correct · Red underline = mismatch · Gold underline = next character</p></section>
+<section class="panel"><label for="typing">Your typing</label><textarea id="typing" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="instructions message" placeholder="Start typing the text above…"></textarea><p class="hint" id="instructions">The timer starts with your first character. Correct mistakes with Backspace. Capitalization, spelling and punctuation count. Line breaks and repeated spaces are treated as a single space. Paste is disabled for practice.</p><p id="message" role="status" aria-live="polite">Ready when you are.</p>
+<div class="typing-navigation" role="group" aria-label="Section navigation below typing">
+<button id="previous-bottom" type="button" disabled>← Previous</button>
+<span id="section-position" class="hint" aria-live="polite"></span>
+<button class="primary" id="next-bottom" type="button">Next section →</button>
+</div>
+<p class="hint">You can move on at any time. Your typing and mistakes are kept separately for each section during this visit. The timer pauses while you are in another section.</p></section>
+<footer>Speed uses five correct characters per word. Accuracy reflects your current text after corrections. Mistakes counts incorrect characters entered, including ones you subsequently fix. This is typing practice, not a formal English assessment.</footer>
+</main>
+<script>
+'use strict';
+const paragraphs = [
+  "Dear HR managers,",
+  "We will be holding the annual HR conference at the Sandman Hotel Richmond on December 29, 2026.",
+  "The conference will begin at 9 a.m. and last for four hours.",
+  "Your attendance is important because we will discuss employee offboarding procedures and how to protect confidential company information.",
+  "If you wish to give a presentation, please submit your proposal to our director using the provided template.",
+  "Best regards"
+];
+const fullEmail = "Dear HR managers,\nWe will be holding the annual HR conference at the Sandman Hotel Richmond on December 29, 2026. The conference will begin at 9 a.m. and last for four hours. Your attendance is important because we will discuss employee offboarding procedures and how to protect confidential company information. If you wish to give a presentation, please submit your proposal to our director using the provided template.\nBest regards";
+const get = id => document.getElementById(id);
+const normalize = text => text.replace(/[‘’]/g, "'").replace(/[“”]/g, '"').replace(/\s+/g, ' ').trim();
+const sections = new Map();
+const modes = Array.from(get('mode').options, option => option.value);
+let target='', started=null, finished=null, ticker=null, correct=0, spans=[], currentMode=null, elapsedBefore=0, mistakes=0, previousTyped='';
+function elapsedMilliseconds(){
+ return elapsedBefore+(started===null?0:(finished===null?performance.now():finished)-started);
+}
+function updateClock(){
+ const seconds=elapsedMilliseconds()/1000;
+ get('elapsed').textContent=Math.floor(seconds/60)+':'+String(Math.floor(seconds%60)).padStart(2,'0');
+ get('wpm').textContent=seconds>0?Math.round((correct/5)/(Math.max(seconds,1)/60)):0;
+}
+function rememberSection(){
+ if(currentMode!==null)sections.set(currentMode,{text:get('typing').value,elapsed:elapsedMilliseconds(),mistakes});
+}
+function updateNavigation(){
+ const index=modes.indexOf(currentMode);
+ const nextLabel=index===modes.length-1?'Back to full email →':currentMode==='all'?'Practise first section →':'Next section →';
+ for(const id of ['next','next-bottom']){get(id).textContent=nextLabel;get(id).disabled=false;}
+ for(const id of ['previous','previous-bottom'])get(id).disabled=index===0;
+ get('section-position').textContent=currentMode==='all'?get('mode').selectedOptions[0].textContent:'Section '+Number(Number(currentMode)+1)+' of '+paragraphs.length;
+}
+function renderTyping(startTimer){
+ const typed=normalize(get('typing').value);
+ if(startTimer&&started===null&&typed.length){started=performance.now();ticker=setInterval(updateClock,250);}
+ if(startTimer){
+  let prefix=0,suffix=0;
+  while(prefix<typed.length&&prefix<previousTyped.length&&typed[prefix]===previousTyped[prefix])prefix++;
+  while(suffix<typed.length-prefix&&suffix<previousTyped.length-prefix&&typed[typed.length-1-suffix]===previousTyped[previousTyped.length-1-suffix])suffix++;
+  for(let i=prefix;i<typed.length-suffix;i++)if(typed[i]!==target[i])mistakes++;
+ }
+ previousTyped=typed;get('mistakes').textContent=mistakes;
+ correct=0;
+ spans.forEach((span,i)=>{
+  const matches=i<typed.length&&typed[i]===target[i];if(matches)correct++;
+  span.className=i<typed.length?(matches?'correct':'wrong'):(i===typed.length?'current':'');
+ });
+ get('accuracy').textContent=typed.length?Math.round(correct/typed.length*100)+'%':'—';
+ const progress=Math.floor(correct/target.length*100);get('completion').textContent=progress+'%';get('progress').value=progress;
+ const errors=typed.length-correct;
+ get('message').textContent=errors?errors+' mismatched or extra character'+(errors===1?'':'s')+'. Use Backspace to correct.':(typed.length?'Keep going — your text matches so far.':'Ready when you are.');
+ get('typing').disabled=typed===target;
+ if(typed===target){
+  if(started!==null&&finished===null)finished=performance.now();
+  clearInterval(ticker);ticker=null;
+  get('message').textContent='Complete! Every character matches. Use Next to continue or Restart to practise again.';
+ }
+ updateClock();
+ if(startTimer){
+  const active=spans[Math.min(typed.length,spans.length-1)];
+  if(active){const box=get('reference');const y=active.getBoundingClientRect().top-box.getBoundingClientRect().top;if(y>box.clientHeight-40||y<0)box.scrollTop+=y-60;}
+ }
+}
+function showSection(selected, restart=false){
+ rememberSection();
+ clearInterval(ticker);ticker=null;started=null;finished=null;correct=0;
+ currentMode=selected;get('mode').value=selected;
+ if(restart)sections.delete(selected);
+ const saved=sections.get(selected)||{text:'',elapsed:0,mistakes:0};
+ mistakes=saved.mistakes;previousTyped=normalize(saved.text);
+ elapsedBefore=saved.elapsed;
+ const display=selected==='all'?fullEmail:paragraphs[Number(selected)];
+ target=normalize(display);
+ const fragment=document.createDocumentFragment();
+ spans=Array.from(display,character=>{const span=document.createElement('span');span.textContent=character;fragment.append(span);return span;});
+ get('reference').replaceChildren(fragment);get('reference').scrollTop=0;
+ get('typing').value=saved.text;
+ get('word-count').textContent='· '+target.split(' ').length+' words';
+ renderTyping(false);
+ updateNavigation();
+}
+function focusPractice(){
+ (get('typing').disabled?get('reference'):get('typing')).focus();
+}
+function navigate(direction){
+ const index=modes.indexOf(currentMode);
+ const next=direction>0?(index+1)%modes.length:Math.max(0,index-1);
+ showSection(modes[next]);focusPractice();
+}
+get('typing').addEventListener('input',()=>renderTyping(true));
+for(const event of ['paste','drop'])get('typing').addEventListener(event,e=>{e.preventDefault();get('message').textContent='Type the text yourself to practise; pasting and dropping text are disabled.';});
+get('restart').addEventListener('click',()=>{showSection(currentMode,true);focusPractice();});
+get('mode').addEventListener('change',()=>showSection(get('mode').value));
+for(const id of ['next','next-bottom'])get(id).addEventListener('click',()=>navigate(1));
+for(const id of ['previous','previous-bottom'])get(id).addEventListener('click',()=>navigate(-1));
+showSection(get('mode').value);
+</script></body></html>
