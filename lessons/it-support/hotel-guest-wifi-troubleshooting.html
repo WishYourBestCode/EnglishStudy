@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hotel Guest Wi-Fi Troubleshooting</title>
+<style>
+body{font:17px/1.65 system-ui,sans-serif;max-width:760px;margin:0 auto;padding:24px;color:#202124;background:#fff}h1{font-size:1.8rem;line-height:1.2}h2{font-size:1.25rem;margin-top:1.8rem}li{margin:.45rem 0}code{font-family:ui-monospace,monospace;overflow-wrap:anywhere;background:#eee;padding:2px 4px;border-radius:3px}a{color:#1558a8}dt{font-weight:700}dd{margin:0 0 .65rem}aside{border-left:3px solid #777;padding-left:12px} @media(prefers-color-scheme:dark){body{background:#181818;color:#e8e8e8}a{color:#9cc8ff}code{background:#333}}
+</style>
+</head>
+<body>
+<nav><a href="../../index.html">Back to EnglishStudy</a></nav>
+<main>
+<h1>Hotel Guest Wi-Fi Troubleshooting</h1>
+<p><strong>Scenario:</strong> The guest Wi-Fi network is visible, but guests cannot connect or complete the login process.</p>
+<h2>1. Understand the interface</h2>
+<p>OPERA is the hotel property management system (PMS). The IFC8 interface connects OPERA with other hotel systems. The Intello / iHotel (IHI-WWW) interface supports communication between the guest internet system and OPERA, which may be used for guest authentication.</p>
+<dl>
+<dt>IFC1</dt><dd>The external interface side (FIAS_IHI / Intello).</dd>
+<dt>PMS1</dt><dd>The OPERA side of the interface.</dd>
+<dt>Link: Alive</dt><dd>The interface connection is active.</dd>
+<dt>Comm: Sync</dt><dd>The interface communication is synchronized.</dd>
+<dt>Power cycle</dt><dd>Turn equipment off and back on; this is not a factory reset.</dd>
+</dl>
+<h2>2. Identify the issue</h2>
+<ul>
+<li>Ask how many guests are affected and whether the issue is in one area or throughout the hotel.</li>
+<li>Check whether the device can join the Wi-Fi network, receive an IP address, open the login page and access the internet.</li>
+<li>If guests can join Wi-Fi but cannot authenticate, check the guest internet interface and login portal.</li>
+<li>If devices cannot join Wi-Fi or obtain an IP address, investigate the access points, DHCP or network connectivity instead.</li>
+</ul>
+<h2>3. Restart the Wi-Fi interface (IFC8)</h2>
+<aside>Only restart an authorized service after checking the impact and following the approved local procedure. A restart can temporarily interrupt guest authentication. Do not restart unrelated POS, telephone or keycard interfaces.</aside>
+<ol>
+<li>Connect to the authorized IFC server and open <code>services.msc</code>.</li>
+<li>Locate the <code>IFC8.NET-SERVICE</code> entry for <code>INTELLO-WWW</code>. The property-specific prefix varies.</li>
+<li>Check the current status and the IHI-WWW / Intello monitor. If both links are already green, investigate the actual guest login failure before restarting.</li>
+<li>When a restart is justified and approved, right-click the correct running service and select <strong>Restart</strong>. If it is stopped, confirm it is meant to run as a service before selecting <strong>Start</strong>. Do not run a second interface instance if it is already running in standalone mode.</li>
+<li>Check the interface monitor using the approved monitoring method. Verify that both IFC1 and PMS1 display green <strong>Link: Alive</strong> and <strong>Comm: Sync</strong> indicators. Review any new errors or timeouts.</li>
+<li>Confirm that the service has returned to its intended operating state. Test guest Wi-Fi login and internet access with the front desk.</li>
+</ol>
+<p><strong>Important:</strong> The interface restart is not a restart of the Wi-Fi access points or the entire network. Green interface indicators alone do not prove that the guest Wi-Fi is working.</p>
+<h2>4. Restart physical Wi-Fi equipment, if needed</h2>
+<ol>
+<li>Check for an outage, identify the affected device and obtain approval from the network team.</li>
+<li>Use the approved reboot or power-cycle procedure for that specific access point or other affected device.</li>
+<li>Wait for it to finish booting and reconnecting. Verify the device is online, then test guest connectivity.</li>
+<li>Escalate persistent issues to the network team or the guest Wi-Fi provider. Do not factory reset equipment or power-cycle shared network infrastructure without authorization.</li>
+</ol>
+<h2>5. Sample IT support ticket notes</h2>
+<p><strong>Issue:</strong> Multiple guests reported that the Wi-Fi network was visible, but they could not connect or complete authentication.</p>
+<p><strong>Action:</strong> Checked the Intello guest internet interface and the OPERA connection. Restarted the affected interface service after approval. Verified both interface links were active and synchronized.</p>
+<p><strong>Follow-up:</strong> Asked the front desk to confirm that guests could connect to Wi-Fi and access the internet.</p>
+<p><em>Example wording only. Record a restart or successful test only if it actually occurred.</em></p>
+<h2>Reference</h2>
+<p><a href="https://docs.oracle.com/cd/E53533_01/opera_5_05_00_core_help/interface_startup_and_monitoring.htm">Oracle OPERA: Interface Status</a> · <a href="https://docs.oracle.com/en/industries/hospitality/opera-cloud/25.1/ocsuh/t_admin_interfaces_property_and_fiscal_interface_monitoring.htm">Oracle OPERA Cloud: Property and Fiscal Interface Monitoring</a></p>
+<p><small>General study note. Local configurations and approved restart procedures may differ. No screenshots or property-specific configuration details are included.</small></p>
+</main>
+</body>
+</html>
