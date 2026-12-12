@@ -145,6 +145,14 @@
     }).join('');
   }
 
+  function renderQuickNote() {
+    const note = data.quickNote;
+    const available = plainObject(note) && Array.isArray(note.rows) && note.rows.length > 0;
+    $('queue-quick-note').hidden = !available;
+    if (!available) return;
+    $('queue-quick-note-body').innerHTML = '<h3>' + esc(note.title || 'Queues and drops') + '</h3>' + (note.answer ? '<p>' + esc(note.answer) + '</p>' : '') + '<table class="quick-note-table"><caption class="sr-only">Queue counter clues and their meanings</caption><thead><tr><th scope="col">Clue</th><th scope="col">What it means</th></tr></thead><tbody>' + note.rows.map(row => '<tr><th scope="row">' + esc(row.clue) + '</th><td>' + esc(row.meaning) + '</td></tr>').join('') + '</tbody></table>' + hookHtml(note.hook,note.hookKo) + (note.check ? '<p><strong>Check next:</strong> ' + esc(note.check) + '</p>' : '') + '<p><a href="https://github.com/WishYourBestCode/EnglishStudy/blob/main/docs/ccna-queueing-quick-note.md">Read or copy the short queueing note →</a></p>' + sourceLinks(note.sourceIds);
+  }
+
   function renderExamples() {
     $('screenshot-examples').innerHTML = (data.screenshots || []).map((s,i) => '<article class="example"><p class="eyebrow">Example ' + String(i + 1).padStart(2,'0') + '</p><h3>' + esc(s.title) + '</h3><ul>' + (s.clues || []).map(c => '<li>' + esc(c) + '</li>').join('') + '</ul><p><strong>Best-supported conclusion:</strong> ' + esc(s.conclusion) + '</p><p class="caveat">' + esc(s.caveat) + '</p>' + hookHtml(s.hook,s.hookKo) + sourceLinks(s.sourceIds) + '</article>').join('');
   }
@@ -161,7 +169,7 @@
   function buildRound(nextMode = mode) {
     mode = nextMode;
     const topic = $('quiz-topic').value;
-    const candidates = data.questions.filter(q => topic === 'all' || (topic === 'fcs' ? q.focus === 'fcs' : q.topic === topic));
+    const candidates = data.questions.filter(q => topic === 'all' || (['fcs','queue'].includes(topic) ? q.focus === topic : q.topic === topic));
     if (mode === 'review') {
       pool = candidates.filter(q => progress.answers[q.id]?.review);
     } else if (mode === 'five') {
@@ -373,6 +381,7 @@
     $('issue-category').innerHTML += categories.map(category => '<option value="' + esc(category) + '">' + esc(category) + '</option>').join('');
     $('source-list').innerHTML = (data.sources || []).filter(s => /^https:\/\//.test(s.url)).map(s => '<li><a href="' + esc(s.url) + '" target="_blank" rel="noopener noreferrer">' + esc(s.label) + ' ↗</a></li>').join('');
     renderCases();
+    renderQuickNote();
     renderExamples();
     renderCard();
     buildRound();

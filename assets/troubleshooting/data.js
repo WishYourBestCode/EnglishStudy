@@ -82,6 +82,11 @@ window.IT_MEMORY_DATA = {
       "id": "L1",
       "label": "Lexmark: example of a model-specific fuser service guide",
       "url": "https://support.lexmark.com/en_us/printers/printer/T654/article/SO4739.html"
+    },
+    {
+      "id": "S8",
+      "label": "Cisco: output drops and short traffic bursts",
+      "url": "https://www.cisco.com/c/en/us/support/docs/switches/catalyst-9300-series-switches/225791-frequently-asked-questions-output.html"
     }
   ],
   "cases": [
@@ -745,6 +750,30 @@ window.IT_MEMORY_DATA = {
       "answer": "Yes. Ping delay is one measurement. Compare the actual transfer with new FCS/CRC errors and queue drops to distinguish corruption from congestion.",
       "hook": "Quick reply ≠ reliable transfer.",
       "hookKo": "빠른 응답 ≠ 안정적인 전송",
+      "sourceIds": [
+        "S2",
+        "S7"
+      ]
+    },
+    {
+      "id": "queue-size-drops",
+      "label": "Queue numbers",
+      "question": "Output queue 50/300 and total drops 100: what do they mean?",
+      "answer": "50 waiting now; 300 maximum; 100 accumulated drops. The queue is not currently full.",
+      "hook": "Now / maximum; total drops are separate.",
+      "hookKo": "현재 / 최대, 누적 드롭은 별도",
+      "sourceIds": [
+        "S2",
+        "S7"
+      ]
+    },
+    {
+      "id": "queue-fifo",
+      "label": "Queue and FIFO",
+      "question": "Why can FIFO queueing add delay?",
+      "answer": "A queue is a waiting line. FIFO sends the first arrival first, so packets behind it wait.",
+      "hook": "First in line, first served.",
+      "hookKo": "먼저 온 순서대로, 뒤 패킷은 대기",
       "sourceIds": [
         "S2",
         "S7"
@@ -1736,6 +1765,228 @@ window.IT_MEMORY_DATA = {
       ],
       "relatedCase": "network-congestion",
       "focus": "fcs"
+    },
+    {
+      "id": "ccna29",
+      "topic": "CCNA",
+      "focus": "queue",
+      "level": "Foundation",
+      "prompt": "Output queue 50/300: what does 50 mean?",
+      "options": [
+        "50 packets are waiting to be sent",
+        "50 packets were dropped",
+        "The link runs at 50 Mbps",
+        "50 CRC errors occurred"
+      ],
+      "correct": 0,
+      "explanation": "50 is the current queue size. These packets are waiting to leave.",
+      "whyOthers": [
+        "This is the current number waiting.",
+        "Drops have their own counter.",
+        "This field is not the link speed.",
+        "CRC errors are counted separately."
+      ],
+      "hint": "Read size/max.",
+      "hook": "First number = waiting now.",
+      "hookKo": "첫 숫자 = 지금 대기 중",
+      "sourceIds": [
+        "S2"
+      ],
+      "exhibit": "Output queue: 50/300 (size/max)"
+    },
+    {
+      "id": "ccna30",
+      "topic": "CCNA",
+      "focus": "queue",
+      "level": "Foundation",
+      "prompt": "Output queue 50/300: is this queue full now?",
+      "options": [
+        "Yes, because 50 packets are waiting",
+        "No, 50 are waiting and the maximum is 300",
+        "Yes, because 300 packets were dropped",
+        "The field does not show a queue size"
+      ],
+      "correct": 1,
+      "explanation": "50 is less than 300. The displayed queue is not full at this moment.",
+      "whyOthers": [
+        "Some packets waiting does not mean full.",
+        "Compare the current size with the maximum.",
+        "300 is the maximum size, not a drop count.",
+        "The labels say size/max."
+      ],
+      "hint": "Compare 50 with 300.",
+      "hook": "Waiting does not always mean full.",
+      "hookKo": "대기 중이라고 꽉 찬 것은 아님",
+      "sourceIds": [
+        "S2"
+      ],
+      "exhibit": "Output queue: 50/300 (size/max)"
+    },
+    {
+      "id": "ccna31",
+      "topic": "CCNA",
+      "focus": "queue",
+      "level": "Foundation",
+      "prompt": "Total output drops: 100. What does 100 describe?",
+      "options": [
+        "Packets waiting now",
+        "The maximum queue size",
+        "Accumulated outgoing drops",
+        "The current speed in Mbps"
+      ],
+      "correct": 2,
+      "explanation": "This is a total drop count. It does not mean 100 packets are waiting now.",
+      "whyOthers": [
+        "Current waiting packets are in the queue-size field.",
+        "The maximum is shown after the slash.",
+        "It counts drops accumulated over time.",
+        "The counter is not a speed measurement."
+      ],
+      "hint": "Total and current are different.",
+      "hook": "Queue = waiting. Drops = lost.",
+      "hookKo": "큐는 대기, 드롭은 버림",
+      "sourceIds": [
+        "S2",
+        "S7"
+      ]
+    },
+    {
+      "id": "ccna32",
+      "topic": "CCNA",
+      "focus": "queue",
+      "level": "Foundation",
+      "prompt": "What does FIFO mean?",
+      "options": [
+        "Fastest packet leaves first",
+        "Newest packet leaves first",
+        "Largest packet leaves first",
+        "First packet in is the first packet out"
+      ],
+      "correct": 3,
+      "explanation": "FIFO serves packets in arrival order, like a waiting line.",
+      "whyOthers": [
+        "FIFO does not sort by speed.",
+        "That reverses arrival order.",
+        "FIFO does not sort by packet size.",
+        "The earliest arrival is served first."
+      ],
+      "hint": "First In, First Out.",
+      "hook": "First in line, first served.",
+      "hookKo": "먼저 온 패킷이 먼저 나감",
+      "sourceIds": [
+        "S2"
+      ]
+    },
+    {
+      "id": "ccna33",
+      "topic": "CCNA",
+      "focus": "queue",
+      "level": "Foundation",
+      "prompt": "Which queue holds packets waiting to leave an interface?",
+      "options": [
+        "Output queue",
+        "Input queue",
+        "CRC counter",
+        "Collision counter"
+      ],
+      "correct": 0,
+      "explanation": "Output means leaving. Input means arriving.",
+      "whyOthers": [
+        "Output is the outgoing direction.",
+        "Input is the incoming direction.",
+        "CRC records integrity errors.",
+        "Collisions are errors or events, not a waiting queue."
+      ],
+      "hint": "Out = leaving.",
+      "hook": "Input in; output out.",
+      "hookKo": "Input은 들어옴, Output은 나감",
+      "sourceIds": [
+        "S2"
+      ]
+    },
+    {
+      "id": "ccna34",
+      "topic": "CCNA",
+      "focus": "queue",
+      "level": "Applied",
+      "prompt": "Output drops rise from 100 to 110. No reset occurred. How many new drops?",
+      "options": [
+        "110",
+        "10",
+        "210",
+        "0"
+      ],
+      "correct": 1,
+      "explanation": "110 − 100 = 10 new drops during the measured interval.",
+      "whyOthers": [
+        "110 includes the earlier drops.",
+        "Subtract the first reading from the second.",
+        "Adding would count earlier drops twice.",
+        "The count increased by 10."
+      ],
+      "hint": "Later minus earlier.",
+      "hook": "Two readings show new drops.",
+      "hookKo": "두 번 읽고 증가량 확인",
+      "sourceIds": [
+        "S2"
+      ]
+    },
+    {
+      "id": "ccna35",
+      "topic": "CCNA",
+      "focus": "queue",
+      "level": "Applied",
+      "prompt": "The average rate is low, but total output drops are 100. What is possible?",
+      "options": [
+        "The counter must be wrong",
+        "The queue must be full now",
+        "The drops happened earlier or during a brief burst",
+        "There must be a duplex mismatch"
+      ],
+      "correct": 2,
+      "explanation": "A total includes earlier drops. A low average can also hide short bursts.",
+      "whyOthers": [
+        "The two values can describe different times.",
+        "A total does not show current queue fullness.",
+        "Check timed readings to learn when drops occur.",
+        "This output does not establish a duplex mismatch."
+      ],
+      "hint": "Average rate and total count differ.",
+      "hook": "Low average can hide a short burst.",
+      "hookKo": "평균이 낮아도 순간 혼잡 가능",
+      "sourceIds": [
+        "S8"
+      ]
+    },
+    {
+      "id": "ccna36",
+      "topic": "CCNA",
+      "focus": "queue",
+      "level": "Applied",
+      "prompt": "Which interface condition is shown?",
+      "options": [
+        "Duplex mismatch",
+        "Queueing",
+        "A proven bad NIC",
+        "A shut-down interface"
+      ],
+      "correct": 1,
+      "explanation": "Packets are waiting to be sent. The output does not establish a bad NIC or a duplex mismatch.",
+      "whyOthers": [
+        "No peer settings or mismatch evidence are shown.",
+        "The output queue contains 50 packets waiting to leave.",
+        "These counters do not identify a faulty NIC.",
+        "The interface is up/up."
+      ],
+      "hint": "Think of a line at a checkout.",
+      "hook": "Waiting adds delay; CRC means damage.",
+      "hookKo": "대기는 지연, CRC는 손상",
+      "sourceIds": [
+        "S2",
+        "S7"
+      ],
+      "relatedCase": "network-congestion",
+      "exhibit": "Practice output\nInterface: up/up, full duplex\nOutput queue: 50/300 (size/max)\nTotal output drops: 100\n0 CRC, 0 collisions"
     }
   ],
   "screenshots": [
@@ -1790,6 +2041,60 @@ window.IT_MEMORY_DATA = {
         "S4",
         "S7"
       ]
+    },
+    {
+      "id": "queue-waiting-line",
+      "title": "Queueing: packets are waiting to leave",
+      "clues": [
+        "The link is up/up at 100 Mb/s and full duplex.",
+        "Input queue 175/300/0/0 means size/max/drops/flushes. Output queue 50/300 means 50 waiting, maximum 300.",
+        "Total output drops are 100. CRC, input errors, collisions and late collisions are zero; the 30-second rates show zero."
+      ],
+      "conclusion": "B, queueing, is the best offered answer. Packets waiting in a queue can experience delay.",
+      "caveat": "The output queue is not full now: 50 is less than 300. The 100 drops are cumulative. Zero error counters do not prove all hardware is healthy, and the output does not prove a duplex mismatch. Compare timed readings; low averages do not rule out earlier drops or brief bursts.",
+      "hook": "Queue = waiting line. Waiting adds delay.",
+      "hookKo": "큐는 대기 줄, 기다리면 지연",
+      "sourceIds": [
+        "S2",
+        "S8"
+      ]
     }
-  ]
+  ],
+  "quickNote": {
+    "title": "Queueing: remember a waiting line",
+    "rows": [
+      {
+        "clue": "Output queue 50/300",
+        "meaning": "50 packets waiting to leave; maximum 300. Not full now."
+      },
+      {
+        "clue": "Total output drops 100",
+        "meaning": "100 accumulated drops, not 100 waiting now."
+      },
+      {
+        "clue": "Input queue 175/300/0/0",
+        "meaning": "175 waiting in the input queue / 300 maximum / 0 drops / 0 flushes."
+      },
+      {
+        "clue": "FIFO",
+        "meaning": "First In, First Out: first arrival goes first."
+      },
+      {
+        "clue": "Queueing vs CRC",
+        "meaning": "Queueing adds waiting time. CRC indicates damaged frames."
+      },
+      {
+        "clue": "Low average rate",
+        "meaning": "Earlier drops or short bursts are still possible."
+      }
+    ],
+    "hook": "Now / maximum. Drops are separate.",
+    "hookKo": "현재 / 최대, 드롭은 별도",
+    "check": "Read show interfaces FastEthernet0/0 twice during the problem. Compare the queue size and the increase in total output drops.",
+    "sourceIds": [
+      "S2",
+      "S8"
+    ],
+    "answer": "B — queueing. Packets are waiting to be sent."
+  }
 };

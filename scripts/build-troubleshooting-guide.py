@@ -20,6 +20,8 @@ out = [
     '',
     f"Updated {data['updated']}. **{len(data['cases'])} symptom cards, {len(data['cues'])} recall cards, and {len(data['questions'])} original practice questions.**",
     '',
+    '[Read the simple queueing note](ccna-queueing-quick-note.md).' if data.get('quickNote') else '',
+    '',
     'The collection adapts 22 previously discussed support patterns and adds two network study cases. It is a learning reference, not a current incident-status report. Company, location, user, server and private-address details have been removed. Product names remain to help recognition. The CCNA exercises are original study questions, not official exam questions.',
     '',
     '## Start with five questions',
@@ -77,9 +79,12 @@ for c in data['cues']:
 ccna_count = sum(q['topic'] == 'CCNA' for q in data['questions'])
 work_count = sum(q['topic'] == 'Work tickets' for q in data['questions'])
 fcs_count = sum(q.get('focus') == 'fcs' for q in data['questions'])
+queue_count = sum(q.get('focus') == 'queue' for q in data['questions'])
 out.extend(['','## Practice questions and answer key','',f'The bank contains {ccna_count} CCNA interface questions and {work_count} applied work-ticket questions. Questions use generic examples. Expand the answer only after choosing.',''])
 if fcs_count:
     out.extend([f'For the {fcs_count} questions about FCS errors, select **Practise → Topic → FCS errors** in the interactive lesson. They also remain part of **CCNA only**. Use **All questions** to work through the entire topic or **5-question round** for a short session.',''])
+if queue_count:
+    out.extend([f'For the {queue_count} short queueing questions, select **Practise → Topic → Queueing & drops**. Open **Quick note: queues and drops** above the quiz, or [read the separate note](ccna-queueing-quick-note.md).',''])
 for n,q in enumerate(data['questions'],1):
     out.extend([f"### {n:02}. {q['prompt']}", '', q['topic']+' · '+q['level'], ''])
     if q.get('exhibit'):out.extend(['```text',q['exhibit'],'```',''])
@@ -95,3 +100,22 @@ out.extend(['','## Maintaining the lesson','','The source is `assets/troubleshoo
 target = ROOT/'docs/it-troubleshooting-memory.md'
 target.write_text('\n'.join(out), encoding='utf-8')
 print(f'Wrote {target.relative_to(ROOT)}')
+
+note = data.get('quickNote')
+if note:
+    lines = [
+        '# Queueing — simple CCNA note', '',
+        '[Open the practice lesson](https://wishyourbestcode.github.io/EnglishStudy/it-troubleshooting-memory.html) · [Complete guide](it-troubleshooting-memory.md)', '',
+        '**Screenshot answer: '+note['answer']+'**', '',
+        '| What you see | Simple meaning |', '| --- | --- |',
+    ]
+    lines.extend('| '+cell(row['clue'])+' | '+cell(row['meaning'])+' |' for row in note['rows'])
+    lines.extend([
+        '', '**Remember:** '+note['hook'], '', note['hookKo'], '',
+        '**Next check:** '+note['check'], '',
+        '**Practise:** Select **Practise → Topic → Queueing & drops**. Start with five questions.', '',
+        refs(note['sourceIds']), '',
+    ])
+    note_target = ROOT/'docs/ccna-queueing-quick-note.md'
+    note_target.write_text('\n'.join(lines), encoding='utf-8')
+    print(f'Wrote {note_target.relative_to(ROOT)}')

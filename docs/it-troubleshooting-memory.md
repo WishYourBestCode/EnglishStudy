@@ -2,7 +2,9 @@
 
 [Open the interactive lesson](https://wishyourbestcode.github.io/EnglishStudy/it-troubleshooting-memory.html) · [Back to EnglishStudy](../README.md)
 
-Updated 2026-12-12. **24 symptom cards, 18 recall cards, and 38 original practice questions.**
+Updated 2026-12-12. **24 symptom cards, 20 recall cards, and 46 original practice questions.**
+
+[Read the simple queueing note](ccna-queueing-quick-note.md).
 
 The collection adapts 22 previously discussed support patterns and adds two network study cases. It is a learning reference, not a current incident-status report. Company, location, user, server and private-address details have been removed. Product names remain to help recognition. The CCNA exercises are original study questions, not official exam questions.
 
@@ -80,6 +82,20 @@ The interactive page has no timer or automatic next question. Hints and revealed
 **Remember:** Count → check connection → retest. — 증가량 확인 → 연결 점검 → 재시험
 
 [Cisco: switch port and interface troubleshooting](https://www.cisco.com/c/en/us/support/docs/switches/catalyst-6500-series-switches/12027-53.html) · [Cisco: CRC troubleshooting concepts (IOS XR examples)](https://www.cisco.com/c/en/us/support/docs/routers/asr-9000-series-aggregation-services-routers/225385-troubleshoot-interface-crc-errors-on.html) · [Cisco: latency and packet drops on Catalyst 9000](https://www.cisco.com/c/en/us/support/docs/switches/catalyst-9300-series-switches/225617-troubleshooting-network-latency-and.html)
+
+### Queueing: packets are waiting to leave
+
+- The link is up/up at 100 Mb/s and full duplex.
+- Input queue 175/300/0/0 means size/max/drops/flushes. Output queue 50/300 means 50 waiting, maximum 300.
+- Total output drops are 100. CRC, input errors, collisions and late collisions are zero; the 30-second rates show zero.
+
+**Interpretation:** B, queueing, is the best offered answer. Packets waiting in a queue can experience delay.
+
+**Limit:** The output queue is not full now: 50 is less than 300. The 100 drops are cumulative. Zero error counters do not prove all hardware is healthy, and the output does not prove a duplex mismatch. Compare timed readings; low averages do not rule out earlier drops or brief bursts.
+
+**Remember:** Queue = waiting line. Waiting adds delay. — 큐는 대기 줄, 기다리면 지연
+
+[Cisco: switch port and interface troubleshooting](https://www.cisco.com/c/en/us/support/docs/switches/catalyst-6500-series-switches/12027-53.html) · [Cisco: output drops and short traffic bursts](https://www.cisco.com/c/en/us/support/docs/switches/catalyst-9300-series-switches/225791-frequently-asked-questions-output.html)
 
 ## Fast symptom index
 
@@ -694,12 +710,16 @@ Cover the answer column. Say the next check and the reason before looking.
 | What is the difference between reported, verified, suspected and resolved? | Reported: someone described it. Verified: you measured or reproduced it. Suspected: a hypothesis. Resolved: the affected workflow passed its check. | Say what the evidence shows. |
 | How are FCS and CRC related in Ethernet troubleshooting? | The frame check sequence (FCS) carries a CRC-based integrity value. A failed check means corruption was detected; it does not prove which component failed. | FCS / CRC → check frame quality. |
 | Can ping be quick while file transfers remain unreliable? | Yes. Ping delay is one measurement. Compare the actual transfer with new FCS/CRC errors and queue drops to distinguish corruption from congestion. | Quick reply ≠ reliable transfer. |
+| Output queue 50/300 and total drops 100: what do they mean? | 50 waiting now; 300 maximum; 100 accumulated drops. The queue is not currently full. | Now / maximum; total drops are separate. |
+| Why can FIFO queueing add delay? | A queue is a waiting line. FIFO sends the first arrival first, so packets behind it wait. | First in line, first served. |
 
 ## Practice questions and answer key
 
-The bank contains 28 CCNA interface questions and 10 applied work-ticket questions. Questions use generic examples. Expand the answer only after choosing.
+The bank contains 36 CCNA interface questions and 10 applied work-ticket questions. Questions use generic examples. Expand the answer only after choosing.
 
 For the 8 questions about FCS errors, select **Practise → Topic → FCS errors** in the interactive lesson. They also remain part of **CCNA only**. Use **All questions** to work through the entire topic or **5-question round** for a short session.
+
+For the 8 short queueing questions, select **Practise → Topic → Queueing & drops**. Open **Quick note: queues and drops** above the quiz, or [read the separate note](ccna-queueing-quick-note.md).
 
 ### 01. A working link shows reliability 170/255 and very light traffic. What should you investigate first?
 
@@ -1797,6 +1817,246 @@ The new evidence is outgoing queue loss. Investigate congestion and bursts rathe
 
 </details>
 
+### 39. Output queue 50/300: what does 50 mean?
+
+CCNA · Foundation
+
+```text
+Output queue: 50/300 (size/max)
+```
+
+- **A.** 50 packets are waiting to be sent
+- **B.** 50 packets were dropped
+- **C.** The link runs at 50 Mbps
+- **D.** 50 CRC errors occurred
+
+<details>
+<summary>Answer, reason and memory cue</summary>
+
+**Answer: A. 50 packets are waiting to be sent**
+
+50 is the current queue size. These packets are waiting to leave.
+
+**Why the other choices fail:**
+
+- **B:** Drops have their own counter.
+- **C:** This field is not the link speed.
+- **D:** CRC errors are counted separately.
+
+**Remember:** First number = waiting now. — 첫 숫자 = 지금 대기 중
+
+[Cisco: switch port and interface troubleshooting](https://www.cisco.com/c/en/us/support/docs/switches/catalyst-6500-series-switches/12027-53.html)
+
+</details>
+
+### 40. Output queue 50/300: is this queue full now?
+
+CCNA · Foundation
+
+```text
+Output queue: 50/300 (size/max)
+```
+
+- **A.** Yes, because 50 packets are waiting
+- **B.** No, 50 are waiting and the maximum is 300
+- **C.** Yes, because 300 packets were dropped
+- **D.** The field does not show a queue size
+
+<details>
+<summary>Answer, reason and memory cue</summary>
+
+**Answer: B. No, 50 are waiting and the maximum is 300**
+
+50 is less than 300. The displayed queue is not full at this moment.
+
+**Why the other choices fail:**
+
+- **A:** Some packets waiting does not mean full.
+- **C:** 300 is the maximum size, not a drop count.
+- **D:** The labels say size/max.
+
+**Remember:** Waiting does not always mean full. — 대기 중이라고 꽉 찬 것은 아님
+
+[Cisco: switch port and interface troubleshooting](https://www.cisco.com/c/en/us/support/docs/switches/catalyst-6500-series-switches/12027-53.html)
+
+</details>
+
+### 41. Total output drops: 100. What does 100 describe?
+
+CCNA · Foundation
+
+- **A.** Packets waiting now
+- **B.** The maximum queue size
+- **C.** Accumulated outgoing drops
+- **D.** The current speed in Mbps
+
+<details>
+<summary>Answer, reason and memory cue</summary>
+
+**Answer: C. Accumulated outgoing drops**
+
+This is a total drop count. It does not mean 100 packets are waiting now.
+
+**Why the other choices fail:**
+
+- **A:** Current waiting packets are in the queue-size field.
+- **B:** The maximum is shown after the slash.
+- **D:** The counter is not a speed measurement.
+
+**Remember:** Queue = waiting. Drops = lost. — 큐는 대기, 드롭은 버림
+
+[Cisco: switch port and interface troubleshooting](https://www.cisco.com/c/en/us/support/docs/switches/catalyst-6500-series-switches/12027-53.html) · [Cisco: latency and packet drops on Catalyst 9000](https://www.cisco.com/c/en/us/support/docs/switches/catalyst-9300-series-switches/225617-troubleshooting-network-latency-and.html)
+
+</details>
+
+### 42. What does FIFO mean?
+
+CCNA · Foundation
+
+- **A.** Fastest packet leaves first
+- **B.** Newest packet leaves first
+- **C.** Largest packet leaves first
+- **D.** First packet in is the first packet out
+
+<details>
+<summary>Answer, reason and memory cue</summary>
+
+**Answer: D. First packet in is the first packet out**
+
+FIFO serves packets in arrival order, like a waiting line.
+
+**Why the other choices fail:**
+
+- **A:** FIFO does not sort by speed.
+- **B:** That reverses arrival order.
+- **C:** FIFO does not sort by packet size.
+
+**Remember:** First in line, first served. — 먼저 온 패킷이 먼저 나감
+
+[Cisco: switch port and interface troubleshooting](https://www.cisco.com/c/en/us/support/docs/switches/catalyst-6500-series-switches/12027-53.html)
+
+</details>
+
+### 43. Which queue holds packets waiting to leave an interface?
+
+CCNA · Foundation
+
+- **A.** Output queue
+- **B.** Input queue
+- **C.** CRC counter
+- **D.** Collision counter
+
+<details>
+<summary>Answer, reason and memory cue</summary>
+
+**Answer: A. Output queue**
+
+Output means leaving. Input means arriving.
+
+**Why the other choices fail:**
+
+- **B:** Input is the incoming direction.
+- **C:** CRC records integrity errors.
+- **D:** Collisions are errors or events, not a waiting queue.
+
+**Remember:** Input in; output out. — Input은 들어옴, Output은 나감
+
+[Cisco: switch port and interface troubleshooting](https://www.cisco.com/c/en/us/support/docs/switches/catalyst-6500-series-switches/12027-53.html)
+
+</details>
+
+### 44. Output drops rise from 100 to 110. No reset occurred. How many new drops?
+
+CCNA · Applied
+
+- **A.** 110
+- **B.** 10
+- **C.** 210
+- **D.** 0
+
+<details>
+<summary>Answer, reason and memory cue</summary>
+
+**Answer: B. 10**
+
+110 − 100 = 10 new drops during the measured interval.
+
+**Why the other choices fail:**
+
+- **A:** 110 includes the earlier drops.
+- **C:** Adding would count earlier drops twice.
+- **D:** The count increased by 10.
+
+**Remember:** Two readings show new drops. — 두 번 읽고 증가량 확인
+
+[Cisco: switch port and interface troubleshooting](https://www.cisco.com/c/en/us/support/docs/switches/catalyst-6500-series-switches/12027-53.html)
+
+</details>
+
+### 45. The average rate is low, but total output drops are 100. What is possible?
+
+CCNA · Applied
+
+- **A.** The counter must be wrong
+- **B.** The queue must be full now
+- **C.** The drops happened earlier or during a brief burst
+- **D.** There must be a duplex mismatch
+
+<details>
+<summary>Answer, reason and memory cue</summary>
+
+**Answer: C. The drops happened earlier or during a brief burst**
+
+A total includes earlier drops. A low average can also hide short bursts.
+
+**Why the other choices fail:**
+
+- **A:** The two values can describe different times.
+- **B:** A total does not show current queue fullness.
+- **D:** This output does not establish a duplex mismatch.
+
+**Remember:** Low average can hide a short burst. — 평균이 낮아도 순간 혼잡 가능
+
+[Cisco: output drops and short traffic bursts](https://www.cisco.com/c/en/us/support/docs/switches/catalyst-9300-series-switches/225791-frequently-asked-questions-output.html)
+
+</details>
+
+### 46. Which interface condition is shown?
+
+CCNA · Applied
+
+```text
+Practice output
+Interface: up/up, full duplex
+Output queue: 50/300 (size/max)
+Total output drops: 100
+0 CRC, 0 collisions
+```
+
+- **A.** Duplex mismatch
+- **B.** Queueing
+- **C.** A proven bad NIC
+- **D.** A shut-down interface
+
+<details>
+<summary>Answer, reason and memory cue</summary>
+
+**Answer: B. Queueing**
+
+Packets are waiting to be sent. The output does not establish a bad NIC or a duplex mismatch.
+
+**Why the other choices fail:**
+
+- **A:** No peer settings or mismatch evidence are shown.
+- **C:** These counters do not identify a faulty NIC.
+- **D:** The interface is up/up.
+
+**Remember:** Waiting adds delay; CRC means damage. — 대기는 지연, CRC는 손상
+
+[Cisco: switch port and interface troubleshooting](https://www.cisco.com/c/en/us/support/docs/switches/catalyst-6500-series-switches/12027-53.html) · [Cisco: latency and packet drops on Catalyst 9000](https://www.cisco.com/c/en/us/support/docs/switches/catalyst-9300-series-switches/225617-troubleshooting-network-latency-and.html)
+
+</details>
+
 ## Source scope and references
 
 These sources support technical concepts. They do not confirm the cause or current status of a particular workplace incident. Oracle menus differ by release. The Lexmark article is an example for a different model: use the actual printer model’s service guide. IOS XR examples are not interchangeable with IOS/IOS XE commands. Visionline ports and client requirements must come from the supported version’s documentation.
@@ -1817,6 +2077,7 @@ These sources support technical concepts. They do not confirm the cause or curre
 - [Oracle: OPERA 5 interface transaction mapping](https://docs.oracle.com/cd/E98457_01/opera_5_6_core_help/understanding_the_web_config_dept_codes_tabbed_area.htm)
 - [Oracle: OPERA interface status and monitoring](https://docs.oracle.com/cd/E53533_01/opera_5_05_00_core_help/interface_startup_and_monitoring.htm)
 - [Lexmark: example of a model-specific fuser service guide](https://support.lexmark.com/en_us/printers/printer/T654/article/SO4739.html)
+- [Cisco: output drops and short traffic bursts](https://www.cisco.com/c/en/us/support/docs/switches/catalyst-9300-series-switches/225791-frequently-asked-questions-output.html)
 
 ## Maintaining the lesson
 
