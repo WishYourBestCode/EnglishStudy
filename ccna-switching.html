@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#174f49">
+  <meta name="description" content="Short CCNA switching notes and 32 original practice questions. Learn MAC tables, flooding, VLANs, STP, EtherChannel and switch security with clear memory cues.">
+  <title>Switching essentials · EnglishStudy</title>
+  <link rel="stylesheet" href="assets/switching/styles.css">
+  <script defer src="assets/switching/data.js"></script>
+  <script defer src="assets/switching/core.js"></script>
+  <script defer src="assets/switching/app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#quiz">Skip to practice</a>
+  <header class="site-header"><div class="shell header-inner">
+    <a class="brand" href="index.html"><span class="brand-icon" aria-hidden="true">E</span> EnglishStudy</a>
+    <a class="back-link" href="index.html">← Study library</a>
+  </div></header>
+  <main class="shell">
+    <section class="hero" aria-labelledby="page-title">
+      <div><p class="eyebrow">CCNA · The short version</p><h1 id="page-title">Switching <em>essentials.</em></h1><p class="hero-copy">Learn a short rule. Read the situation. Make the right decision.</p></div>
+      <div class="hero-count"><strong>8</strong><span>core topics</span><span class="count-divider" aria-hidden="true"></span><strong>32</strong><span>practice questions</span></div>
+    </section>
+    <nav class="page-nav" aria-label="On this page"><a class="button primary" href="#quiz">Start practising ↓</a><a class="button" href="#notes">Short notes</a><a class="button" href="#commands">Command list</a><a class="text-link" href="ccna-cdp-lldp.html">CDP &amp; LLDP command lab ↗</a></nav>
+    <div class="memory-line" aria-label="Three switching rules"><div><span>01</span><strong>Learn the source.</strong><small>Who sent this frame?</small></div><div><span>02</span><strong>Look up the destination.</strong><small>Which port reaches it?</small></div><div><span>03</span><strong>Stay in the VLAN.</strong><small>Flood only eligible ports in that VLAN.</small></div></div>
+
+    <aside class="screenshot-note" aria-labelledby="screenshot-title"><div><p class="eyebrow">From your flooding screenshot</p><h2 id="screenshot-title">Topology changes + a full MAC table.</h2></div><div><p><strong>B and E</strong> are the intended answers: STP changes can remove learned entries; table overflow can prevent learning new ones.</p><p class="small">Normal aging can also remove a destination entry and cause temporary unknown-unicast flooding. It does not mean an aged entry creates “excessive updates.” <a href="https://www.cisco.com/c/en/us/support/docs/switches/catalyst-6000-series-switches/23563-143.html" target="_blank" rel="noopener noreferrer">Cisco explanation ↗</a></p></div></aside>
+
+    <section id="notes" class="notes-section" aria-labelledby="notes-title"><div class="section-heading"><div><p class="eyebrow">Keep the rule, skip the paragraph</p><h2 id="notes-title">Your switching memory sheet.</h2></div><p>Read one topic, then try its questions.</p></div>
+      <div class="notes-grid" id="notes-grid">
+        <!-- STUDY_NOTES_START -->
+        <article class="note-card" id="topic-forwarding">
+          <div class="note-heading"><span class="note-number">01</span><h3>How a switch forwards</h3></div>
+          <p class="topic-cue">Learn source. Look up destination.</p>
+          <dl>
+            <div><dt>Learn</dt><dd>Learn the source MAC, ingress port, and VLAN. Forward using the destination MAC within that VLAN.</dd></div>
+            <div><dt>Forward or filter</dt><dd>Known destination: send to its port. If destination and ingress port match, filter the frame.</dd></div>
+            <div><dt>MAC versus ARP</dt><dd>MAC table: MAC + VLAN → port. ARP: IPv4 → MAC. These tables answer different questions.</dd></div>
+            <div><dt>Domains</dt><dd>Each switch port separates collision domains; full duplex avoids collisions. Each VLAN creates a broadcast domain.</dd></div>
+          </dl>
+          <div class="note-footer">
+            <button class="topic-practice" type="button" data-topic="forwarding" aria-label="Practise this topic: How a switch forwards">Practise this topic →</button>
+            <a href="https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst3750x_3560x/software/release/15-2_3_e/consolidated_guide/b_1523e_consolidated_3750x_3560X_cg/b_1522e_consolidated_3750x_3560X_cg_chapter_0101.html" target="_blank" rel="noopener noreferrer" aria-label="Source: Cisco: Administering the System — MAC Address Table">Source ↗</a>
+          </div>
+        </article>
+        <article class="note-card" id="topic-flooding">
+          <div class="note-heading"><span class="note-number">02</span><h3>Flooding and aging</h3></div>
+          <p class="topic-cue">Unknown destination? Same VLAN, except ingress.</p>
+          <dl>
+            <div><dt>Flood scope</dt><dd>Unknown unicast and broadcasts leave eligible same-VLAN forwarding ports, except ingress. They do not automatically cross VLANs.</dd></div>
+            <div><dt>Aging</dt><dd>Dynamic entries expire. Later traffic to an aged-out destination can flood until that MAC is relearned.</dd></div>
+            <div><dt>Extra flooding</dt><dd>STP changes may age or flush entries; table exhaustion can prevent learning. Both can increase unknown-unicast flooding.</dd></div>
+            <div><dt>Multicast</dt><dd>Multicast can flood. IGMP snooping learns receiver membership to limit supported IPv4 multicast delivery, while retaining required router ports.</dd></div>
+          </dl>
+          <div class="note-footer">
+            <button class="topic-practice" type="button" data-topic="flooding" aria-label="Practise this topic: Flooding and aging">Practise this topic →</button>
+            <a href="https://www.cisco.com/c/en/us/support/docs/switches/catalyst-6000-series-switches/23563-143.html" target="_blank" rel="noopener noreferrer" aria-label="Source: Cisco: Unicast Flooding in Switched Campus Networks">Source ↗</a>
+          </div>
+        </article>
+        <article class="note-card" id="topic-vlans">
+          <div class="note-heading"><span class="note-number">03</span><h3>VLANs and trunks</h3></div>
+          <p class="topic-cue">Access: one data VLAN. Trunk: several VLANs.</p>
+          <dl>
+            <div><dt>Access and voice</dt><dd>An access port normally carries untagged data; a configured phone voice VLAN can carry tagged voice alongside it.</dd></div>
+            <div><dt>802.1Q trunk</dt><dd>A trunk carries multiple VLANs. VLANs must be allowed and active; native-VLAN traffic is untagged by default.</dd></div>
+            <div><dt>Default and native</dt><dd>VLAN 1 commonly starts as access/native VLAN. Native VLANs should match; defaults and native tagging are configurable.</dd></div>
+            <div><dt>Between VLANs</dt><dd>Inter-VLAN traffic needs Layer 3 routing. SVIs provide VLAN IP interfaces, including management on a Layer 2 switch.</dd></div>
+          </dl>
+          <div class="note-footer">
+            <button class="topic-practice" type="button" data-topic="vlans" aria-label="Practise this topic: VLANs and trunks">Practise this topic →</button>
+            <a href="https://www.cisco.com/c/en/us/td/docs/switches/lan/c9000/lyr2-fwd/vlan/vlan-configuration-guide/configure-vlan.html" target="_blank" rel="noopener noreferrer" aria-label="Source: Cisco: Configure VLAN">Source ↗</a>
+          </div>
+        </article>
+        <article class="note-card" id="topic-stp">
+          <div class="note-heading"><span class="note-number">04</span><h3>STP and loop protection</h3></div>
+          <p class="topic-cue">Lowest bridge ID wins; lowest root cost wins.</p>
+          <dl>
+            <div><dt>Root and path</dt><dd>STP prevents loops. Rapid PVST+ runs per VLAN. Lowest bridge ID wins: priority, then MAC. Root ports minimize total root cost.</dd></div>
+            <div><dt>Roles and states</dt><dd>Designated ports forward for their segment; alternates back up root paths. Discarding: no data/learning. Learning: MAC learning only. Forwarding: both.</dd></div>
+            <div><dt>Edge protection</dt><dd>PortFast starts edge forwarding quickly; STP remains active. BPDU Guard error-disables a protected port when a BPDU arrives.</dd></div>
+            <div><dt>Other guards</dt><dd>Root Guard blocks superior BPDUs from changing the root path. Loop Guard blocks when expected BPDUs disappear. Interface BPDU filtering can create loops.</dd></div>
+          </dl>
+          <div class="note-footer">
+            <button class="topic-practice" type="button" data-topic="stp" aria-label="Practise this topic: STP and loop protection">Practise this topic →</button>
+            <a href="https://www.cisco.com/c/en/us/td/docs/switches/lan/c9000/lyr2-fwd/stp/stp-configuration-guide/m-stp.html" target="_blank" rel="noopener noreferrer" aria-label="Source: Cisco: Spanning Tree Protocol">Source ↗</a>
+          </div>
+        </article>
+        <article class="note-card" id="topic-etherchannel">
+          <div class="note-heading"><span class="note-number">05</span><h3>EtherChannel and LACP</h3></div>
+          <p class="topic-cue">Several links, one logical port-channel.</p>
+          <dl>
+            <div><dt>Layer 2 or Layer 3</dt><dd>A Layer 2 bundle carries access/trunk traffic; a routed bundle puts its IP address on the logical port-channel.</dd></div>
+            <div><dt>LACP modes</dt><dd>Active initiates; passive responds. Active–active and active–passive work; passive–passive does not negotiate. Static on does not use LACP.</dd></div>
+            <div><dt>Consistency</dt><dd>Members need compatible speed, duplex, Layer 2/3 mode, and VLAN settings. STP sees an operational Layer 2 bundle as one link.</dd></div>
+            <div><dt>Load sharing</dt><dd>A flow normally hashes onto one member. Aggregate capacity increases across flows; one flow does not gain every member’s bandwidth.</dd></div>
+          </dl>
+          <div class="note-footer">
+            <button class="topic-practice" type="button" data-topic="etherchannel" aria-label="Practise this topic: EtherChannel and LACP">Practise this topic →</button>
+            <a href="https://www.cisco.com/c/en/us/td/docs/switches/lan/c9000/lyr2-fwd/etherchannel/etherchannel-configuration-guide/etherchannels.html" target="_blank" rel="noopener noreferrer" aria-label="Source: Cisco: Etherchannels">Source ↗</a>
+          </div>
+        </article>
+        <article class="note-card" id="topic-security">
+          <div class="note-heading"><span class="note-number">06</span><h3>Protect switch ports</h3></div>
+          <p class="topic-cue">Validate sources and limit unwanted traffic.</p>
+          <dl>
+            <div><dt>Port security</dt><dd>Limit permitted source MACs. Protect drops violations; restrict also records them; shutdown error-disables. Sticky learning still needs saved configuration to persist.</dd></div>
+            <div><dt>DHCP snooping</dt><dd>Reject server replies on untrusted ingress ports; trust the legitimate server path. Snooping builds address bindings.</dd></div>
+            <div><dt>DAI</dt><dd>Dynamic ARP Inspection validates ARP bindings. Static hosts may need ARP ACLs because DHCP bindings can be absent.</dd></div>
+            <div><dt>Storm control</dt><dd>Limit configured broadcast, multicast, or unknown-unicast rates where supported. This limits storms; it does not replace STP.</dd></div>
+          </dl>
+          <div class="note-footer">
+            <button class="topic-practice" type="button" data-topic="security" aria-label="Practise this topic: Protect switch ports">Practise this topic →</button>
+            <a href="https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960x/software/15-2_3_e/consolidated_guide/b_1523e_consolidated_2960x_cg/m_sec_storm_cg.html" target="_blank" rel="noopener noreferrer" aria-label="Source: Cisco: Configuring Port-Based Traffic Control">Source ↗</a>
+          </div>
+        </article>
+        <article class="note-card" id="topic-links">
+          <div class="note-heading"><span class="note-number">07</span><h3>Links, errors, and PoE</h3></div>
+          <p class="topic-cue">Read counters as clues, then confirm.</p>
+          <dl>
+            <div><dt>Port state</dt><dd>Administratively down means shutdown is configured. A disconnected link needs cable, peer, optic, and port checks.</dd></div>
+            <div><dt>CRC and duplex</dt><dd>Rising CRC/FCS errors suggest corruption. Check cabling, optics, interference, and duplex; a counter alone cannot identify the cause.</dd></div>
+            <div><dt>Drops</dt><dd>Output drops often indicate congestion or queue pressure. Compare new counter increments and traffic load, not historical totals alone.</dd></div>
+            <div><dt>Power over Ethernet</dt><dd>PoE needs compatible switch/device capabilities, enough power budget, and suitable cabling. Data connectivity does not guarantee sufficient power.</dd></div>
+          </dl>
+          <div class="note-footer">
+            <button class="topic-practice" type="button" data-topic="links" aria-label="Practise this topic: Links, errors, and PoE">Practise this topic →</button>
+            <a href="https://www.cisco.com/c/en/us/support/docs/switches/catalyst-6500-series-switches/12027-53.html" target="_blank" rel="noopener noreferrer" aria-label="Source: Cisco: Troubleshoot Switch Port and Interface Problems">Source ↗</a>
+          </div>
+        </article>
+        <article class="note-card" id="topic-discovery">
+          <div class="note-heading"><span class="note-number">08</span><h3>Discovery and Cisco extras</h3></div>
+          <p class="topic-cue">CDP/LLDP discover; DTP negotiates; VTP distributes.</p>
+          <dl>
+            <div><dt>CDP and LLDP</dt><dd>Both discover Layer 2 neighbors. CDP is Cisco proprietary; LLDP is an open standard suited to mixed vendors.</dd></div>
+            <div><dt>Scope and direction</dt><dd>Enable the protocol globally and on the port. LLDP transmit advertises; receive learns. Disabling transmit does not disable receive.</dd></div>
+            <div><dt>DTP</dt><dd>DTP negotiates trunks: auto–auto does not form one; desirable–auto can. Static trunk plus nonegotiate avoids DTP negotiation.</dd></div>
+            <div><dt>VTP</dt><dd>VTP distributes VLAN database changes according to version and mode. It does not assign access ports or route between VLANs.</dd></div>
+          </dl>
+          <div class="note-footer">
+            <button class="topic-practice" type="button" data-topic="discovery" aria-label="Practise this topic: Discovery and Cisco extras">Practise this topic →</button>
+            <a href="https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/cdp/command/cdp-cr-book/cdp-cr-a1.html" target="_blank" rel="noopener noreferrer" aria-label="Source: Cisco: CDP Commands">Source ↗</a>
+          </div>
+        </article>
+        <!-- STUDY_NOTES_END -->
+      </div>
+    </section>
+
+    <section id="quiz" class="quiz-section" aria-labelledby="quiz-title" tabindex="-1">
+      <div class="section-heading"><div><p class="eyebrow">Learn by deciding</p><h2 id="quiz-title">One question at a time.</h2></div><dl class="stats" aria-label="Your progress"><div><dt>Solved</dt><dd id="stat-completed">0 / 32</dd></div><div><dt>First try</dt><dd id="stat-first">0 / 32</dd></div><div><dt>To revisit</dt><dd id="stat-review">0</dd></div></dl></div>
+      <noscript><p class="notice">The notes and command list work without JavaScript. Enable JavaScript for the interactive questions.</p></noscript>
+      <p id="boot-error" class="notice" hidden>The questions could not load. Reload the page with its companion files in assets/switching.</p>
+      <div id="quiz-workspace" hidden>
+        <div class="quiz-toolbar"><label>Topic<select id="topic-filter"><option value="all">All switching topics</option></select></label><label>Practise<select id="scope-filter"><option value="all">All questions</option><option value="review">Needs review</option><option value="unfinished">Not solved yet</option></select></label><button type="button" class="button" id="shuffle">Shuffle questions</button><span id="view-count" class="small muted">32 questions</span></div>
+        <div id="empty-state" class="empty-state" hidden><h3>No questions in this view.</h3><p id="empty-message"></p><button class="button primary" id="show-all" type="button">Show all questions</button></div>
+        <div id="question-workspace">
+          <nav class="question-nav" aria-label="Choose a question"><button type="button" class="button" id="previous" aria-label="Previous question">← <span>Previous</span></button><label class="question-picker"><span class="sr-only">Question</span><select id="question-select"></select></label><button type="button" class="button" id="next" aria-label="Next question"><span>Next</span> →</button></nav>
+          <article class="question-card" aria-labelledby="question-title">
+            <div class="question-meta"><span id="question-topic" class="tag">Switching</span><span id="question-kind" class="kind">Choose one</span><span id="question-number" class="question-number">01 / 32</span></div>
+            <h3 id="question-title"></h3><p id="question-instruction" class="instruction"></p>
+            <div id="question-exhibit" class="exhibit" hidden></div>
+            <form id="answer-form">
+              <fieldset id="answer-options"><legend class="sr-only">Choose your answer</legend><div id="option-list" class="option-list"></div></fieldset>
+              <div id="command-answer" class="command-answer" hidden><label for="command-input">Type one command at the privileged EXEC prompt.</label><div class="command-line"><span aria-hidden="true">SW1#</span><input id="command-input" type="text" name="command" maxlength="256" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off" placeholder="Type the show command…"></div><p class="small muted">This checks your answer; it does not connect to a device.</p></div>
+              <p id="selection-count" class="selection-count"></p>
+              <div class="question-actions"><button type="submit" id="check-answer" class="button primary">Check answer</button><button type="button" id="reveal-answer" class="button">Show answer</button><button type="button" id="retry-question" class="button quiet">Retry question</button><a id="study-topic" class="text-link" href="#notes">Review this topic ↑</a></div>
+            </form>
+            <div id="answer-feedback" class="answer-feedback" role="status" aria-live="polite" hidden></div>
+            <p class="review-note">Wrong and revealed answers save to <strong>Needs review</strong>. A correct first check after Retry clears the item; your original first-try score stays the same.</p>
+          </article>
+        </div>
+      </div>
+      <div class="storage-row"><p id="storage-status" class="small muted">Your progress saves in this browser only.</p><button type="button" class="button quiet small" id="reset-progress">Reset this lesson</button></div>
+    </section>
+
+    <section id="commands" class="commands-section" aria-labelledby="commands-title"><details open><summary><span><span class="eyebrow">Inspect before you change</span><span id="commands-title">The commands worth remembering.</span></span><span class="toggle-symbol" aria-hidden="true">＋</span></summary><div class="commands-body"><p class="small muted">Use these at <code>SW1#</code>. Change the example VLAN or port to match your task.</p><div class="table-scroll"><table><caption class="sr-only">Switch verification commands</caption><thead><tr><th>You want to check…</th><th>Command</th></tr></thead><tbody>
+      <tr><th>Learned MAC addresses</th><td><code>show mac address-table dynamic</code></td></tr>
+      <tr><th>VLANs and access ports</th><td><code>show vlan brief</code></td></tr>
+      <tr><th>Operational trunks and VLAN lists</th><td><code>show interfaces trunk</code></td></tr>
+      <tr><th>A port's access/trunk settings</th><td><code>show interfaces GigabitEthernet0/1 switchport</code></td></tr>
+      <tr><th>Root bridge, port roles and states</th><td><code>show spanning-tree vlan 20</code></td></tr>
+      <tr><th>EtherChannel membership</th><td><code>show etherchannel summary</code></td></tr>
+      <tr><th>Port-security status and violations</th><td><code>show port-security interface GigabitEthernet0/1</code></td></tr>
+      <tr><th>Speed, duplex, errors and counters</th><td><code>show interfaces GigabitEthernet0/1</code></td></tr>
+      <tr><th>PoE allocation and power</th><td><code>show power inline</code></td></tr>
+      <tr><th>Connected neighbors</th><td><code>show cdp neighbors detail</code><br><code>show lldp neighbors detail</code></td></tr>
+    </tbody></table></div><p class="small">For configuration commands and realistic mode changes, use your <a href="ccna-cdp-lldp.html">CDP &amp; LLDP command lab</a>.</p></div></details></section>
+
+    <section class="sources-section" aria-labelledby="sources-title"><h2 id="sources-title">Study sources</h2><p>Short notes on the main switching concepts in the CCNA v1.1 topics. These are original practice questions inspired by your screenshots, with Cisco references for checking the rules.</p><details><summary>Cisco source links <span class="toggle-symbol" aria-hidden="true">＋</span></summary><ul id="source-list">
+      <!-- STUDY_SOURCES_START -->
+      <li><a href="https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst3750x_3560x/software/release/15-2_3_e/consolidated_guide/b_1523e_consolidated_3750x_3560X_cg/b_1522e_consolidated_3750x_3560X_cg_chapter_0101.html" target="_blank" rel="noopener noreferrer">Cisco: Administering the System — MAC Address Table</a></li>
+      <li><a href="https://www.cisco.com/c/en/us/support/docs/switches/catalyst-6500-series-switches/71079-arp-cam-tableissues.html" target="_blank" rel="noopener noreferrer">Cisco: ARP or CAM Table Issues Troubleshooting</a></li>
+      <li><a href="https://www.cisco.com/c/en/us/support/docs/switches/catalyst-6000-series-switches/23563-143.html" target="_blank" rel="noopener noreferrer">Cisco: Unicast Flooding in Switched Campus Networks</a></li>
+      <li><a href="https://www.cisco.com/c/en/us/support/docs/switches/catalyst-9300-series-switches/225617-troubleshooting-network-latency-and.html" target="_blank" rel="noopener noreferrer">Cisco: Troubleshooting Network Latency and Packet Drops on Catalyst 9000 Switches</a></li>
+      <li><a href="https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960cx_3650cx/software/release/15-2_3_e/configuration/guide/b_1523e_consolidated_2960cx_3560cx_cg/b_consolidated_152ex_2960-X_cg_chapter_011111.html" target="_blank" rel="noopener noreferrer">Cisco: Configuring IGMP Snooping and Multicast VLAN Registration</a></li>
+      <li><a href="https://www.cisco.com/c/en/us/td/docs/switches/lan/c9000/lyr2-fwd/vlan/vlan-configuration-guide/configure-vlan.html" target="_blank" rel="noopener noreferrer">Cisco: Configure VLAN</a></li>
+      <li><a href="https://www.cisco.com/c/en/us/td/docs/switches/lan/c9000/lyr2-fwd/vlan/vlan-configuration-guide/configure-vlan-trunks.html" target="_blank" rel="noopener noreferrer">Cisco: Configure VLAN Trunking</a></li>
+      <li><a href="https://www.cisco.com/c/en/us/td/docs/switches/lan/c9000/lyr2-fwd/vlan/vlan-configuration-guide/configure-voice-vlan.html" target="_blank" rel="noopener noreferrer">Cisco: Configure Voice VLAN</a></li>
+      <li><a href="https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960x/software/15-2_3_e/consolidated_guide/b_1523e_consolidated_2960x_cg/m_int_inter_cg.html" target="_blank" rel="noopener noreferrer">Cisco: Configuring Interface Characteristics — SVIs</a></li>
+      <li><a href="https://www.cisco.com/c/en/us/td/docs/switches/lan/c9000/lyr2-fwd/stp/stp-configuration-guide/m-stp.html" target="_blank" rel="noopener noreferrer">Cisco: Spanning Tree Protocol</a></li>
+      <li><a href="https://www.cisco.com/c/en/us/support/docs/lan-switching/spanning-tree-protocol/24062-146.html" target="_blank" rel="noopener noreferrer">Cisco: Understand Rapid Spanning Tree Protocol (802.1w)</a></li>
+      <li><a href="https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960/software/release/15-0_2_se/configuration/guide/scg2960/swstpopt.html" target="_blank" rel="noopener noreferrer">Cisco: Configuring Optional Spanning-Tree Features</a></li>
+      <li><a href="https://www.cisco.com/c/en/us/support/docs/lan-switching/spanning-tree-protocol-stp-8021d/218321-configure-stp-with-loop-guard-and-bpdu-s.html" target="_blank" rel="noopener noreferrer">Cisco: Understand STP Loop Guard and UDLD Features</a></li>
+      <li><a href="https://www.cisco.com/c/en/us/td/docs/switches/lan/c9000/lyr2-fwd/etherchannel/etherchannel-configuration-guide/etherchannels.html" target="_blank" rel="noopener noreferrer">Cisco: Etherchannels</a></li>
+      <li><a href="https://www.cisco.com/c/en/us/support/docs/lan-switching/etherchannel/12023-4.html" target="_blank" rel="noopener noreferrer">Cisco: Understand EtherChannel Load Balance and Redundancy</a></li>
+      <li><a href="https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960x/software/15-2_3_e/consolidated_guide/b_1523e_consolidated_2960x_cg/m_sec_storm_cg.html" target="_blank" rel="noopener noreferrer">Cisco: Configuring Port-Based Traffic Control</a></li>
+      <li><a href="https://www.cisco.com/c/en/us/support/docs/switches/lan-switch-software/222274-troubleshoot-dynamic-arp-inspection-dai.html" target="_blank" rel="noopener noreferrer">Cisco: Troubleshoot Dynamic ARP Inspection and IP Source Guard</a></li>
+      <li><a href="https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960/software/release/15-0_2_se/configuration/guide/scg2960/swdynarp.html" target="_blank" rel="noopener noreferrer">Cisco: Configuring Dynamic ARP Inspection</a></li>
+      <li><a href="https://www.cisco.com/c/en/us/support/docs/switches/catalyst-6500-series-switches/12027-53.html" target="_blank" rel="noopener noreferrer">Cisco: Troubleshoot Switch Port and Interface Problems</a></li>
+      <li><a href="https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst1000/hardware/installation/24_48_port_hig/b_c1000_24_48_hig/troubleshooting.html" target="_blank" rel="noopener noreferrer">Cisco: Catalyst 1000 Hardware Troubleshooting</a></li>
+      <li><a href="https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/cdp/command/cdp-cr-book/cdp-cr-a1.html" target="_blank" rel="noopener noreferrer">Cisco: CDP Commands</a></li>
+      <li><a href="https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/application-services/b-application-services/m_ce-lldp-multivend.html" target="_blank" rel="noopener noreferrer">Cisco: LLDP — Link Layer Discovery Protocol</a></li>
+      <li><a href="https://www.cisco.com/c/en/us/td/docs/switches/lan/c9000/lyr2-fwd/vlan/vlan-configuration-guide/configure-vtp.html" target="_blank" rel="noopener noreferrer">Cisco: Configure VTP</a></li>
+      <li><a href="https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960/software/release/12-2_53_se/command/reference/2960ComRef/cli2.html" target="_blank" rel="noopener noreferrer">Cisco: Catalyst Switch Show Command Reference</a></li>
+      <li><a href="https://www.cisco.com/c/en/us/td/docs/ios/lanswitch/command/reference/lsw_book/lsw_s1.html" target="_blank" rel="noopener noreferrer">Cisco: IOS LAN Switching Command Reference</a></li>
+      <!-- STUDY_SOURCES_END -->
+    </ul></details></section>
+  </main>
+  <footer class="shell footer"><span>EnglishStudy · Understand, then remember.</span><a href="index.html">Back to the study library ↑</a></footer>
+  <dialog id="reset-dialog" aria-labelledby="reset-title"><h2 id="reset-title">Reset this switching lesson?</h2><p>This clears this lesson's answers, scores and review list in this browser.</p><div class="dialog-actions"><button id="cancel-reset" type="button" class="button">Keep my progress</button><button id="confirm-reset" type="button" class="button primary">Reset switching lesson</button></div></dialog>
+</body>
+</html>

@@ -1,6 +1,15 @@
 # EnglishStudy
 
-Open `index.html` for the study library. The homepage highlights fifteen study resources, including CDP/LLDP command labs, IELTS Reading vocabulary and quizzes, separate Reading and Writing practice, chart sentence patterns, workplace English, vocabulary, essay typing, and IT support commands. Additional subject lessons remain in `lessons/`. The included pages work when opened from an extracted folder with their companion assets.
+Open `index.html` for the study library. The homepage highlights sixteen study resources, including short CCNA switching notes and quizzes, CDP/LLDP command labs, IELTS Reading vocabulary and quizzes, separate Reading and Writing practice, chart sentence patterns, workplace English, vocabulary, essay typing, and IT support commands. Additional subject lessons remain in `lessons/`. The included pages work when opened from an extracted folder with their companion assets.
+
+## CCNA switching essentials
+
+- [Open the short notes and interactive quiz](https://wishyourbestcode.github.io/EnglishStudy/ccna-switching.html), linked from the homepage. Eight topic groups cover MAC learning and forwarding, flooding, VLANs and trunks, STP and guards, EtherChannel, Layer 2 security, Ethernet and PoE, and discovery protocols.
+- **32 original questions:** 28 single-choice or multiple-answer questions and four typed verification commands. MAC tables, port roles and configuration exhibits support applied reasoning. Questions are inspired by the supplied study screenshots rather than copied from a test bank.
+- A short explanation addresses the flooding screenshot: STP topology changes and forwarding-table overflow are the intended causes, while normal MAC aging can also cause unknown-unicast flooding after a destination entry is removed. The notes distinguish this from the screenshot's misleading claim about excessive updates.
+- Filter by topic, needs review or not yet solved; shuffle questions; navigate manually. Checked answers lock until Retry. First-try scores remain fixed, revealed answers receive no correct-answer credit, and a correct fresh retry clears review. Saved progress is local to `englishstudy-ccna-switching-v1` only; blocked storage leaves practice available.
+- The notes, command list and Cisco sources are present in the HTML for reading and printing without JavaScript. Edit `assets/switching/data.js`, then run `node scripts/build-switching-notes.cjs` to refresh the static notes and source links.
+- Run `node scripts/test-switching-core.cjs` and `node scripts/test-switching-app.cjs` for grading, question-bank and application-event checks. The app event harness does not test visual rendering. HTML and assets require no external runtime, service or build step when deployed.
 
 ## IT troubleshooting: recognize, reason, remember
 
