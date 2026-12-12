@@ -2,7 +2,7 @@
 
 [Open the interactive lesson](https://wishyourbestcode.github.io/EnglishStudy/it-troubleshooting-memory.html) · [Back to EnglishStudy](../README.md)
 
-Updated 2026-12-12. **24 symptom cards, 16 recall cards, and 30 original practice questions.**
+Updated 2026-12-12. **24 symptom cards, 18 recall cards, and 38 original practice questions.**
 
 The collection adapts 22 previously discussed support patterns and adds two network study cases. It is a learning reference, not a current incident-status report. Company, location, user, server and private-address details have been removed. Product names remain to help recognition. The CCNA exercises are original study questions, not official exam questions.
 
@@ -37,7 +37,7 @@ The interactive page has no timer or automatic next question. Hints and revealed
 | Suspected | A hypothesis still needs testing. |
 | Resolved | The affected user workflow passed verification. |
 
-## Two screenshot explanations
+## Screenshot explanations
 
 ### Fiber link: quality fell while traffic stayed light
 
@@ -66,6 +66,20 @@ The interactive page has no timer or automatic next question. Hints and revealed
 **Remember:** CRC = damaged frames. Broadcast = many listeners.
 
 [Cisco: show interfaces field reference](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/interface/command/ir-cr-book/ir-s4.html) · [Cisco: switch port and interface troubleshooting](https://www.cisco.com/c/en/us/support/docs/switches/catalyst-6500-series-switches/12027-53.html) · [Cisco: CRC troubleshooting concepts (IOS XR examples)](https://www.cisco.com/c/en/us/support/docs/routers/asr-9000-series-aggregation-services-routers/225385-troubleshoot-interface-crc-errors-on.html)
+
+### Low latency, unreliable transfers: read the FCS counter
+
+- Connections to the directly connected server show little delay, but transfers are slow or unreliable.
+- The show interfaces counters errors display contains a high FCS-Err count.
+- The question provides no cable-length measurement or confirmed speed/duplex comparison.
+
+**Interpretation:** B, a physical cable fault, is the best offered explanation. FCS errors make the physical connection the strongest lead; low latency does not prove reliable transfers.
+
+**Limit:** The exact failed component is not proven. A cable, connector, port, NIC or relevant duplex configuration can require investigation. A high historical total alone does not prove an active problem; compare timed readings. Low latency neither rules out excessive cable length nor confirms correct peer settings.
+
+**Remember:** Count → check connection → retest. — 증가량 확인 → 연결 점검 → 재시험
+
+[Cisco: switch port and interface troubleshooting](https://www.cisco.com/c/en/us/support/docs/switches/catalyst-6500-series-switches/12027-53.html) · [Cisco: CRC troubleshooting concepts (IOS XR examples)](https://www.cisco.com/c/en/us/support/docs/routers/asr-9000-series-aggregation-services-routers/225385-troubleshoot-interface-crc-errors-on.html) · [Cisco: latency and packet drops on Catalyst 9000](https://www.cisco.com/c/en/us/support/docs/switches/catalyst-9300-series-switches/225617-troubleshooting-network-latency-and.html)
 
 ## Fast symptom index
 
@@ -678,10 +692,14 @@ Cover the answer column. Say the next check and the reason before looking.
 | Does a network keycard encoder need USB to this PC? | Not if the supported design is network based. Check the assigned encoder, its address and the application connection. | Correct device, correct path. |
 | What is the first question after browser data disappears? | Did you sign out, or delete the profile? Check saved account data and actual backups. Cache and recently modified folders do not establish a usable backup. | Profile before cache. |
 | What is the difference between reported, verified, suspected and resolved? | Reported: someone described it. Verified: you measured or reproduced it. Suspected: a hypothesis. Resolved: the affected workflow passed its check. | Say what the evidence shows. |
+| How are FCS and CRC related in Ethernet troubleshooting? | The frame check sequence (FCS) carries a CRC-based integrity value. A failed check means corruption was detected; it does not prove which component failed. | FCS / CRC → check frame quality. |
+| Can ping be quick while file transfers remain unreliable? | Yes. Ping delay is one measurement. Compare the actual transfer with new FCS/CRC errors and queue drops to distinguish corruption from congestion. | Quick reply ≠ reliable transfer. |
 
 ## Practice questions and answer key
 
-Questions 1–20 focus on the two CCNA interface patterns; questions 21–30 apply troubleshooting habits to work tickets. Questions use generic examples. Expand the answer only after choosing.
+The bank contains 28 CCNA interface questions and 10 applied work-ticket questions. Questions use generic examples. Expand the answer only after choosing.
+
+For the 8 questions about FCS errors, select **Practise → Topic → FCS errors** in the interactive lesson. They also remain part of **CCNA only**. Use **All questions** to work through the entire topic or **5-question round** for a short session.
 
 ### 01. A working link shows reliability 170/255 and very light traffic. What should you investigate first?
 
@@ -1531,6 +1549,251 @@ Deleting a profile removes its local data. Recovery depends on what was saved el
 **Remember:** Preserve first; verify a real backup.
 
 [Google: Chrome profiles and profile removal](https://support.google.com/chrome/answer/2364824?hl=en)
+
+</details>
+
+### 31. On a supported Cisco switch, what does an increasing FCS-Err counter indicate?
+
+CCNA · Foundation
+
+```text
+Practice output
+Port       FCS-Err
+Gi1/0/8    increasing
+```
+
+- **A.** Normal-sized received frames failed their checksum check
+- **B.** The output queue is full
+- **C.** The IP routing table is too large
+- **D.** The link is carrying too many broadcasts
+
+<details>
+<summary>Answer, reason and memory cue</summary>
+
+**Answer: A. Normal-sized received frames failed their checksum check**
+
+FCS-Err counts valid-sized frames with checksum errors. It indicates frame corruption, not queue congestion.
+
+**Why the other choices fail:**
+
+- **B:** Queue drops use different counters.
+- **C:** FCS is a frame check, not a routing-table measurement.
+- **D:** A checksum failure does not identify broadcast traffic.
+
+**Remember:** FCS / CRC → frame damage. — FCS / CRC → 프레임 손상
+
+[Cisco: switch port and interface troubleshooting](https://www.cisco.com/c/en/us/support/docs/switches/catalyst-6500-series-switches/12027-53.html)
+
+</details>
+
+### 32. A directly connected server answers pings quickly, but file transfers are unreliable. New FCS errors appear during each transfer. What is the strongest first lead?
+
+CCNA · Applied
+
+```text
+Practice observations
+Ping RTT: low
+File transfer: unreliable
+FCS errors: increase during transfer
+Utilization: low
+```
+
+- **A.** Sustained congestion, even though utilization is low
+- **B.** A problem in the physical connection
+- **C.** An incorrect default route, despite direct connectivity
+- **D.** A speed mismatch proven by the FCS counter
+
+<details>
+<summary>Answer, reason and memory cue</summary>
+
+**Answer: B. A problem in the physical connection**
+
+New FCS errors support checking link integrity. The cable is a reasonable first candidate, but the counter does not identify one failed component.
+
+**Why the other choices fail:**
+
+- **A:** Low utilization and FCS errors do not establish sustained congestion.
+- **C:** Direct reachability does not point first to a default-route problem.
+- **D:** FCS alone proves neither a speed mismatch nor a duplex mismatch.
+
+**Remember:** Fast ping + new FCS → check the connection. — 핑이 빨라도 FCS 증가면 연결 품질
+
+[Cisco: switch port and interface troubleshooting](https://www.cisco.com/c/en/us/support/docs/switches/catalyst-6500-series-switches/12027-53.html) · [Cisco: CRC troubleshooting concepts (IOS XR examples)](https://www.cisco.com/c/en/us/support/docs/routers/asr-9000-series-aggregation-services-routers/225385-troubleshoot-interface-crc-errors-on.html)
+
+</details>
+
+### 33. Pings to a server have low round-trip time. Which statement is justified?
+
+CCNA · Foundation
+
+- **A.** Large transfers must achieve full line speed
+- **B.** There cannot be packet loss during other traffic
+- **C.** The replies received were quick; transfer performance still needs testing
+- **D.** The cable length must meet its specification
+
+<details>
+<summary>Answer, reason and memory cue</summary>
+
+**Answer: C. The replies received were quick; transfer performance still needs testing**
+
+Ping timing measures round-trip delay for that test. Throughput and reliability require their own observations.
+
+**Why the other choices fail:**
+
+- **A:** Small ping timing does not establish bulk-transfer throughput.
+- **B:** A short ping test does not cover every frame or traffic condition.
+- **D:** Low latency is not a cable-length measurement.
+
+**Remember:** Fast response ≠ fast transfer. — 빠른 응답 ≠ 빠른 전송
+
+[Cisco: latency and packet drops on Catalyst 9000](https://www.cisco.com/c/en/us/support/docs/switches/catalyst-9300-series-switches/225617-troubleshooting-network-latency-and.html)
+
+</details>
+
+### 34. FCS-Err is 8,400 before a five-minute transfer and still 8,400 afterward. No counter reset occurred. What can you record?
+
+CCNA · Applied
+
+```text
+Practice readings
+Before transfer: FCS-Err 8400
+After transfer:  FCS-Err 8400
+No counter reset
+```
+
+- **A.** Exactly 8,400 new errors occurred in those five minutes
+- **B.** The cable has never had a problem
+- **C.** A current broadcast storm is confirmed
+- **D.** No new FCS errors were measured during this test
+
+<details>
+<summary>Answer, reason and memory cue</summary>
+
+**Answer: D. No new FCS errors were measured during this test**
+
+An unchanged total shows no increments in this test interval. Historical errors are not erased, and other faults are not excluded.
+
+**Why the other choices fail:**
+
+- **A:** 8,400 is the accumulated total, not the change.
+- **B:** The stored counter does not support never.
+- **C:** FCS is not a broadcast counter.
+
+**Remember:** The change shows what happened now. — 지금의 문제는 증가량으로 확인
+
+[Cisco: show interfaces field reference](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/interface/command/ir-cr-book/ir-s4.html)
+
+</details>
+
+### 35. You replace a suspected patch cable with a known-good cable. What is the best verification?
+
+CCNA · Applied
+
+- **A.** Repeat a comparable transfer and check whether new FCS errors stop
+- **B.** Confirm only that the link light turns on
+- **C.** Confirm only that one ping reply arrives
+- **D.** Declare success because the new cable is unused
+
+<details>
+<summary>Answer, reason and memory cue</summary>
+
+**Answer: A. Repeat a comparable transfer and check whether new FCS errors stop**
+
+Retest the affected workflow and the new-error count under comparable traffic. A link light alone does not verify transfer quality.
+
+**Why the other choices fail:**
+
+- **B:** An up link can still carry corrupted frames.
+- **C:** One reply does not verify the original transfer problem.
+- **D:** A replacement needs testing too.
+
+**Remember:** One change → same test → compare. — 하나 변경 → 같은 시험 → 비교
+
+[Cisco: CRC troubleshooting concepts (IOS XR examples)](https://www.cisco.com/c/en/us/support/docs/routers/asr-9000-series-aggregation-services-routers/225385-troubleshoot-interface-crc-errors-on.html)
+
+</details>
+
+### 36. On a Cisco IOS Catalyst switch that supports it, which read-only command displays interface error counters such as FCS-Err?
+
+CCNA · Foundation
+
+- **A.** show ip route
+- **B.** show interfaces counters errors
+- **C.** show arp
+- **D.** show interfaces description
+
+<details>
+<summary>Answer, reason and memory cue</summary>
+
+**Answer: B. show interfaces counters errors**
+
+This command presents interface error counters. Exact fields and syntax vary by platform and software.
+
+**Why the other choices fail:**
+
+- **A:** This displays routes, not frame-error counters.
+- **C:** This displays IP-to-MAC address mappings.
+- **D:** Descriptions identify interfaces but do not provide this error-counter table.
+
+**Remember:** Errors? Show the error counters. — 오류는 오류 카운터로 확인
+
+[Cisco: switch port and interface troubleshooting](https://www.cisco.com/c/en/us/support/docs/switches/catalyst-6500-series-switches/12027-53.html)
+
+</details>
+
+### 37. FCS errors are increasing, but neither cable length nor peer settings have been checked. Which claim goes beyond the evidence?
+
+CCNA · Applied
+
+- **A.** Inspect the physical connection
+- **B.** Check the peer port as well
+- **C.** The cable definitely exceeds the allowed length
+- **D.** Compare the counters during the symptom
+
+<details>
+<summary>Answer, reason and memory cue</summary>
+
+**Answer: C. The cable definitely exceeds the allowed length**
+
+FCS errors do not measure cable length. Excess length remains a possible cause only if further checks support it.
+
+**Why the other choices fail:**
+
+- **A:** This is a reasonable investigation, not a confirmed diagnosis.
+- **B:** Both ends belong to the affected path.
+- **D:** Timed readings help link errors to the complaint.
+
+**Remember:** Bad checksum does not measure length. — 체크섬 오류로 길이를 단정하지 않기
+
+[Cisco: switch port and interface troubleshooting](https://www.cisco.com/c/en/us/support/docs/switches/catalyst-6500-series-switches/12027-53.html) · [Cisco: CRC troubleshooting concepts (IOS XR examples)](https://www.cisco.com/c/en/us/support/docs/routers/asr-9000-series-aggregation-services-routers/225385-troubleshoot-interface-crc-errors-on.html)
+
+</details>
+
+### 38. During a busy transfer, output drops increase while FCS and CRC counts stay unchanged. What should you investigate first?
+
+CCNA · Applied
+
+- **A.** A damaged cable proven by the queue drops
+- **B.** A cable that is too long because ping is quick
+- **C.** A speed mismatch proven by the unchanged CRC count
+- **D.** The outgoing queue, traffic bursts and available egress capacity
+
+<details>
+<summary>Answer, reason and memory cue</summary>
+
+**Answer: D. The outgoing queue, traffic bursts and available egress capacity**
+
+The new evidence is outgoing queue loss. Investigate congestion and bursts rather than treating every drop as corrupted data.
+
+**Why the other choices fail:**
+
+- **A:** Queue drops alone do not prove frame corruption.
+- **B:** Ping timing does not establish cable length.
+- **C:** An unchanged counter does not prove a peer-speed mismatch.
+
+**Remember:** FCS = damaged frame. Queue drop = crowded exit. — FCS는 손상, 큐 드롭은 출구 혼잡
+
+[Cisco: latency and packet drops on Catalyst 9000](https://www.cisco.com/c/en/us/support/docs/switches/catalyst-9300-series-switches/225617-troubleshooting-network-latency-and.html)
 
 </details>
 

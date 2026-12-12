@@ -146,7 +146,7 @@
   }
 
   function renderExamples() {
-    $('screenshot-examples').innerHTML = (data.screenshots || []).map((s,i) => '<article class="example"><p class="eyebrow">Example ' + String(i + 1).padStart(2,'0') + '</p><h3>' + esc(s.title) + '</h3><ul>' + (s.clues || []).map(c => '<li>' + esc(c) + '</li>').join('') + '</ul><p><strong>Best-supported conclusion:</strong> ' + esc(s.conclusion) + '</p><p class="caveat">' + esc(s.caveat) + '</p>' + hookHtml(s.hook) + sourceLinks(s.sourceIds) + '</article>').join('');
+    $('screenshot-examples').innerHTML = (data.screenshots || []).map((s,i) => '<article class="example"><p class="eyebrow">Example ' + String(i + 1).padStart(2,'0') + '</p><h3>' + esc(s.title) + '</h3><ul>' + (s.clues || []).map(c => '<li>' + esc(c) + '</li>').join('') + '</ul><p><strong>Best-supported conclusion:</strong> ' + esc(s.conclusion) + '</p><p class="caveat">' + esc(s.caveat) + '</p>' + hookHtml(s.hook,s.hookKo) + sourceLinks(s.sourceIds) + '</article>').join('');
   }
 
   function shuffled(items) {
@@ -161,7 +161,7 @@
   function buildRound(nextMode = mode) {
     mode = nextMode;
     const topic = $('quiz-topic').value;
-    const candidates = data.questions.filter(q => topic === 'all' || q.topic === topic);
+    const candidates = data.questions.filter(q => topic === 'all' || (topic === 'fcs' ? q.focus === 'fcs' : q.topic === topic));
     if (mode === 'review') {
       pool = candidates.filter(q => progress.answers[q.id]?.review);
     } else if (mode === 'five') {
@@ -177,7 +177,7 @@
       ? 'A small round of ' + pool.length + '. Previously checked questions need Retry before you answer again.'
       : mode === 'review'
         ? 'Wrong, hinted, or revealed answers. Choose Retry, then solve without help. This list stays in place until you refresh it.'
-        : 'The complete question bank. Move at your own pace; the next question never opens automatically.';
+        : 'All questions for this topic. Move at your own pace; the next question never opens automatically.';
     renderQuestion();
   }
 
@@ -243,7 +243,7 @@
     }
     const selectedReason = a.selected !== null && a.selected !== q.correct && q.whyOthers?.[a.selected];
     const alternatives = (q.whyOthers || []).map((reason,i) => i !== q.correct && reason ? '<li><strong>' + String.fromCharCode(65 + i) + '.</strong> ' + esc(reason) + '</li>' : '').join('');
-    $('answer-explanation').innerHTML = '<h4>Why this answer fits</h4><p>' + esc(q.explanation) + '</p>' + (selectedReason ? '<p class="selected-reason"><strong>Why your choice does not fit:</strong> ' + esc(selectedReason) + '</p>' : '') + hookHtml(q.hook) + (alternatives ? '<details><summary>Compare the other choices</summary><ul>' + alternatives + '</ul></details>' : '') + (q.relatedCase && data.cases.some(c => c.id === q.relatedCase) ? '<button class="button quiet" type="button" data-open-case="' + esc(q.relatedCase) + '">Open the related support case →</button>' : '') + sourceLinks(q.sourceIds);
+    $('answer-explanation').innerHTML = '<h4>Why this answer fits</h4><p>' + esc(q.explanation) + '</p>' + (selectedReason ? '<p class="selected-reason"><strong>Why your choice does not fit:</strong> ' + esc(selectedReason) + '</p>' : '') + hookHtml(q.hook,q.hookKo) + (alternatives ? '<details><summary>Compare the other choices</summary><ul>' + alternatives + '</ul></details>' : '') + (q.relatedCase && data.cases.some(c => c.id === q.relatedCase) ? '<button class="button quiet" type="button" data-open-case="' + esc(q.relatedCase) + '">Open the related support case →</button>' : '') + sourceLinks(q.sourceIds);
   }
 
   function recordCheck(revealed = false) {

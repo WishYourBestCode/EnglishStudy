@@ -53,11 +53,11 @@ out = [
     '| Suspected | A hypothesis still needs testing. |',
     '| Resolved | The affected user workflow passed verification. |',
     '',
-    '## Two screenshot explanations',
+    '## Screenshot explanations',
     ''
 ]
 for s in data['screenshots']:
-    out.extend(['### '+s['title'],''] + ['- '+x for x in s['clues']] + ['', '**Interpretation:** '+s['conclusion'],'','**Limit:** '+s['caveat'],'','**Remember:** '+s['hook'],'',refs(s['sourceIds']), ''])
+    out.extend(['### '+s['title'],''] + ['- '+x for x in s['clues']] + ['', '**Interpretation:** '+s['conclusion'],'','**Limit:** '+s['caveat'],'','**Remember:** '+s['hook']+(' — '+s['hookKo'] if s.get('hookKo') else ''),'',refs(s['sourceIds']), ''])
 out.extend([
     '## Fast symptom index', '',
     '| Symptom | First clue | Memory cue |',
@@ -74,14 +74,19 @@ for n,c in enumerate(data['cases'],1):
 out.extend(['## Recall cards', '', 'Cover the answer column. Say the next check and the reason before looking.', '', '| Prompt | Answer | Cue |', '| --- | --- | --- |'])
 for c in data['cues']:
     out.append('| '+ ' | '.join(cell(c[k]) for k in ('question','answer','hook'))+' |')
-out.extend(['','## Practice questions and answer key','','Questions 1–20 focus on the two CCNA interface patterns; questions 21–30 apply troubleshooting habits to work tickets. Questions use generic examples. Expand the answer only after choosing.',''])
+ccna_count = sum(q['topic'] == 'CCNA' for q in data['questions'])
+work_count = sum(q['topic'] == 'Work tickets' for q in data['questions'])
+fcs_count = sum(q.get('focus') == 'fcs' for q in data['questions'])
+out.extend(['','## Practice questions and answer key','',f'The bank contains {ccna_count} CCNA interface questions and {work_count} applied work-ticket questions. Questions use generic examples. Expand the answer only after choosing.',''])
+if fcs_count:
+    out.extend([f'For the {fcs_count} questions about FCS errors, select **Practise → Topic → FCS errors** in the interactive lesson. They also remain part of **CCNA only**. Use **All questions** to work through the entire topic or **5-question round** for a short session.',''])
 for n,q in enumerate(data['questions'],1):
     out.extend([f"### {n:02}. {q['prompt']}", '', q['topic']+' · '+q['level'], ''])
     if q.get('exhibit'):out.extend(['```text',q['exhibit'],'```',''])
     out.extend(f'- **{chr(65+i)}.** {s}' for i,s in enumerate(q['options']))
     out.extend(['','<details>','<summary>Answer, reason and memory cue</summary>','',f"**Answer: {chr(65+q['correct'])}. {q['options'][q['correct']]}**",'',q['explanation'],'','**Why the other choices fail:**',''])
     out.extend(f"- **{chr(65+i)}:** {why}" for i,why in enumerate(q['whyOthers']) if i!=q['correct'])
-    out.extend(['','**Remember:** '+q['hook'],''])
+    out.extend(['','**Remember:** '+q['hook']+(' — '+q['hookKo'] if q.get('hookKo') else ''),''])
     if q['sourceIds']:out.extend([refs(q['sourceIds']),''])
     out.extend(['</details>',''])
 out.extend(['## Source scope and references','','These sources support technical concepts. They do not confirm the cause or current status of a particular workplace incident. Oracle menus differ by release. The Lexmark article is an example for a different model: use the actual printer model’s service guide. IOS XR examples are not interchangeable with IOS/IOS XE commands. Visionline ports and client requirements must come from the supported version’s documentation.',''])

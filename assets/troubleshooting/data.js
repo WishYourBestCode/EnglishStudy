@@ -725,6 +725,30 @@ window.IT_MEMORY_DATA = {
       "hook": "Say what the evidence shows.",
       "hookKo": "확인한 사실을 기록",
       "sourceIds": []
+    },
+    {
+      "id": "fcs-checksum",
+      "label": "FCS and CRC",
+      "question": "How are FCS and CRC related in Ethernet troubleshooting?",
+      "answer": "The frame check sequence (FCS) carries a CRC-based integrity value. A failed check means corruption was detected; it does not prove which component failed.",
+      "hook": "FCS / CRC → check frame quality.",
+      "hookKo": "FCS / CRC → 프레임 품질 확인",
+      "sourceIds": [
+        "S2",
+        "S4"
+      ]
+    },
+    {
+      "id": "latency-throughput",
+      "label": "Fast ping, slow transfer",
+      "question": "Can ping be quick while file transfers remain unreliable?",
+      "answer": "Yes. Ping delay is one measurement. Compare the actual transfer with new FCS/CRC errors and queue drops to distinguish corruption from congestion.",
+      "hook": "Quick reply ≠ reliable transfer.",
+      "hookKo": "빠른 응답 ≠ 안정적인 전송",
+      "sourceIds": [
+        "S2",
+        "S7"
+      ]
     }
   ],
   "questions": [
@@ -1489,6 +1513,229 @@ window.IT_MEMORY_DATA = {
         "G1"
       ],
       "relatedCase": "chrome-profile"
+    },
+    {
+      "id": "ccna21",
+      "topic": "CCNA",
+      "level": "Foundation",
+      "prompt": "On a supported Cisco switch, what does an increasing FCS-Err counter indicate?",
+      "options": [
+        "Normal-sized received frames failed their checksum check",
+        "The output queue is full",
+        "The IP routing table is too large",
+        "The link is carrying too many broadcasts"
+      ],
+      "correct": 0,
+      "explanation": "FCS-Err counts valid-sized frames with checksum errors. It indicates frame corruption, not queue congestion.",
+      "whyOthers": [
+        "This is the relevant integrity-check failure.",
+        "Queue drops use different counters.",
+        "FCS is a frame check, not a routing-table measurement.",
+        "A checksum failure does not identify broadcast traffic."
+      ],
+      "hint": "What is FCS checking?",
+      "hook": "FCS / CRC → frame damage.",
+      "hookKo": "FCS / CRC → 프레임 손상",
+      "sourceIds": [
+        "S2"
+      ],
+      "exhibit": "Practice output\nPort       FCS-Err\nGi1/0/8    increasing",
+      "focus": "fcs"
+    },
+    {
+      "id": "ccna22",
+      "topic": "CCNA",
+      "level": "Applied",
+      "prompt": "A directly connected server answers pings quickly, but file transfers are unreliable. New FCS errors appear during each transfer. What is the strongest first lead?",
+      "options": [
+        "Sustained congestion, even though utilization is low",
+        "A problem in the physical connection",
+        "An incorrect default route, despite direct connectivity",
+        "A speed mismatch proven by the FCS counter"
+      ],
+      "correct": 1,
+      "explanation": "New FCS errors support checking link integrity. The cable is a reasonable first candidate, but the counter does not identify one failed component.",
+      "whyOthers": [
+        "Low utilization and FCS errors do not establish sustained congestion.",
+        "Check cable, connectors, ports and the endpoint NIC.",
+        "Direct reachability does not point first to a default-route problem.",
+        "FCS alone proves neither a speed mismatch nor a duplex mismatch."
+      ],
+      "hint": "Fast replies do not rule out damaged frames.",
+      "hook": "Fast ping + new FCS → check the connection.",
+      "hookKo": "핑이 빨라도 FCS 증가면 연결 품질",
+      "sourceIds": [
+        "S2",
+        "S4"
+      ],
+      "exhibit": "Practice observations\nPing RTT: low\nFile transfer: unreliable\nFCS errors: increase during transfer\nUtilization: low",
+      "focus": "fcs"
+    },
+    {
+      "id": "ccna23",
+      "topic": "CCNA",
+      "level": "Foundation",
+      "prompt": "Pings to a server have low round-trip time. Which statement is justified?",
+      "options": [
+        "Large transfers must achieve full line speed",
+        "There cannot be packet loss during other traffic",
+        "The replies received were quick; transfer performance still needs testing",
+        "The cable length must meet its specification"
+      ],
+      "correct": 2,
+      "explanation": "Ping timing measures round-trip delay for that test. Throughput and reliability require their own observations.",
+      "whyOthers": [
+        "Small ping timing does not establish bulk-transfer throughput.",
+        "A short ping test does not cover every frame or traffic condition.",
+        "This keeps the measured result within its scope.",
+        "Low latency is not a cable-length measurement."
+      ],
+      "hint": "Delay and amount transferred are different measurements.",
+      "hook": "Fast response ≠ fast transfer.",
+      "hookKo": "빠른 응답 ≠ 빠른 전송",
+      "sourceIds": [
+        "S7"
+      ],
+      "focus": "fcs"
+    },
+    {
+      "id": "ccna24",
+      "topic": "CCNA",
+      "level": "Applied",
+      "prompt": "FCS-Err is 8,400 before a five-minute transfer and still 8,400 afterward. No counter reset occurred. What can you record?",
+      "options": [
+        "Exactly 8,400 new errors occurred in those five minutes",
+        "The cable has never had a problem",
+        "A current broadcast storm is confirmed",
+        "No new FCS errors were measured during this test"
+      ],
+      "correct": 3,
+      "explanation": "An unchanged total shows no increments in this test interval. Historical errors are not erased, and other faults are not excluded.",
+      "whyOthers": [
+        "8,400 is the accumulated total, not the change.",
+        "The stored counter does not support never.",
+        "FCS is not a broadcast counter.",
+        "The difference between the two readings is zero."
+      ],
+      "hint": "Compare later minus earlier.",
+      "hook": "The change shows what happened now.",
+      "hookKo": "지금의 문제는 증가량으로 확인",
+      "sourceIds": [
+        "S1"
+      ],
+      "exhibit": "Practice readings\nBefore transfer: FCS-Err 8400\nAfter transfer:  FCS-Err 8400\nNo counter reset",
+      "focus": "fcs"
+    },
+    {
+      "id": "ccna25",
+      "topic": "CCNA",
+      "level": "Applied",
+      "prompt": "You replace a suspected patch cable with a known-good cable. What is the best verification?",
+      "options": [
+        "Repeat a comparable transfer and check whether new FCS errors stop",
+        "Confirm only that the link light turns on",
+        "Confirm only that one ping reply arrives",
+        "Declare success because the new cable is unused"
+      ],
+      "correct": 0,
+      "explanation": "Retest the affected workflow and the new-error count under comparable traffic. A link light alone does not verify transfer quality.",
+      "whyOthers": [
+        "This checks both the symptom and the relevant counter.",
+        "An up link can still carry corrupted frames.",
+        "One reply does not verify the original transfer problem.",
+        "A replacement needs testing too."
+      ],
+      "hint": "Test the same problem after the change.",
+      "hook": "One change → same test → compare.",
+      "hookKo": "하나 변경 → 같은 시험 → 비교",
+      "sourceIds": [
+        "S4"
+      ],
+      "relatedCase": "interface-errors",
+      "focus": "fcs"
+    },
+    {
+      "id": "ccna26",
+      "topic": "CCNA",
+      "level": "Foundation",
+      "prompt": "On a Cisco IOS Catalyst switch that supports it, which read-only command displays interface error counters such as FCS-Err?",
+      "options": [
+        "show ip route",
+        "show interfaces counters errors",
+        "show arp",
+        "show interfaces description"
+      ],
+      "correct": 1,
+      "explanation": "This command presents interface error counters. Exact fields and syntax vary by platform and software.",
+      "whyOthers": [
+        "This displays routes, not frame-error counters.",
+        "This is the relevant supported counter display.",
+        "This displays IP-to-MAC address mappings.",
+        "Descriptions identify interfaces but do not provide this error-counter table."
+      ],
+      "hint": "Choose the command that names the evidence.",
+      "hook": "Errors? Show the error counters.",
+      "hookKo": "오류는 오류 카운터로 확인",
+      "sourceIds": [
+        "S2"
+      ],
+      "focus": "fcs"
+    },
+    {
+      "id": "ccna27",
+      "topic": "CCNA",
+      "level": "Applied",
+      "prompt": "FCS errors are increasing, but neither cable length nor peer settings have been checked. Which claim goes beyond the evidence?",
+      "options": [
+        "Inspect the physical connection",
+        "Check the peer port as well",
+        "The cable definitely exceeds the allowed length",
+        "Compare the counters during the symptom"
+      ],
+      "correct": 2,
+      "explanation": "FCS errors do not measure cable length. Excess length remains a possible cause only if further checks support it.",
+      "whyOthers": [
+        "This is a reasonable investigation, not a confirmed diagnosis.",
+        "Both ends belong to the affected path.",
+        "No length measurement supports this definite conclusion.",
+        "Timed readings help link errors to the complaint."
+      ],
+      "hint": "Which statement claims more than was measured?",
+      "hook": "Bad checksum does not measure length.",
+      "hookKo": "체크섬 오류로 길이를 단정하지 않기",
+      "sourceIds": [
+        "S2",
+        "S4"
+      ],
+      "focus": "fcs"
+    },
+    {
+      "id": "ccna28",
+      "topic": "CCNA",
+      "level": "Applied",
+      "prompt": "During a busy transfer, output drops increase while FCS and CRC counts stay unchanged. What should you investigate first?",
+      "options": [
+        "A damaged cable proven by the queue drops",
+        "A cable that is too long because ping is quick",
+        "A speed mismatch proven by the unchanged CRC count",
+        "The outgoing queue, traffic bursts and available egress capacity"
+      ],
+      "correct": 3,
+      "explanation": "The new evidence is outgoing queue loss. Investigate congestion and bursts rather than treating every drop as corrupted data.",
+      "whyOthers": [
+        "Queue drops alone do not prove frame corruption.",
+        "Ping timing does not establish cable length.",
+        "An unchanged counter does not prove a peer-speed mismatch.",
+        "This matches where the new loss was recorded."
+      ],
+      "hint": "Where did the counter increase?",
+      "hook": "FCS = damaged frame. Queue drop = crowded exit.",
+      "hookKo": "FCS는 손상, 큐 드롭은 출구 혼잡",
+      "sourceIds": [
+        "S7"
+      ],
+      "relatedCase": "network-congestion",
+      "focus": "fcs"
     }
   ],
   "screenshots": [
@@ -1524,6 +1771,24 @@ window.IT_MEMORY_DATA = {
         "S1",
         "S2",
         "S4"
+      ]
+    },
+    {
+      "id": "fcs-low-latency",
+      "title": "Low latency, unreliable transfers: read the FCS counter",
+      "clues": [
+        "Connections to the directly connected server show little delay, but transfers are slow or unreliable.",
+        "The show interfaces counters errors display contains a high FCS-Err count.",
+        "The question provides no cable-length measurement or confirmed speed/duplex comparison."
+      ],
+      "conclusion": "B, a physical cable fault, is the best offered explanation. FCS errors make the physical connection the strongest lead; low latency does not prove reliable transfers.",
+      "caveat": "The exact failed component is not proven. A cable, connector, port, NIC or relevant duplex configuration can require investigation. A high historical total alone does not prove an active problem; compare timed readings. Low latency neither rules out excessive cable length nor confirms correct peer settings.",
+      "hook": "Count → check connection → retest.",
+      "hookKo": "증가량 확인 → 연결 점검 → 재시험",
+      "sourceIds": [
+        "S2",
+        "S4",
+        "S7"
       ]
     }
   ]
