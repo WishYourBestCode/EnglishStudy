@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#174f49">
+  <meta name="description" content="Learn IT troubleshooting by recognizing symptoms. Search practical cases, read CCNA interface clues, and practise five questions at a time.">
+  <title>IT troubleshooting · Recognize, reason, remember | EnglishStudy</title>
+  <link rel="stylesheet" href="assets/troubleshooting/styles.css">
+  <script src="assets/troubleshooting/data.js" defer></script>
+  <script src="assets/troubleshooting/app.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to study content</a>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">E</span>EnglishStudy</a>
+      <a class="back-link" href="index.html">← All lessons</a>
+    </div>
+  </header>
+  <main class="shell" id="main">
+    <section class="intro" aria-labelledby="page-title">
+      <div>
+        <p class="eyebrow">IT field notes · CCNA &amp; everyday support</p>
+        <h1 id="page-title">Recognize. Reason.<br><em>Remember.</em></h1>
+        <p class="intro-copy">Start with the symptom. Find the clue. Explain one sensible next step—in your own words.</p>
+      </div>
+      <aside class="intro-note"><span class="note-label">A little, often</span><p>You do not need to memorize every fix.</p><span>Learn a few patterns, then practise spotting them.</span><div class="collection-count" id="collection-count">Short cases · Clear clues · Small practice rounds</div></aside>
+    </section>
+
+    <nav class="study-tabs" role="tablist" aria-label="Study sections" id="study-tabs" hidden>
+      <button type="button" role="tab" id="tab-start" aria-controls="panel-start" aria-selected="true" data-tab="start">01 <span>Start here</span></button>
+      <button type="button" role="tab" id="tab-issues" aria-controls="panel-issues" aria-selected="false" tabindex="-1" data-tab="issues">02 <span>Issue finder</span></button>
+      <button type="button" role="tab" id="tab-practice" aria-controls="panel-practice" aria-selected="false" tabindex="-1" data-tab="practice">03 <span>Practise</span></button>
+      <button type="button" role="tab" id="tab-cards" aria-controls="panel-cards" aria-selected="false" tabindex="-1" data-tab="cards">04 <span>Recall cards</span></button>
+    </nav>
+
+    <p class="notice" id="boot-error" hidden>The interactive content could not load. Reload this page with its companion files, or open the <a href="https://github.com/WishYourBestCode/EnglishStudy/blob/main/docs/it-troubleshooting-memory.md">complete written guide</a>.</p>
+    <noscript><p class="notice">The starting guide below works without JavaScript. Open the <a href="https://github.com/WishYourBestCode/EnglishStudy/blob/main/docs/it-troubleshooting-memory.md">written guide and answer key</a> for all cases and questions.</p></noscript>
+
+    <section class="panel" id="panel-start" role="tabpanel" aria-labelledby="tab-start" tabindex="0">
+      <div class="section-heading"><div><p class="eyebrow">Your first five questions</p><h2>One troubleshooting path.</h2></div><span class="margin-note">Use the same path each time.</span></div>
+      <ol class="path-grid">
+        <li><span class="step-number">01</span><h3>Scope</h3><p>One person, one device, or many?</p><small lang="ko">범위</small></li>
+        <li><span class="step-number">02</span><h3>Link</h3><p>Is it connected? Are errors increasing?</p><small lang="ko">연결</small></li>
+        <li><span class="step-number">03</span><h3>Address</h3><p>Correct IP, gateway, DNS, and destination?</p><small lang="ko">주소</small></li>
+        <li><span class="step-number">04</span><h3>Access</h3><p>Correct identity, permissions, and policy?</p><small lang="ko">권한</small></li>
+        <li><span class="step-number">05</span><h3>App</h3><p>Correct service, settings, and mapping?</p><small lang="ko">앱 설정</small></li>
+      </ol>
+      <p class="path-footnote">This is a starting order, not a rule to ignore evidence. A clear hardware error or a known outage may point directly to the next check.</p>
+      <div class="start-grid">
+        <article class="routine-card"><p class="eyebrow">A five-minute session</p><h3>Look → hide → explain → check.</h3><ol><li>Read one symptom and its strongest clue.</li><li>Hide the answer. Say what you would check and why.</li><li>Try five questions. Read the explanation after each.</li><li>Return to your mistakes tomorrow, then a few days later.</li></ol><button type="button" class="button primary" id="start-five" hidden>Try five questions <span aria-hidden="true">→</span></button><p class="small muted">No timer. No automatic next question. Take the time you need.</p></article>
+        <article class="pattern-card"><p class="eyebrow">Three useful contrasts</p><dl><div><dt>Errors or load?</dt><dd>CRC errors suggest damaged frames. High utilization suggests a busy path. Find the actual evidence.</dd></div><div><dt>Wrong result or no result?</dt><dd>A wrong account suggests mapping. Nothing arriving suggests checking the connection and service.</dd></div><div><dt>One or many?</dt><dd>Compare a working device. Many failures may share a server, network path, or service.</dd></div></dl><a href="https://github.com/WishYourBestCode/EnglishStudy/blob/main/docs/it-troubleshooting-memory.md">Read the complete notes &amp; answer key →</a></article>
+      </div>
+    </section>
+
+    <section class="panel" id="panel-issues" role="tabpanel" aria-labelledby="tab-issues" tabindex="0" hidden>
+      <div class="section-heading"><div><p class="eyebrow">From recurring support situations</p><h2>What does the user see?</h2></div><span id="issue-count" class="margin-note" aria-live="polite"></span></div>
+      <div class="finder-tools"><label class="search-label">Search a symptom<input id="issue-search" type="search" placeholder="Try: printer, slow, room charge, password…" autocomplete="off"></label><label>Category<select id="issue-category"><option value="all">All categories</option></select></label><button class="button quiet" type="button" id="clear-search">Clear filters</button></div>
+      <p class="small muted">Open a case for observed clues, first checks, and an example ticket note. These are learning scenarios; record a fix only after testing it.</p>
+      <div class="issue-grid" id="issue-list"></div>
+      <p class="empty-state" id="issue-empty" hidden>No matching symptoms. Try a shorter phrase or choose all categories.</p>
+    </section>
+
+    <section class="panel" id="panel-practice" role="tabpanel" aria-labelledby="tab-practice" tabindex="0" hidden>
+      <div class="section-heading"><div><p class="eyebrow">Look for the clue before the answer</p><h2>Small questions. Clear reasons.</h2></div><span class="margin-note">Original practice questions</span></div>
+      <details class="worked-examples" id="worked-examples"><summary>Start with the two CCNA screenshot examples <span aria-hidden="true">＋</span></summary><div class="example-grid" id="screenshot-examples"></div></details>
+      <div class="quiz-toolbar"><label>Topic<select id="quiz-topic"><option value="all">CCNA + work tickets</option><option value="CCNA">CCNA only</option><option value="Work tickets">Work tickets only</option></select></label><div class="mode-buttons" role="group" aria-label="Practice set"><button class="button" type="button" id="mode-five" aria-pressed="true">5-question round</button><button class="button" type="button" id="mode-all" aria-pressed="false">All questions</button><button class="button" type="button" id="mode-review" aria-pressed="false">Mistakes only</button></div></div>
+      <div class="progress-strip"><span><strong id="stat-attempted">0</strong> tried</span><span><strong id="stat-first">0</strong> first-try correct</span><span><strong id="stat-review">0</strong> to revisit</span></div>
+      <p class="small muted" id="round-note">Five questions at a time. Revisit the clues, not just the answer letters.</p>
+      <div id="quiz-empty" class="empty-state" hidden><h3>No questions in this view.</h3><p id="quiz-empty-message">Choose another topic or start a new round.</p><button type="button" class="button primary" id="empty-new-round">Start a five-question round</button></div>
+      <article class="quiz-card" id="quiz-card">
+        <div class="question-meta"><span class="tag" id="question-topic"></span><span id="question-level"></span><span id="question-position"></span></div>
+        <h3 id="question-prompt" tabindex="-1"></h3>
+        <pre class="exhibit" id="question-exhibit" tabindex="0" aria-label="Interface output or diagnostic evidence" hidden></pre>
+        <form id="answer-form"><fieldset id="answer-options"><legend class="sr-only">Choose the best answer</legend></fieldset><div class="quiz-actions"><button class="button primary" type="submit" id="check-answer">Check my answer</button><button class="button" type="button" id="show-hint" aria-expanded="false" aria-controls="hint-panel">A small hint</button><button class="button quiet" type="button" id="show-answer">Show answer</button><button class="button quiet" type="button" id="retry-question" hidden>Retry this question</button></div></form>
+        <div id="hint-panel" class="hint-panel" hidden></div>
+        <div id="quiz-feedback" class="feedback" role="status" aria-live="polite"></div>
+        <div id="answer-explanation" class="answer-explanation" hidden></div>
+        <div class="quiz-navigation"><button class="button quiet" id="previous-question" type="button">← Previous</button><span id="attempt-note" class="small muted"></span><button class="button primary" id="next-question" type="button">Next question →</button></div>
+      </article>
+      <details class="scoring-note"><summary>How review and progress work</summary><p>A checked answer is locked until you choose <strong>Retry this question</strong>. Your first-try result stays fixed. Wrong answers, hints, and revealed answers enter <strong>Mistakes only</strong>. A correct first check in a fresh, unassisted retry clears that review item. Repeated clicks do not add attempts.</p><p>Practice progress is a learning aid, not an estimate of your CCNA exam score.</p></details>
+    </section>
+
+    <section class="panel" id="panel-cards" role="tabpanel" aria-labelledby="tab-cards" tabindex="0" hidden>
+      <div class="section-heading"><div><p class="eyebrow">Say it before you reveal it</p><h2>Remember the connection.</h2></div><span id="card-position" class="margin-note"></span></div>
+      <div class="recall-layout"><article class="recall-card"><p class="tag" id="recall-label"></p><h3 id="recall-question"></h3><p class="muted">Say the next check—and why—out loud.</p><button class="button primary" id="reveal-card" type="button" aria-expanded="false" aria-controls="recall-answer">Reveal the connection</button><div id="recall-answer" tabindex="-1" hidden></div><nav class="recall-nav" aria-label="Recall card navigation"><button class="button quiet" id="previous-card" type="button">← Previous card</button><button class="button quiet" id="next-card" type="button">Next card →</button></nav></article><aside class="recall-tip"><p class="eyebrow">A cue, not a script</p><h3>“Because…” is the useful part.</h3><p>“I will check the cable <strong>because CRC errors are increasing.</strong>”</p><p>“I will check the mapping <strong>because the charge arrives under the wrong account.</strong>”</p><p class="small muted">If a card feels difficult, open its related topic in the issue finder, then return and explain it again.</p></aside></div>
+    </section>
+
+    <section class="save-section" id="save-section" aria-labelledby="save-title" hidden><div><p class="eyebrow">Keep your practice</p><h2 id="save-title">A backup you can carry.</h2><p id="storage-note">Progress saves in this browser only. Export it before removing a Chrome profile or changing computers.</p></div><div class="save-actions"><button class="button" id="export-progress" type="button">Export progress</button><button class="button" id="import-progress" type="button">Import progress</button><input type="file" id="import-file" accept="application/json,.json" hidden><button class="button quiet" id="reset-progress" type="button">Reset this lesson</button></div></section>
+    <p id="page-status" class="page-status" role="status" aria-live="polite"></p>
+
+    <section class="references"><details><summary>References &amp; related lessons</summary><div class="reference-grid"><div><h3>Continue practising</h3><ul><li><a href="https://github.com/WishYourBestCode/EnglishStudy/blob/main/docs/it-troubleshooting-memory.md">Complete guide and answer key</a></li><li><a href="ccna-cdp-lldp.html">CDP &amp; LLDP command lab</a></li><li><a href="lessons/it-support/windows-domain-dns.html">Windows domain &amp; DNS reference</a></li><li><a href="lessons/it-support/windows-cmd-powershell.html">Windows, CMD &amp; PowerShell</a></li></ul></div><div><h3>Documentation</h3><ul id="source-list"></ul><p class="small muted">Scenarios simplify earlier troubleshooting discussions. Observations, possible causes, and verified outcomes are different things. Use the current procedure for the real system you support.</p></div></div></details></section>
+  </main>
+  <footer class="shell footer"><span>EnglishStudy · Learn one useful pattern at a time.</span><a href="index.html">Back to all lessons ↑</a></footer>
+  <dialog id="reset-dialog" aria-labelledby="reset-title"><h2 id="reset-title">Reset this lesson?</h2><p>This removes this lesson’s quiz progress from this browser. Export a backup first if you want to keep it. Other lessons are unaffected.</p><div class="dialog-actions"><button class="button" id="cancel-reset" type="button">Keep my progress</button><button class="button primary" id="confirm-reset" type="button">Reset lesson</button></div></dialog>
+</body>
+</html>

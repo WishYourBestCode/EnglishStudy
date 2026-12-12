@@ -1,6 +1,18 @@
 # EnglishStudy
 
-Open `index.html` for the study library. The homepage highlights fourteen study resources, including CDP/LLDP command labs, IELTS Reading vocabulary and quizzes, separate Reading and Writing practice, chart sentence patterns, workplace English, vocabulary, essay typing, and IT support commands. Additional subject lessons remain in `lessons/`. The included pages work when opened from an extracted folder with their companion assets.
+Open `index.html` for the study library. The homepage highlights fifteen study resources, including CDP/LLDP command labs, IELTS Reading vocabulary and quizzes, separate Reading and Writing practice, chart sentence patterns, workplace English, vocabulary, essay typing, and IT support commands. Additional subject lessons remain in `lessons/`. The included pages work when opened from an extracted folder with their companion assets.
+
+## IT troubleshooting: recognize, reason, remember
+
+- [Open the interactive lesson](https://wishyourbestcode.github.io/EnglishStudy/it-troubleshooting-memory.html), linked first on the homepage, or [read the complete case list and answer key](docs/it-troubleshooting-memory.md).
+- **24 symptom cards:** 22 recurring support patterns adapted from earlier discussions, plus two network study cases. Search by symptom or category; open a card for observed evidence, three starting checks, a memory cue, and a copyable example ticket note. Real people, site names, private addresses and account codes are omitted.
+- **30 original questions:** 20 CCNA interface questions and 10 applied work-ticket questions. Use five-question rounds, the complete bank, or the review list. Each answer has a reason and a specific explanation of a selected wrong choice. No timer or automatic advancement.
+- **16 recall cards** and short English/Korean cues focus on reasoning: Scope → Link → Address → Access → App; for interface output, Link → Load → Errors → Compare.
+- Two worked examples explain the supplied CCNA screenshots. Reduced reliability with light traffic supports checking errors. The second image’s green broadcast answer conflicts with its high CRC count and only 67 broadcasts; a physical-path problem is the better listed answer, with current counter growth still to verify.
+- Checked answers lock until Retry. First-try history stays fixed; wrong, hinted and revealed answers enter review. A clean first check in a fresh retry clears review. Scores are study feedback, not a predicted exam result.
+- Progress uses only `englishstudy-it-memory-v1` in this browser. Export/import provides a portable JSON backup. Storage failures show a visible fallback; reset affects only this lesson. Imported data is validated against known questions, fixed types and allowed values.
+- Implementation: `it-troubleshooting-memory.html` and `assets/troubleshooting/{styles.css,data.js,app.js}`. No build step, third-party runtime or network API is needed. The full written guide is available when JavaScript is unavailable.
+- Edit `data.js`, then run `python scripts/build-troubleshooting-guide.py` to regenerate the Markdown guide. Official Cisco, Microsoft, Oracle, Google and Lexmark references support concepts; real site procedures and product versions must still be verified.
 
 ## CCNA CDP and LLDP command lab
 

@@ -1,0 +1,1560 @@
+# IT troubleshooting: recognize, reason, remember
+
+[Open the interactive lesson](https://wishyourbestcode.github.io/EnglishStudy/it-troubleshooting-memory.html) · [Back to EnglishStudy](../README.md)
+
+Updated 2026-12-12. **24 symptom cards, 16 recall cards, and 30 original practice questions.**
+
+The collection adapts 22 previously discussed support patterns and adds two network study cases. It is a learning reference, not a current incident-status report. Company, location, user, server and private-address details have been removed. Product names remain to help recognition. The CCNA exercises are original study questions, not official exam questions.
+
+## Start with five questions
+
+| Step | Ask yourself | Short cue |
+| --- | --- | --- |
+| **Scope** | One person, one device, one location, or many? | 범위 |
+| **Link** | Is the connection up? Are errors increasing? | 연결 |
+| **Address** | Is this the correct endpoint, server, DNS result or share? | 주소 |
+| **Access** | Can the user and device authenticate and obtain permission? | 권한 |
+| **App** | Are the application settings correct, and does the real task work? | 앱 설정 |
+
+This is a flexible starting order. A clear fuser fault or application error may already point to a particular stage. For a Cisco interface exhibit, use **LINK → LOAD → ERRORS → COMPARE**.
+
+### A small study routine
+
+1. Read one symptom card and its clue.
+2. Hide the explanation. Say: **“I suspect ___ because ___. I will check ___.”**
+3. Answer five questions. Explain the clue rather than memorize the answer letter.
+4. Write one ticket sentence using your own words.
+5. Revisit missed questions tomorrow and several days later. Adjust the pace to your available time.
+
+The interactive page has no timer or automatic next question. Hints and revealed answers enter the review list. A fresh, unassisted correct retry clears an item while preserving the original first-try result. Progress is kept in that browser; use **Export progress** before deleting a Chrome profile or changing computers. Import restores an exported lesson file.
+
+### Evidence wording
+
+| Word | What it means in a ticket |
+| --- | --- |
+| Reported | Someone described the symptom. |
+| Verified | You reproduced or measured it. |
+| Suspected | A hypothesis still needs testing. |
+| Resolved | The affected user workflow passed verification. |
+
+## Two screenshot explanations
+
+### Fiber link: quality fell while traffic stayed light
+
+- Both ends are up/up at 10,000 Mbps with SFP-LR; the scenario states single-mode fiber.
+- Site A reliability is 166/255; Site B is 255/255. Both show txload/rxload 1/255.
+- Site A input is 264,797,000 bits/sec and output is 122,464,000 bits/sec: about 2.65% and 1.22% of 10 Gbps.
+
+**Interpretation:** The best listed answer is A: investigate interface errors. Lower reliability is the main clue; the exhibit does not show sustained high utilization.
+
+**Limit:** The claim that errors are increasing needs two timed samples. The exact faulty part is not established. The load fraction and rates are not perfectly consistent; both still suggest light average utilization. Brief bursts remain possible.
+
+**Remember:** Quality down + light load → check errors.
+
+[Cisco: show interfaces field reference](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/interface/command/ir-cr-book/ir-s4.html) · [Cisco: switch port and interface troubleshooting](https://www.cisco.com/c/en/us/support/docs/switches/catalyst-6500-series-switches/12027-53.html) · [Cisco: 10GBASE SFP+ media specifications](https://www.cisco.com/c/en/us/products/collateral/interfaces-modules/transceiver-modules/data_sheet_c78-455693.html)
+
+### Copper link: CRC errors are not broadcasts
+
+- 3,612,699 input errors and 3,612,699 CRC errors are shown.
+- Only 67 broadcasts are shown. A separate multicast total must not be read as the broadcast count.
+- Counters were never cleared; current traffic is low. The output shows zero late collisions, one interface reset and five lost-carrier events.
+
+**Interpretation:** The green A answer appears incorrect. B, a cable/physical connection problem, is the best offered choice because the evidence points to damaged frames.
+
+**Limit:** A specific bad cable is not proven, and the large error total may be historical. Compare current increments and check both ends before declaring the fault active. Recent reliability of 255/255 does not erase old counters.
+
+**Remember:** CRC = damaged frames. Broadcast = many listeners.
+
+[Cisco: show interfaces field reference](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/interface/command/ir-cr-book/ir-s4.html) · [Cisco: switch port and interface troubleshooting](https://www.cisco.com/c/en/us/support/docs/switches/catalyst-6500-series-switches/12027-53.html) · [Cisco: CRC troubleshooting concepts (IOS XR examples)](https://www.cisco.com/c/en/us/support/docs/routers/asr-9000-series-aggregation-services-routers/225385-troubleshoot-interface-crc-errors-on.html)
+
+## Fast symptom index
+
+| Symptom | First clue | Memory cue |
+| --- | --- | --- |
+| Many guests cannot connect to Wi-Fi | Find the stage: join, address, login portal, or internet. | Many people → shared dependency. |
+| One user cannot connect to VPN | Working internet and working VPN are separate tests. | Internet first; VPN second. |
+| Data Central login fails at several locations | The same application fails across different sites. | Many sites → check the common service. |
+| A new PC has a different join type from the required build | AzureAdJoined and DomainJoined describe different states. | Cloud join and domain join answer different questions. |
+| A replacement PC cannot run the keycard application | Software installation is only the first verification step. | Installed → opens → connects → works. |
+| Visionline displays a startup error | Compare one affected client with a working client. | Error code = clue; logs = evidence. |
+| The keycard encoder does not work from one PC | A network encoder is selected by its configured identity. | Choose the right encoder before checking its cable. |
+| The PC cannot use its 3C payment terminal | Power, transport and workstation assignment are separate. | Power → connection → assignment. |
+| A POSitouch room charge posts to the wrong outlet in OPERA | The transaction arrived, but the destination label is wrong. | It arrived, but the label is wrong → trace the mapping. |
+| A restaurant room charge never reaches OPERA | No posting appears: trace the transaction and any rejection. | No arrival → trace the path. |
+| A shared drive cannot be opened on the new PC | A server address is not a complete share path. | Server + share + permission. |
+| A network printer cannot be found during setup | Discovery failure does not prove hardware failure. | Know the model; verify the address. |
+| The Lexmark printer displays a Service Fuser error | Hardware readiness and network reachability are different. | Reachable and printable are different. |
+| Colour smears remain after replacing a cartridge | An internal test page helps isolate the printer itself. | Test page first; part replacement after evidence. |
+| Scanning works differently after a PC replacement | First ask where the scanned file should appear. | Where should the scan land? |
+| The user cannot sign in because of Authenticator | Find whether failure occurs before or during the second factor. | Password step or second-factor step? |
+| A password reset works, but the user is prompted or locked out again | Record when the failure repeats and where it originates. | A reset changes the password; logs reveal the repeat source. |
+| A person says they did not send an email bearing their name | A display name alone does not establish who sent a message. | A displayed name is not proof of origin. |
+| Bookmarks, history, or passwords disappear after removing a Chrome profile | Signing out and deleting a local profile are different actions. | Cache is temporary; profile data is the target. |
+| A vertical green line remains on a monitor | Check whether the line follows the display or the source. | Change one part; see whether the fault follows. |
+| The Windows PC repeatedly restarts or reports a bugcheck | An event records a crash; it does not identify its cause. | Event = occurrence; evidence = cause. |
+| Windows reinstallation appears stuck for many hours | The exact setup stage changes the next step. | Identify the stage before choosing recovery. |
+| The link is up, but connections are intermittent | Low reliability or new CRC errors can matter more than an up/up status. | Link up? Still check quality. |
+| Traffic slows when output queues fill | Output drops rising under load suggest a busy egress path. | CRC = damage. Queue drops = a crowded exit. |
+
+## Case details
+
+The example ticket sentences are templates. Adapt them to the checks you actually performed; do not record an installation, repair or successful test just because it appears in an example.
+
+### 01. Many guests cannot connect to Wi-Fi
+
+**Category:** Network
+
+**Observation from the learning case:** Several people at the same location reported Wi-Fi failure.
+
+**Clue:** Find the stage: join, address, login portal, or internet.
+
+**Check next:**
+
+1. Ask whether devices cannot join Wi-Fi, cannot receive an address, or can join but cannot reach the internet.
+2. Compare another access point or a known working device, and check whether wired access is also affected.
+3. Check existing network alerts and the site procedure before considering a restart.
+
+**What is not established:** An access point, authentication service, DHCP service, uplink, or internet outage has not been identified as the cause.
+
+**Remember:** Many people → shared dependency. — 범위부터 확인
+
+**Connection to troubleshooting:** Scope and shared network dependencies.
+
+> Multiple users report Wi-Fi connectivity issues. The affected area and failure stage are being investigated.
+
+[Microsoft: Test-NetConnection](https://learn.microsoft.com/en-us/powershell/module/nettcpip/test-netconnection)
+
+### 02. One user cannot connect to VPN
+
+**Category:** Network
+
+**Observation from the learning case:** A VPN connection failed during access troubleshooting.
+
+**Clue:** Working internet and working VPN are separate tests.
+
+**Check next:**
+
+1. Capture the exact VPN error and confirm ordinary internet access works.
+2. Check whether the account and MFA work for another permitted sign-in.
+3. Compare the same approved VPN configuration with a working device or ask whether other users are affected.
+
+**What is not established:** The failure could involve the local internet connection, credentials, MFA, device configuration, or the VPN service.
+
+**Remember:** Internet first; VPN second. — 인터넷 먼저, VPN 다음
+
+**Connection to troubleshooting:** Reachability, authentication and service access.
+
+> The user cannot establish a VPN connection. Error details and the scope of impact are being checked.
+
+[Microsoft: Test-NetConnection](https://learn.microsoft.com/en-us/powershell/module/nettcpip/test-netconnection)
+
+### 03. Data Central login fails at several locations
+
+**Category:** Applications
+
+**Observation from the learning case:** Users at multiple locations reported the same Data Central login problem.
+
+**Clue:** The same application fails across different sites.
+
+**Check next:**
+
+1. Collect the application name, exact error, start time, and affected locations without posting private details publicly.
+2. Check whether other applications and internet access still work.
+3. Check known incidents and contact the application's support owner with the shared symptoms.
+
+**What is not established:** A central service, identity provider, or vendor issue is possible, but a shared cause is not yet established.
+
+**Remember:** Many sites → check the common service. — 여러 지점이면 공통 서비스
+
+**Connection to troubleshooting:** Scope narrows the fault domain.
+
+> The same application login issue has been reported at multiple locations. Next: check the common service with the application support owner.
+
+### 04. A new PC has a different join type from the required build
+
+**Category:** Identity
+
+**Observation from the learning case:** The new PC was described as Microsoft Entra joined when the expected build was an on-premises domain-joined PC.
+
+**Clue:** AzureAdJoined and DomainJoined describe different states.
+
+**Check next:**
+
+1. Run dsregcmd /status and read AzureAdJoined and DomainJoined under Device State.
+2. Compare the result with the approved build requirement and a working equivalent PC.
+3. Route any join correction through the device management procedure; preserve the user's access and data.
+
+**What is not established:** The join type alone does not prove why a particular application failed, and domain joined does not automatically mean hybrid joined.
+
+**Remember:** Cloud join and domain join answer different questions. — 클라우드 가입과 도메인 가입 구분
+
+**Connection to troubleshooting:** Identity is separate from link connectivity.
+
+> The device appears to be Entra joined. The required domain join configuration is being verified against the approved build.
+
+[Microsoft: interpret dsregcmd device join state](https://learn.microsoft.com/en-us/entra/identity/devices/troubleshoot-device-dsregcmd)
+
+### 05. A replacement PC cannot run the keycard application
+
+**Category:** Hotel systems
+
+**Observation from the learning case:** Visionline was reported missing from a replacement workstation; installation was later reported complete.
+
+**Clue:** Software installation is only the first verification step.
+
+**Check next:**
+
+1. Confirm the approved client is installed and matches the supported site version.
+2. Compare its configured server with a working workstation.
+3. Verify startup, sign-in, encoder selection, and a permitted test card as separate checks.
+
+**What is not established:** Installing the application does not by itself confirm server access or successful keycard encoding.
+
+**Remember:** Installed → opens → connects → works. — 설치 후 실제 작업 확인
+
+**Connection to troubleshooting:** An up link does not prove an application works.
+
+> Visionline installation has been reported complete. Application access and keycard encoding still require verification.
+
+### 06. Visionline displays a startup error
+
+**Category:** Hotel systems
+
+**Observation from the learning case:** A Visionline startup error was shown while configuring a workstation.
+
+**Clue:** Compare one affected client with a working client.
+
+**Check next:**
+
+1. Record the exact error, time, client version, and whether other workstations work.
+2. Compare the configured server and test the documented client-to-server connection from the affected PC.
+3. Review relevant application and Windows logs with the support owner.
+
+**What is not established:** The manufacturer's meaning for the specific code and the root cause were not established in the conversation.
+
+**Remember:** Error code = clue; logs = evidence. — 오류 코드는 단서
+
+**Connection to troubleshooting:** DNS, TCP reachability and authentication are different checks.
+
+> Visionline fails to start on the workstation. The error, server configuration, and affected scope are being reviewed.
+
+[Microsoft: Test-NetConnection](https://learn.microsoft.com/en-us/powershell/module/nettcpip/test-netconnection) · [Microsoft: Windows services and network ports](https://learn.microsoft.com/en-us/troubleshoot/windows-server/networking/service-overview-and-network-port-requirements)
+
+### 07. The keycard encoder does not work from one PC
+
+**Category:** Hotel systems
+
+**Observation from the learning case:** The encoder was described as a network device, with a particular encoder assigned to the workstation.
+
+**Clue:** A network encoder is selected by its configured identity.
+
+**Check next:**
+
+1. Confirm whether this encoder is network-connected or directly connected.
+2. Confirm the selected encoder name and approved address against the site's configuration.
+3. Compare a working workstation and test the actual card-writing function after the connection is restored.
+
+**What is not established:** A missing direct USB connection is not a fault if the approved design uses a network encoder.
+
+**Remember:** Choose the right encoder before checking its cable. — 올바른 인코더 선택
+
+**Connection to troubleshooting:** IP endpoints do not need a local USB cable.
+
+> The workstation must use the assigned network encoder. Encoder selection and connectivity require verification.
+
+[Microsoft: Test-NetConnection](https://learn.microsoft.com/en-us/powershell/module/nettcpip/test-netconnection)
+
+### 08. The PC cannot use its 3C payment terminal
+
+**Category:** Hotel systems
+
+**Observation from the learning case:** Staff reported that the workstation was not connected to its payment terminal and could not take payments.
+
+**Clue:** Power, transport and workstation assignment are separate.
+
+**Check next:**
+
+1. Check terminal power and the approved physical or network connection.
+2. Identify which workstation and payment application should use this terminal.
+3. Ask the payment support owner to verify the integration and perform the approved test.
+
+**What is not established:** The connection method, workstation association, and exact failing payment stage were not confirmed.
+
+**Remember:** Power → connection → assignment. — 전원 → 연결 → 할당
+
+**Connection to troubleshooting:** Check the path before application association.
+
+> The workstation cannot communicate with the payment terminal. Connection details and the assigned terminal are being checked.
+
+### 09. A POSitouch room charge posts to the wrong outlet in OPERA
+
+**Category:** POS and interfaces
+
+**Observation from the learning case:** The charge reached the hotel system but appeared under another restaurant's account; users also described the wrong outlet appearing at login.
+
+**Clue:** The transaction arrived, but the destination label is wrong.
+
+**Check next:**
+
+1. Compare the expected outlet with the outlet shown before the charge is submitted.
+2. Test scope: another user on the same terminal, then the same user on another terminal.
+3. Trace one approved example through the POS and hotel interface logs with the application owner.
+
+**What is not established:** The source of the wrong identifier—user, terminal, POS server, or hotel interface mapping—was not established.
+
+**Remember:** It arrived, but the label is wrong → trace the mapping. — 도착했는데 잘못됨 = 매핑 확인
+
+**Connection to troubleshooting:** Application mapping differs from packet delivery.
+
+> Restaurant room charges are posting under the wrong outlet account. The POS outlet selection and interface mapping require investigation.
+
+[Oracle: OPERA 5 interface transaction mapping](https://docs.oracle.com/cd/E98457_01/opera_5_6_core_help/understanding_the_web_config_dept_codes_tabbed_area.htm)
+
+### 10. A restaurant room charge never reaches OPERA
+
+**Category:** POS and interfaces
+
+**Observation from the learning case:** Room charging failed in an environment using an Eltima restaurant-to-hotel interface.
+
+**Clue:** No posting appears: trace the transaction and any rejection.
+
+**Check next:**
+
+1. Determine whether one charge or all room charges fail, and capture the time and exact error.
+2. Check the documented interface status at both ends and relevant logs.
+3. Follow the site's approved reconnect procedure, then verify one permitted posting.
+
+**What is not established:** A connection problem, interface service failure, rejected posting, or application configuration issue may be involved.
+
+**Remember:** No arrival → trace the path. — 도착 안 함 = 경로 확인
+
+**Connection to troubleshooting:** Check each integration stage.
+
+> Restaurant room charges are not reaching the hotel system. Interface connectivity and posting logs are being checked.
+
+[Oracle: OPERA interface status and monitoring](https://docs.oracle.com/cd/E53533_01/opera_5_05_00_core_help/interface_startup_and_monitoring.htm)
+
+### 11. A shared drive cannot be opened on the new PC
+
+**Category:** Files and access
+
+**Observation from the learning case:** A server address was supplied, but the shared drive could not be located from the workstation.
+
+**Clue:** A server address is not a complete share path.
+
+**Check next:**
+
+1. Get the full approved UNC path from a working PC: \\SERVER\ShareName. Compare the actual mapping with net use.
+2. Compare server reachability and the user's permitted access.
+3. Verify the correct path and account before recreating the drive mapping.
+
+**What is not established:** A server address alone does not identify the required share, and the failure may involve path, reachability, authentication, or permission.
+
+**Remember:** Server + share + permission. — 서버 + 공유 이름 + 권한
+
+**Connection to troubleshooting:** Name resolution, TCP reachability and permission.
+
+> The shared drive is unavailable on the workstation. The full share path and access permissions are being verified.
+
+[Microsoft: Test-NetConnection](https://learn.microsoft.com/en-us/powershell/module/nettcpip/test-netconnection) · [Microsoft: Windows services and network ports](https://learn.microsoft.com/en-us/troubleshoot/windows-server/networking/service-overview-and-network-port-requirements)
+
+### 12. A network printer cannot be found during setup
+
+**Category:** Printing
+
+**Observation from the learning case:** Some network printers could not be located; exact models and addresses were requested.
+
+**Clue:** Discovery failure does not prove hardware failure.
+
+**Check next:**
+
+1. Confirm the printer's model, power state, and address from its control panel or a working print queue.
+2. Check whether a working PC can print and whether the new PC can reach the approved printer address.
+3. Verify the correct printer port and supported driver before adding the queue.
+
+**What is not established:** Failure to discover a printer does not prove that the printer hardware has failed.
+
+**Remember:** Know the model; verify the address. — 모델과 주소 확인
+
+**Connection to troubleshooting:** Correct endpoint, network and protocol.
+
+> The network printer could not be located. Its address, network connection, and existing queue configuration are being verified.
+
+[Microsoft: Test-NetConnection](https://learn.microsoft.com/en-us/powershell/module/nettcpip/test-netconnection)
+
+### 13. The Lexmark printer displays a Service Fuser error
+
+**Category:** Printing
+
+**Observation from the learning case:** The printer itself displayed a Service Fuser message.
+
+**Clue:** Hardware readiness and network reachability are different.
+
+**Check next:**
+
+1. Record the complete error code, model, and control-panel status.
+2. Check whether the printer is reachable separately from whether it can print.
+3. Use the manufacturer's service procedure or contracted repair route.
+
+**What is not established:** The message identifies a printer fault to investigate; it does not establish that the network connection is down or identify the exact failed part.
+
+**Remember:** Reachable and printable are different. — 연결됨과 인쇄 가능은 다름
+
+**Connection to troubleshooting:** A reachable host can still have an application/device fault.
+
+> The printer displays a Service Fuser error. The documented service procedure and network availability are being checked separately.
+
+[Lexmark: example of a model-specific fuser service guide](https://support.lexmark.com/en_us/printers/printer/T654/article/SO4739.html)
+
+### 14. Colour smears remain after replacing a cartridge
+
+**Category:** Printing
+
+**Observation from the learning case:** A colour smear continued after a cartridge replacement.
+
+**Clue:** An internal test page helps isolate the printer itself.
+
+**Check next:**
+
+1. Print the printer's internal test page to separate printer output from an application-specific problem.
+2. Record whether the mark repeats, affects one colour, or rubs off; keep a sample.
+3. Check the model's documented print-quality procedure and service route.
+
+**What is not established:** The fuser, imaging components, media, or another part of the print path has not been confirmed as the cause.
+
+**Remember:** Test page first; part replacement after evidence. — 테스트 페이지부터
+
+**Connection to troubleshooting:** Change one variable at a time.
+
+> Print smearing persists after cartridge replacement. A test sample and printer diagnostics are needed for further investigation.
+
+### 15. Scanning works differently after a PC replacement
+
+**Category:** Printing
+
+**Observation from the learning case:** Different devices used USB scanning, scan-to-computer, or a configured destination; staff asked about scan-to-email.
+
+**Clue:** First ask where the scanned file should appear.
+
+**Check next:**
+
+1. Ask whether the expected destination is a local application, a network folder, or an email inbox.
+2. Confirm the connection type and the existing working workflow.
+3. Verify the scan application or destination path and permitted credentials for that workflow.
+
+**What is not established:** These are separate workflows, so a working printer queue does not prove that the required scan destination is configured.
+
+**Remember:** Where should the scan land? — 스캔 파일은 어디로?
+
+**Connection to troubleshooting:** USB, shared-folder and email workflows use different paths.
+
+> The scanning workflow needs configuration on the replacement PC. The expected destination and connection method are being confirmed.
+
+### 16. The user cannot sign in because of Authenticator
+
+**Category:** Identity
+
+**Observation from the learning case:** The user reported an Authenticator error while accessing email.
+
+**Clue:** Find whether failure occurs before or during the second factor.
+
+**Check next:**
+
+1. Record the exact sign-in error and whether the prompt reaches the user's registered device.
+2. Use the organization's identity verification and account recovery procedure.
+3. Check sign-in evidence and apply an MFA reset only when the authorized procedure calls for it.
+
+**What is not established:** An MFA registration problem is possible; a password problem or access policy may also be involved.
+
+**Remember:** Password step or second-factor step? — 비밀번호 단계? MFA 단계?
+
+**Connection to troubleshooting:** Authentication is separate from basic connectivity.
+
+> The user reports an Authenticator error during sign-in. Next: verify identity and follow the approved account recovery process.
+
+### 17. A password reset works, but the user is prompted or locked out again
+
+**Category:** Identity
+
+**Observation from the learning case:** Repeated password prompts and lockouts were reported, with password-change and expiry flags discussed.
+
+**Clue:** Record when the failure repeats and where it originates.
+
+**Check next:**
+
+1. Check the account's current lockout, expiry, and must-change status.
+2. Record the next failure time and correlate event 4740 (lockout) and relevant 4625 failures with the account support team; check the source and logon type.
+3. Look for applications or devices still using old credentials, then verify after the supported correction.
+
+**What is not established:** Stale credentials, account flags, connectivity, or synchronization may be involved; the recurring source was not proven.
+
+**Remember:** A reset changes the password; logs reveal the repeat source. — 반복 원인은 로그에서
+
+**Connection to troubleshooting:** Correlate time, source and result.
+
+> The user is experiencing recurring password prompts or lockouts after a reset. Account status and the source of subsequent failures are being investigated.
+
+[Microsoft: account lockout event 4740](https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-4740) · [Microsoft: failed logon event 4625](https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-4625)
+
+### 18. A person says they did not send an email bearing their name
+
+**Category:** Security
+
+**Observation from the learning case:** The apparent sender denied sending the message.
+
+**Clue:** A display name alone does not establish who sent a message.
+
+**Check next:**
+
+1. Preserve the original message and headers through the approved reporting method.
+2. Record the reported sender denial and any links or attachments opened.
+3. Assign the investigation to the security team and track its outcome.
+
+**What is not established:** Spoofing, impersonation, or an account compromise cannot be distinguished from the display name alone.
+
+**Remember:** A displayed name is not proof of origin. — 표시 이름만 믿지 않기
+
+**Connection to troubleshooting:** Evidence and escalation before a cause is confirmed.
+
+> The apparent sender reported that they did not send the message. Security investigation is required to determine its origin.
+
+### 19. Bookmarks, history, or passwords disappear after removing a Chrome profile
+
+**Category:** Files and access
+
+**Observation from the learning case:** The user removed a Chrome account/profile and later identified the visible profile folders as new.
+
+**Clue:** Signing out and deleting a local profile are different actions.
+
+**Check next:**
+
+1. Clarify whether the user signed out or deleted the Chrome profile.
+2. Check the original Google account for saved data and any actual backup available before the deletion.
+3. Preserve remaining profile data before changing or restoring anything.
+
+**What is not established:** The conversation did not establish whether the old data was synchronized, backed up, or recoverable. Folder dates and cache alone do not prove a backup exists.
+
+**Remember:** Cache is temporary; profile data is the target. — 캐시보다 프로필 데이터
+
+**Connection to troubleshooting:** Preserve evidence before attempting recovery.
+
+> Chrome data is missing after profile removal. Account-saved data and available backups are being checked before recovery changes.
+
+[Google: Chrome profiles and profile removal](https://support.google.com/chrome/answer/2364824?hl=en)
+
+### 20. A vertical green line remains on a monitor
+
+**Category:** Hardware
+
+**Observation from the learning case:** A line persisted after the monitor was power-cycled.
+
+**Clue:** Check whether the line follows the display or the source.
+
+**Check next:**
+
+1. Check whether the line also appears on the monitor's own menu or self-test screen.
+2. Compare a known good cable, port, or source without changing several things at once.
+3. Record the model and test results for the repair or replacement route.
+
+**What is not established:** The monitor panel, cable, port, or graphics output has not been isolated as the cause.
+
+**Remember:** Change one part; see whether the fault follows. — 한 번에 하나씩 비교
+
+**Connection to troubleshooting:** Known-good comparison isolates a fault.
+
+> A vertical line persists after power cycling. Display, cable, and source checks are needed to isolate the fault.
+
+### 21. The Windows PC repeatedly restarts or reports a bugcheck
+
+**Category:** Hardware
+
+**Observation from the learning case:** Unexpected restarts and bugcheck events were discussed.
+
+**Clue:** An event records a crash; it does not identify its cause.
+
+**Check next:**
+
+1. Record the stop code, event times, recent changes, and whether a dump was created.
+2. Check the approved hardware diagnostics and relevant system events.
+3. Preserve diagnostic evidence and escalate recurring crashes before declaring a hardware replacement necessary.
+
+**What is not established:** An event number alone does not identify the faulty driver or hardware component.
+
+**Remember:** Event = occurrence; evidence = cause. — 이벤트는 발생 기록
+
+**Connection to troubleshooting:** Logs support hypotheses; they are not a diagnosis alone.
+
+> The PC is experiencing recurring unexpected restarts. Bugcheck details and diagnostic evidence are being collected.
+
+### 22. Windows reinstallation appears stuck for many hours
+
+**Category:** Operating system
+
+**Observation from the learning case:** An installation was reported as still running after an unusually long wait.
+
+**Clue:** The exact setup stage changes the next step.
+
+**Check next:**
+
+1. Record the exact screen, percentage, elapsed time, and any displayed error.
+2. Check whether the installation has visible progress and whether important data and recovery information are available.
+3. Use the supported recovery procedure for the observed stage and collect the setup error if it repeats.
+
+**What is not established:** A frozen screen alone does not show whether setup is active, waiting for input, or failing on storage, media, or another dependency.
+
+**Remember:** Identify the stage before choosing recovery. — 복구 전에 단계 확인
+
+**Connection to troubleshooting:** Collect the symptom before choosing an action.
+
+> Windows setup has shown no apparent progress for an extended period. The installation stage and recovery options are being assessed.
+
+### 23. The link is up, but connections are intermittent
+
+**Category:** Network
+
+**Observation from the learning case:** CCNA study pattern: one end showed lower reliability while the link was lightly used.
+
+**Clue:** Low reliability or new CRC errors can matter more than an up/up status.
+
+**Check next:**
+
+1. Read show interfaces for state, speed, duplex, load and error counters.
+2. Compare two timed readings while reproducing the problem; check both endpoints.
+3. Use the supported known-good cable or optic checks, changing one component at a time.
+
+**What is not established:** One counter snapshot does not prove an active fault or identify the failed component. A low average can hide brief bursts.
+
+**Remember:** Link up? Still check quality. — 연결됨이어도 품질 확인
+
+**Connection to troubleshooting:** LINK → LOAD → ERRORS → COMPARE.
+
+> The link is operational, but intermittent connectivity is reported. Interface error trends and both endpoints are being checked.
+
+[Cisco: show interfaces field reference](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/interface/command/ir-cr-book/ir-s4.html) · [Cisco: switch port and interface troubleshooting](https://www.cisco.com/c/en/us/support/docs/switches/catalyst-6500-series-switches/12027-53.html) · [Cisco: CRC troubleshooting concepts (IOS XR examples)](https://www.cisco.com/c/en/us/support/docs/routers/asr-9000-series-aggregation-services-routers/225385-troubleshoot-interface-crc-errors-on.html)
+
+### 24. Traffic slows when output queues fill
+
+**Category:** Network
+
+**Observation from the learning case:** Original practice scenario: output drops grow during busy periods while CRC remains unchanged.
+
+**Clue:** Output drops rising under load suggest a busy egress path.
+
+**Check next:**
+
+1. Compare time-correlated utilization, output drops and error counters.
+2. Check the downstream capacity and traffic pattern, including brief bursts.
+3. Discuss capacity or queue policy with the network owner after the evidence identifies the bottleneck.
+
+**What is not established:** Queue drops and damaged frames are different evidence. Changing the informational BW value does not upgrade the physical link.
+
+**Remember:** CRC = damage. Queue drops = a crowded exit. — CRC는 손상, 큐 드롭은 출구 혼잡
+
+**Connection to troubleshooting:** Distinguish congestion from corruption.
+
+> Output drops increase during the affected period. Egress capacity and queue behaviour are being investigated.
+
+[Cisco: bandwidth interface command](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/interface/command/ir-cr-book/ir-a1.html) · [Cisco: latency and packet drops on Catalyst 9000](https://www.cisco.com/c/en/us/support/docs/switches/catalyst-9300-series-switches/225617-troubleshooting-network-latency-and.html)
+
+## Recall cards
+
+Cover the answer column. Say the next check and the reason before looking.
+
+| Prompt | Answer | Cue |
+| --- | --- | --- |
+| What do you ask before changing settings? | Is it one user, one device, one location, or many locations? Compare what the affected devices share. | One or many? |
+| The interface says up/up. Is troubleshooting finished? | No. The link and protocol are up; error counters and the actual user task still need checking. | Up is only the start. |
+| What should increasing CRC errors make you investigate? | Received frames are failing their integrity check. Compare both ends and investigate the physical path and relevant duplex settings. | CRC: check the connection. |
+| Which field means quality, and which means traffic? | Reliability is a quality indicator; txload and rxload indicate traffic load. Read their names before their numbers. | Quality ≠ quantity. |
+| Millions of old errors: is the fault active now? | Not necessarily. Take two timed samples. An increasing counter during the symptom is stronger evidence. | Two readings tell a story. |
+| 250 Mbps on a 10 Gbps link: how busy is it? | Convert 10 Gbps to 10,000 Mbps. 250 ÷ 10,000 × 100 = 2.5% in that direction. | Same units, then divide. |
+| High output drops and no new CRC: where do you look? | Look at outgoing queue congestion, bursts and the downstream capacity. Do not equate every drop with a bad cable. | Busy exit, not necessarily damaged frames. |
+| Does a large multicast total prove a broadcast storm? | No. Read the actual broadcast counter and its current rate; multicast is a separate traffic category. | Read the counter name. |
+| What changes when a charge arrives under the wrong outlet? | Investigate outlet selection and transaction mapping. When no charge arrives, trace the interface path and any posting rejection. | Missing = path. Wrong label = mapping. |
+| A printer responds on the network but shows Service Fuser. What does that tell you? | Reachability and the ability to print are separate. Record the complete model-specific fault and use the service procedure. | Reachable ≠ printable. |
+| How do you distinguish Entra, domain and hybrid join? | dsregcmd /status: AzureAdJoined YES + DomainJoined NO = Entra; NO + YES = domain; YES + YES = hybrid (ordinary Entra/AD deployments). | Read both join fields. |
+| TCP 135 succeeds. Does that prove a Visionline client works? | No. A TCP test checks that endpoint only. If the supported version uses RPC, other RPC connections and authentication still matter. Check the configured port and version; 135 is not a generic installer or encoder setting. | A door opens; the task still needs testing. |
+| Why is a server IP alone not enough to map a shared drive? | You need the complete share path, such as \\SERVER\ShareName, plus an account that has access. Compare a working mapping. | Server + share + permission. |
+| Does a network keycard encoder need USB to this PC? | Not if the supported design is network based. Check the assigned encoder, its address and the application connection. | Correct device, correct path. |
+| What is the first question after browser data disappears? | Did you sign out, or delete the profile? Check saved account data and actual backups. Cache and recently modified folders do not establish a usable backup. | Profile before cache. |
+| What is the difference between reported, verified, suspected and resolved? | Reported: someone described it. Verified: you measured or reproduced it. Suspected: a hypothesis. Resolved: the affected workflow passed its check. | Say what the evidence shows. |
+
+## Practice questions and answer key
+
+Questions 1–20 focus on the two CCNA interface patterns; questions 21–30 apply troubleshooting habits to work tickets. Questions use generic examples. Expand the answer only after choosing.
+
+### 01. A working link shows reliability 170/255 and very light traffic. What should you investigate first?
+
+CCNA · Foundation
+
+```text
+Practice output
+Link: up/up
+reliability 170/255
+txload 1/255, rxload 1/255
+```
+
+- **A.** A missing default route
+- **B.** Interface errors and the physical path
+- **C.** Sustained link congestion
+- **D.** Excessive broadcast traffic
+
+<details>
+<summary>Answer, reason and memory cue</summary>
+
+**Answer: B. Interface errors and the physical path**
+
+Low reliability points toward link quality. Light traffic does not support sustained congestion. Inspect the error counters next.
+
+**Why the other choices fail:**
+
+- **A:** No routing evidence is shown.
+- **C:** The traffic is light, so sustained congestion is not supported.
+- **D:** No current broadcast-rate evidence was provided.
+
+**Remember:** Quality down? Check errors.
+
+[Cisco: show interfaces field reference](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/interface/command/ir-cr-book/ir-s4.html) · [Cisco: switch port and interface troubleshooting](https://www.cisco.com/c/en/us/support/docs/switches/catalyst-6500-series-switches/12027-53.html)
+
+</details>
+
+### 02. A copper port has 9,000 new CRC errors in one minute, only 12 new broadcasts, and low utilization. Which area is the best starting point?
+
+CCNA · Foundation
+
+```text
+Over the last minute
+CRC: +9,000
+Broadcasts: +12
+Utilization: low
+```
+
+- **A.** Broadcast storm control
+- **B.** Increasing the informational bandwidth value
+- **C.** Cable, connectors and the two ports
+- **D.** Changing the subnet mask
+
+<details>
+<summary>Answer, reason and memory cue</summary>
+
+**Answer: C. Cable, connectors and the two ports**
+
+The new CRC errors identify corrupted frames. Isolate the physical path; a cable is a candidate, not the only possible cause.
+
+**Why the other choices fail:**
+
+- **A:** Few new broadcasts do not support a storm.
+- **B:** The BW setting does not repair damaged frames.
+- **D:** A subnet change does not repair frame corruption.
+
+**Remember:** CRC: check the connection.
+
+[Cisco: CRC troubleshooting concepts (IOS XR examples)](https://www.cisco.com/c/en/us/support/docs/routers/asr-9000-series-aggregation-services-routers/225385-troubleshoot-interface-crc-errors-on.html)
+
+</details>
+
+### 03. An interface has 500,000 CRC errors, but its counters were last reset months ago. What proves the fault is happening now?
+
+CCNA · Applied
+
+```text
+Last clearing: several months ago
+500000 input errors, 500000 CRC
+```
+
+- **A.** The lifetime total is large
+- **B.** The current reliability is 255/255
+- **C.** The link uses copper
+- **D.** The CRC count increases during a timed test
+
+<details>
+<summary>Answer, reason and memory cue</summary>
+
+**Answer: D. The CRC count increases during a timed test**
+
+An accumulated total includes history. New errors during the affected period are much stronger evidence of an active fault.
+
+**Why the other choices fail:**
+
+- **A:** A lifetime total includes historical incidents.
+- **B:** Recent good reliability does not date the old errors.
+- **C:** Copper can work correctly; the medium alone proves nothing.
+
+**Remember:** Two readings tell a story.
+
+[Cisco: show interfaces field reference](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/interface/command/ir-cr-book/ir-s4.html) · [Cisco: CRC troubleshooting concepts (IOS XR examples)](https://www.cisco.com/c/en/us/support/docs/routers/asr-9000-series-aggregation-services-routers/225385-troubleshoot-interface-crc-errors-on.html)
+
+</details>
+
+### 04. A 10 Gbps link receives 250 Mbps. Approximately how much of its capacity is used in that direction?
+
+CCNA · Applied
+
+- **A.** 2.5%
+- **B.** 25%
+- **C.** 250%
+- **D.** 0.025%
+
+<details>
+<summary>Answer, reason and memory cue</summary>
+
+**Answer: A. 2.5%**
+
+10 Gbps is 10,000 Mbps. Calculate 250 ÷ 10,000 × 100 = 2.5%.
+
+**Why the other choices fail:**
+
+- **B:** 25% would be 2,500 Mbps.
+- **C:** 250% would exceed the line rate.
+- **D:** The percent conversion requires multiplying the ratio by 100.
+
+**Remember:** Same units, then divide.
+
+</details>
+
+### 05. An interface reports many multicast packets. Which statement is justified?
+
+CCNA · Foundation
+
+- **A.** A broadcast storm is proven
+- **B.** Multicast traffic was counted; broadcast is a separate category
+- **C.** Every packet contains a CRC error
+- **D.** All endpoints receive every packet
+
+<details>
+<summary>Answer, reason and memory cue</summary>
+
+**Answer: B. Multicast traffic was counted; broadcast is a separate category**
+
+Read the counter label. A multicast total is not a broadcast rate or proof of a storm.
+
+**Why the other choices fail:**
+
+- **A:** Multicast and broadcast are different categories.
+- **C:** A traffic count does not establish corruption.
+- **D:** Multicast is group-directed; it is not simply broadcast.
+
+**Remember:** Read the label before the number.
+
+[Cisco: switch port and interface troubleshooting](https://www.cisco.com/c/en/us/support/docs/switches/catalyst-6500-series-switches/12027-53.html)
+
+</details>
+
+### 06. A new 10GBASE-LR optic is being matched to its normal supported fiber type. Which pairing should you expect?
+
+CCNA · Foundation
+
+- **A.** LR with multimode fiber because all optics use multimode
+- **B.** LR with Category 6 copper
+- **C.** LR with single-mode fiber
+- **D.** LR with any fiber regardless of its specifications
+
+<details>
+<summary>Answer, reason and memory cue</summary>
+
+**Answer: C. LR with single-mode fiber**
+
+Cisco specifies single-mode fiber for its 10GBASE-LR modules. Verify the actual optic model and link budget for the installation.
+
+**Why the other choices fail:**
+
+- **A:** Standard 10GBASE-LR is designed for single-mode fiber.
+- **B:** An optical LR module is not a copper Ethernet port.
+- **D:** Fiber type, wavelength and optical specifications still matter.
+
+**Remember:** LR: long reach, single mode.
+
+[Cisco: 10GBASE SFP+ media specifications](https://www.cisco.com/c/en/us/products/collateral/interfaces-modules/transceiver-modules/data_sheet_c78-455693.html)
+
+</details>
+
+### 07. A link is up/up, but file transfers repeatedly fail. What does up/up establish?
+
+CCNA · Foundation
+
+- **A.** The local link and line protocol are operational, not that all traffic is error-free
+- **B.** Every application is healthy
+- **C.** The firewall permits all ports
+- **D.** The cable cannot be faulty
+
+<details>
+<summary>Answer, reason and memory cue</summary>
+
+**Answer: A. The local link and line protocol are operational, not that all traffic is error-free**
+
+Keep checking counters and the end-to-end path. An operational link can still deliver damaged frames or have higher-layer problems.
+
+**Why the other choices fail:**
+
+- **B:** Application health requires an application test.
+- **C:** Link state does not establish firewall permissions.
+- **D:** A working signal can still carry errors.
+
+**Remember:** Up is a start, not a health certificate.
+
+[Cisco: switch port and interface troubleshooting](https://www.cisco.com/c/en/us/support/docs/switches/catalyst-6500-series-switches/12027-53.html)
+
+</details>
+
+### 08. One end is configured for 100 Mbps full duplex; the peer operates at 100 Mbps half duplex. What should be checked?
+
+CCNA · Applied
+
+- **A.** Only the IP subnet mask
+- **B.** Only the local full-duplex setting
+- **C.** Only the configured BW value
+- **D.** Both endpoints’ speed, duplex and negotiation settings
+
+<details>
+<summary>Answer, reason and memory cue</summary>
+
+**Answer: D. Both endpoints’ speed, duplex and negotiation settings**
+
+The duplex modes disagree. Compare both sides and follow the site’s intended negotiation design.
+
+**Why the other choices fail:**
+
+- **A:** An IP mask does not explain the duplex disagreement.
+- **B:** Looking at one end misses the mismatch.
+- **C:** BW does not negotiate duplex.
+
+**Remember:** Duplex needs a pair.
+
+[Cisco: Ethernet speed and duplex negotiation](https://www.cisco.com/c/en/us/support/docs/lan-switching/ethernet/10561-3.html)
+
+</details>
+
+### 09. An engineer changes an interface bandwidth value. Does that alone change the Ethernet port’s physical line speed?
+
+CCNA · Foundation
+
+- **A.** Yes; BW always changes the negotiated line speed
+- **B.** No; the interface bandwidth value is informational
+- **C.** Yes; raising it repairs physical errors
+- **D.** Yes; changing one end updates the peer automatically
+
+<details>
+<summary>Answer, reason and memory cue</summary>
+
+**Answer: B. No; the interface bandwidth value is informational**
+
+The interface bandwidth command informs higher-level calculations. It does not replace speed negotiation or repair hardware.
+
+**Why the other choices fail:**
+
+- **A:** BW is not the physical speed command.
+- **C:** It cannot remove physical corruption.
+- **D:** A local metadata change does not configure the peer.
+
+**Remember:** BW describes; speed operates.
+
+[Cisco: bandwidth interface command](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/interface/command/ir-cr-book/ir-a1.html)
+
+</details>
+
+### 10. During busy periods, output queues fill and output drops rise while CRC stays at zero. What is the best first hypothesis?
+
+CCNA · Applied
+
+- **A.** A broadcast storm is proved by any dropped packet
+- **B.** CRC corruption on the receiving cable
+- **C.** Egress congestion or bursts exceeding the available buffer
+- **D.** An incorrect DNS suffix
+
+<details>
+<summary>Answer, reason and memory cue</summary>
+
+**Answer: C. Egress congestion or bursts exceeding the available buffer**
+
+The loss occurs in the outgoing queue. Inspect the traffic pattern and available egress capacity before replacing a cable.
+
+**Why the other choices fail:**
+
+- **A:** Dropped packets alone do not identify broadcasts.
+- **B:** Output queue loss differs from input CRC corruption.
+- **D:** DNS is not the queue evidence shown here.
+
+**Remember:** Queue drops: traffic waiting for the exit.
+
+[Cisco: latency and packet drops on Catalyst 9000](https://www.cisco.com/c/en/us/support/docs/switches/catalyst-9300-series-switches/225617-troubleshooting-network-latency-and.html)
+
+</details>
+
+### 11. A five-minute utilization average is low. Which claim is too strong?
+
+CCNA · Applied
+
+- **A.** The link was not continuously saturated throughout that average
+- **B.** Check shorter intervals if the symptom is brief
+- **C.** Inspect queue drops as well as average load
+- **D.** There cannot have been a short traffic burst
+
+<details>
+<summary>Answer, reason and memory cue</summary>
+
+**Answer: D. There cannot have been a short traffic burst**
+
+An average can hide short peaks. Use finer measurements and queue evidence when the symptom is intermittent.
+
+**Why the other choices fail:**
+
+- **A:** A genuinely low average does not show continuous saturation.
+- **B:** A shorter interval can reveal a brief peak.
+- **C:** Queue evidence adds detail the average can hide.
+
+**Remember:** Average can hide a burst.
+
+[Cisco: show interfaces field reference](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/interface/command/ir-cr-book/ir-s4.html) · [Cisco: latency and packet drops on Catalyst 9000](https://www.cisco.com/c/en/us/support/docs/switches/catalyst-9300-series-switches/225617-troubleshooting-network-latency-and.html)
+
+</details>
+
+### 12. CRC errors keep increasing on one printer connection. Which test best isolates the problem?
+
+CCNA · Applied
+
+- **A.** Try a known-good cable, then compare new errors
+- **B.** Raise the informational BW value
+- **C.** Change speed and duplex on one side without checking its peer
+- **D.** Restart every switch before collecting evidence
+
+<details>
+<summary>Answer, reason and memory cue</summary>
+
+**Answer: A. Try a known-good cable, then compare new errors**
+
+Changing one suspected component makes the result interpretable. If errors continue, examine the ports and endpoint NIC.
+
+**Why the other choices fail:**
+
+- **B:** The metadata BW value does not fix CRC errors.
+- **C:** One-sided changes can introduce another mismatch.
+- **D:** A mass restart destroys useful comparison and interrupts other users.
+
+**Remember:** One change, one comparison.
+
+[Cisco: CRC troubleshooting concepts (IOS XR examples)](https://www.cisco.com/c/en/us/support/docs/routers/asr-9000-series-aggregation-services-routers/225385-troubleshoot-interface-crc-errors-on.html)
+
+</details>
+
+### 13. A study display shows reliability 255/255. What should you remember?
+
+CCNA · Foundation
+
+- **A.** All applications must be healthy
+- **B.** The reliability indicator is at its maximum; other checks still matter
+- **C.** The link is fully saturated
+- **D.** Exactly 255 users are connected
+
+<details>
+<summary>Answer, reason and memory cue</summary>
+
+**Answer: B. The reliability indicator is at its maximum; other checks still matter**
+
+Reliability and utilization are different fields. A maximum reliability value does not prove application access.
+
+**Why the other choices fail:**
+
+- **A:** Application access is a separate layer.
+- **C:** Load, not reliability, describes utilization.
+- **D:** 255 is the scale, not the number of users.
+
+**Remember:** Reliability is quality; load is traffic.
+
+[Cisco: show interfaces field reference](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/interface/command/ir-cr-book/ir-s4.html)
+
+</details>
+
+### 14. A connection drops briefly and the lost-carrier count increases. What is a reasonable starting check?
+
+CCNA · Foundation
+
+- **A.** The DNS suffix alone
+- **B.** The routing metric alone
+- **C.** The physical connection at both ends
+- **D.** The total broadcast count alone
+
+<details>
+<summary>Answer, reason and memory cue</summary>
+
+**Answer: C. The physical connection at both ends**
+
+Loss of carrier suggests a link-signal problem. Check connections, cable and relevant hardware, then correlate timestamps.
+
+**Why the other choices fail:**
+
+- **A:** DNS does not carry the physical signal.
+- **B:** Routing metrics do not establish the signal fault.
+- **D:** A broadcast total does not explain signal loss.
+
+**Remember:** Carrier lost? Follow the wire.
+
+[Cisco: switch port and interface troubleshooting](https://www.cisco.com/c/en/us/support/docs/switches/catalyst-6500-series-switches/12027-53.html)
+
+</details>
+
+### 15. Which observation most directly supports investigating a broadcast storm?
+
+CCNA · Foundation
+
+- **A.** A rapidly rising broadcast rate with widespread disruption
+- **B.** A large historical CRC count
+- **C.** A large multicast total without a time interval
+- **D.** A large lifetime unicast total
+
+<details>
+<summary>Answer, reason and memory cue</summary>
+
+**Answer: A. A rapidly rising broadcast rate with widespread disruption**
+
+A current broadcast rate and matching impact are relevant evidence. One historic total alone cannot establish a current storm.
+
+**Why the other choices fail:**
+
+- **B:** CRC is corruption, not broadcast rate.
+- **C:** A multicast total does not establish a broadcast storm.
+- **D:** A lifetime unicast total does not show current broadcast rate.
+
+**Remember:** Storm means many broadcasts now.
+
+[Cisco: switch port and interface troubleshooting](https://www.cisco.com/c/en/us/support/docs/switches/catalyst-6500-series-switches/12027-53.html)
+
+</details>
+
+### 16. A port’s input CRC counter rises. Where was the corruption detected?
+
+CCNA · Foundation
+
+- **A.** Only at the original sender
+- **B.** Only in frames transmitted from this port
+- **C.** Only at a remote application server
+- **D.** In frames received by that port
+
+<details>
+<summary>Answer, reason and memory cue</summary>
+
+**Answer: D. In frames received by that port**
+
+Input means receiving. Inspect the path from the sender through the medium to this receiver; the receiving counter does not identify the failed part by itself.
+
+**Why the other choices fail:**
+
+- **A:** The receiving port detected the checksum mismatch.
+- **B:** Input means received, not transmitted.
+- **C:** This is a link-level counter at the interface.
+
+**Remember:** Input = into this port.
+
+[Cisco: CRC troubleshooting concepts (IOS XR examples)](https://www.cisco.com/c/en/us/support/docs/routers/asr-9000-series-aggregation-services-routers/225385-troubleshoot-interface-crc-errors-on.html)
+
+</details>
+
+### 17. A port has old CRC errors. During a new test, traffic passes normally and the CRC total remains unchanged. What should the ticket say?
+
+CCNA · Applied
+
+- **A.** The cable is definitely broken now
+- **B.** Historic CRC errors observed; no new CRC errors during this test
+- **C.** There were never any errors
+- **D.** A broadcast storm has been fixed
+
+<details>
+<summary>Answer, reason and memory cue</summary>
+
+**Answer: B. Historic CRC errors observed; no new CRC errors during this test**
+
+Record what the measurement actually showed, including the test interval. Avoid turning old counters into a current diagnosis.
+
+**Why the other choices fail:**
+
+- **A:** No new errors were measured in the test.
+- **C:** The historic counter shows errors did occur.
+- **D:** No broadcast diagnosis or repair is established.
+
+**Remember:** Write the observation, not a guess.
+
+</details>
+
+### 18. A practice answer says “broadcast storm,” but the exhibit shows few broadcasts and many CRC errors. What is the best learning approach?
+
+CCNA · Applied
+
+- **A.** Memorize the green answer automatically
+- **B.** Ignore the counter names
+- **C.** Check the evidence and vendor definitions; flag the answer key
+- **D.** Assume CRC means broadcast
+
+<details>
+<summary>Answer, reason and memory cue</summary>
+
+**Answer: C. Check the evidence and vendor definitions; flag the answer key**
+
+For this pattern, corrupted frames support investigating the physical path. A coloured answer is not stronger evidence than the output.
+
+**Why the other choices fail:**
+
+- **A:** A highlighted key can contain a mistake.
+- **B:** The counter name gives the number its meaning.
+- **D:** CRC is an integrity check, not a broadcast counter.
+
+**Remember:** Evidence before answer colour.
+
+[Cisco: switch port and interface troubleshooting](https://www.cisco.com/c/en/us/support/docs/switches/catalyst-6500-series-switches/12027-53.html) · [Cisco: CRC troubleshooting concepts (IOS XR examples)](https://www.cisco.com/c/en/us/support/docs/routers/asr-9000-series-aggregation-services-routers/225385-troubleshoot-interface-crc-errors-on.html)
+
+</details>
+
+### 19. At 10:00 the CRC count is 1,200. At 10:01 it is 1,260, with no counter reset. How many new CRC errors occurred?
+
+CCNA · Foundation
+
+- **A.** 1,260
+- **B.** 2,460
+- **C.** 60
+- **D.** None, because the link is up
+
+<details>
+<summary>Answer, reason and memory cue</summary>
+
+**Answer: C. 60**
+
+Subtract the first value from the second: 1,260 − 1,200 = 60 new errors in that minute. Correlate this interval with the reported symptom.
+
+**Why the other choices fail:**
+
+- **A:** 1,260 is the accumulated total.
+- **B:** Adding the readings counts history twice.
+- **D:** Link state does not erase errors.
+
+**Remember:** Current errors = later − earlier.
+
+[Cisco: show interfaces field reference](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/interface/command/ir-cr-book/ir-s4.html)
+
+</details>
+
+### 20. A report says reliability 166/255 proves exactly 34.9% end-to-end packet loss. What should you say?
+
+CCNA · Applied
+
+- **A.** It is an averaged interface indicator; measure end-to-end loss separately
+- **B.** The missing 89 points must mean 89 lost users
+- **C.** Reliability and utilization are the same measurement
+- **D.** Any reliability below 255 means the interface is down
+
+<details>
+<summary>Answer, reason and memory cue</summary>
+
+**Answer: A. It is an averaged interface indicator; measure end-to-end loss separately**
+
+The indicator shows reduced interface reliability. Its complement is not a direct measurement of end-to-end application packet loss.
+
+**Why the other choices fail:**
+
+- **B:** The scale is not a user count.
+- **C:** Quality and traffic load are different.
+- **D:** The interface can be up while experiencing errors.
+
+**Remember:** Indicator, not an end-to-end loss test.
+
+[Cisco: show interfaces field reference](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/interface/command/ir-cr-book/ir-s4.html)
+
+</details>
+
+### 21. A POSitouch room charge reaches OPERA under another restaurant’s outlet. What is the best starting point?
+
+Work tickets · Applied
+
+- **A.** Restart every network switch
+- **B.** Compare outlet selection and trace the transaction mapping
+- **C.** Replace the encoder
+- **D.** Declare the hotel server unreachable
+
+<details>
+<summary>Answer, reason and memory cue</summary>
+
+**Answer: B. Compare outlet selection and trace the transaction mapping**
+
+Arrival is established, so trace which outlet identifier was selected, sent and mapped. The symptom alone does not locate the incorrect setting.
+
+**Why the other choices fail:**
+
+- **A:** A shared restart does not target the evidence.
+- **C:** Keycard encoding is a different workflow.
+- **D:** The charge arrived, so total unreachability is not supported.
+
+**Remember:** Wrong destination label → mapping.
+
+[Oracle: OPERA 5 interface transaction mapping](https://docs.oracle.com/cd/E98457_01/opera_5_6_core_help/understanding_the_web_config_dept_codes_tabbed_area.htm)
+
+</details>
+
+### 22. No room charge appears in the hotel system. What evidence should you collect first?
+
+Work tickets · Applied
+
+- **A.** Only the default printer model
+- **B.** Only a successful internet ping
+- **C.** Assume it is the same wrong-outlet issue
+- **D.** Scope, transaction time, interface status and rejection logs
+
+<details>
+<summary>Answer, reason and memory cue</summary>
+
+**Answer: D. Scope, transaction time, interface status and rejection logs**
+
+A missing transaction can fail at transport, integration or validation. Track one example and locate the failing stage before changing configuration.
+
+**Why the other choices fail:**
+
+- **A:** A printer is not the posting path.
+- **B:** Internet access does not verify the integration.
+- **C:** A missing transaction differs from a mislabelled one.
+
+**Remember:** No arrival → trace the path.
+
+[Oracle: OPERA interface status and monitoring](https://docs.oracle.com/cd/E53533_01/opera_5_05_00_core_help/interface_startup_and_monitoring.htm)
+
+</details>
+
+### 23. A new PC shows AzureAdJoined: YES and DomainJoined: NO. Which join state does that describe?
+
+Work tickets · Foundation
+
+- **A.** On-premises AD domain joined
+- **B.** Microsoft Entra hybrid joined
+- **C.** Microsoft Entra joined
+- **D.** Neither cloud joined nor domain joined
+
+<details>
+<summary>Answer, reason and memory cue</summary>
+
+**Answer: C. Microsoft Entra joined**
+
+For an ordinary Entra/AD device, these fields indicate Entra join without on-premises AD domain join. Verify the required build before making changes.
+
+**Why the other choices fail:**
+
+- **A:** A domain-joined device would show DomainJoined YES.
+- **B:** Hybrid requires both fields to be YES.
+- **D:** AzureAdJoined is already YES.
+
+**Remember:** Cloud YES + domain NO = Entra.
+
+[Microsoft: interpret dsregcmd device join state](https://learn.microsoft.com/en-us/entra/identity/devices/troubleshoot-device-dsregcmd)
+
+</details>
+
+### 24. A Visionline client can reach TCP 135 on its server, but startup still fails. What is established?
+
+Work tickets · Applied
+
+- **A.** Every required connection and permission is working
+- **B.** The tested TCP endpoint is reachable; other requirements still need checking
+- **C.** The encoder must use 135 as its configured port
+- **D.** The client needs a server restart immediately
+
+<details>
+<summary>Answer, reason and memory cue</summary>
+
+**Answer: B. The tested TCP endpoint is reachable; other requirements still need checking**
+
+A successful TCP connection does not prove application login, service health or all RPC endpoints. Use the supported version’s configuration and logs.
+
+**Why the other choices fail:**
+
+- **A:** One TCP test cannot verify the full workflow.
+- **C:** An RPC port is not a universal encoder or installer setting.
+- **D:** No evidence yet justifies restarting the server.
+
+**Remember:** Open port ≠ working application.
+
+[Microsoft: Test-NetConnection](https://learn.microsoft.com/en-us/powershell/module/nettcpip/test-netconnection) · [Microsoft: Windows services and network ports](https://learn.microsoft.com/en-us/troubleshoot/windows-server/networking/service-overview-and-network-port-requirements)
+
+</details>
+
+### 25. The assigned keycard encoder is network connected. Someone suggests adding a USB cable because one PC cannot use it. What should you check first?
+
+Work tickets · Foundation
+
+- **A.** Selected encoder and its documented network configuration
+- **B.** Whether every encoder can be factory reset
+- **C.** A replacement PC’s screen resolution
+- **D.** The payment terminal receipt font
+
+<details>
+<summary>Answer, reason and memory cue</summary>
+
+**Answer: A. Selected encoder and its documented network configuration**
+
+Confirm the connection method and the correct encoder selection, then test the documented path. Missing USB is not a fault in a network-based design.
+
+**Why the other choices fail:**
+
+- **B:** Resetting all encoders would be disruptive and unsupported.
+- **C:** Display settings do not identify the encoder.
+- **D:** Payment printing is a separate workflow.
+
+**Remember:** Correct encoder, correct path.
+
+</details>
+
+### 26. The Lexmark printer responds on the network and displays Service Fuser. Which statement is best?
+
+Work tickets · Foundation
+
+- **A.** A ping response proves it can print
+- **B.** The error proves that the Ethernet cable is broken
+- **C.** The printer must need a new IP address
+- **D.** The printer is reachable, but the printing fault needs model-specific service checks
+
+<details>
+<summary>Answer, reason and memory cue</summary>
+
+**Answer: D. The printer is reachable, but the printing fault needs model-specific service checks**
+
+Treat reachability and print readiness as separate facts. Record the full error and model before selecting the vendor’s service procedure.
+
+**Why the other choices fail:**
+
+- **A:** A ping response is not a print test.
+- **B:** The message does not establish a network cable failure.
+- **C:** Changing the address does not explain the fuser message.
+
+**Remember:** Reachable ≠ printable.
+
+[Lexmark: example of a model-specific fuser service guide](https://support.lexmark.com/en_us/printers/printer/T654/article/SO4739.html)
+
+</details>
+
+### 27. You have only a file-server address. What else is needed to recreate a shared-drive mapping?
+
+Work tickets · Foundation
+
+- **A.** A printer driver
+- **B.** An encoder name
+- **C.** The share name and the appropriate account access
+- **D.** A larger browser cache
+
+<details>
+<summary>Answer, reason and memory cue</summary>
+
+**Answer: C. The share name and the appropriate account access**
+
+Compare a working mapping and obtain the full path, such as \\SERVER\ShareName. Then verify access to that share.
+
+**Why the other choices fail:**
+
+- **A:** Printing is a separate task.
+- **B:** An encoder is not a file share.
+- **D:** Cache size does not identify a share.
+
+**Remember:** Server + share + permission.
+
+[Microsoft: Test-NetConnection](https://learn.microsoft.com/en-us/powershell/module/nettcpip/test-netconnection) · [Microsoft: Windows services and network ports](https://learn.microsoft.com/en-us/troubleshoot/windows-server/networking/service-overview-and-network-port-requirements)
+
+</details>
+
+### 28. Data Central login fails at several locations while other websites work. What is the most useful next step?
+
+Work tickets · Applied
+
+- **A.** Check the common application or identity service and collect matching errors
+- **B.** Reinstall every PC immediately
+- **C.** Replace every local router
+- **D.** Assume all users typed the same wrong password
+
+<details>
+<summary>Answer, reason and memory cue</summary>
+
+**Answer: A. Check the common application or identity service and collect matching errors**
+
+Several locations reporting the same application failure is a reason to check a common dependency and known incident. It is a lead, not proof of a vendor outage.
+
+**Why the other choices fail:**
+
+- **B:** Mass reinstallation is not supported by the symptom.
+- **C:** Other websites work; first isolate the application.
+- **D:** Collect evidence rather than assume identical user mistakes.
+
+**Remember:** Many sites → common service.
+
+</details>
+
+### 29. The user is locked out again after a password reset. Which approach best investigates the recurrence?
+
+Work tickets · Applied
+
+- **A.** Keep resetting the password without collecting logs
+- **B.** Correlate the failure time, source device and account status
+- **C.** Delete all user files
+- **D.** Disable the lockout policy
+
+<details>
+<summary>Answer, reason and memory cue</summary>
+
+**Answer: B. Correlate the failure time, source device and account status**
+
+Look for the source of new failures and stale credentials or relevant account flags. Event 4740 and related failed logons can help the support team correlate the activity.
+
+**Why the other choices fail:**
+
+- **A:** Another reset alone may leave the source unchanged.
+- **C:** User files do not establish the logon source.
+- **D:** Weakening the policy does not fix the source.
+
+**Remember:** Reset the password; investigate the repeat source.
+
+[Microsoft: account lockout event 4740](https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-4740) · [Microsoft: failed logon event 4625](https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-4625)
+
+</details>
+
+### 30. A user deleted a Chrome profile. The remaining profile folders are new. What is the best first recovery approach?
+
+Work tickets · Applied
+
+- **A.** Promise that the Cache folder contains all passwords
+- **B.** Overwrite a new profile immediately
+- **C.** Assume Yesterday in File Explorer proves a backup exists
+- **D.** Check account-saved data and actual backups; preserve what remains
+
+<details>
+<summary>Answer, reason and memory cue</summary>
+
+**Answer: D. Check account-saved data and actual backups; preserve what remains**
+
+Deleting a profile removes its local data. Recovery depends on what was saved elsewhere or actually backed up. A cache directory or date grouping does not establish recoverability.
+
+**Why the other choices fail:**
+
+- **A:** Cache is not a complete profile or password backup.
+- **B:** Overwriting may destroy remaining useful data.
+- **C:** A date grouping is not proof of Previous Versions.
+
+**Remember:** Preserve first; verify a real backup.
+
+[Google: Chrome profiles and profile removal](https://support.google.com/chrome/answer/2364824?hl=en)
+
+</details>
+
+## Source scope and references
+
+These sources support technical concepts. They do not confirm the cause or current status of a particular workplace incident. Oracle menus differ by release. The Lexmark article is an example for a different model: use the actual printer model’s service guide. IOS XR examples are not interchangeable with IOS/IOS XE commands. Visionline ports and client requirements must come from the supported version’s documentation.
+
+- [Cisco: show interfaces field reference](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/interface/command/ir-cr-book/ir-s4.html)
+- [Cisco: switch port and interface troubleshooting](https://www.cisco.com/c/en/us/support/docs/switches/catalyst-6500-series-switches/12027-53.html)
+- [Cisco: Ethernet speed and duplex negotiation](https://www.cisco.com/c/en/us/support/docs/lan-switching/ethernet/10561-3.html)
+- [Cisco: CRC troubleshooting concepts (IOS XR examples)](https://www.cisco.com/c/en/us/support/docs/routers/asr-9000-series-aggregation-services-routers/225385-troubleshoot-interface-crc-errors-on.html)
+- [Cisco: 10GBASE SFP+ media specifications](https://www.cisco.com/c/en/us/products/collateral/interfaces-modules/transceiver-modules/data_sheet_c78-455693.html)
+- [Cisco: bandwidth interface command](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/interface/command/ir-cr-book/ir-a1.html)
+- [Cisco: latency and packet drops on Catalyst 9000](https://www.cisco.com/c/en/us/support/docs/switches/catalyst-9300-series-switches/225617-troubleshooting-network-latency-and.html)
+- [Microsoft: interpret dsregcmd device join state](https://learn.microsoft.com/en-us/entra/identity/devices/troubleshoot-device-dsregcmd)
+- [Microsoft: Test-NetConnection](https://learn.microsoft.com/en-us/powershell/module/nettcpip/test-netconnection)
+- [Microsoft: Windows services and network ports](https://learn.microsoft.com/en-us/troubleshoot/windows-server/networking/service-overview-and-network-port-requirements)
+- [Microsoft: account lockout event 4740](https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-4740)
+- [Microsoft: failed logon event 4625](https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-4625)
+- [Google: Chrome profiles and profile removal](https://support.google.com/chrome/answer/2364824?hl=en)
+- [Oracle: OPERA 5 interface transaction mapping](https://docs.oracle.com/cd/E98457_01/opera_5_6_core_help/understanding_the_web_config_dept_codes_tabbed_area.htm)
+- [Oracle: OPERA interface status and monitoring](https://docs.oracle.com/cd/E53533_01/opera_5_05_00_core_help/interface_startup_and_monitoring.htm)
+- [Lexmark: example of a model-specific fuser service guide](https://support.lexmark.com/en_us/printers/printer/T654/article/SO4739.html)
+
+## Maintaining the lesson
+
+The source is `assets/troubleshooting/data.js`. Run `python scripts/build-troubleshooting-guide.py` after a content change to regenerate this guide. The interactive page runs without a build step, login, external scripts or analytics.
