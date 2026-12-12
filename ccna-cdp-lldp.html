@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#174f49">
+  <meta name="description" content="Practise CDP and LLDP with 30 original Cisco command-line scenarios. Type commands, change configuration modes, inspect neighbors and check your work.">
+  <title>CDP &amp; LLDP Command Lab · EnglishStudy</title>
+  <link rel="stylesheet" href="assets/ccna-discovery/styles.css">
+  <script defer src="assets/ccna-discovery/engine.js"></script>
+  <script defer src="assets/ccna-discovery/scenarios.js"></script>
+  <script defer src="assets/ccna-discovery/app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#command-input">Skip to command prompt</a>
+  <header class="site-header"><div class="shell header-inner">
+    <a class="brand" href="index.html"><span class="brand-icon" aria-hidden="true">E</span> EnglishStudy</a>
+    <a class="back-link" href="index.html">← Study library</a>
+  </div></header>
+  <main class="shell">
+    <section class="intro" aria-labelledby="page-title">
+      <div><p class="eyebrow">CCNA practice · Neighbor discovery</p>
+        <h1 id="page-title">CDP &amp; LLDP <span>Command lab.</span></h1>
+        <p class="intro-copy">Read the scenario. Type the commands. Build the habit.</p>
+      </div>
+      <dl class="stats" aria-label="Your saved progress">
+        <div><dt>Completed</dt><dd id="stat-completed">0<span> / 30</span></dd></div>
+        <div><dt>First try</dt><dd id="stat-first">0<span> / 30</span></dd></div>
+        <div><dt>To revisit</dt><dd id="stat-review">0</dd></div>
+      </dl>
+    </section>
+    <noscript><p class="notice">Enable JavaScript to use the command lab. The command reference and Cisco documentation links below are still available.</p></noscript>
+    <p id="boot-error" class="notice" hidden>The lab could not load. Reload this page and make sure its companion files in assets/ccna-discovery are available.</p>
+    <section class="lab" aria-label="Interactive command practice" id="lab">
+      <div class="filters">
+        <label>Protocol<select id="filter-topic"><option value="all">All protocols</option><option value="CDP">CDP</option><option value="LLDP">LLDP</option><option value="Mixed">Mixed labs</option></select></label>
+        <label>Difficulty<select id="filter-level"><option value="all">All levels</option><option>Foundation</option><option>Applied</option><option>Challenge</option></select></label>
+        <label>Practise<select id="filter-scope"><option value="all">All scenarios</option><option value="review">Needs review</option><option value="unfinished">Not completed</option></select></label>
+        <button id="shuffle" class="button quiet" type="button">Shuffle questions</button>
+        <span id="filter-count" class="muted">30 scenarios</span>
+      </div>
+      <nav class="scenario-nav" aria-label="Choose a scenario">
+        <button id="previous" type="button" class="button quiet" aria-label="Previous scenario">← <span>Previous</span></button>
+        <label class="scenario-picker"><span class="sr-only">Scenario</span><select id="scenario-select"></select></label>
+        <button id="next" type="button" class="button quiet" aria-label="Next scenario"><span>Next</span> →</button>
+      </nav>
+      <div id="empty-state" class="empty" hidden><h2>No scenarios in this view.</h2><p id="empty-message">Try another filter or return to the full question bank.</p><button id="clear-filters" type="button" class="button primary">Show all scenarios</button></div>
+      <div class="workspace" id="workspace">
+        <section class="scenario-panel" aria-labelledby="scenario-title">
+          <div class="scenario-meta"><span id="scenario-topic" class="tag">CDP</span><span id="scenario-level" class="level">Foundation</span><span class="question-number" id="question-number">01 / 30</span></div>
+          <p class="case-label">Your assignment</p>
+          <h2 id="scenario-title">Loading your first scenario…</h2>
+          <p id="scenario-brief" class="brief"></p>
+          <h3 class="small-heading">What you need to achieve</h3>
+          <ul id="goals" class="goals"></ul>
+          <details class="initial-state" open>
+            <summary>Starting configuration</summary>
+            <ul id="start-notes" class="notes"></ul>
+            <div id="initial-global" class="global-settings"></div>
+            <div class="table-scroll"><table class="port-table"><caption class="sr-only">Initial per-interface discovery settings</caption><thead><tr><th>Port / connection</th><th>CDP</th><th>LLDP<br>Tx / Rx</th></tr></thead><tbody id="initial-ports"></tbody></table></div>
+            <p class="small muted">These are the starting values, not a live view. Use <code>show</code> commands to inspect your changes.</p>
+          </details>
+        </section>
+        <section class="console-panel" aria-label="Cisco IOS practice terminal">
+          <div class="terminal">
+            <div class="terminal-heading"><div class="terminal-label"><span class="online-dot" aria-hidden="true"></span><strong id="terminal-host">SW1</strong><span>Simulated IOS</span></div><span id="mode-label" class="mode-label">Privileged EXEC</span></div>
+            <div id="terminal-log" class="terminal-log" role="log" aria-live="off" aria-label="Command history and simulated output" tabindex="0"></div>
+            <form id="command-form" class="command-form">
+              <label for="command-input" class="sr-only">Cisco command. Type without the prompt and press Enter to run.</label>
+              <span id="prompt" aria-hidden="true">SW1#</span>
+              <input id="command-input" name="command" type="text" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off" enterkeyhint="send" placeholder="Type a command…" maxlength="512">
+              <button type="submit" class="run-button" aria-label="Run command">Run ↵</button>
+            </form>
+            <p class="terminal-help">Enter to run · ↑ ↓ for history · <code>?</code> for help · Paste multiple lines</p>
+          </div>
+          <div id="command-announcement" class="sr-only" role="status" aria-live="polite"></div>
+          <div class="lab-actions">
+            <button id="check" type="button" class="button primary">Check my work <span aria-hidden="true">✓</span></button>
+            <button id="hint" type="button" class="button">Hint</button>
+            <button id="reveal" type="button" class="button" aria-expanded="false" aria-controls="solution-panel">Show solution</button>
+            <button id="reset-lab" type="button" class="button quiet">Retry lab</button>
+          </div>
+          <div id="feedback" class="feedback" role="status" aria-live="polite"><strong>Ready when you are.</strong><p>Type commands above, then check whether you have met every requirement.</p></div>
+          <div id="hint-panel" class="hint-panel" hidden><strong>A nudge in the right direction</strong><p id="hint-text"></p></div>
+          <section id="solution-panel" class="solution-panel" aria-label="Worked solution" hidden>
+            <h3>One valid solution</h3><p class="small">Other command sequences can be correct if they achieve the same requirements.</p><pre id="solution-code"></pre><p id="solution-explanation"></p><p class="small muted">Viewing a hint or solution marks this attempt as assisted. Retry the lab without help to clear it from review.</p>
+          </section>
+          <p class="simulation-note">Practice only: commands change this simulated lab, never a real device. Neighbor output represents the steady state after advertisements and cache aging.</p>
+        </section>
+      </div>
+    </section>
+    <section class="reference-section" aria-labelledby="reference-title">
+      <details id="reference"><summary><span><span class="eyebrow">Keep this nearby</span><span id="reference-title">Command reference &amp; core concepts</span></span><span class="expand-hint" aria-hidden="true">＋</span></summary>
+        <div class="reference-body">
+          <div class="concepts"><p><strong>CDP</strong> is Cisco proprietary. <strong>LLDP</strong> is an open IEEE 802.1AB standard. Both discover directly connected neighbors at <strong>Layer 2</strong>.</p><p><strong>Global + interface:</strong> the protocol must be running globally and permitted on the port. LLDP transmit and receive are separate controls.</p><p><strong>Direction matters:</strong> local receive + the neighbor’s transmit lets you learn the neighbor. Local transmit lets the neighbor learn about you if it is receiving.</p></div>
+          <div class="table-scroll"><table class="reference-table"><caption>CDP and LLDP commands in the IOS / IOS XE practice model</caption><thead><tr><th>Function / mode</th><th>CDP</th><th>LLDP</th></tr></thead><tbody>
+            <tr><th>Enable globally <small>(config)#</small></th><td><code>cdp run</code></td><td><code>lldp run</code></td></tr>
+            <tr><th>Disable globally <small>(config)#</small></th><td><code>no cdp run</code></td><td><code>no lldp run</code></td></tr>
+            <tr><th>Enable on an interface <small>(config-if)#</small></th><td><code>cdp enable</code></td><td><code>lldp transmit</code><br><code>lldp receive</code></td></tr>
+            <tr><th>Disable on an interface <small>(config-if)#</small></th><td><code>no cdp enable</code></td><td><code>no lldp transmit</code><br><code>no lldp receive</code></td></tr>
+            <tr><th>List neighbors <small>#</small></th><td><code>show cdp neighbors</code></td><td><code>show lldp neighbors</code></td></tr>
+            <tr><th>Show advertised IP and details <small>#</small></th><td><code>show cdp neighbors detail</code></td><td><code>show lldp neighbors detail</code></td></tr>
+            <tr><th>Check global operation <small>#</small></th><td><code>show cdp</code></td><td><code>show lldp</code></td></tr>
+            <tr><th>Inspect an interface <small>#</small></th><td><code>show cdp interface g0/1</code></td><td><code>show lldp interface g0/1</code></td></tr>
+          </tbody></table></div>
+          <div class="mode-guide"><h3>Know which prompt you are in</h3><dl>
+            <div><dt><code>R1&gt;</code></dt><dd>User EXEC. Type <code>enable</code> to reach privileged EXEC.</dd></div>
+            <div><dt><code>R1#</code></dt><dd>Privileged EXEC. Use <code>show</code>, or <code>configure terminal</code> to configure.</dd></div>
+            <div><dt><code>R1(config)#</code></dt><dd>Global configuration. Select a port with <code>interface g0/1</code>.</dd></div>
+            <div><dt><code>R1(config-if)#</code></dt><dd>Interface configuration. <code>exit</code> returns one level; <code>end</code> returns to <code>#</code>.</dd></div>
+          </dl><p>In configuration mode, prefix a show command with <code>do</code>: <code>do show lldp neighbors detail</code>. The prompt stays in the same mode.</p><p>To save the configuration from <code>#</code>, use <code>copy running-config startup-config</code> or <code>write memory</code>. Saving is simulated immediately here.</p></div>
+          <div class="reference-notes"><h3>Watch for these exam traps</h3><ul>
+            <li><code>no cdp run</code> affects the whole device; <code>no cdp enable</code> affects the selected interface.</li>
+            <li><code>lldp enable</code> is not the interface command used in this IOS lab. Set transmit and receive separately.</li>
+            <li>Turning off LLDP transmit does not turn off receive. An empty neighbor table alone does not prove the protocol is disabled.</li>
+            <li>The IP in detailed output is the neighbor’s advertised address, which may differ from its directly connected interface address.</li>
+            <li>Defaults vary by platform. Every scenario gives its own initial configuration. This is a focused simulator, not every command supported by a real IOS device.</li>
+          </ul></div>
+        </div>
+      </details>
+    </section>
+    <section class="about-lab">
+      <div><h2>How practice is scored</h2><p>A scenario is completed when every requested result and verification step is correct. The first-try score is saved from your first check, with no command errors, hints or revealed solution. Later corrections still count as completion.</p><p>Failed checks, command errors and assisted attempts go into <strong>Needs review</strong>. Choose <strong>Retry lab</strong> and solve it independently on the first check to clear that item. Verification commands must follow your last configuration change.</p><p id="storage-note" class="small muted">Progress and command sessions save in this browser only. They do not sync across devices.</p><button id="reset-progress" class="button quiet small" type="button">Reset this quiz’s saved progress</button></div>
+      <div><h2>Based on Cisco documentation</h2><p>30 original practice scenarios, from single commands to complete configuration tasks. These are study exercises, not official exam questions.</p><ul class="source-list">
+        <li><a href="https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/cdp/command/cdp-cr-book/cdp-cr-a1.html" target="_blank" rel="noopener noreferrer">Cisco IOS CDP command reference ↗</a></li>
+        <li><a href="https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/application-services/b-application-services/m_ce-lldp-multivend.html" target="_blank" rel="noopener noreferrer">LLDP in multivendor networks ↗</a></li>
+        <li><a href="https://www.cisco.com/c/en/us/td/docs/ios/fundamentals/configuration/guide/12_2sr/cf_12_2sr_book/feat-do_cmd.html" target="_blank" rel="noopener noreferrer">Using EXEC commands in configuration mode ↗</a></li>
+        <li><a href="https://www.cisco.com/c/en/us/td/docs/ios/fundamentals/configuration/guide/12_2sr/cf_12_2sr_book/cf_cli-basics.html" target="_blank" rel="noopener noreferrer">Cisco CLI modes and abbreviations ↗</a></li>
+      </ul></div>
+    </section>
+  </main>
+  <footer class="shell footer"><span>EnglishStudy · Learn by doing.</span><a href="index.html">Back to the library ↑</a></footer>
+  <dialog id="reset-dialog" aria-labelledby="reset-title"><h2 id="reset-title">Reset this command lab?</h2><p>This clears saved progress and command sessions for the CDP/LLDP quiz in this browser. Your other EnglishStudy lessons are unaffected.</p><div class="dialog-actions"><button id="cancel-reset" class="button" type="button">Keep my progress</button><button id="confirm-reset" class="button primary" type="button">Reset quiz</button></div></dialog>
+</body>
+</html>

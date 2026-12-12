@@ -1,6 +1,19 @@
 # EnglishStudy
 
-Open `index.html` for the study library. The homepage highlights twelve study resources, including IELTS Reading vocabulary and quizzes, separate Reading and Writing practice, chart sentence patterns, workplace English, vocabulary, essay typing, and IT support commands. Additional subject lessons remain in `lessons/`. The included pages work when opened from an extracted folder with their companion assets.
+Open `index.html` for the study library. The homepage highlights fourteen study resources, including CDP/LLDP command labs, IELTS Reading vocabulary and quizzes, separate Reading and Writing practice, chart sentence patterns, workplace English, vocabulary, essay typing, and IT support commands. Additional subject lessons remain in `lessons/`. The included pages work when opened from an extracted folder with their companion assets.
+
+## CCNA CDP and LLDP command lab
+
+- [Open the interactive command lab](https://wishyourbestcode.github.io/EnglishStudy/ccna-cdp-lldp.html), also linked from the homepage.
+- **30 original scenarios:** 9 CDP, 11 LLDP and 10 mixed labs, across Foundation, Applied and Challenge levels. Type the commands rather than choosing multiple-choice answers.
+- The focused IOS/IOS XE simulator changes between user EXEC, privileged EXEC, global configuration and interface configuration prompts. It accepts full commands, common unambiguous abbreviations, extra whitespace and pasted Cisco prompts. Enter runs a command; arrow keys recall command history; multiline paste runs commands in order; `?` lists commands supported in the current mode.
+- Exercises cover global activation, interface restrictions, LLDP transmit versus receive, multivendor neighbors, advertised management addresses, `do show`, preserving internal discovery while securing external ports, and saving the final configuration. Initial settings are explicit; no universal platform defaults are assumed.
+- Grading checks the final configuration, protected port settings, requested prompt and verification commands. Verification must follow the last configuration change. Detailed neighbor output can satisfy a summary request, but summary output cannot satisfy a request for IP details. A show command from configuration mode can use `do`.
+- Hints and worked command solutions include explanations. First-try results are fixed on the first check, with no command errors or assistance. Failed and assisted attempts enter Needs review; a clean first check in a fresh retry clears review without rewriting the original first-try score. Repeated checks of unchanged work do not change scores.
+- Command sessions, progress and review flags save under `englishstudy-ccna-discovery-v1` in this browser, with a visible fallback if browser storage is blocked. They do not sync between devices. Reset only affects this lesson. Session storage is limited to 500 commands per scenario; start a fresh retry when that limit is reached.
+- This is a browser-only training model: no commands reach a real device. Neighbor output represents steady state after advertisements/cache aging, and configuration saves complete immediately. It is not a complete IOS emulator. The page contains the command reference and official Cisco source links; the questions are original practice material, not official exam questions.
+- Implementation: `ccna-cdp-lldp.html` and `assets/ccna-discovery/{styles.css,engine.js,scenarios.js,app.js}`. No build step or third-party runtime is required. Keep these companion assets with the HTML when opening locally.
+- Run `node scripts/test-ccna-discovery.cjs` for the dependency-free engine and scenario checks, and `node scripts/test-ccna-discovery-app.cjs` for app event, scoring and persistence checks using a lightweight DOM harness. Optional full browser tests require Playwright and its Chromium browser: `node scripts/test-ccna-discovery-browser.cjs` starts its own local server. The DOM harness does not test visual rendering.
 
 ## IELTS Reading vocabulary — new word list and quizzes
 
