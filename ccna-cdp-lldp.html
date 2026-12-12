@@ -29,6 +29,10 @@
         <div><dt>To revisit</dt><dd id="stat-review">0</dd></div>
       </dl>
     </section>
+    <nav class="study-nav" aria-label="Command study tools">
+      <a class="button primary" href="#reference">Command list &amp; memory tips ↓</a>
+      <p>Learn the commands, then return to the prompt and try them from memory.</p>
+    </nav>
     <noscript><p class="notice">Enable JavaScript to use the command lab. The command reference and Cisco documentation links below are still available.</p></noscript>
     <p id="boot-error" class="notice" hidden>The lab could not load. Reload this page and make sure its companion files in assets/ccna-discovery are available.</p>
     <section class="lab" aria-label="Interactive command practice" id="lab">
@@ -73,6 +77,7 @@
             </form>
             <p class="terminal-help">Enter to run · ↑ ↓ for history · <code>?</code> for help · Paste multiple lines</p>
           </div>
+          <a class="command-list-link" href="#reference">Need the command list? Open the cheat sheet ↓</a>
           <div id="command-announcement" class="sr-only" role="status" aria-live="polite"></div>
           <div class="lab-actions">
             <button id="check" type="button" class="button primary">Check my work <span aria-hidden="true">✓</span></button>
@@ -90,25 +95,86 @@
       </div>
     </section>
     <section class="reference-section" aria-labelledby="reference-title">
-      <details id="reference"><summary><span><span class="eyebrow">Keep this nearby</span><span id="reference-title">Command reference &amp; core concepts</span></span><span class="expand-hint" aria-hidden="true">＋</span></summary>
+      <details id="reference" open><summary><span><span class="eyebrow">Learn · Cover · Recall · Check</span><span id="reference-title">Command list &amp; memory tips</span></span><span class="expand-hint" aria-hidden="true">＋</span></summary>
         <div class="reference-body">
-          <div class="concepts"><p><strong>CDP</strong> is Cisco proprietary. <strong>LLDP</strong> is an open IEEE 802.1AB standard. Both discover directly connected neighbors at <strong>Layer 2</strong>.</p><p><strong>Global + interface:</strong> the protocol must be running globally and permitted on the port. LLDP transmit and receive are separate controls.</p><p><strong>Direction matters:</strong> local receive + the neighbor’s transmit lets you learn the neighbor. Local transmit lets the neighbor learn about you if it is receiving.</p></div>
-          <div class="table-scroll"><table class="reference-table"><caption>CDP and LLDP commands in the IOS / IOS XE practice model</caption><thead><tr><th>Function / mode</th><th>CDP</th><th>LLDP</th></tr></thead><tbody>
+          <p class="reference-intro">Start with these six memory cues. Read one group, collapse this sheet, and type the commands from memory. Reopen it to check yourself.</p>
+          <dl class="memory-cues" aria-label="Six command memory cues">
+            <div><dt>RUN</dt><dd>Whole device<br><code>cdp run</code> / <code>lldp run</code></dd></div>
+            <div><dt>CDP ENABLE</dt><dd>Selected port<br><code>cdp enable</code></dd></div>
+            <div><dt>TRANSMIT</dt><dd>Tell my neighbor about me<br><code>lldp transmit</code></dd></div>
+            <div><dt>RECEIVE</dt><dd>Learn about my neighbor<br><code>lldp receive</code></dd></div>
+            <div><dt>NO</dt><dd>Turn that setting off<br><code>no lldp transmit</code></dd></div>
+            <div><dt>DETAIL</dt><dd>More neighbor information<br>including advertised IP addresses</dd></div>
+          </dl>
+
+          <section class="command-group" aria-labelledby="mode-commands-title">
+            <h3 id="mode-commands-title"><span class="group-number">1</span> Reach the correct command mode</h3>
+            <p>Read the prompt before typing. The commands below use <code>R1</code> as an example device name.</p>
+            <div class="table-scroll"><table class="reference-table mode-table"><caption class="sr-only">Commands for moving between Cisco IOS modes</caption><thead><tr><th>Command to type</th><th>Starting prompt</th><th>What it does</th></tr></thead><tbody>
+              <tr><td><code>enable</code></td><td><code>R1&gt;</code></td><td>Enter privileged EXEC: <code>R1#</code>.</td></tr>
+              <tr><td><code>configure terminal</code></td><td><code>R1#</code></td><td>Enter global configuration: <code>R1(config)#</code>.</td></tr>
+              <tr><td><code>interface GigabitEthernet0/1</code></td><td><code>R1(config)#</code></td><td>Select a port: <code>R1(config-if)#</code>.</td></tr>
+              <tr><td><code>exit</code></td><td><code>(config-if)#</code> or <code>(config)#</code></td><td>Go back one configuration level.</td></tr>
+              <tr><td><code>end</code></td><td><code>(config-if)#</code> or <code>(config)#</code></td><td>Return directly to privileged EXEC: <code>R1#</code>.</td></tr>
+              <tr><td><code>disable</code></td><td><code>R1#</code></td><td>Return to user EXEC: <code>R1&gt;</code>.</td></tr>
+            </tbody></table></div>
+            <p class="memory-tip"><strong>Remember:</strong> <code>(config)#</code> = whole device. <code>(config-if)#</code> = selected interface. <code>end</code> = back to <code>#</code>.</p>
+            <p class="small muted">Replace <code>GigabitEthernet0/1</code> with the actual port named in your question, such as <code>GigabitEthernet1/0/1</code>. Type the command only; the prompt is shown for context.</p>
+          </section>
+
+          <section class="command-group" aria-labelledby="configuration-commands-title">
+            <h3 id="configuration-commands-title"><span class="group-number">2</span> Turn CDP and LLDP on or off</h3>
+            <div class="table-scroll"><table class="reference-table"><caption>Global settings need (config)#; port settings need (config-if)#.</caption><thead><tr><th>Task / mode</th><th>CDP</th><th>LLDP</th></tr></thead><tbody>
             <tr><th>Enable globally <small>(config)#</small></th><td><code>cdp run</code></td><td><code>lldp run</code></td></tr>
             <tr><th>Disable globally <small>(config)#</small></th><td><code>no cdp run</code></td><td><code>no lldp run</code></td></tr>
             <tr><th>Enable on an interface <small>(config-if)#</small></th><td><code>cdp enable</code></td><td><code>lldp transmit</code><br><code>lldp receive</code></td></tr>
             <tr><th>Disable on an interface <small>(config-if)#</small></th><td><code>no cdp enable</code></td><td><code>no lldp transmit</code><br><code>no lldp receive</code></td></tr>
-            <tr><th>List neighbors <small>#</small></th><td><code>show cdp neighbors</code></td><td><code>show lldp neighbors</code></td></tr>
-            <tr><th>Show advertised IP and details <small>#</small></th><td><code>show cdp neighbors detail</code></td><td><code>show lldp neighbors detail</code></td></tr>
-            <tr><th>Check global operation <small>#</small></th><td><code>show cdp</code></td><td><code>show lldp</code></td></tr>
-            <tr><th>Inspect an interface <small>#</small></th><td><code>show cdp interface g0/1</code></td><td><code>show lldp interface g0/1</code></td></tr>
-          </tbody></table></div>
-          <div class="mode-guide"><h3>Know which prompt you are in</h3><dl>
-            <div><dt><code>R1&gt;</code></dt><dd>User EXEC. Type <code>enable</code> to reach privileged EXEC.</dd></div>
-            <div><dt><code>R1#</code></dt><dd>Privileged EXEC. Use <code>show</code>, or <code>configure terminal</code> to configure.</dd></div>
-            <div><dt><code>R1(config)#</code></dt><dd>Global configuration. Select a port with <code>interface g0/1</code>.</dd></div>
-            <div><dt><code>R1(config-if)#</code></dt><dd>Interface configuration. <code>exit</code> returns one level; <code>end</code> returns to <code>#</code>.</dd></div>
-          </dl><p>In configuration mode, prefix a show command with <code>do</code>: <code>do show lldp neighbors detail</code>. The prompt stays in the same mode.</p><p>To save the configuration from <code>#</code>, use <code>copy running-config startup-config</code> or <code>write memory</code>. Saving is simulated immediately here.</p></div>
+            </tbody></table></div>
+            <p class="memory-tip"><strong>Remember:</strong> <code>run</code> = global. <code>cdp enable</code> = one port. LLDP has separate controls for sending and receiving. Global enablement and the appropriate port setting must both be on.</p>
+          </section>
+
+          <section class="command-group" aria-labelledby="direction-commands-title">
+            <h3 id="direction-commands-title"><span class="group-number">3</span> Remember LLDP's two directions</h3>
+            <div class="table-scroll"><table class="reference-table"><caption>Enter both commands in the selected interface's (config-if)# mode.</caption><thead><tr><th>What the question asks</th><th>Commands to type</th><th>Memory cue</th></tr></thead><tbody>
+              <tr><th>Send and receive</th><td><code>lldp transmit</code><br><code>lldp receive</code></td><td>Talk and listen</td></tr>
+              <tr><th>Receive only</th><td><code>no lldp transmit</code><br><code>lldp receive</code></td><td>Listen without talking</td></tr>
+              <tr><th>Transmit only</th><td><code>lldp transmit</code><br><code>no lldp receive</code></td><td>Talk without listening</td></tr>
+              <tr><th>Disable LLDP on this port</th><td><code>no lldp transmit</code><br><code>no lldp receive</code></td><td>Neither talk nor listen</td></tr>
+            </tbody></table></div>
+            <p class="small muted">These commands change LLDP only. CDP has its own settings. Learning a neighbor also requires that neighbor to send advertisements.</p>
+          </section>
+
+          <section class="command-group" aria-labelledby="show-commands-title">
+            <h3 id="show-commands-title"><span class="group-number">4</span> Inspect and verify your work</h3>
+            <div class="table-scroll"><table class="reference-table"><caption>Use these show commands at the privileged EXEC prompt, such as R1#.</caption><thead><tr><th>What you want to see</th><th>CDP</th><th>LLDP</th></tr></thead><tbody>
+              <tr><th>Neighbor list and connected ports</th><td><code>show cdp neighbors</code></td><td><code>show lldp neighbors</code></td></tr>
+              <tr><th>Neighbor details and advertised IP addresses</th><td><code>show cdp neighbors detail</code></td><td><code>show lldp neighbors detail</code></td></tr>
+              <tr><th>Global protocol information</th><td><code>show cdp</code></td><td><code>show lldp</code></td></tr>
+              <tr><th>Interface discovery information</th><td><code>show cdp interface</code></td><td><code>show lldp interface</code></td></tr>
+              <tr><th>One interface's settings</th><td><code>show cdp interface GigabitEthernet0/1</code></td><td><code>show lldp interface GigabitEthernet0/1</code></td></tr>
+              <tr><th>Current device configuration</th><td colspan="2"><code>show running-config</code></td></tr>
+            </tbody></table></div>
+            <p class="memory-tip"><strong>Remember:</strong> <code>neighbors</code> = who is connected. <code>detail</code> = more information. <code>interface</code> = port settings.</p>
+            <p>Already at <code>(config)#</code> or <code>(config-if)#</code>? Put <code>do</code> in front: <code>do show cdp neighbors detail</code> or <code>do show lldp neighbors detail</code>. You stay in the same command mode.</p>
+          </section>
+
+          <section class="command-group" aria-labelledby="save-commands-title">
+            <h3 id="save-commands-title"><span class="group-number">5</span> Save, get help, and learn the shortcuts</h3>
+            <div class="table-scroll"><table class="reference-table"><caption>Save commands run at #. In this lab, ? lists commands for your current mode.</caption><thead><tr><th>Command</th><th>Purpose</th></tr></thead><tbody>
+              <tr><td><code>copy running-config startup-config</code></td><td>Save the current configuration for the next startup.</td></tr>
+              <tr><td><code>write memory</code></td><td>Another way to save the configuration.</td></tr>
+              <tr><td><code>?</code></td><td>List commands supported in the current lab mode.</td></tr>
+            </tbody></table></div>
+            <div class="table-scroll"><table class="reference-table shortcut-table"><caption>Learn the full command first. These shortcuts are also accepted in this quiz.</caption><thead><tr><th>Full command</th><th>Shortcut</th></tr></thead><tbody>
+              <tr><td><code>configure terminal</code></td><td><code>conf t</code></td></tr>
+              <tr><td><code>interface GigabitEthernet0/1</code></td><td><code>int g0/1</code></td></tr>
+              <tr><td><code>show cdp neighbors detail</code></td><td><code>sh cdp nei det</code></td></tr>
+              <tr><td><code>show lldp neighbors detail</code></td><td><code>sh lldp nei det</code></td></tr>
+              <tr><td><code>write memory</code></td><td><code>wr mem</code></td></tr>
+            </tbody></table></div>
+          </section>
+
+          <div class="concepts"><p><strong>CDP</strong> is Cisco proprietary. <strong>LLDP</strong> is an open IEEE 802.1AB standard. Both discover directly connected neighbors at <strong>Layer 2</strong>.</p><p><strong>Study one group at a time.</strong> Say what each command does, close the sheet, then answer a Foundation question without looking.</p><p><strong>For a paper copy:</strong> open this sheet and use your browser's Print command. The print layout focuses on this command list.</p></div>
           <div class="reference-notes"><h3>Watch for these exam traps</h3><ul>
             <li><code>no cdp run</code> affects the whole device; <code>no cdp enable</code> affects the selected interface.</li>
             <li><code>lldp enable</code> is not the interface command used in this IOS lab. Set transmit and receive separately.</li>
@@ -116,6 +182,7 @@
             <li>The IP in detailed output is the neighbor’s advertised address, which may differ from its directly connected interface address.</li>
             <li>Defaults vary by platform. Every scenario gives its own initial configuration. This is a focused simulator, not every command supported by a real IOS device.</li>
           </ul></div>
+          <a class="button primary return-to-lab" href="#command-input">Back to the command prompt ↑</a>
         </div>
       </details>
     </section>
