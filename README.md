@@ -1,6 +1,18 @@
 # EnglishStudy
 
-Open `index.html` for the study library. The homepage highlights sixteen study resources, including short CCNA switching notes and quizzes, CDP/LLDP command labs, IELTS Reading vocabulary and quizzes, separate Reading and Writing practice, chart sentence patterns, workplace English, vocabulary, essay typing, and IT support commands. Additional subject lessons remain in `lessons/`. The included pages work when opened from an extracted folder with their companion assets.
+Open `index.html` for the study library. The homepage highlights seventeen study resources, including firewall and ACL command practice, short CCNA switching notes and quizzes, CDP/LLDP command labs, IELTS Reading vocabulary and quizzes, separate Reading and Writing practice, chart sentence patterns, workplace English, vocabulary, essay typing, and IT support commands. Additional subject lessons remain in `lessons/`. The included pages work when opened from an extracted folder with their companion assets.
+
+## CCNA firewall and ACL command practice
+
+- [Open the 20-scenario command lesson](https://wishyourbestcode.github.io/EnglishStudy/ccna-firewall-acl.html), linked from the homepage.
+- One standalone HTML contains 20 original Cisco IOS IPv4 ACL scenarios, 29 command-reference entries, ten short memory notes, the command checker, source links, sidebar navigation, notes, mistake review, and Excel backup/restore. No build service or external runtime is required to use it.
+- Type the requested commands in order from the stated starting prompt. Topics include numbered and named standard/extended ACLs, wildcard masks, hosts, TCP/UDP/ICMP, destination ports, interface direction, inspection, removal, VTY SSH restrictions, and configuration saving. The screenshot example is corrected to `ip access-group 10 in` under `interface Serial0`.
+- The checker accepts documented equivalent forms supported by the lesson, whitespace, pasted prompts and common abbreviations. ACL identifiers retain their scenario spelling. Extra effective commands, wrong rule order, wrong masks, wrong direction and source/destination swaps are rejected. This is a focused answer checker, not a full Cisco emulator; no command reaches a device.
+- Wrong submissions accumulate per question and topic. Double-checking a locked attempt does not add another mistake; a correct retry preserves earlier counts. Review the most missed questions or practise a topic. New attempts and session history remain available in backups.
+- Browser storage is separate under `englishstudy-ccna-firewall-acl-v1-*`. Excel file backups default to session end and hourly when there is changed work. Browser download permissions apply; a selected backup file can be updated directly where supported. The page must stay open for hourly checks. Next saves position without triggering a file download.
+- Import Excel / JSON restores the saved workspace. Readable Excel sheets are for review; restoration uses the full embedded snapshot. Keep the HTML question bank alongside progress backups. The public page contains no questions or images from the user's uploaded private source bank.
+- Run `node scripts/test-ccna-firewall.cjs` for the standalone page's command solutions, counts, session, backup and restore checks. These tests use a DOM harness; they do not assert native browser download permissions or visual rendering.
+
 
 ## CCNA switching essentials
 
@@ -93,4 +105,5 @@ Open `index.html` for the study library. The homepage highlights sixteen study r
 To make a lesson available on every device, upload a standalone HTML file under `lessons/<subject>/`. For example, `lessons/grammar/past-perfect.html` appears as “Past perfect” under “Grammar” after GitHub Pages rebuilds. The catalog uses standard GitHub Pages branch publishing with Jekyll. Keep the HTML file free of YAML front matter and use hyphens between words in folder and file names.
 
 For personal study, use **Add a lesson** on the homepage. Files and links you save there stay in the browser and browser profile where you added them.
+
 
