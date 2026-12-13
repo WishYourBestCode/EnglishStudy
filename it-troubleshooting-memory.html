@@ -24,6 +24,7 @@
         <p class="eyebrow">IT field notes · CCNA &amp; everyday support</p>
         <h1 id="page-title">Recognize. Reason.<br><em>Remember.</em></h1>
         <p class="intro-copy">Start with the symptom. Find the clue. Explain one sensible next step—in your own words.</p>
+        <a class="interface-entry" id="open-interfaces" href="#interfaces">New: read interface output + 20 practice questions →</a>
       </div>
       <aside class="intro-note"><span class="note-label">A little, often</span><p>You do not need to memorize every fix.</p><span>Learn a few patterns, then practise spotting them.</span><div class="collection-count" id="collection-count">Short cases · Clear clues · Small practice rounds</div></aside>
     </section>
@@ -64,9 +65,59 @@
 
     <section class="panel" id="panel-practice" role="tabpanel" aria-labelledby="tab-practice" tabindex="0" hidden>
       <div class="section-heading"><div><p class="eyebrow">Look for the clue before the answer</p><h2>Small questions. Clear reasons.</h2></div><span class="margin-note">Original practice questions</span></div>
+      <details class="worked-examples interface-guide" id="interface-guide">
+        <summary>Read show interfaces: four clues, one careful answer <span aria-hidden="true">＋</span></summary>
+        <div class="interface-guide-body">
+          <p class="eyebrow">Start here · Interface status &amp; duplex</p>
+          <h3>You do not need to understand every line.</h3>
+          <p>Read <strong>status → duplex/speed → errors → load</strong>. Then compare both connected devices.</p>
+          <div class="interface-verdict"><strong>Your screenshot: the answer key is questionable.</strong><p>The physical interface says <code>up</code>. A simple unplugged cable normally gives <code>down/down</code>, so “Cable disconnect” is not established. Duplex deserves a check, but one device’s half-duplex setting does not prove a mismatch.</p></div>
+          <pre class="exhibit interface-excerpt" tabindex="0" aria-label="Relevant lines transcribed from the supplied study screenshot">GigabitEthernet0/0/1 is up, line protocol is down
+Half Duplex, 1000Mbps, link type is auto, media type is LX
+50 collisions, 0 late collision
+10 input errors, 0 CRC
+txload 1/255, rxload 1/255</pre>
+          <table class="quick-note-table interface-clues">
+            <caption>How to read these clues</caption>
+            <thead><tr><th scope="col">Look at</th><th scope="col">Simple meaning</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">1. <code>up / down</code></th><td>Physical status is up; the data link is not operational. Investigate both endpoints. This is a status, not a complete diagnosis.</td></tr>
+              <tr><th scope="row">2. <code>Half Duplex</code></th><td>One end is shown. A mismatch means <strong>half on one end, full on the other</strong>. <code>1000Mbps</code> is link speed, not current traffic.</td></tr>
+              <tr><th scope="row">3. <code>50 collisions</code></th><td>Ordinary collisions can happen on half-duplex. This total alone does not prove a mismatch. Compare new errors over time.</td></tr>
+              <tr><th scope="row">4. <code>1/255</code> load</th><td>About <strong>0.4%</strong> of the load scale: a low average. It does not support “High throughput.” A low average can still hide short bursts.</td></tr>
+            </tbody>
+          </table>
+          <p class="hook"><strong>Half/full at the two ends = duplex mismatch. One “Half Duplex” line = check the other end.</strong></p>
+          <p class="small muted">Port security is not established either: no security violation is shown. Zero CRC and late-collision counters do not prove that every possible fault is absent. The safest conclusion is that this exhibit does not establish one of the four causes.</p>
+          <details class="interface-reference">
+            <summary>Memorize the four interface states</summary>
+            <table class="quick-note-table"><caption class="sr-only">Interface states and first checks</caption><thead><tr><th scope="col">State</th><th scope="col">Start here</th></tr></thead><tbody>
+              <tr><th scope="row"><code>administratively down / down</code></th><td>Disabled by configuration. Inspect <code>shutdown</code>.</td></tr>
+              <tr><th scope="row"><code>down / down</code></th><td>Physical link unavailable. Check cable/optics, peer power and port settings.</td></tr>
+              <tr><th scope="row"><code>up / down</code></th><td>Physical status up; data link not operational. Check both ends and logs.</td></tr>
+              <tr><th scope="row"><code>up / up</code></th><td>Both statuses up. Still check errors and test actual connectivity.</td></tr>
+            </tbody></table>
+            <p class="small muted">These states guide the next check. They do not identify every possible cause.</p>
+          </details>
+          <details class="interface-reference">
+            <summary>Commands to memorize</summary>
+            <p>Use each device’s actual interface name. Compare both ends before changing settings.</p>
+            <table class="quick-note-table interface-commands"><caption class="sr-only">Read-only Cisco IOS checks</caption><thead><tr><th scope="col">Command</th><th scope="col">Why use it?</th></tr></thead><tbody>
+              <tr><th scope="row"><code>show interfaces GigabitEthernet0/0/1</code></th><td>Read status, speed/duplex, load and errors. Take two samples to see what is increasing.</td></tr>
+              <tr><th scope="row"><code>show running-config interface GigabitEthernet0/0/1</code></th><td>Check configured shutdown, speed and duplex settings. Compare with operational output.</td></tr>
+              <tr><th scope="row"><code>show logging</code></th><td>Look for recent link changes, security violations and duplex messages.</td></tr>
+              <tr><th scope="row"><code>show interfaces status</code></th><td>On supporting switches: compare port state, speed and duplex.</td></tr>
+              <tr><th scope="row"><code>show interfaces counters errors</code></th><td>On supporting switches: inspect per-port errors.</td></tr>
+            </tbody></table>
+            <p class="small muted">Commands vary by platform. Do not force full duplex on only one side as a general fix.</p>
+          </details>
+          <div class="interface-guide-actions"><button class="button primary" id="practice-interfaces" type="button" hidden>Practise 5 similar questions →</button><a class="button" href="https://github.com/WishYourBestCode/EnglishStudy/blob/main/docs/ccna-interface-reading.md">Read the short written note</a></div>
+          <div class="source-links"><a href="https://www.cisco.com/c/en/us/support/docs/switches/catalyst-6500-series-switches/12027-53.html" target="_blank" rel="noopener noreferrer">Cisco: interface states &amp; errors ↗</a><a href="https://www.cisco.com/c/en/us/support/docs/lan-switching/ethernet/10561-3.html" target="_blank" rel="noopener noreferrer">Cisco: duplex negotiation ↗</a><a href="https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/interface/command/ir-cr-book/ir-s4.html" target="_blank" rel="noopener noreferrer">Cisco: interface fields ↗</a></div>
+        </div>
+      </details>
       <details class="worked-examples quick-note" id="queue-quick-note" hidden><summary>Quick note: queues and drops <span aria-hidden="true">＋</span></summary><div class="quick-note-body" id="queue-quick-note-body"></div></details>
       <details class="worked-examples" id="worked-examples"><summary>Start with the CCNA screenshot examples <span aria-hidden="true">＋</span></summary><div class="example-grid" id="screenshot-examples"></div></details>
-      <div class="quiz-toolbar"><label>Topic<select id="quiz-topic"><option value="all">CCNA + work tickets</option><option value="CCNA">CCNA only</option><option value="fcs">FCS errors</option><option value="queue">Queueing &amp; drops</option><option value="Work tickets">Work tickets only</option></select></label><div class="mode-buttons" role="group" aria-label="Practice set"><button class="button" type="button" id="mode-five" aria-pressed="true">5-question round</button><button class="button" type="button" id="mode-all" aria-pressed="false">All questions</button><button class="button" type="button" id="mode-review" aria-pressed="false">Mistakes only</button></div></div>
+      <div class="quiz-toolbar"><label>Topic<select id="quiz-topic"><option value="all">CCNA + work tickets</option><option value="CCNA">CCNA only</option><option value="interface">Interface status &amp; duplex</option><option value="fcs">FCS errors</option><option value="queue">Queueing &amp; drops</option><option value="Work tickets">Work tickets only</option></select></label><div class="mode-buttons" role="group" aria-label="Practice set"><button class="button" type="button" id="mode-five" aria-pressed="true">5-question round</button><button class="button" type="button" id="mode-all" aria-pressed="false">All questions</button><button class="button" type="button" id="mode-review" aria-pressed="false">Mistakes only</button></div></div>
       <div class="progress-strip"><span><strong id="stat-attempted">0</strong> tried</span><span><strong id="stat-first">0</strong> first-try correct</span><span><strong id="stat-review">0</strong> to revisit</span></div>
       <p class="small muted" id="round-note">Five questions at a time. Revisit the clues, not just the answer letters.</p>
       <div id="quiz-empty" class="empty-state" hidden><h3>No questions in this view.</h3><p id="quiz-empty-message">Choose another topic or start a new round.</p><button type="button" class="button primary" id="empty-new-round">Start a five-question round</button></div>
@@ -97,3 +148,4 @@
   <dialog id="reset-dialog" aria-labelledby="reset-title"><h2 id="reset-title">Reset this lesson?</h2><p>This removes this lesson’s quiz progress from this browser. Export a backup first if you want to keep it. Other lessons are unaffected.</p><div class="dialog-actions"><button class="button" id="cancel-reset" type="button">Keep my progress</button><button class="button primary" id="confirm-reset" type="button">Reset lesson</button></div></dialog>
 </body>
 </html>
+

@@ -1987,6 +1987,552 @@ window.IT_MEMORY_DATA = {
       ],
       "relatedCase": "network-congestion",
       "exhibit": "Practice output\nInterface: up/up, full duplex\nOutput queue: 50/300 (size/max)\nTotal output drops: 100\n0 CRC, 0 collisions"
+    },
+    {
+      "id": "iface01",
+      "topic": "CCNA",
+      "focus": "interface",
+      "level": "Foundation",
+      "prompt": "Read only the first word \"up\" in this interface status. What does it tell you?",
+      "exhibit": "Practice output\nFastEthernet0/1 is up, line protocol is down",
+      "options": [
+        "Every application can communicate",
+        "The local physical link is detected",
+        "The remote port is definitely full duplex",
+        "The interface has no packet errors"
+      ],
+      "correct": 1,
+      "explanation": "The first status describes the physical link. The separate line-protocol status is down, so the local data-link operation is not up.",
+      "whyOthers": [
+        "Application success requires more than a link.",
+        "This is the physical-link status.",
+        "No remote duplex setting is shown.",
+        "The status line does not report error counters."
+      ],
+      "hint": "There are two statuses. Read them separately.",
+      "hook": "First status = physical link.",
+      "sourceIds": [
+        "S1",
+        "S2"
+      ]
+    },
+    {
+      "id": "iface02",
+      "topic": "CCNA",
+      "focus": "interface",
+      "level": "Foundation",
+      "prompt": "A user cannot connect. The Ethernet interface is enabled in configuration but shows down/down. What should you check first?",
+      "exhibit": "Practice output\nFastEthernet0/2 is down, line protocol is down\nConfiguration check: no shutdown",
+      "options": [
+        "The browser bookmark list",
+        "The DNS search suffix only",
+        "The cable, connectors, and whether the peer port is active",
+        "The DHCP lease time only"
+      ],
+      "correct": 2,
+      "explanation": "There is no operational physical link. Start with the connection and both ports; the output does not identify one failed component.",
+      "whyOthers": [
+        "Bookmarks do not restore a physical link.",
+        "DNS does not create physical connectivity.",
+        "These checks address the missing link.",
+        "A lease setting is not the first check for down/down."
+      ],
+      "hint": "Start below IP addressing.",
+      "hook": "Down/down → inspect the physical path.",
+      "sourceIds": [
+        "S2"
+      ]
+    },
+    {
+      "id": "iface03",
+      "topic": "CCNA",
+      "focus": "interface",
+      "level": "Foundation",
+      "prompt": "Why is this interface currently disabled?",
+      "exhibit": "Practice output\nFastEthernet0/3 is administratively down, line protocol is down\nCurrent interface configuration includes: shutdown",
+      "options": [
+        "It was disabled by configuration",
+        "The cable is proven to be broken",
+        "A duplex mismatch is proven",
+        "Its traffic load reached 100%"
+      ],
+      "correct": 0,
+      "explanation": "Administratively down and the shutdown command identify an intentional configuration state. Verify that the port should be enabled before changing it.",
+      "whyOthers": [
+        "The displayed shutdown configuration directly explains this state.",
+        "A cable fault has not been demonstrated.",
+        "The peer duplex setting is absent.",
+        "No traffic load is shown."
+      ],
+      "hint": "Read the word before \"down\".",
+      "hook": "Administratively down → check shutdown.",
+      "sourceIds": [
+        "S1",
+        "S2"
+      ]
+    },
+    {
+      "id": "iface04",
+      "topic": "CCNA",
+      "focus": "interface",
+      "level": "Applied",
+      "prompt": "Which conclusion is justified by this single status line?",
+      "exhibit": "Practice output\nGigabitEthernet0/0/1 is up, line protocol is down",
+      "options": [
+        "The cable is definitely unplugged",
+        "Both ends definitely use different duplex settings",
+        "Port security definitely caused the failure",
+        "The physical link is detected, but the local line protocol is not operational"
+      ],
+      "correct": 3,
+      "explanation": "Up/down describes two layers. It narrows the investigation, but this line alone does not identify the cause.",
+      "whyOthers": [
+        "A simple disconnected Ethernet cable normally produces physical down.",
+        "Both endpoint duplex settings are needed to confirm a mismatch.",
+        "No security violation evidence is shown.",
+        "This follows the two displayed statuses without inventing a cause."
+      ],
+      "hint": "State is evidence; cause needs another clue.",
+      "hook": "Up/down is a state, not a complete diagnosis.",
+      "sourceIds": [
+        "S1",
+        "S2"
+      ]
+    },
+    {
+      "id": "iface05",
+      "topic": "CCNA",
+      "focus": "interface",
+      "level": "Foundation",
+      "prompt": "A port is up/up, but a website still fails. What does the status actually establish?",
+      "exhibit": "Practice output\nGigabitEthernet0/1 is up, line protocol is up",
+      "options": [
+        "The local link and line protocol are operational",
+        "The website server is healthy",
+        "All ACLs permit the traffic",
+        "Every frame on this link is error-free"
+      ],
+      "correct": 0,
+      "explanation": "Up/up confirms the local operational statuses. Counters and the end-to-end path still need checking when traffic fails.",
+      "whyOthers": [
+        "Both local statuses are up.",
+        "This output says nothing about the website service.",
+        "ACL permissions are not displayed.",
+        "An up link may still have increasing errors."
+      ],
+      "hint": "A working local link is only one part of the path.",
+      "hook": "Up/up does not prove end-to-end success.",
+      "sourceIds": [
+        "S2"
+      ]
+    },
+    {
+      "id": "iface06",
+      "topic": "CCNA",
+      "focus": "interface",
+      "level": "Foundation",
+      "prompt": "These are the two ends of the same directly connected 100 Mbps copper link. Which problem is confirmed?",
+      "exhibit": "Practice output from both ends\nSW1 FastEthernet0/1: up/up, Half-duplex, 100Mb/s\nSW2 FastEthernet0/1: up/up, Full-duplex, 100Mb/s",
+      "options": [
+        "A speed mismatch",
+        "A disconnected cable",
+        "A duplex mismatch",
+        "An IP-address conflict"
+      ],
+      "correct": 2,
+      "explanation": "The speeds match, but one end uses half duplex and the other uses full duplex. Those two observations confirm a duplex mismatch.",
+      "whyOthers": [
+        "Both ends report 100 Mb/s.",
+        "Both ends report an operational link.",
+        "Half on one end and full on the other is the mismatch.",
+        "No IP addresses or duplicate-address evidence are shown."
+      ],
+      "hint": "Compare the same field on both devices.",
+      "hook": "Half + full across one link = duplex mismatch.",
+      "sourceIds": [
+        "S3"
+      ]
+    },
+    {
+      "id": "iface07",
+      "topic": "CCNA",
+      "focus": "interface",
+      "level": "Applied",
+      "prompt": "Is this enough to prove that the two ends have a duplex mismatch?",
+      "exhibit": "Practice output from one end only\nFastEthernet0/4 is up, line protocol is up\nHalf-duplex, 100Mb/s\n50 collisions, 0 late collisions",
+      "options": [
+        "Yes; every half-duplex link is mismatched",
+        "No; compare the peer duplex setting and current counter changes",
+        "Yes; any collision proves a mismatch",
+        "No; a mismatch can never occur on an up/up link"
+      ],
+      "correct": 1,
+      "explanation": "Ordinary collisions can occur on a half-duplex link. A mismatch requires different duplex modes across the link, so check the other end.",
+      "whyOthers": [
+        "Both ends could intentionally use half duplex.",
+        "The peer setting and current evidence are missing.",
+        "Ordinary half-duplex collisions alone are not proof.",
+        "A duplex mismatch can exist while the link remains up."
+      ],
+      "hint": "Mismatch means two settings disagree.",
+      "hook": "Half duplex alone ≠ duplex mismatch.",
+      "sourceIds": [
+        "S3"
+      ]
+    },
+    {
+      "id": "iface08",
+      "topic": "CCNA",
+      "focus": "interface",
+      "level": "Applied",
+      "prompt": "Late collisions are increasing on a 100 Mbps half-duplex copper port. What is the best next investigation?",
+      "exhibit": "Practice measurements, one minute apart\nLate collisions: 4 → 34\nPeer duplex setting: not yet checked",
+      "options": [
+        "Change DNS because late means name lookup is slow",
+        "Assume the entire network is busy",
+        "Declare the cable disconnected without checking it",
+        "Compare duplex at both ends and check the physical segment"
+      ],
+      "correct": 3,
+      "explanation": "New late collisions are abnormal. Investigate duplex agreement and physical-segment problems; the counter does not identify one cause by itself.",
+      "whyOthers": [
+        "Late collisions are Ethernet events, not DNS timing.",
+        "No network-wide load evidence is provided.",
+        "The counter does not prove a disconnected cable.",
+        "This follows the new evidence while checking plausible causes."
+      ],
+      "hint": "A late collision is different from an ordinary collision.",
+      "hook": "Late collisions → compare ends and inspect the segment.",
+      "sourceIds": [
+        "S2",
+        "S3"
+      ]
+    },
+    {
+      "id": "iface09",
+      "topic": "CCNA",
+      "focus": "interface",
+      "level": "Applied",
+      "prompt": "Which observation gives the strongest evidence of an active frame-integrity problem?",
+      "exhibit": "Practice measurements during a failed transfer\nFull-duplex, 100Mb/s\nCRC: 10 at 10:00; 210 at 10:01\nBoth endpoint duplex settings: full",
+      "options": [
+        "The interface name contains FastEthernet",
+        "The link supports 100 Mb/s",
+        "The CRC counter increased by 200 during the test",
+        "The device has a MAC address"
+      ],
+      "correct": 2,
+      "explanation": "New CRC errors mean damaged received frames were detected during the test. Inspect cable, connectors, ports and NICs; a specific failed part is not yet proven.",
+      "whyOthers": [
+        "An interface name does not demonstrate a fault.",
+        "Link speed is a capacity setting.",
+        "The timed increase connects the errors to the affected interval.",
+        "Every Ethernet interface normally has a MAC address."
+      ],
+      "hint": "Use the change, not just the total.",
+      "hook": "New CRC errors → investigate frame integrity.",
+      "sourceIds": [
+        "S4"
+      ]
+    },
+    {
+      "id": "iface10",
+      "topic": "CCNA",
+      "focus": "interface",
+      "level": "Applied",
+      "prompt": "The collision count is 50 in both readings. What can you conclude about this one-minute interval?",
+      "exhibit": "Practice measurements\n10:00 — 50 collisions\n10:01 — 50 collisions\nNo counter clear or restart occurred between readings.",
+      "options": [
+        "No additional collisions were counted in that interval",
+        "Exactly 50 collisions occurred during that minute",
+        "The link has never had any collisions",
+        "The peer is definitely full duplex"
+      ],
+      "correct": 0,
+      "explanation": "Subtract the earlier reading from the later one: 50 − 50 = 0. The existing total may describe older activity.",
+      "whyOthers": [
+        "The measured increase is zero.",
+        "Fifty is the cumulative total, not this interval’s increase.",
+        "The total records previous collisions.",
+        "A collision total does not reveal the peer setting."
+      ],
+      "hint": "Later total minus earlier total.",
+      "hook": "A total is history; a change is new activity.",
+      "sourceIds": [
+        "S1"
+      ]
+    },
+    {
+      "id": "iface11",
+      "topic": "CCNA",
+      "focus": "interface",
+      "level": "Foundation",
+      "prompt": "How many new CRC errors were counted between these two readings?",
+      "exhibit": "Practice measurements\n14:00 — 80 CRC\n14:01 — 125 CRC\nNo counter clear or restart occurred between readings.",
+      "options": [
+        "125",
+        "205",
+        "80",
+        "45"
+      ],
+      "correct": 3,
+      "explanation": "125 − 80 = 45 new CRC errors. Keep the time interval with the result so later samples can be compared fairly.",
+      "whyOthers": [
+        "125 is the later cumulative total.",
+        "Adding the totals double-counts the earlier errors.",
+        "80 is the earlier total.",
+        "Subtracting gives the new errors in the interval."
+      ],
+      "hint": "Subtract the first reading.",
+      "hook": "New errors = later − earlier.",
+      "sourceIds": []
+    },
+    {
+      "id": "iface12",
+      "topic": "CCNA",
+      "focus": "interface",
+      "level": "Foundation",
+      "prompt": "The interface shows txload 1/255. Which interpretation is best?",
+      "exhibit": "Practice output\nBW 100000 Kbit/sec\ntxload 1/255, rxload 1/255",
+      "options": [
+        "The port is transmitting at its maximum rate",
+        "The displayed average transmit load is very low, roughly 0.4% of the bandwidth reference",
+        "Exactly one packet is sent every 255 seconds",
+        "The output proves there have been no short traffic bursts"
+      ],
+      "correct": 1,
+      "explanation": "1 ÷ 255 × 100 is about 0.4%. This load indicator is an average based on the bandwidth reference, so it does not describe every brief burst.",
+      "whyOthers": [
+        "A small fraction does not indicate saturation.",
+        "This is the approximate fraction shown.",
+        "The fraction is not a packet timer.",
+        "A low average can hide brief peaks."
+      ],
+      "hint": "Turn the fraction into a percentage.",
+      "hook": "1/255 = light average load.",
+      "sourceIds": [
+        "S1",
+        "S8"
+      ]
+    },
+    {
+      "id": "iface13",
+      "topic": "CCNA",
+      "focus": "interface",
+      "level": "Foundation",
+      "prompt": "A question offers \"high throughput\" as the cause solely because the output says 1000Mbps. Is that supported?",
+      "exhibit": "Practice output\nFull-duplex, 1000Mbps\ntxload 1/255, rxload 1/255",
+      "options": [
+        "Yes; a Gigabit port is always saturated",
+        "Yes; 1000Mbps is the measured traffic rate",
+        "No; full duplex means traffic is impossible",
+        "No; 1000Mbps is link speed, while the load values indicate light average use"
+      ],
+      "correct": 3,
+      "explanation": "Link speed describes capacity. Read traffic rates or load indicators to judge usage; the displayed averages do not support sustained heavy traffic.",
+      "whyOthers": [
+        "Capacity and utilization are different.",
+        "The speed line is not a measured traffic-rate counter.",
+        "Full duplex permits simultaneous sending and receiving.",
+        "This separates capacity from current measured use."
+      ],
+      "hint": "A road’s speed limit is not its traffic volume.",
+      "hook": "Speed = capacity. Load = use.",
+      "sourceIds": [
+        "S1"
+      ]
+    },
+    {
+      "id": "iface14",
+      "topic": "CCNA",
+      "focus": "interface",
+      "level": "Applied",
+      "prompt": "Which cause has direct supporting evidence in this switch output?",
+      "exhibit": "Practice output\nFa0/8 status: err-disabled\nLog: psecure-violation error detected on Fa0/8, putting Fa0/8 in err-disable state",
+      "options": [
+        "A disconnected cable",
+        "A port-security violation",
+        "A DNS timeout",
+        "A duplex mismatch"
+      ],
+      "correct": 1,
+      "explanation": "The log names the port-security violation as the reason for this err-disabled event. Review the security configuration and the attached device before recovery.",
+      "whyOthers": [
+        "The recorded reason is a security violation.",
+        "The event explicitly identifies this cause.",
+        "No DNS failure is reported.",
+        "No mismatch is reported."
+      ],
+      "hint": "Read the reason in the log.",
+      "hook": "Err-disabled needs its reason; here it is psecure-violation.",
+      "sourceIds": [
+        "S2"
+      ]
+    },
+    {
+      "id": "iface15",
+      "topic": "CCNA",
+      "focus": "interface",
+      "level": "Foundation",
+      "prompt": "Which command best shows the detailed operational status and error counters of FastEthernet0/1?",
+      "exhibit": "Practice task\nUse a supported Cisco IOS device in privileged EXEC mode.\nInspect FastEthernet0/1 without changing its configuration.",
+      "options": [
+        "show interfaces FastEthernet0/1",
+        "show ip route",
+        "show vlan brief",
+        "show running-config | include hostname"
+      ],
+      "correct": 0,
+      "explanation": "show interfaces FastEthernet0/1 displays the interface status, speed/duplex information and counters on supported IOS platforms.",
+      "whyOthers": [
+        "This targets the requested interface and its operational details.",
+        "A route table does not provide these error counters.",
+        "The VLAN summary is not a detailed interface-counter report.",
+        "The hostname is unrelated to interface errors."
+      ],
+      "hint": "The command name matches what you want to inspect.",
+      "hook": "show interfaces → status and counters.",
+      "sourceIds": [
+        "S1"
+      ]
+    },
+    {
+      "id": "iface16",
+      "topic": "CCNA",
+      "focus": "interface",
+      "level": "Foundation",
+      "prompt": "You already know the operational duplex. Which command checks the configuration applied to this interface?",
+      "exhibit": "Practice task\nCisco IOS supports the interface form of show running-config.\nTarget interface: FastEthernet0/1\nCheck for shutdown or explicit speed/duplex settings.",
+      "options": [
+        "show arp",
+        "show clock",
+        "show running-config interface FastEthernet0/1",
+        "show ip route"
+      ],
+      "correct": 2,
+      "explanation": "Read the interface configuration, then compare it with the operational output. Defaults may be omitted from the running configuration.",
+      "whyOthers": [
+        "ARP maps addresses and does not show the interface’s configuration block.",
+        "The clock does not list port settings.",
+        "This is the interface configuration block.",
+        "Routes do not show shutdown or duplex configuration."
+      ],
+      "hint": "Configured settings and operational results are separate checks.",
+      "hook": "show running-config interface → configured settings.",
+      "sourceIds": [
+        "S2",
+        "S3"
+      ]
+    },
+    {
+      "id": "iface17",
+      "topic": "CCNA",
+      "focus": "interface",
+      "level": "Foundation",
+      "prompt": "Which read-only command helps you look for recent link changes or recorded port-disable reasons?",
+      "exhibit": "Practice task\nThe port failed at about 09:15.\nLook for available device log messages around that time.",
+      "options": [
+        "clear counters",
+        "show logging",
+        "reload",
+        "shutdown"
+      ],
+      "correct": 1,
+      "explanation": "show logging displays available logging information. Correlate timestamps and interface names; useful messages depend on logging settings and retention.",
+      "whyOthers": [
+        "This resets counters rather than reading the event history.",
+        "This reads the available logs.",
+        "A reload disrupts the device and is not a log-reading command.",
+        "Shutdown changes interface state."
+      ],
+      "hint": "You want an event record, not a configuration change.",
+      "hook": "Logs connect a symptom to a time and reason.",
+      "sourceIds": [
+        "S2"
+      ]
+    },
+    {
+      "id": "iface18",
+      "topic": "CCNA",
+      "focus": "interface",
+      "level": "Foundation",
+      "prompt": "On a Cisco IOS switch that supports it, which command gives a compact summary of port status, VLAN, duplex and speed?",
+      "exhibit": "Practice task\nCompare several switch ports before opening one detailed interface report.",
+      "options": [
+        "show ip route",
+        "show cdp neighbors detail",
+        "show clock",
+        "show interfaces status"
+      ],
+      "correct": 3,
+      "explanation": "show interfaces status is a switch-port summary on supported platforms. Use show interfaces for detailed counters.",
+      "whyOthers": [
+        "The routing table is not a port-status summary.",
+        "Neighbor details do not replace the local summary.",
+        "The clock does not show port states.",
+        "This provides the requested compact port view."
+      ],
+      "hint": "The summary command includes \"status\".",
+      "hook": "Summary: show interfaces status.",
+      "sourceIds": [
+        "S2"
+      ]
+    },
+    {
+      "id": "iface19",
+      "topic": "CCNA",
+      "focus": "interface",
+      "level": "Applied",
+      "prompt": "You confirmed half/full mismatch on a 100 Mbps copper link. Both endpoints support auto-negotiation. What is the best coordinated next step?",
+      "exhibit": "Practice facts\nBoth devices support auto-negotiation at the required speed.\nThe site permits using auto-negotiation on both ends.\nA maintenance window is available.",
+      "options": [
+        "Force full duplex on one end and leave the other unchanged",
+        "Increase the bandwidth reference to repair the link",
+        "Set compatible auto-negotiation on both ends, then verify their operational results and new error counts",
+        "Disable error logging and assume the link is fixed"
+      ],
+      "correct": 2,
+      "explanation": "Use an agreed configuration on both endpoints and verify the result. Changing only one side can leave a mismatch or create a new one.",
+      "whyOthers": [
+        "A one-sided change without checking the peer can retain the problem.",
+        "The bandwidth reference does not fix Ethernet duplex.",
+        "The coordinated change is followed by evidence of correct operation.",
+        "Hiding messages does not repair the link."
+      ],
+      "hint": "Treat the link as a pair.",
+      "hook": "Configure both ends; verify both ends.",
+      "sourceIds": [
+        "S3"
+      ]
+    },
+    {
+      "id": "iface20",
+      "topic": "CCNA",
+      "focus": "interface",
+      "level": "Applied",
+      "prompt": "A practice answer key labels this a disconnected cable. What is the most careful interpretation of the evidence?",
+      "exhibit": "Study excerpt to evaluate\nGigabitEthernet0/0/1 is up, line protocol is down\nHalf Duplex, 1000Mbps, media type is LX\ntxload 1/255, rxload 1/255\n50 collisions, 0 late collision, 0 CRC\nThe peer output and counter history are not provided.",
+      "options": [
+        "The key is questionable: physical up conflicts with a simple disconnect; check both ends before confirming a duplex mismatch",
+        "Cable disconnect is proven because the line protocol is down",
+        "Duplex mismatch is proven because every collision means mismatched settings",
+        "High throughput is proven because the link speed is 1000Mbps"
+      ],
+      "correct": 0,
+      "explanation": "The output supports an operational problem, but not one confirmed cause. Half duplex and collisions make a duplex comparison useful; the missing peer output prevents a confirmed mismatch.",
+      "whyOthers": [
+        "This distinguishes displayed evidence from an unconfirmed diagnosis.",
+        "Line-protocol down is different from physical down.",
+        "Ordinary collisions can occur with correctly matched half-duplex operation.",
+        "The displayed average load is light; speed describes capacity."
+      ],
+      "hint": "An answer key can be wrong. Ask what each line actually proves.",
+      "hook": "Read the evidence before memorizing the answer letter.",
+      "sourceIds": [
+        "S1",
+        "S2",
+        "S3"
+      ]
     }
   ],
   "screenshots": [
@@ -2058,6 +2604,23 @@ window.IT_MEMORY_DATA = {
         "S2",
         "S8"
       ]
+    },
+    {
+      "id": "up-down-questionable-key",
+      "title": "Up/down: question the cable-disconnect answer key",
+      "clues": [
+        "GigabitEthernet0/0/1 is up, line protocol is down: the local physical link is detected, but the line protocol is not operational.",
+        "The excerpt reports half duplex and 50 collisions. The peer duplex setting and the time span of these counters are missing.",
+        "txload and rxload are 1/255. CRC and late-collision counters are zero in the displayed excerpt."
+      ],
+      "conclusion": "The highlighted cable-disconnect answer is questionable. A simple disconnected Ethernet cable normally shows physical down. Compare the duplex settings at both ends; this excerpt does not confirm a mismatch.",
+      "caveat": "Do not replace one unsupported certainty with another. Ordinary half-duplex collisions alone do not prove a mismatch, and the totals may be historical. Collect fresh output and logs from both endpoints. Verify the reported speed, duplex and medium against the actual platform.",
+      "hook": "Status → duplex/speed → errors → load. Compare both ends.",
+      "sourceIds": [
+        "S1",
+        "S2",
+        "S3"
+      ]
     }
   ],
   "quickNote": {
@@ -2098,3 +2661,4 @@ window.IT_MEMORY_DATA = {
     "answer": "B — queueing. Packets are waiting to be sent."
   }
 };
+

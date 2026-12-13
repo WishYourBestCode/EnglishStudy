@@ -2,9 +2,10 @@
 
 [Open the interactive lesson](https://wishyourbestcode.github.io/EnglishStudy/it-troubleshooting-memory.html) · [Back to EnglishStudy](../README.md)
 
-Updated 2026-12-12. **24 symptom cards, 20 recall cards, and 46 original practice questions.**
+Updated 2026-12-12. **24 symptom cards, 20 recall cards, and 66 original practice questions.**
 
 [Read the simple queueing note](ccna-queueing-quick-note.md).
+[Read interface output in four steps](ccna-interface-reading.md).
 
 The collection adapts 22 previously discussed support patterns and adds two network study cases. It is a learning reference, not a current incident-status report. Company, location, user, server and private-address details have been removed. Product names remain to help recognition. The CCNA exercises are original study questions, not official exam questions.
 
@@ -18,7 +19,7 @@ The collection adapts 22 previously discussed support patterns and adds two netw
 | **Access** | Can the user and device authenticate and obtain permission? | 권한 |
 | **App** | Are the application settings correct, and does the real task work? | 앱 설정 |
 
-This is a flexible starting order. A clear fuser fault or application error may already point to a particular stage. For a Cisco interface exhibit, use **LINK → LOAD → ERRORS → COMPARE**.
+This is a flexible starting order. A clear fuser fault or application error may already point to a particular stage. For a Cisco interface exhibit, read **STATUS → DUPLEX/SPEED → ERRORS → LOAD**, then compare both endpoints.
 
 ### A small study routine
 
@@ -96,6 +97,20 @@ The interactive page has no timer or automatic next question. Hints and revealed
 **Remember:** Queue = waiting line. Waiting adds delay. — 큐는 대기 줄, 기다리면 지연
 
 [Cisco: switch port and interface troubleshooting](https://www.cisco.com/c/en/us/support/docs/switches/catalyst-6500-series-switches/12027-53.html) · [Cisco: output drops and short traffic bursts](https://www.cisco.com/c/en/us/support/docs/switches/catalyst-9300-series-switches/225791-frequently-asked-questions-output.html)
+
+### Up/down: question the cable-disconnect answer key
+
+- GigabitEthernet0/0/1 is up, line protocol is down: the local physical link is detected, but the line protocol is not operational.
+- The excerpt reports half duplex and 50 collisions. The peer duplex setting and the time span of these counters are missing.
+- txload and rxload are 1/255. CRC and late-collision counters are zero in the displayed excerpt.
+
+**Interpretation:** The highlighted cable-disconnect answer is questionable. A simple disconnected Ethernet cable normally shows physical down. Compare the duplex settings at both ends; this excerpt does not confirm a mismatch.
+
+**Limit:** Do not replace one unsupported certainty with another. Ordinary half-duplex collisions alone do not prove a mismatch, and the totals may be historical. Collect fresh output and logs from both endpoints. Verify the reported speed, duplex and medium against the actual platform.
+
+**Remember:** Status → duplex/speed → errors → load. Compare both ends.
+
+[Cisco: show interfaces field reference](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/interface/command/ir-cr-book/ir-s4.html) · [Cisco: switch port and interface troubleshooting](https://www.cisco.com/c/en/us/support/docs/switches/catalyst-6500-series-switches/12027-53.html) · [Cisco: Ethernet speed and duplex negotiation](https://www.cisco.com/c/en/us/support/docs/lan-switching/ethernet/10561-3.html)
 
 ## Fast symptom index
 
@@ -715,11 +730,13 @@ Cover the answer column. Say the next check and the reason before looking.
 
 ## Practice questions and answer key
 
-The bank contains 36 CCNA interface questions and 10 applied work-ticket questions. Questions use generic examples. Expand the answer only after choosing.
+The bank contains 56 CCNA interface questions and 10 applied work-ticket questions. Questions use generic examples. Expand the answer only after choosing.
 
 For the 8 questions about FCS errors, select **Practise → Topic → FCS errors** in the interactive lesson. They also remain part of **CCNA only**. Use **All questions** to work through the entire topic or **5-question round** for a short session.
 
 For the 8 short queueing questions, select **Practise → Topic → Queueing & drops**. Open **Quick note: queues and drops** above the quiz, or [read the separate note](ccna-queueing-quick-note.md).
+
+For the 20 new interface-reading questions, select **Practise → Topic → Interface status & duplex**, or [open the focused lesson](https://wishyourbestcode.github.io/EnglishStudy/it-troubleshooting-memory.html#interfaces). The short guide explains status, duplex, error counters and load without treating one clue as proof of a cause.
 
 ### 01. A working link shows reliability 170/255 and very light traffic. What should you investigate first?
 
@@ -2054,6 +2071,689 @@ Packets are waiting to be sent. The output does not establish a bad NIC or a dup
 **Remember:** Waiting adds delay; CRC means damage. — 대기는 지연, CRC는 손상
 
 [Cisco: switch port and interface troubleshooting](https://www.cisco.com/c/en/us/support/docs/switches/catalyst-6500-series-switches/12027-53.html) · [Cisco: latency and packet drops on Catalyst 9000](https://www.cisco.com/c/en/us/support/docs/switches/catalyst-9300-series-switches/225617-troubleshooting-network-latency-and.html)
+
+</details>
+
+### 47. Read only the first word "up" in this interface status. What does it tell you?
+
+CCNA · Foundation
+
+```text
+Practice output
+FastEthernet0/1 is up, line protocol is down
+```
+
+- **A.** Every application can communicate
+- **B.** The local physical link is detected
+- **C.** The remote port is definitely full duplex
+- **D.** The interface has no packet errors
+
+<details>
+<summary>Answer, reason and memory cue</summary>
+
+**Answer: B. The local physical link is detected**
+
+The first status describes the physical link. The separate line-protocol status is down, so the local data-link operation is not up.
+
+**Why the other choices fail:**
+
+- **A:** Application success requires more than a link.
+- **C:** No remote duplex setting is shown.
+- **D:** The status line does not report error counters.
+
+**Remember:** First status = physical link.
+
+[Cisco: show interfaces field reference](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/interface/command/ir-cr-book/ir-s4.html) · [Cisco: switch port and interface troubleshooting](https://www.cisco.com/c/en/us/support/docs/switches/catalyst-6500-series-switches/12027-53.html)
+
+</details>
+
+### 48. A user cannot connect. The Ethernet interface is enabled in configuration but shows down/down. What should you check first?
+
+CCNA · Foundation
+
+```text
+Practice output
+FastEthernet0/2 is down, line protocol is down
+Configuration check: no shutdown
+```
+
+- **A.** The browser bookmark list
+- **B.** The DNS search suffix only
+- **C.** The cable, connectors, and whether the peer port is active
+- **D.** The DHCP lease time only
+
+<details>
+<summary>Answer, reason and memory cue</summary>
+
+**Answer: C. The cable, connectors, and whether the peer port is active**
+
+There is no operational physical link. Start with the connection and both ports; the output does not identify one failed component.
+
+**Why the other choices fail:**
+
+- **A:** Bookmarks do not restore a physical link.
+- **B:** DNS does not create physical connectivity.
+- **D:** A lease setting is not the first check for down/down.
+
+**Remember:** Down/down → inspect the physical path.
+
+[Cisco: switch port and interface troubleshooting](https://www.cisco.com/c/en/us/support/docs/switches/catalyst-6500-series-switches/12027-53.html)
+
+</details>
+
+### 49. Why is this interface currently disabled?
+
+CCNA · Foundation
+
+```text
+Practice output
+FastEthernet0/3 is administratively down, line protocol is down
+Current interface configuration includes: shutdown
+```
+
+- **A.** It was disabled by configuration
+- **B.** The cable is proven to be broken
+- **C.** A duplex mismatch is proven
+- **D.** Its traffic load reached 100%
+
+<details>
+<summary>Answer, reason and memory cue</summary>
+
+**Answer: A. It was disabled by configuration**
+
+Administratively down and the shutdown command identify an intentional configuration state. Verify that the port should be enabled before changing it.
+
+**Why the other choices fail:**
+
+- **B:** A cable fault has not been demonstrated.
+- **C:** The peer duplex setting is absent.
+- **D:** No traffic load is shown.
+
+**Remember:** Administratively down → check shutdown.
+
+[Cisco: show interfaces field reference](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/interface/command/ir-cr-book/ir-s4.html) · [Cisco: switch port and interface troubleshooting](https://www.cisco.com/c/en/us/support/docs/switches/catalyst-6500-series-switches/12027-53.html)
+
+</details>
+
+### 50. Which conclusion is justified by this single status line?
+
+CCNA · Applied
+
+```text
+Practice output
+GigabitEthernet0/0/1 is up, line protocol is down
+```
+
+- **A.** The cable is definitely unplugged
+- **B.** Both ends definitely use different duplex settings
+- **C.** Port security definitely caused the failure
+- **D.** The physical link is detected, but the local line protocol is not operational
+
+<details>
+<summary>Answer, reason and memory cue</summary>
+
+**Answer: D. The physical link is detected, but the local line protocol is not operational**
+
+Up/down describes two layers. It narrows the investigation, but this line alone does not identify the cause.
+
+**Why the other choices fail:**
+
+- **A:** A simple disconnected Ethernet cable normally produces physical down.
+- **B:** Both endpoint duplex settings are needed to confirm a mismatch.
+- **C:** No security violation evidence is shown.
+
+**Remember:** Up/down is a state, not a complete diagnosis.
+
+[Cisco: show interfaces field reference](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/interface/command/ir-cr-book/ir-s4.html) · [Cisco: switch port and interface troubleshooting](https://www.cisco.com/c/en/us/support/docs/switches/catalyst-6500-series-switches/12027-53.html)
+
+</details>
+
+### 51. A port is up/up, but a website still fails. What does the status actually establish?
+
+CCNA · Foundation
+
+```text
+Practice output
+GigabitEthernet0/1 is up, line protocol is up
+```
+
+- **A.** The local link and line protocol are operational
+- **B.** The website server is healthy
+- **C.** All ACLs permit the traffic
+- **D.** Every frame on this link is error-free
+
+<details>
+<summary>Answer, reason and memory cue</summary>
+
+**Answer: A. The local link and line protocol are operational**
+
+Up/up confirms the local operational statuses. Counters and the end-to-end path still need checking when traffic fails.
+
+**Why the other choices fail:**
+
+- **B:** This output says nothing about the website service.
+- **C:** ACL permissions are not displayed.
+- **D:** An up link may still have increasing errors.
+
+**Remember:** Up/up does not prove end-to-end success.
+
+[Cisco: switch port and interface troubleshooting](https://www.cisco.com/c/en/us/support/docs/switches/catalyst-6500-series-switches/12027-53.html)
+
+</details>
+
+### 52. These are the two ends of the same directly connected 100 Mbps copper link. Which problem is confirmed?
+
+CCNA · Foundation
+
+```text
+Practice output from both ends
+SW1 FastEthernet0/1: up/up, Half-duplex, 100Mb/s
+SW2 FastEthernet0/1: up/up, Full-duplex, 100Mb/s
+```
+
+- **A.** A speed mismatch
+- **B.** A disconnected cable
+- **C.** A duplex mismatch
+- **D.** An IP-address conflict
+
+<details>
+<summary>Answer, reason and memory cue</summary>
+
+**Answer: C. A duplex mismatch**
+
+The speeds match, but one end uses half duplex and the other uses full duplex. Those two observations confirm a duplex mismatch.
+
+**Why the other choices fail:**
+
+- **A:** Both ends report 100 Mb/s.
+- **B:** Both ends report an operational link.
+- **D:** No IP addresses or duplicate-address evidence are shown.
+
+**Remember:** Half + full across one link = duplex mismatch.
+
+[Cisco: Ethernet speed and duplex negotiation](https://www.cisco.com/c/en/us/support/docs/lan-switching/ethernet/10561-3.html)
+
+</details>
+
+### 53. Is this enough to prove that the two ends have a duplex mismatch?
+
+CCNA · Applied
+
+```text
+Practice output from one end only
+FastEthernet0/4 is up, line protocol is up
+Half-duplex, 100Mb/s
+50 collisions, 0 late collisions
+```
+
+- **A.** Yes; every half-duplex link is mismatched
+- **B.** No; compare the peer duplex setting and current counter changes
+- **C.** Yes; any collision proves a mismatch
+- **D.** No; a mismatch can never occur on an up/up link
+
+<details>
+<summary>Answer, reason and memory cue</summary>
+
+**Answer: B. No; compare the peer duplex setting and current counter changes**
+
+Ordinary collisions can occur on a half-duplex link. A mismatch requires different duplex modes across the link, so check the other end.
+
+**Why the other choices fail:**
+
+- **A:** Both ends could intentionally use half duplex.
+- **C:** Ordinary half-duplex collisions alone are not proof.
+- **D:** A duplex mismatch can exist while the link remains up.
+
+**Remember:** Half duplex alone ≠ duplex mismatch.
+
+[Cisco: Ethernet speed and duplex negotiation](https://www.cisco.com/c/en/us/support/docs/lan-switching/ethernet/10561-3.html)
+
+</details>
+
+### 54. Late collisions are increasing on a 100 Mbps half-duplex copper port. What is the best next investigation?
+
+CCNA · Applied
+
+```text
+Practice measurements, one minute apart
+Late collisions: 4 → 34
+Peer duplex setting: not yet checked
+```
+
+- **A.** Change DNS because late means name lookup is slow
+- **B.** Assume the entire network is busy
+- **C.** Declare the cable disconnected without checking it
+- **D.** Compare duplex at both ends and check the physical segment
+
+<details>
+<summary>Answer, reason and memory cue</summary>
+
+**Answer: D. Compare duplex at both ends and check the physical segment**
+
+New late collisions are abnormal. Investigate duplex agreement and physical-segment problems; the counter does not identify one cause by itself.
+
+**Why the other choices fail:**
+
+- **A:** Late collisions are Ethernet events, not DNS timing.
+- **B:** No network-wide load evidence is provided.
+- **C:** The counter does not prove a disconnected cable.
+
+**Remember:** Late collisions → compare ends and inspect the segment.
+
+[Cisco: switch port and interface troubleshooting](https://www.cisco.com/c/en/us/support/docs/switches/catalyst-6500-series-switches/12027-53.html) · [Cisco: Ethernet speed and duplex negotiation](https://www.cisco.com/c/en/us/support/docs/lan-switching/ethernet/10561-3.html)
+
+</details>
+
+### 55. Which observation gives the strongest evidence of an active frame-integrity problem?
+
+CCNA · Applied
+
+```text
+Practice measurements during a failed transfer
+Full-duplex, 100Mb/s
+CRC: 10 at 10:00; 210 at 10:01
+Both endpoint duplex settings: full
+```
+
+- **A.** The interface name contains FastEthernet
+- **B.** The link supports 100 Mb/s
+- **C.** The CRC counter increased by 200 during the test
+- **D.** The device has a MAC address
+
+<details>
+<summary>Answer, reason and memory cue</summary>
+
+**Answer: C. The CRC counter increased by 200 during the test**
+
+New CRC errors mean damaged received frames were detected during the test. Inspect cable, connectors, ports and NICs; a specific failed part is not yet proven.
+
+**Why the other choices fail:**
+
+- **A:** An interface name does not demonstrate a fault.
+- **B:** Link speed is a capacity setting.
+- **D:** Every Ethernet interface normally has a MAC address.
+
+**Remember:** New CRC errors → investigate frame integrity.
+
+[Cisco: CRC troubleshooting concepts (IOS XR examples)](https://www.cisco.com/c/en/us/support/docs/routers/asr-9000-series-aggregation-services-routers/225385-troubleshoot-interface-crc-errors-on.html)
+
+</details>
+
+### 56. The collision count is 50 in both readings. What can you conclude about this one-minute interval?
+
+CCNA · Applied
+
+```text
+Practice measurements
+10:00 — 50 collisions
+10:01 — 50 collisions
+No counter clear or restart occurred between readings.
+```
+
+- **A.** No additional collisions were counted in that interval
+- **B.** Exactly 50 collisions occurred during that minute
+- **C.** The link has never had any collisions
+- **D.** The peer is definitely full duplex
+
+<details>
+<summary>Answer, reason and memory cue</summary>
+
+**Answer: A. No additional collisions were counted in that interval**
+
+Subtract the earlier reading from the later one: 50 − 50 = 0. The existing total may describe older activity.
+
+**Why the other choices fail:**
+
+- **B:** Fifty is the cumulative total, not this interval’s increase.
+- **C:** The total records previous collisions.
+- **D:** A collision total does not reveal the peer setting.
+
+**Remember:** A total is history; a change is new activity.
+
+[Cisco: show interfaces field reference](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/interface/command/ir-cr-book/ir-s4.html)
+
+</details>
+
+### 57. How many new CRC errors were counted between these two readings?
+
+CCNA · Foundation
+
+```text
+Practice measurements
+14:00 — 80 CRC
+14:01 — 125 CRC
+No counter clear or restart occurred between readings.
+```
+
+- **A.** 125
+- **B.** 205
+- **C.** 80
+- **D.** 45
+
+<details>
+<summary>Answer, reason and memory cue</summary>
+
+**Answer: D. 45**
+
+125 − 80 = 45 new CRC errors. Keep the time interval with the result so later samples can be compared fairly.
+
+**Why the other choices fail:**
+
+- **A:** 125 is the later cumulative total.
+- **B:** Adding the totals double-counts the earlier errors.
+- **C:** 80 is the earlier total.
+
+**Remember:** New errors = later − earlier.
+
+</details>
+
+### 58. The interface shows txload 1/255. Which interpretation is best?
+
+CCNA · Foundation
+
+```text
+Practice output
+BW 100000 Kbit/sec
+txload 1/255, rxload 1/255
+```
+
+- **A.** The port is transmitting at its maximum rate
+- **B.** The displayed average transmit load is very low, roughly 0.4% of the bandwidth reference
+- **C.** Exactly one packet is sent every 255 seconds
+- **D.** The output proves there have been no short traffic bursts
+
+<details>
+<summary>Answer, reason and memory cue</summary>
+
+**Answer: B. The displayed average transmit load is very low, roughly 0.4% of the bandwidth reference**
+
+1 ÷ 255 × 100 is about 0.4%. This load indicator is an average based on the bandwidth reference, so it does not describe every brief burst.
+
+**Why the other choices fail:**
+
+- **A:** A small fraction does not indicate saturation.
+- **C:** The fraction is not a packet timer.
+- **D:** A low average can hide brief peaks.
+
+**Remember:** 1/255 = light average load.
+
+[Cisco: show interfaces field reference](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/interface/command/ir-cr-book/ir-s4.html) · [Cisco: output drops and short traffic bursts](https://www.cisco.com/c/en/us/support/docs/switches/catalyst-9300-series-switches/225791-frequently-asked-questions-output.html)
+
+</details>
+
+### 59. A question offers "high throughput" as the cause solely because the output says 1000Mbps. Is that supported?
+
+CCNA · Foundation
+
+```text
+Practice output
+Full-duplex, 1000Mbps
+txload 1/255, rxload 1/255
+```
+
+- **A.** Yes; a Gigabit port is always saturated
+- **B.** Yes; 1000Mbps is the measured traffic rate
+- **C.** No; full duplex means traffic is impossible
+- **D.** No; 1000Mbps is link speed, while the load values indicate light average use
+
+<details>
+<summary>Answer, reason and memory cue</summary>
+
+**Answer: D. No; 1000Mbps is link speed, while the load values indicate light average use**
+
+Link speed describes capacity. Read traffic rates or load indicators to judge usage; the displayed averages do not support sustained heavy traffic.
+
+**Why the other choices fail:**
+
+- **A:** Capacity and utilization are different.
+- **B:** The speed line is not a measured traffic-rate counter.
+- **C:** Full duplex permits simultaneous sending and receiving.
+
+**Remember:** Speed = capacity. Load = use.
+
+[Cisco: show interfaces field reference](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/interface/command/ir-cr-book/ir-s4.html)
+
+</details>
+
+### 60. Which cause has direct supporting evidence in this switch output?
+
+CCNA · Applied
+
+```text
+Practice output
+Fa0/8 status: err-disabled
+Log: psecure-violation error detected on Fa0/8, putting Fa0/8 in err-disable state
+```
+
+- **A.** A disconnected cable
+- **B.** A port-security violation
+- **C.** A DNS timeout
+- **D.** A duplex mismatch
+
+<details>
+<summary>Answer, reason and memory cue</summary>
+
+**Answer: B. A port-security violation**
+
+The log names the port-security violation as the reason for this err-disabled event. Review the security configuration and the attached device before recovery.
+
+**Why the other choices fail:**
+
+- **A:** The recorded reason is a security violation.
+- **C:** No DNS failure is reported.
+- **D:** No mismatch is reported.
+
+**Remember:** Err-disabled needs its reason; here it is psecure-violation.
+
+[Cisco: switch port and interface troubleshooting](https://www.cisco.com/c/en/us/support/docs/switches/catalyst-6500-series-switches/12027-53.html)
+
+</details>
+
+### 61. Which command best shows the detailed operational status and error counters of FastEthernet0/1?
+
+CCNA · Foundation
+
+```text
+Practice task
+Use a supported Cisco IOS device in privileged EXEC mode.
+Inspect FastEthernet0/1 without changing its configuration.
+```
+
+- **A.** show interfaces FastEthernet0/1
+- **B.** show ip route
+- **C.** show vlan brief
+- **D.** show running-config | include hostname
+
+<details>
+<summary>Answer, reason and memory cue</summary>
+
+**Answer: A. show interfaces FastEthernet0/1**
+
+show interfaces FastEthernet0/1 displays the interface status, speed/duplex information and counters on supported IOS platforms.
+
+**Why the other choices fail:**
+
+- **B:** A route table does not provide these error counters.
+- **C:** The VLAN summary is not a detailed interface-counter report.
+- **D:** The hostname is unrelated to interface errors.
+
+**Remember:** show interfaces → status and counters.
+
+[Cisco: show interfaces field reference](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/interface/command/ir-cr-book/ir-s4.html)
+
+</details>
+
+### 62. You already know the operational duplex. Which command checks the configuration applied to this interface?
+
+CCNA · Foundation
+
+```text
+Practice task
+Cisco IOS supports the interface form of show running-config.
+Target interface: FastEthernet0/1
+Check for shutdown or explicit speed/duplex settings.
+```
+
+- **A.** show arp
+- **B.** show clock
+- **C.** show running-config interface FastEthernet0/1
+- **D.** show ip route
+
+<details>
+<summary>Answer, reason and memory cue</summary>
+
+**Answer: C. show running-config interface FastEthernet0/1**
+
+Read the interface configuration, then compare it with the operational output. Defaults may be omitted from the running configuration.
+
+**Why the other choices fail:**
+
+- **A:** ARP maps addresses and does not show the interface’s configuration block.
+- **B:** The clock does not list port settings.
+- **D:** Routes do not show shutdown or duplex configuration.
+
+**Remember:** show running-config interface → configured settings.
+
+[Cisco: switch port and interface troubleshooting](https://www.cisco.com/c/en/us/support/docs/switches/catalyst-6500-series-switches/12027-53.html) · [Cisco: Ethernet speed and duplex negotiation](https://www.cisco.com/c/en/us/support/docs/lan-switching/ethernet/10561-3.html)
+
+</details>
+
+### 63. Which read-only command helps you look for recent link changes or recorded port-disable reasons?
+
+CCNA · Foundation
+
+```text
+Practice task
+The port failed at about 09:15.
+Look for available device log messages around that time.
+```
+
+- **A.** clear counters
+- **B.** show logging
+- **C.** reload
+- **D.** shutdown
+
+<details>
+<summary>Answer, reason and memory cue</summary>
+
+**Answer: B. show logging**
+
+show logging displays available logging information. Correlate timestamps and interface names; useful messages depend on logging settings and retention.
+
+**Why the other choices fail:**
+
+- **A:** This resets counters rather than reading the event history.
+- **C:** A reload disrupts the device and is not a log-reading command.
+- **D:** Shutdown changes interface state.
+
+**Remember:** Logs connect a symptom to a time and reason.
+
+[Cisco: switch port and interface troubleshooting](https://www.cisco.com/c/en/us/support/docs/switches/catalyst-6500-series-switches/12027-53.html)
+
+</details>
+
+### 64. On a Cisco IOS switch that supports it, which command gives a compact summary of port status, VLAN, duplex and speed?
+
+CCNA · Foundation
+
+```text
+Practice task
+Compare several switch ports before opening one detailed interface report.
+```
+
+- **A.** show ip route
+- **B.** show cdp neighbors detail
+- **C.** show clock
+- **D.** show interfaces status
+
+<details>
+<summary>Answer, reason and memory cue</summary>
+
+**Answer: D. show interfaces status**
+
+show interfaces status is a switch-port summary on supported platforms. Use show interfaces for detailed counters.
+
+**Why the other choices fail:**
+
+- **A:** The routing table is not a port-status summary.
+- **B:** Neighbor details do not replace the local summary.
+- **C:** The clock does not show port states.
+
+**Remember:** Summary: show interfaces status.
+
+[Cisco: switch port and interface troubleshooting](https://www.cisco.com/c/en/us/support/docs/switches/catalyst-6500-series-switches/12027-53.html)
+
+</details>
+
+### 65. You confirmed half/full mismatch on a 100 Mbps copper link. Both endpoints support auto-negotiation. What is the best coordinated next step?
+
+CCNA · Applied
+
+```text
+Practice facts
+Both devices support auto-negotiation at the required speed.
+The site permits using auto-negotiation on both ends.
+A maintenance window is available.
+```
+
+- **A.** Force full duplex on one end and leave the other unchanged
+- **B.** Increase the bandwidth reference to repair the link
+- **C.** Set compatible auto-negotiation on both ends, then verify their operational results and new error counts
+- **D.** Disable error logging and assume the link is fixed
+
+<details>
+<summary>Answer, reason and memory cue</summary>
+
+**Answer: C. Set compatible auto-negotiation on both ends, then verify their operational results and new error counts**
+
+Use an agreed configuration on both endpoints and verify the result. Changing only one side can leave a mismatch or create a new one.
+
+**Why the other choices fail:**
+
+- **A:** A one-sided change without checking the peer can retain the problem.
+- **B:** The bandwidth reference does not fix Ethernet duplex.
+- **D:** Hiding messages does not repair the link.
+
+**Remember:** Configure both ends; verify both ends.
+
+[Cisco: Ethernet speed and duplex negotiation](https://www.cisco.com/c/en/us/support/docs/lan-switching/ethernet/10561-3.html)
+
+</details>
+
+### 66. A practice answer key labels this a disconnected cable. What is the most careful interpretation of the evidence?
+
+CCNA · Applied
+
+```text
+Study excerpt to evaluate
+GigabitEthernet0/0/1 is up, line protocol is down
+Half Duplex, 1000Mbps, media type is LX
+txload 1/255, rxload 1/255
+50 collisions, 0 late collision, 0 CRC
+The peer output and counter history are not provided.
+```
+
+- **A.** The key is questionable: physical up conflicts with a simple disconnect; check both ends before confirming a duplex mismatch
+- **B.** Cable disconnect is proven because the line protocol is down
+- **C.** Duplex mismatch is proven because every collision means mismatched settings
+- **D.** High throughput is proven because the link speed is 1000Mbps
+
+<details>
+<summary>Answer, reason and memory cue</summary>
+
+**Answer: A. The key is questionable: physical up conflicts with a simple disconnect; check both ends before confirming a duplex mismatch**
+
+The output supports an operational problem, but not one confirmed cause. Half duplex and collisions make a duplex comparison useful; the missing peer output prevents a confirmed mismatch.
+
+**Why the other choices fail:**
+
+- **B:** Line-protocol down is different from physical down.
+- **C:** Ordinary collisions can occur with correctly matched half-duplex operation.
+- **D:** The displayed average load is light; speed describes capacity.
+
+**Remember:** Read the evidence before memorizing the answer letter.
+
+[Cisco: show interfaces field reference](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/interface/command/ir-cr-book/ir-s4.html) · [Cisco: switch port and interface troubleshooting](https://www.cisco.com/c/en/us/support/docs/switches/catalyst-6500-series-switches/12027-53.html) · [Cisco: Ethernet speed and duplex negotiation](https://www.cisco.com/c/en/us/support/docs/lan-switching/ethernet/10561-3.html)
 
 </details>
 

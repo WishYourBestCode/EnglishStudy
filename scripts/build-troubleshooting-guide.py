@@ -21,6 +21,7 @@ out = [
     f"Updated {data['updated']}. **{len(data['cases'])} symptom cards, {len(data['cues'])} recall cards, and {len(data['questions'])} original practice questions.**",
     '',
     '[Read the simple queueing note](ccna-queueing-quick-note.md).' if data.get('quickNote') else '',
+    '[Read interface output in four steps](ccna-interface-reading.md).',
     '',
     'The collection adapts 22 previously discussed support patterns and adds two network study cases. It is a learning reference, not a current incident-status report. Company, location, user, server and private-address details have been removed. Product names remain to help recognition. The CCNA exercises are original study questions, not official exam questions.',
     '',
@@ -34,7 +35,7 @@ out = [
     '| **Access** | Can the user and device authenticate and obtain permission? | 권한 |',
     '| **App** | Are the application settings correct, and does the real task work? | 앱 설정 |',
     '',
-    'This is a flexible starting order. A clear fuser fault or application error may already point to a particular stage. For a Cisco interface exhibit, use **LINK → LOAD → ERRORS → COMPARE**.',
+    'This is a flexible starting order. A clear fuser fault or application error may already point to a particular stage. For a Cisco interface exhibit, read **STATUS → DUPLEX/SPEED → ERRORS → LOAD**, then compare both endpoints.',
     '',
     '### A small study routine',
     '',
@@ -80,11 +81,14 @@ ccna_count = sum(q['topic'] == 'CCNA' for q in data['questions'])
 work_count = sum(q['topic'] == 'Work tickets' for q in data['questions'])
 fcs_count = sum(q.get('focus') == 'fcs' for q in data['questions'])
 queue_count = sum(q.get('focus') == 'queue' for q in data['questions'])
+interface_count = sum(q.get('focus') == 'interface' for q in data['questions'])
 out.extend(['','## Practice questions and answer key','',f'The bank contains {ccna_count} CCNA interface questions and {work_count} applied work-ticket questions. Questions use generic examples. Expand the answer only after choosing.',''])
 if fcs_count:
     out.extend([f'For the {fcs_count} questions about FCS errors, select **Practise → Topic → FCS errors** in the interactive lesson. They also remain part of **CCNA only**. Use **All questions** to work through the entire topic or **5-question round** for a short session.',''])
 if queue_count:
     out.extend([f'For the {queue_count} short queueing questions, select **Practise → Topic → Queueing & drops**. Open **Quick note: queues and drops** above the quiz, or [read the separate note](ccna-queueing-quick-note.md).',''])
+if interface_count:
+    out.extend([f'For the {interface_count} new interface-reading questions, select **Practise → Topic → Interface status & duplex**, or [open the focused lesson](https://wishyourbestcode.github.io/EnglishStudy/it-troubleshooting-memory.html#interfaces). The short guide explains status, duplex, error counters and load without treating one clue as proof of a cause.',''])
 for n,q in enumerate(data['questions'],1):
     out.extend([f"### {n:02}. {q['prompt']}", '', q['topic']+' · '+q['level'], ''])
     if q.get('exhibit'):out.extend(['```text',q['exhibit'],'```',''])
@@ -119,3 +123,4 @@ if note:
     note_target = ROOT/'docs/ccna-queueing-quick-note.md'
     note_target.write_text('\n'.join(lines), encoding='utf-8')
     print(f'Wrote {note_target.relative_to(ROOT)}')
+

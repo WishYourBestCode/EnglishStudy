@@ -169,7 +169,7 @@
   function buildRound(nextMode = mode) {
     mode = nextMode;
     const topic = $('quiz-topic').value;
-    const candidates = data.questions.filter(q => topic === 'all' || (['fcs','queue'].includes(topic) ? q.focus === topic : q.topic === topic));
+    const candidates = data.questions.filter(q => topic === 'all' || (['fcs','queue','interface'].includes(topic) ? q.focus === topic : q.topic === topic));
     if (mode === 'review') {
       pool = candidates.filter(q => progress.answers[q.id]?.review);
     } else if (mode === 'five') {
@@ -190,6 +190,21 @@
   }
 
   function currentQuestion() { return pool[position]; }
+
+  function openInterfacePractice(nextMode = 'all', focusQuestion = false) {
+    $('quiz-topic').value = 'interface';
+    showTab('practice');
+    buildRound(nextMode);
+    $('interface-guide').open = !focusQuestion;
+    if (focusQuestion) {
+      $('quiz-card').scrollIntoView({block:'start'});
+      $('question-prompt').focus({preventScroll:true});
+    } else $('interface-guide').scrollIntoView({block:'start'});
+  }
+
+  function openLinkedTopic() {
+    if (window.location.hash === '#interfaces') openInterfacePractice('all');
+  }
 
   function renderQuestion() {
     const q = currentQuestion();
@@ -388,6 +403,7 @@
     renderStats();
     $('study-tabs').hidden = false;
     $('start-five').hidden = false;
+    $('practice-interfaces').hidden = false;
     $('save-section').hidden = false;
 
     $('study-tabs').addEventListener('click',event => {
@@ -405,6 +421,11 @@
       showTab(tabs[index],true);
     });
     $('start-five').addEventListener('click',() => { buildRound('five'); showTab('practice'); $('panel-practice').scrollIntoView({block:'start'}); });
+    $('practice-interfaces').addEventListener('click',() => openInterfacePractice('five',true));
+    $('open-interfaces').addEventListener('click',event => {
+      if (window.location.hash === '#interfaces') { event.preventDefault(); openLinkedTopic(); }
+    });
+    window.addEventListener('hashchange',openLinkedTopic);
     $('issue-search').addEventListener('input',renderCases);
     $('issue-category').addEventListener('change',renderCases);
     $('clear-search').addEventListener('click',() => { $('issue-search').value = ''; $('issue-category').value = 'all'; renderCases(); $('issue-search').focus(); });
@@ -452,6 +473,7 @@
     });
     $('cancel-reset').addEventListener('click',() => $('reset-dialog').close());
     $('confirm-reset').addEventListener('click',resetProgress);
+    openLinkedTopic();
   } catch (error) {
     $('boot-error').hidden = false;
     $('study-tabs').hidden = true;
@@ -460,3 +482,4 @@
     if (window.console) console.error('IT troubleshooting lesson failed to initialize:',error);
   }
 })();
+
