@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#174f49">
+<title>CCNA Ethernet — Simple Cheat Sheet · EnglishStudy</title>
+<link rel="stylesheet" href="study.css">
+<style>
+.lesson-page{max-width:850px}.reading-title{font-size:clamp(1.9rem,4vw,3.2rem);margin-bottom:1.4rem}.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:5px;background:var(--paper)}table{border-collapse:collapse;width:100%;font-size:.95rem}th,td{padding:10px 13px;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}thead th{background:var(--teal);color:var(--paper)}tbody th{font-weight:650}tbody tr:last-child th,tbody tr:last-child td{border-bottom:0}tbody tr:nth-child(even){background:#f1f3eb}.note{font-size:.82rem;color:var(--muted)}h2{font-size:1.5rem;font-weight:500;margin:1.5rem 0 .5rem}ul{padding-left:1.3rem;margin-top:.5rem}li+li{margin-top:.25rem}.sequence{font-weight:700;color:var(--teal)}@media(max-width:650px){th,td{padding:8px 7px;font-size:.82rem}.lesson-page{padding-top:22px}}@media print{body{background:white}.site-header,.back-link,.end-mark,.skip{display:none}.lesson-page{width:100%;max-width:none;padding:0}table{font-size:10pt}thead th{color:#111;background:#ddd}th,td{padding:6px 10px}.reading-title{font-size:23pt}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to cheat sheet</a>
+<header class="site-header"><div class="shell masthead"><a class="brand" href="index.html">EnglishStudy</a><span class="header-label"><span aria-hidden="true"></span> CCNA reference</span></div></header>
+<main class="shell lesson-page" id="main">
+<a class="back-link" href="index.html">← All lessons</a>
+<p class="eyebrow">CCNA · Network fundamentals</p>
+<h1 class="reading-title">CCNA Ethernet — Simple Cheat Sheet</h1>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Ethernet types, speed, cable and distance">
+<table aria-label="Ethernet types and specifications"><thead><tr><th scope="col">Type</th><th scope="col">Speed</th><th scope="col">Cable</th><th scope="col">Distance</th></tr></thead>
+<tbody>
+<tr><th scope="row">10BASE-T</th><td>10 Mbps</td><td>Copper</td><td>100 m</td></tr>
+<tr><th scope="row">100BASE-TX</th><td>100 Mbps</td><td>Copper</td><td>100 m</td></tr>
+<tr><th scope="row">1000BASE-T</th><td>1 Gbps</td><td>Copper</td><td>100 m</td></tr>
+<tr><th scope="row">1000BASE-SX</th><td>1 Gbps</td><td>MMF</td><td>550 m</td></tr>
+<tr><th scope="row">1000BASE-LX/LH</th><td>1 Gbps</td><td>SMF / MMF</td><td>10 km / 550 m</td></tr>
+<tr><th scope="row">1000BASE-EX</th><td>1 Gbps</td><td>SMF</td><td>40 km</td></tr>
+<tr><th scope="row">1000BASE-ZX</th><td>1 Gbps</td><td>SMF</td><td>70 km</td></tr>
+<tr><th scope="row">10GBASE-T</th><td>10 Gbps</td><td>Copper</td><td>100 m</td></tr>
+<tr><th scope="row">10GBASE-SR</th><td>10 Gbps</td><td>MMF</td><td>300–400 m</td></tr>
+<tr><th scope="row">10GBASE-LR</th><td>10 Gbps</td><td>SMF</td><td>10 km</td></tr>
+<tr><th scope="row">10GBASE-ER</th><td>10 Gbps</td><td>SMF</td><td>40 km</td></tr>
+<tr><th scope="row">10GBASE-ZR</th><td>10 Gbps</td><td>SMF</td><td>80 km</td></tr>
+</tbody></table>
+</div>
+<p class="note">Typical maximum distances with suitable cables and Cisco optics. Actual reach depends on the cable grade and transceiver; for example, 10GBASE-T at 100 m requires suitable cabling such as Cat6a, and 1000BASE-SX at 550 m requires suitable multimode fiber.</p>
+<h2>Easy memorization</h2>
+<ul>
+<li><strong>T</strong> = Twisted-pair copper → 100 m</li>
+<li><strong>S</strong> = Short → Multimode fiber</li>
+<li><strong>L</strong> = Long → 10 km</li>
+<li><strong>E</strong> = Extended → 40 km</li>
+<li><strong>Z</strong> = Extremely long → 70–80 km</li>
+</ul>
+<p><strong>MMF</strong> = Multimode fiber (short distance)<br><strong>SMF</strong> = Single-mode fiber (long distance)</p>
+<p>Just memorize: <span class="sequence">T → S → L → E → Z</span>, from shortest to longest typical reach.</p>
+</main>
+<footer class="shell end-mark">EnglishStudy · CCNA</footer>
+</body>
+</html>
