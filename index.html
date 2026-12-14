@@ -6,6 +6,29 @@
   <meta name="theme-color" content="#174f49">
   <title>EnglishStudy · Study library</title>
   <link rel="stylesheet" href="study.css">
+  <style>
+    .subject-groups{display:grid;gap:12px;margin:18px 0}
+    .subject-group{border:1px solid var(--line);border-radius:6px;background:var(--paper);overflow:hidden;scroll-margin-top:16px}
+    .subject-group>summary{position:relative;display:grid;gap:4px;padding:20px 54px 20px 24px;cursor:pointer;list-style:none}
+    .subject-group>summary::-webkit-details-marker{display:none}
+    .subject-group>summary:hover{background:#edf1e8}
+    .subject-group>summary:focus-visible{outline-offset:-4px}
+    .group-name{display:flex;align-items:baseline;flex-wrap:wrap;gap:12px;font:500 1.8rem/1.2 var(--serif);letter-spacing:-.035em;color:var(--teal)}
+    .group-count{font:600 .79rem/1.3 var(--sans);letter-spacing:0;color:var(--muted)}
+    .group-description{color:var(--muted);font-size:.9rem}
+    .group-chevron{position:absolute;right:26px;top:50%;width:10px;height:10px;border-right:2px solid var(--teal);border-bottom:2px solid var(--teal);transform:translateY(-70%) rotate(45deg)}
+    .subject-group[open]>summary{border-bottom:1px solid var(--line)}
+    .subject-group[open] .group-chevron{transform:translateY(-20%) rotate(225deg)}
+    .group-content{padding:4px 20px 12px}
+    .subgroup-title{font:650 .95rem/1.4 var(--sans);color:var(--teal);margin:20px 0 0}
+    .group-content .cards{margin:12px 0;gap:12px}
+    .group-content .card{padding:16px 18px}
+    .group-content .card h3{font-size:clamp(1.25rem,2.3vw,1.6rem);margin:14px 0 6px}
+    .group-content .card p{margin-bottom:14px;font-size:.88rem}
+    .group-content .card-top{flex-wrap:wrap;gap:6px}
+    .group-content .folio{white-space:normal}
+    @media(max-width:650px){.subject-group>summary{padding:16px 40px 16px 16px}.group-name{font-size:1.5rem}.group-chevron{right:18px}.group-content{padding:2px 12px 10px}.group-content .card{padding:14px}}
+  </style>
 </head>
 <body>
   <a class="skip" href="#main">Skip to lessons</a>
@@ -21,127 +44,167 @@
   <main id="main" class="shell library">
     <div class="intro">
       <p class="eyebrow">The study collection</p>
-      <h1>My English library<span class="dot">.</span></h1>
-      <p class="intro-copy">Build your IELTS Reading and Writing skills, practise workplace English, or work through IT support and CCNA command labs.</p>
+      <h1>My study library<span class="dot">.</span></h1>
+      <p class="intro-copy">Choose a category to open your English, CCNA or IT support lessons.</p>
     </div>
     <section class="collection" aria-labelledby="shelf-title">
-      <div class="shelf-heading"><h2 id="shelf-title">Lesson shelf</h2><span id="lesson-count" class="count">19 lessons</span></div>
-      <div class="cards" id="lessons">
-        <article class="card" data-subject="Workplace English">
-          <span class="card-top"><span class="tag">Workday English · Volume 01</span><span class="folio" aria-hidden="true">40 examples · Dec 1–13</span></span>
-          <h3><a class="card-title" href="writing-review-2026-12-01-to-13.html">My writing review — December 1–13, 2026</a></h3>
-          <p>Compare original writing with corrected English. Review 16 confirmed work-hour messages and 24 supplemental daytime-session examples, with anonymized details and a hide-corrections practice mode.</p>
-          <a class="open-lesson" href="writing-review-2026-12-01-to-13.html">Practice my writing <span aria-hidden="true">→</span></a>
-        </article>
-        <article class="card" data-subject="CCNA">
-          <span class="card-top"><span class="tag">CCNA · Ethernet</span><span class="folio" aria-hidden="true">12 types · Quick reference</span></span>
-          <h3><a class="card-title" href="ccna-ethernet-cheat-sheet.html">Ethernet — Simple Cheat Sheet</a></h3>
-          <p>One simple table for copper and fiber Ethernet speeds, cable types and distances. Remember T → S → L → E → Z.</p>
-          <a class="open-lesson" href="ccna-ethernet-cheat-sheet.html">Open cheat sheet <span aria-hidden="true">→</span></a>
-        </article>
-        <article class="card" data-subject="CCNA">
-          <span class="card-top"><span class="tag">CCNA · Firewall &amp; ACL</span><span class="folio" aria-hidden="true">20 scenarios · 29 commands</span></span>
-          <h3><a class="card-title" href="ccna-firewall-acl.html">Firewall &amp; ACL command practice</a></h3>
-          <p>Learn source and destination rules, wildcard masks and traffic direction. Type Cisco commands, review your most common mistakes by topic, and keep your notes and history with Excel backups.</p>
-          <a class="open-lesson" href="ccna-firewall-acl.html" aria-label="Open the 20 firewall and ACL command practice scenarios">Study the commands &amp; practise <span aria-hidden="true">→</span></a>
-        </article>
-        <article class="card" data-subject="CCNA">
-          <span class="card-top"><span class="tag">CCNA · Switching</span><span class="folio" aria-hidden="true">8 topics · 32 questions</span></span>
-          <h3><a class="card-title" href="ccna-switching.html">Switching: understand the rule</a></h3>
-          <p>Short memory notes for MAC learning, flooding, VLANs, STP, EtherChannel and switch security. Practise choose-two questions, read switch tables, type verification commands and revisit your mistakes.</p>
-          <a class="open-lesson" href="ccna-switching.html" aria-label="Open short CCNA switching notes and practice questions">Learn a rule &amp; practise <span aria-hidden="true">→</span></a>
-        </article>
-        <article class="card" data-subject="IT support and CCNA">
-          <span class="card-top"><span class="tag">IT support · CCNA</span><span class="folio" aria-hidden="true">24 cases · 66 questions</span></span>
-          <h3><a class="card-title" href="it-troubleshooting-memory.html">Recognize, reason, remember</a></h3>
-          <p>Read interface output step by step, then try 20 new status and duplex questions. Review queueing, errors and familiar support symptoms, with saved mistakes and progress backups.</p>
-          <a href="it-troubleshooting-memory.html#interfaces">New: interface status &amp; duplex →</a>
-          <a class="open-lesson" href="it-troubleshooting-memory.html" aria-label="Open the IT troubleshooting memory guide and CCNA quiz">Find a clue &amp; practise <span aria-hidden="true">→</span></a>
-        </article>
-        <article class="card" data-subject="CCNA">
-          <span class="card-top"><span class="tag">CCNA · Command lab</span><span class="folio" aria-hidden="true">30 scenarios</span></span>
-          <h3><a class="card-title" href="ccna-cdp-lldp.html">CDP &amp; LLDP command lab</a></h3>
-          <p>Read a network scenario and type the Cisco commands. Practise global and interface settings, discovery in both directions, and neighbor verification with realistic prompts and saved progress.</p>
-          <a class="open-lesson" href="ccna-cdp-lldp.html" aria-label="Open the interactive CDP and LLDP command practice lab">Start a command lab <span aria-hidden="true">→</span></a>
-        </article>
-        <article class="card card-writing" data-subject="Workplace English">
-          <span class="card-top"><span class="tag">Business English · Typing</span><span class="folio" aria-hidden="true">70 words</span></span>
-          <h3><a class="card-title" href="hr-conference-typing.html">Annual HR conference email</a></h3>
-          <p>Practise a professional email in full or sentence by sentence. Build spelling accuracy, learn useful workplace expressions, and track typing speed and mistakes.</p>
-          <a class="open-lesson" href="hr-conference-typing.html" aria-label="Open the annual HR conference email typing test">Start typing <span aria-hidden="true">→</span></a>
-        </article>
-        <article class="card card-vocabulary" data-subject="IELTS reading vocabulary">
-          <span class="card-top"><span class="tag">IELTS Reading Vocabulary</span><span class="folio" aria-hidden="true">661 entries</span></span>
-          <h3><a class="card-title" href="ielts-reading-vocabulary.html">IELTS reading words &amp; phrases</a></h3>
-          <p>Study English and Korean meanings from the Academic and General Training reading texts. Practise sentence blanks, try definition quizzes, and revisit saved mistakes.</p>
-          <a class="open-lesson" href="ielts-reading-vocabulary.html" aria-label="Open the IELTS Reading vocabulary list and quizzes">Study the new word list <span aria-hidden="true">→</span></a>
-        </article>
-        <article class="card" data-subject="IT support">
-          <span class="card-top"><span class="tag">IT support</span><span class="folio" aria-hidden="true">110 commands</span></span>
-          <h3><a class="card-title" href="lessons/it-support/windows-cmd-powershell.html">Windows, CMD &amp; PowerShell</a></h3>
-          <p>Start with 20 essential commands, search 110 practical examples, and follow 8 troubleshooting paths. Practise with 30 questions and revisit your mistakes.</p>
-          <a class="open-lesson" href="lessons/it-support/windows-cmd-powershell.html" aria-label="Open the Windows CMD and PowerShell IT support guide">Learn &amp; practise <span aria-hidden="true">→</span></a>
-        </article>
-        <article class="card card-writing" data-subject="IELTS writing">
-          <span class="card-top"><span class="tag">IELTS Writing Task 1</span><span class="folio" aria-hidden="true">100 core patterns</span></span>
-          <h3><a class="card-title" href="ielts-chart-sentences.html">Chart sentence patterns</a></h3>
-          <p>Learn core sentences and common chart vocabulary beside simple examples. Type the key phrases, recall complete sentences, and revisit your mistakes across 1,000 practice sentences.</p>
-          <a class="open-lesson" href="ielts-chart-sentences.html" aria-label="Open the chart sentence pattern list and typing practice">Learn &amp; practise <span aria-hidden="true">→</span></a>
-        </article>
-        <article class="card" data-subject="IELTS reading">
-          <span class="card-top"><span class="tag">IELTS Reading</span><span class="folio" aria-hidden="true">240 questions</span></span>
-          <h3><a class="card-title" href="ielts-reading.html">IELTS Reading practice</a></h3>
-          <p>Four Academic tests and two General Training tests. Read the original passages and diagrams, save your answers, and check them against the source keys.</p>
-          <a class="open-lesson" href="ielts-reading.html" aria-label="Open IELTS Reading practice">Practise Reading <span aria-hidden="true">→</span></a>
-        </article>
-        <article class="card card-writing" data-subject="IELTS writing">
-          <span class="card-top"><span class="tag">IELTS Writing</span><span class="folio" aria-hidden="true">12 tasks</span></span>
-          <h3><a class="card-title" href="ielts-writing.html">IELTS Writing practice</a></h3>
-          <p>Task 1 and Task 2 from all six tests, with the original charts and prompts. Write with a live word count, save drafts, and review the supplied samples.</p>
-          <a class="open-lesson" href="ielts-writing.html" aria-label="Open IELTS Writing practice">Practise Writing <span aria-hidden="true">→</span></a>
-        </article>
-        <article class="card" data-subject="IT support">
-          <span class="card-top"><span class="tag">IT support</span><span class="folio" aria-hidden="true">Reference</span></span>
-          <h3><a class="card-title" href="lessons/it-support/windows-domain-dns.html">Windows domain &amp; DNS</a></h3>
-          <p>Find domain controllers, check DNS and refresh Group Policy. Search 15 commands, copy examples and understand Hybrid node types.</p>
-          <a class="open-lesson" href="lessons/it-support/windows-domain-dns.html" aria-label="Open the Windows domain and DNS command reference">Open reference <span aria-hidden="true">→</span></a>
-        </article>
-        <article class="card card-vocabulary" data-subject="Workplace English">
-          <span class="card-top"><span class="tag">Business &amp; IT English</span></span>
-          <h3><a class="card-title" href="workplace-english.html">300 workplace English phrases</a></h3>
-          <p>Fill in simple prepositions and verb forms. Get instant explanations and practise your mistakes again.</p>
-          <a class="open-lesson" href="workplace-english.html" aria-label="Open the 300 workplace English phrases quiz">Start quick quiz</a>
-        </article>
-        <article class="card card-writing" data-subject="IELTS writing">
-          <span class="card-top"><span class="tag">IELTS writing</span><span class="folio" aria-hidden="true">01</span></span>
-          <h3><a class="card-title" href="ai-and-jobs.html">AI and the job market</a></h3>
-          <p>Study a four-paragraph opinion essay about job losses and new career opportunities.</p>
-          <a class="open-lesson" href="ai-and-jobs.html" aria-label="Read the essay about AI and the job market">Read essay <span aria-hidden="true">→</span></a>
-        </article>
-        <article class="card card-vocabulary" data-subject="Vocabulary">
-          <span class="card-top"><span class="tag">Vocabulary</span><span class="folio" aria-hidden="true">02</span></span>
-          <h3><a class="card-title" href="vocabulary.html">500 pairing phrases</a></h3>
-          <p>Practise natural word combinations with the interactive paragraph quiz.</p>
-          <a class="open-lesson" href="vocabulary.html" aria-label="Open the 500 pairing phrases quiz">Open quiz <span aria-hidden="true">→</span></a>
-        </article>
-        <article class="card card-writing" data-subject="IELTS writing">
-          <span class="card-top"><span class="tag">IELTS writing</span><span class="folio" aria-hidden="true">03</span></span>
-          <h3><a class="card-title" href="job-satisfaction-typing.html">Job satisfaction or a high salary?</a></h3>
-          <p>Type the model essay paragraph by paragraph or in full, with live feedback on accuracy and speed.</p>
-          <a class="open-lesson" href="job-satisfaction-typing.html" aria-label="Open job satisfaction essay typing test">Start typing <span aria-hidden="true">→</span></a>
-        </article>
-        <article class="card card-writing" data-subject="IELTS writing">
-          <span class="card-top"><span class="tag">IELTS Writing Task 1</span><span class="folio" aria-hidden="true">05</span></span>
-          <h3><a class="card-title" href="land-degradation-typing.html">Land degradation</a></h3>
-          <p>Practise a simple pie-chart report with clear comparisons, four paragraphs, and live accuracy and speed feedback.</p>
-          <a class="open-lesson" href="land-degradation-typing.html" aria-label="Open land degradation IELTS Task 1 typing practice">Start typing <span aria-hidden="true">→</span></a>
-        </article>
-        <article class="card card-writing" data-subject="IELTS writing">
-          <span class="card-top"><span class="tag">IELTS Writing Task 1</span><span class="folio" aria-hidden="true">04</span></span>
-          <h3><a class="card-title" href="ielts-task-1-typing.html">Working from home</a></h3>
-          <p>Review a table and type the model report paragraph by paragraph, with instant accuracy and speed feedback.</p>
-          <a class="open-lesson" href="ielts-task-1-typing.html" aria-label="Open the working from home IELTS Task 1 typing practice">Start typing <span aria-hidden="true">→</span></a>
-        </article>
+      <div class="shelf-heading"><h2 id="shelf-title">Study categories</h2><span id="lesson-count" class="count">19 lessons</span></div>
+      <div class="subject-groups" id="lessons">
+        <details class="subject-group" id="english">
+          <summary>
+            <span class="group-name">English<span class="group-count">12 lessons</span></span>
+            <span class="group-description">Workplace writing, IELTS and vocabulary</span>
+            <span class="group-chevron" aria-hidden="true"></span>
+          </summary>
+          <div class="group-content">
+            <h3 class="subgroup-title">Workplace English &amp; writing reviews</h3>
+            <div class="cards">
+              <article class="card" data-subject="Workplace English">
+                <span class="card-top"><span class="tag">Workday English · Volume 01</span><span class="folio" aria-hidden="true">40 examples · Dec 1–13</span></span>
+                <h3><a class="card-title" href="writing-review-2026-12-01-to-13.html">My writing review — December 1–13, 2026</a></h3>
+                <p>Compare original writing with corrected English. Review 16 confirmed work-hour messages and 24 supplemental daytime-session examples, with anonymized details and a hide-corrections practice mode.</p>
+                <a class="open-lesson" href="writing-review-2026-12-01-to-13.html">Practice my writing <span aria-hidden="true">→</span></a>
+              </article>
+              <article class="card card-writing" data-subject="Workplace English">
+                <span class="card-top"><span class="tag">Business English · Typing</span><span class="folio" aria-hidden="true">70 words</span></span>
+                <h3><a class="card-title" href="hr-conference-typing.html">Annual HR conference email</a></h3>
+                <p>Practise a professional email in full or sentence by sentence. Build spelling accuracy, learn useful workplace expressions, and track typing speed and mistakes.</p>
+                <a class="open-lesson" href="hr-conference-typing.html" aria-label="Open the annual HR conference email typing test">Start typing <span aria-hidden="true">→</span></a>
+              </article>
+              <article class="card card-vocabulary" data-subject="Workplace English">
+                <span class="card-top"><span class="tag">Business &amp; IT English</span></span>
+                <h3><a class="card-title" href="workplace-english.html">300 workplace English phrases</a></h3>
+                <p>Fill in simple prepositions and verb forms. Get instant explanations and practise your mistakes again.</p>
+                <a class="open-lesson" href="workplace-english.html" aria-label="Open the 300 workplace English phrases quiz">Start quick quiz</a>
+              </article>
+            </div>
+            <h3 class="subgroup-title">IELTS Reading &amp; vocabulary</h3>
+            <div class="cards">
+              <article class="card card-vocabulary" data-subject="IELTS reading vocabulary">
+                <span class="card-top"><span class="tag">IELTS Reading Vocabulary</span><span class="folio" aria-hidden="true">661 entries</span></span>
+                <h3><a class="card-title" href="ielts-reading-vocabulary.html">IELTS reading words &amp; phrases</a></h3>
+                <p>Study English and Korean meanings from the Academic and General Training reading texts. Practise sentence blanks, try definition quizzes, and revisit saved mistakes.</p>
+                <a class="open-lesson" href="ielts-reading-vocabulary.html" aria-label="Open the IELTS Reading vocabulary list and quizzes">Study the new word list <span aria-hidden="true">→</span></a>
+              </article>
+              <article class="card" data-subject="IELTS reading">
+                <span class="card-top"><span class="tag">IELTS Reading</span><span class="folio" aria-hidden="true">240 questions</span></span>
+                <h3><a class="card-title" href="ielts-reading.html">IELTS Reading practice</a></h3>
+                <p>Four Academic tests and two General Training tests. Read the original passages and diagrams, save your answers, and check them against the source keys.</p>
+                <a class="open-lesson" href="ielts-reading.html" aria-label="Open IELTS Reading practice">Practise Reading <span aria-hidden="true">→</span></a>
+              </article>
+              <article class="card card-vocabulary" data-subject="Vocabulary">
+                <span class="card-top"><span class="tag">Vocabulary</span><span class="folio" aria-hidden="true">02</span></span>
+                <h3><a class="card-title" href="vocabulary.html">500 pairing phrases</a></h3>
+                <p>Practise natural word combinations with the interactive paragraph quiz.</p>
+                <a class="open-lesson" href="vocabulary.html" aria-label="Open the 500 pairing phrases quiz">Open quiz <span aria-hidden="true">→</span></a>
+              </article>
+            </div>
+            <h3 class="subgroup-title">IELTS Writing &amp; typing</h3>
+            <div class="cards">
+              <article class="card card-writing" data-subject="IELTS writing">
+                <span class="card-top"><span class="tag">IELTS Writing Task 1</span><span class="folio" aria-hidden="true">100 core patterns</span></span>
+                <h3><a class="card-title" href="ielts-chart-sentences.html">Chart sentence patterns</a></h3>
+                <p>Learn core sentences and common chart vocabulary beside simple examples. Type the key phrases, recall complete sentences, and revisit your mistakes across 1,000 practice sentences.</p>
+                <a class="open-lesson" href="ielts-chart-sentences.html" aria-label="Open the chart sentence pattern list and typing practice">Learn &amp; practise <span aria-hidden="true">→</span></a>
+              </article>
+              <article class="card card-writing" data-subject="IELTS writing">
+                <span class="card-top"><span class="tag">IELTS Writing</span><span class="folio" aria-hidden="true">12 tasks</span></span>
+                <h3><a class="card-title" href="ielts-writing.html">IELTS Writing practice</a></h3>
+                <p>Task 1 and Task 2 from all six tests, with the original charts and prompts. Write with a live word count, save drafts, and review the supplied samples.</p>
+                <a class="open-lesson" href="ielts-writing.html" aria-label="Open IELTS Writing practice">Practise Writing <span aria-hidden="true">→</span></a>
+              </article>
+              <article class="card card-writing" data-subject="IELTS writing">
+                <span class="card-top"><span class="tag">IELTS writing</span><span class="folio" aria-hidden="true">01</span></span>
+                <h3><a class="card-title" href="ai-and-jobs.html">AI and the job market</a></h3>
+                <p>Study a four-paragraph opinion essay about job losses and new career opportunities.</p>
+                <a class="open-lesson" href="ai-and-jobs.html" aria-label="Read the essay about AI and the job market">Read essay <span aria-hidden="true">→</span></a>
+              </article>
+              <article class="card card-writing" data-subject="IELTS writing">
+                <span class="card-top"><span class="tag">IELTS writing</span><span class="folio" aria-hidden="true">03</span></span>
+                <h3><a class="card-title" href="job-satisfaction-typing.html">Job satisfaction or a high salary?</a></h3>
+                <p>Type the model essay paragraph by paragraph or in full, with live feedback on accuracy and speed.</p>
+                <a class="open-lesson" href="job-satisfaction-typing.html" aria-label="Open job satisfaction essay typing test">Start typing <span aria-hidden="true">→</span></a>
+              </article>
+              <article class="card card-writing" data-subject="IELTS writing">
+                <span class="card-top"><span class="tag">IELTS Writing Task 1</span><span class="folio" aria-hidden="true">05</span></span>
+                <h3><a class="card-title" href="land-degradation-typing.html">Land degradation</a></h3>
+                <p>Practise a simple pie-chart report with clear comparisons, four paragraphs, and live accuracy and speed feedback.</p>
+                <a class="open-lesson" href="land-degradation-typing.html" aria-label="Open land degradation IELTS Task 1 typing practice">Start typing <span aria-hidden="true">→</span></a>
+              </article>
+              <article class="card card-writing" data-subject="IELTS writing">
+                <span class="card-top"><span class="tag">IELTS Writing Task 1</span><span class="folio" aria-hidden="true">04</span></span>
+                <h3><a class="card-title" href="ielts-task-1-typing.html">Working from home</a></h3>
+                <p>Review a table and type the model report paragraph by paragraph, with instant accuracy and speed feedback.</p>
+                <a class="open-lesson" href="ielts-task-1-typing.html" aria-label="Open the working from home IELTS Task 1 typing practice">Start typing <span aria-hidden="true">→</span></a>
+              </article>
+            </div>
+          </div>
+        </details>
+        <details class="subject-group" id="ccna">
+          <summary>
+            <span class="group-name">CCNA<span class="group-count">4 lessons</span></span>
+            <span class="group-description">Networking fundamentals, cheat sheets and command labs</span>
+            <span class="group-chevron" aria-hidden="true"></span>
+          </summary>
+          <div class="group-content">
+            <div class="cards">
+              <article class="card" data-subject="CCNA">
+                <span class="card-top"><span class="tag">CCNA · Ethernet</span><span class="folio" aria-hidden="true">12 types · Quick reference</span></span>
+                <h3><a class="card-title" href="ccna-ethernet-cheat-sheet.html">Ethernet — Simple Cheat Sheet</a></h3>
+                <p>One simple table for copper and fiber Ethernet speeds, cable types and distances. Remember T → S → L → E → Z.</p>
+                <a class="open-lesson" href="ccna-ethernet-cheat-sheet.html">Open cheat sheet <span aria-hidden="true">→</span></a>
+              </article>
+              <article class="card" data-subject="CCNA">
+                <span class="card-top"><span class="tag">CCNA · Firewall &amp; ACL</span><span class="folio" aria-hidden="true">20 scenarios · 29 commands</span></span>
+                <h3><a class="card-title" href="ccna-firewall-acl.html">Firewall &amp; ACL command practice</a></h3>
+                <p>Learn source and destination rules, wildcard masks and traffic direction. Type Cisco commands, review your most common mistakes by topic, and keep your notes and history with Excel backups.</p>
+                <a class="open-lesson" href="ccna-firewall-acl.html" aria-label="Open the 20 firewall and ACL command practice scenarios">Study the commands &amp; practise <span aria-hidden="true">→</span></a>
+              </article>
+              <article class="card" data-subject="CCNA">
+                <span class="card-top"><span class="tag">CCNA · Switching</span><span class="folio" aria-hidden="true">8 topics · 32 questions</span></span>
+                <h3><a class="card-title" href="ccna-switching.html">Switching: understand the rule</a></h3>
+                <p>Short memory notes for MAC learning, flooding, VLANs, STP, EtherChannel and switch security. Practise choose-two questions, read switch tables, type verification commands and revisit your mistakes.</p>
+                <a class="open-lesson" href="ccna-switching.html" aria-label="Open short CCNA switching notes and practice questions">Learn a rule &amp; practise <span aria-hidden="true">→</span></a>
+              </article>
+              <article class="card" data-subject="CCNA">
+                <span class="card-top"><span class="tag">CCNA · Command lab</span><span class="folio" aria-hidden="true">30 scenarios</span></span>
+                <h3><a class="card-title" href="ccna-cdp-lldp.html">CDP &amp; LLDP command lab</a></h3>
+                <p>Read a network scenario and type the Cisco commands. Practise global and interface settings, discovery in both directions, and neighbor verification with realistic prompts and saved progress.</p>
+                <a class="open-lesson" href="ccna-cdp-lldp.html" aria-label="Open the interactive CDP and LLDP command practice lab">Start a command lab <span aria-hidden="true">→</span></a>
+              </article>
+            </div>
+          </div>
+        </details>
+        <details class="subject-group" id="it-support">
+          <summary>
+            <span class="group-name">IT Support<span class="group-count">3 lessons</span></span>
+            <span class="group-description">Windows, PowerShell, DNS and troubleshooting</span>
+            <span class="group-chevron" aria-hidden="true"></span>
+          </summary>
+          <div class="group-content">
+            <div class="cards">
+              <article class="card" data-subject="IT support and CCNA">
+                <span class="card-top"><span class="tag">IT support · CCNA</span><span class="folio" aria-hidden="true">24 cases · 66 questions</span></span>
+                <h3><a class="card-title" href="it-troubleshooting-memory.html">Recognize, reason, remember</a></h3>
+                <p>Read interface output step by step, then try 20 new status and duplex questions. Review queueing, errors and familiar support symptoms, with saved mistakes and progress backups.</p>
+                <a href="it-troubleshooting-memory.html#interfaces">New: interface status &amp; duplex →</a>
+                <a class="open-lesson" href="it-troubleshooting-memory.html" aria-label="Open the IT troubleshooting memory guide and CCNA quiz">Find a clue &amp; practise <span aria-hidden="true">→</span></a>
+              </article>
+              <article class="card" data-subject="IT support">
+                <span class="card-top"><span class="tag">IT support</span><span class="folio" aria-hidden="true">110 commands</span></span>
+                <h3><a class="card-title" href="lessons/it-support/windows-cmd-powershell.html">Windows, CMD &amp; PowerShell</a></h3>
+                <p>Start with 20 essential commands, search 110 practical examples, and follow 8 troubleshooting paths. Practise with 30 questions and revisit your mistakes.</p>
+                <a class="open-lesson" href="lessons/it-support/windows-cmd-powershell.html" aria-label="Open the Windows CMD and PowerShell IT support guide">Learn &amp; practise <span aria-hidden="true">→</span></a>
+              </article>
+              <article class="card" data-subject="IT support">
+                <span class="card-top"><span class="tag">IT support</span><span class="folio" aria-hidden="true">Reference</span></span>
+                <h3><a class="card-title" href="lessons/it-support/windows-domain-dns.html">Windows domain &amp; DNS</a></h3>
+                <p>Find domain controllers, check DNS and refresh Group Policy. Search 15 commands, copy examples and understand Hybrid node types.</p>
+                <a class="open-lesson" href="lessons/it-support/windows-domain-dns.html" aria-label="Open the Windows domain and DNS command reference">Open reference <span aria-hidden="true">→</span></a>
+              </article>
+            </div>
+          </div>
+        </details>
       </div>
     </section>
   </main>
