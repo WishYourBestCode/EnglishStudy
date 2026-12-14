@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#174f49">
+<title>Ethernet errors &amp; collisions · EnglishStudy</title>
+<link rel="stylesheet" href="study.css">
+<style>
+.lesson-page{max-width:950px}.reading-title{font-size:clamp(2rem,4.8vw,3.4rem);margin-bottom:16px}.answer{font-size:1.12rem}.memory{font-weight:650;color:var(--teal)}.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:6px;background:var(--paper)}table{width:100%;border-collapse:collapse;font-size:.94rem}th,td{padding:11px 13px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}thead th{background:var(--teal);color:var(--paper)}tbody th{width:22%;font-weight:650}tbody tr:nth-child(even){background:#f1f3eb}tbody tr:last-child>*{border:0}.late>*{background:#e2eee4;color:#174f49}.timing{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:18px;margin:18px 0}.axis{display:flex;margin-top:26px;position:relative}.axis>div{width:50%;padding:14px 10px;text-align:center;font-weight:650;font-size:.9rem}.normal{background:#e2eee4;border:1px solid #7e9b89;border-radius:4px 0 0 4px}.late-window{background:#f7e4de;border:1px solid #ba8576;border-left:0;border-radius:0 4px 4px 0}.boundary{position:absolute;left:50%;top:-24px;transform:translateX(-50%);font-weight:700;font-size:.83rem;white-space:nowrap}.axis-labels{display:flex;justify-content:space-between;font-size:.75rem;color:var(--muted);margin-top:6px}.note{font-size:.82rem;color:var(--muted)}h2{font-size:1.6rem;font-weight:500;margin:25px 0 10px}code{font-family:Consolas,monospace}.command{background:#183b35;color:#fffdf7;border-radius:5px;padding:12px 16px;overflow-x:auto}details.practice{background:var(--paper);border:1px solid var(--line);border-radius:5px;margin:10px 0;padding:12px 15px}details.practice summary{font-weight:650}details.practice p{margin-bottom:0;color:var(--teal)}@media(max-width:650px){table{min-width:580px}th,td{padding:9px;font-size:.84rem}.lesson-page{padding-top:24px}.timing{padding:12px}.axis>div{font-size:.78rem}}@media print{.site-header,.back-link,.skip,.end-mark{display:none}.lesson-page{width:100%;max-width:none;padding:0}table{min-width:0;font-size:10pt}tr{break-inside:avoid}}
+</style>
+</head>
+<body><a class="skip" href="#main">Skip to reference</a>
+<header class="site-header"><div class="shell masthead"><a class="brand" href="index.html">EnglishStudy</a><span class="header-label"><span aria-hidden="true"></span> CCNA reference</span></div></header>
+<main class="shell lesson-page" id="main">
+<a class="back-link" href="index.html#ccna">← CCNA lessons</a>
+<p class="eyebrow">CCNA · Network fundamentals</p>
+<h1 class="reading-title">Ethernet errors &amp; collisions</h1>
+<p class="answer"><strong>Exam clue:</strong> Two devices transmit at the same time, and the collision is detected after the first 64 bytes. Which counter increases? <strong>Late collision.</strong></p>
+<div class="timing" role="img" aria-label="On 10 or 100 Mbps half-duplex Ethernet, the normal collision window is the first 64 bytes of transmission; a collision detected later is a late collision.">
+<div class="axis"><span class="boundary">64 bytes</span><div class="normal">Normal collision</div><div class="late-window">Late collision</div></div>
+<div class="axis-labels"><span>Start of frame</span><span>Transmission continues</span></div>
+<p class="note">Timing diagram for traditional 10/100 Mbps half-duplex Ethernet (512 bit-times). Full-duplex Ethernet should not experience collisions.</p>
+</div>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Ethernet interface error counters"><table><thead><tr><th scope="col">Counter</th><th scope="col">How to recognize it</th><th scope="col">What to check</th></tr></thead><tbody>
+<tr><th scope="row">Collision</th><td>Two devices transmit at once, within the collision window.</td><td>Normal on shared half-duplex Ethernet; unexpected on full duplex.</td></tr>
+<tr class="late"><th scope="row">Late collision</th><td>Collision detected after the first 64 bytes (10/100 Mbps half duplex).</td><td>Check duplex mismatch and excessive cable/segment length.</td></tr>
+<tr><th scope="row">Excessive collision</th><td>16 consecutive failed attempts to transmit a frame due to collisions.</td><td>Check half-duplex congestion or duplex mismatch.</td></tr>
+<tr><th scope="row">CRC / FCS</th><td>The received frame fails its integrity check.</td><td>Check cables, ports, optics and duplex settings.</td></tr>
+<tr><th scope="row">Runt</th><td>Frame shorter than 64 bytes; often a bad FCS as well.</td><td>Check collisions, duplex and physical faults.</td></tr>
+<tr><th scope="row">Giant</th><td>Frame larger than allowed (normally 1518 bytes untagged).</td><td>Check MTU/frame-size settings and faulty devices.</td></tr>
+<tr><th scope="row">Input errors</th><td>Aggregate counter of receive-side errors.</td><td>Check the individual CRC, runt, giant and other counters.</td></tr>
+<tr><th scope="row">Output drops</th><td>Packets discarded before transmission, commonly because the output queue is full.</td><td>Check congestion, traffic bursts and link utilization.</td></tr>
+</tbody></table></div>
+<p class="note">Counter definitions vary by platform; some Cisco runt and giant counters also require an invalid FCS. Tagged and jumbo frames can have larger permitted sizes. A single counter does not establish a root cause.</p>
+<p class="memory">Remember: collision = same time; late = after 64 bytes; runt = too small; giant = too big; CRC = damaged.</p>
+<h2>Check on a Cisco switch</h2>
+<pre class="command"><code>show interfaces
+show interfaces counters errors</code></pre>
+<p>Compare counters over time and check speed and duplex on both ends. Command availability varies by platform.</p>
+<h2>Quick recall</h2>
+<details class="practice"><summary>Collision detected after 64 bytes?</summary><p>Late collision (traditional 10/100 Mbps half duplex).</p></details>
+<details class="practice"><summary>A received frame is 50 bytes long and has a bad FCS?</summary><p>Runt.</p></details>
+<details class="practice"><summary>A received frame has a failed integrity check?</summary><p>CRC / FCS error.</p></details>
+<p class="note">Reference: <a href="https://www.cisco.com/c/en/us/support/docs/switches/catalyst-6500-series-switches/12027-53.html">Cisco — Troubleshoot Switch Port and Interface Problems</a>.</p>
+<p><a href="ccna-ethernet-cheat-sheet.html">Ethernet speeds &amp; distances cheat sheet →</a></p>
+</main><footer class="shell end-mark">EnglishStudy · CCNA</footer></body></html>
