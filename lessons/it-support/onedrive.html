@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OneDrive &amp; SharePoint | IT Support · EnglishStudy</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f8f6ef;color:#25332f;font:1rem/1.6 system-ui,sans-serif}main{width:min(820px,92%);margin:2rem auto 5rem}a{color:#174f49;text-underline-offset:4px}h1,h2{font:normal clamp(2.3rem,7vw,4rem)/1.1 Georgia,serif;color:#174f49;letter-spacing:-.035em;margin:30px 0 14px}h2{font-size:1.8rem}nav{display:flex;gap:8px;flex-wrap:wrap}nav a{padding:6px 12px;border:1px solid #b3c6bc;border-radius:24px;text-decoration:none}article,details{background:#fffdf8;border:1px solid #d4d8cd;border-radius:14px;padding:1rem 1.25rem;margin:10px 0}article{background:#e3efe8;border:none}summary{cursor:pointer;font-weight:650;color:#174f49}summary:hover,a:hover{text-decoration:underline}li+li{margin-top:8px}ol,ul{padding-left:1.3rem}p:last-child{margin-bottom:0}code{overflow-wrap:anywhere;font-size:.93em}pre{background:#153e39;color:white;white-space:pre-wrap;overflow-wrap:anywhere;padding:14px;border-radius:8px;font-size:1rem}strong{color:#134841}aside{border-left:4px solid #a45b2b;padding-left:12px}footer{margin-top:32px;border-top:1px solid #bcc9be;font-size:.93rem}section{scroll-margin-top:18px}
+</style></head><body><main>
+<a href="../../index.html#it-support">← EnglishStudy / IT Support</a>
+<h1>OneDrive &amp; SharePoint</h1>
+<p>Windows 11 support notes from past requests. Start with the cloud icon near the clock. Read the exact message before changing a folder or resetting the app.</p>
+<nav><a href="#case">FY26 conflict</a><a href="#files">File Explorer</a><a href="#sync">Sync errors</a><a href="#storage">Storage</a><a href="#reset">Reset</a></nav>
+<section id="case"><h2>Why is FY26 missing inside General?</h2>
+<article><strong>OneDrive reported “Unable to sync shortcut.”</strong>
+<p>General already contained FY26. A second shortcut pointed directly to FY26, so OneDrive could not show the same folder in both places on the PC.</p>
+<ol><li>Save and close open files. Check for pending local edits and preserve any unsynced work in an approved location.</li>
+<li>Open the work account in OneDrive on the web. In this case, the path was <b>My files → Shortcuts</b>. Stop there. Opening General takes you to the shared contents.</li>
+<li>Select the separate FY26 shortcut using the circle beside its name. Choose <b>Remove shortcut</b> from the toolbar or the three-dot menu. Keep General.</li>
+<li>After sync finishes, open <b>General → FY26</b> in File Explorer. Check a recent file against the web version and confirm that the warning has cleared.</li></ol>
+<aside><b>Never use Delete as a substitute.</b> Deleting shared content can remove it for everyone. If the separate shortcut is already gone online, leave the remaining folders alone.</aside>
+<p><strong>Case outcome</strong> · The separate FY26 shortcut disappeared online. General remained. The final Windows sync status was unconfirmed.</p></article>
+<details open><summary>What if “Remove shortcut” is missing?</summary>
+<p>In File Explorer, right-click the separate shortcut and check the OneDrive submenu. Both Windows menus lacked the command in this case. On the web, return to <b>My files</b> and search across your files using this exact query.</p>
+<pre><code>ProgID:"AddToOneDrive.MountPoint"</code></pre>
+<p>Check the name and location of each result. Remove only the matching child shortcut. If it is already gone, restart OneDrive and recheck its activity. A pinned tile, a Quick access entry and a .url file each work differently from a synced shortcut.</p></details></section>
+<section id="files"><h2>Getting files into Explorer</h2>
+<details><summary>How do I make a shared folder appear in Windows?</summary><p>Open the SharePoint library in the browser. Select the folder and choose <b>Add shortcut to OneDrive</b> or <b>Add shortcut to My files</b>. Look under the work OneDrive account in Explorer. The shortcut may be at the root of My files or in a folder you chose.</p><p>For a device-specific library connection, use <b>Sync</b> in the library and allow the browser to open OneDrive. Choose one method for a given folder tree. Check for existing parent and child shortcuts first.</p></details>
+<details><summary>How do I copy a link or pin a folder?</summary><p>To share a web link, choose <b>Copy link</b> and review who can open it. For a Windows link that launches the browser, choose <b>New → Shortcut</b> in the destination folder and paste the URL. For quick navigation to an existing synced folder, right-click it and choose <b>Pin to Quick access</b>. Neither action starts sync.</p></details>
+<details><summary>How do I keep files online and download just one folder?</summary><p>With Files On-Demand, a blue cloud means online-only. An outlined green check means locally available. A solid green circle with a white check means always available offline.</p><ul><li>To save disk space, first verify the upload, then right-click the synced folder and choose <b>Free up space</b>.</li><li>For offline access, right-click only the folder you need and choose <b>Always keep on this device</b>. Wait for solid green checks.</li><li>For a one-time copy, select only that folder online and choose <b>Download</b>. An extracted ZIP copy will not receive later edits.</li></ul></details></section>
+<section id="sync"><h2>Diagnosing sync errors</h2>
+<details><summary>The OneDrive icon is missing. How do I open it?</summary><p>Expand the hidden icons near the clock. Search Start for <b>OneDrive</b> and open the desktop app. Sign in with the correct work account. If the app is missing, use the approved company installer or Microsoft’s OneDrive download. Check that the work cloud icon returns and the account shows the expected files.</p></details>
+<details><summary>What does 0x8007016A mean?</summary><p>Windows reports that the cloud file provider is not running. Start OneDrive, confirm sign-in and connectivity, resume paused syncing, then try opening one online-only file. If the web copy opens but Explorer still fails, restart the client. Preserve pending edits before reconnecting or resetting.</p></details>
+<details><summary>Why are local changes missing online? What does a red X mean?</summary><p>A red X indicates a sync error. Circular arrows can mean work is still in progress. Open OneDrive activity to see which file is affected.</p><ol><li>Use <b>View online</b> where available. Match the account, site, library and folder to the intended destination. Check linked libraries under OneDrive Settings → Account.</li><li>Check access, local free space and the destination quota. Resolve any sign-in prompts. Close files that the error says are locked.</li><li>If permitted, create a small test file in the synced folder and check for it online. For an existing document, compare modified times and version history. Save the exact error and a redacted path if escalation is needed.</li></ol></details>
+<details><summary>How do I add a work account or replace an old connection?</summary><p>Use <b>OneDrive Settings → Account → Add an account</b> for an additional work account. For a replacement, verify uploads and save local-only changes first. Select the old account, choose <b>Unlink this PC</b>, then sign in with the intended account. Verify the destination before accepting an existing folder.</p><p>For a changed SharePoint site, check the affected library connection first. Reconnect from the correct site after protecting pending work. A OneDrive-only account change does not require re-enrolling Windows.</p></details>
+<details><summary>How can I compare a backup with the synced folder?</summary><p>Compare files by relative path and size with PowerShell. Replace both sample paths with verified local folders. This read-only check lists differences. An arrow toward the left marks a backup entry and an arrow toward the right marks a synced entry.</p>
+<pre><code>function Get-FolderInventory($Root) {
+  $base = (Get-Item -LiteralPath $Root -ErrorAction Stop).FullName
+  Get-ChildItem -LiteralPath $base -File -Recurse -Force -ErrorAction Stop |
+    ForEach-Object {
+      [pscustomobject]@{
+        Path = $_.FullName.Substring($base.Length).TrimStart('\')
+        Bytes = $_.Length
+      }
+    }
+}
+$backup = @(Get-FolderInventory 'C:\Example\Backup')
+$synced = @(Get-FolderInventory 'C:\Example\Synced')
+Compare-Object -ReferenceObject $backup -DifferenceObject $synced -Property Path,Bytes</code></pre>
+<p>Save the results to an approved text report if needed. Matching sizes cannot prove identical contents or completed uploads. Verify critical files online before retiring a backup.</p></details></section>
+<section id="storage"><h2>Storage and ownership</h2>
+<details><summary>Where is the file stored? Does a shortcut use my quota?</summary><p>Open the original file online. A work URL containing <code>/personal/</code> usually points to an individual OneDrive. A path containing <code>/sites/</code> or <code>/teams/</code> usually points to a SharePoint site. Check the source library when following a shortcut.</p><p>A shortcut points to existing content. A separate upload or copy uses storage at its destination. Synced SharePoint files still use site storage, while downloaded copies occupy local disk space.</p></details>
+<details><summary>Why do Windows, OneDrive and SharePoint show different usage?</summary><ul><li><b>PC</b> · Open Windows Settings → System → Storage. Check offline files, apps, temporary files and Outlook caches. Outlook data usually affects local space. Files saved inside OneDrive also affect cloud usage if uploaded.</li><li><b>OneDrive</b> · Check Storage or Manage storage in the work account. Review large files and the recycle bin. For administrative reporting, use Microsoft 365 OneDrive usage reports.</li><li><b>SharePoint</b> · An authorized administrator can check Active sites in the SharePoint admin center. Review site storage metrics, other libraries, versions and retained content. An empty recycle bin alone cannot rule out retention. Follow records policies.</li></ul></details>
+<details><summary>Can I edit a SharePoint file when my OneDrive is full?</summary><p>Usually yes, if the site has space and you have edit access. Open the original in SharePoint or Teams and verify the saved version. Saving a separate copy to a full OneDrive may fail.</p></details></section>
+<section id="reset"><h2>Restart or reset OneDrive</h2>
+<p>First quit OneDrive from the cloud icon’s settings menu, then reopen it from Start. If the shortcut conflict has been fixed online and Windows still shows stale sync errors, consider a reset.</p>
+<details><summary>Which command should I run on Windows 11?</summary>
+<p>Save your work first. A reset rebuilds sync connections for all OneDrive accounts on the PC and triggers a full sync. It preserves files. You may need to choose your synced folders again.</p>
+<p>Press <b>Windows + R</b>, paste the first command and press Enter. Try the next path only if Windows cannot find the app.</p>
+<pre><code>%localappdata%\Microsoft\OneDrive\OneDrive.exe /reset</code></pre>
+<pre><code>"C:\Program Files\Microsoft OneDrive\OneDrive.exe" /reset</code></pre>
+<pre><code>"C:\Program Files (x86)\Microsoft OneDrive\OneDrive.exe" /reset</code></pre>
+<p>Open OneDrive from Start. Wait for sync to finish and verify both the folder structure and the cloud icon status. If the warning persists, capture the current message before making more changes.</p></details></section>
+<h2>How to describe the issue</h2>
+<p>“The files are stored on SharePoint. I can find them in File Explorer, but the latest changes are missing online.”</p>
+<p>“The duplicate shortcut was removed from OneDrive online. We still need to confirm that the folder appears under General in Windows.”</p>
+<footer><p><b>Microsoft references</b></p><nav>
+<a href="https://support.microsoft.com/en-us/onedrive/onedrive-sync-app-error-unable-to-sync-shortcut">Shortcut conflicts</a>
+<a href="https://support.microsoft.com/en-us/onedrive/add-shortcuts-to-shared-folders-in-onedrive">Shared folders</a>
+<a href="https://support.microsoft.com/en-us/onedrive/save-disk-space-with-onedrive-files-on-demand-for-windows">Files On-Demand</a>
+<a href="https://support.microsoft.com/en-us/onedrive/unlink-and-re-link-onedrive">Relink</a>
+<a href="https://support.microsoft.com/en-us/onedrive/reset-onedrive">Reset</a>
+<a href="https://learn.microsoft.com/en-us/sharepoint/sharepoint-storage-planning">Site storage</a></nav></footer></main></body></html>
