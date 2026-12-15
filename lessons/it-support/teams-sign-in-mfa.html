@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Teams sign-in error 53004 | IT Support · EnglishStudy</title>
+<meta name="description" content="An anonymized learning case about Teams sign-in, MFA registration, sign-in risk and verifying incident resolution.">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f8f6ef;color:#25332f;font:1rem/1.6 system-ui,sans-serif}main{width:min(820px,92%);margin:2rem auto 5rem}a{color:#174f49;text-underline-offset:4px}h1,h2{font:normal clamp(2.3rem,7vw,4rem)/1.1 Georgia,serif;color:#174f49;letter-spacing:-.035em;margin:30px 0 14px}h2{font-size:1.8rem}nav{display:flex;gap:8px;flex-wrap:wrap}nav a{padding:6px 12px;border:1px solid #b3c6bc;border-radius:24px;text-decoration:none}article,details{background:#fffdf8;border:1px solid #d4d8cd;border-radius:14px;padding:1rem 1.25rem;margin:10px 0}article{background:#e3efe8;border:none}summary{cursor:pointer;font-weight:650;color:#174f49}summary:hover,a:hover{text-decoration:underline}li+li{margin-top:8px}ol,ul{padding-left:1.3rem}p:last-child{margin-bottom:0}code{overflow-wrap:anywhere;font-size:.93em}pre{background:#153e39;color:white;white-space:pre-wrap;overflow-wrap:anywhere;padding:14px;border-radius:8px;font-size:1rem}strong{color:#134841}aside{border-left:4px solid #a45b2b;padding-left:12px}footer{margin-top:32px;border-top:1px solid #bcc9be;font-size:.93rem}section{scroll-margin-top:18px}
+
+table{border-collapse:collapse;width:100%;background:#fffdf8;font-size:.95rem}th,td{border-bottom:1px solid #d4d8cd;padding:10px;text-align:left;vertical-align:top}th{background:#e3efe8;color:#174f49}th:first-child{width:31%}blockquote{margin:12px 0;padding:12px 16px;background:#e3efe8;border-radius:8px}caption{text-align:left;font-weight:650;margin-bottom:8px}
+</style></head><body><main>
+<a href="../../index.html#it-support">← EnglishStudy / IT Support</a>
+<h1>Teams sign-in error 53004</h1>
+<p>An anonymized IT support learning case. Diagnose Microsoft Entra sign-in risk and MFA registration problems before assuming a device or account is compromised.</p>
+<nav aria-label="Sections"><a href="#symptom">Issue</a><a href="#diagnosis">Diagnosis</a><a href="#steps">Troubleshooting</a><a href="#outcome">Outcome</a><a href="#english">IT English</a></nav>
+<section id="symptom"><h2>1. What happened?</h2>
+<article><strong>A user could not sign in to Microsoft Teams through the Microsoft 365 web portal.</strong><ul><li>Error: <code>AADSTS53004</code> (<code>ProofUpBlockedDueToRisk</code>).</li><li>Sign-in details identified a Linux device that was not registered.</li><li>The incident was escalated to the security team because an identity-risk issue was suspected.</li></ul></article>
+</section>
+<section id="diagnosis"><h2>2. What does the error mean?</h2>
+<p>Microsoft identifies 53004 as a risk-related MFA registration problem. The user needs to complete multifactor authentication registration before accessing the resource. Risk may prevent that registration until the identity issue is investigated and remediated.</p>
+<table><caption>Separate the evidence from possible causes</caption><thead><tr><th scope="col">Observation</th><th scope="col">Interpretation</th></tr></thead><tbody>
+<tr><td>53004</td><td>Investigate sign-in risk and MFA enrollment.</td></tr>
+<tr><td>Linux / unregistered device</td><td>Review device and Conditional Access requirements. This detail alone does not establish why access was denied.</td></tr>
+<tr><td>Unfamiliar sign-in context</td><td>Review identity risk, location and sign-in history. A security alert does not prove that the account was compromised.</td></tr>
+<tr><td>MFA setup incomplete</td><td>Use the approved account recovery process and help the verified user register an allowed authentication method.</td></tr>
+</tbody></table></section>
+<section id="steps"><h2>3. Troubleshooting workflow</h2>
+<ol><li><strong>Collect evidence privately.</strong> Record the error, time, application and correlation information in the authorized ticket. Never publish these details or real credentials.</li>
+<li><strong>Review Entra sign-in logs.</strong> In the Entra admin center, find the affected sign-in; inspect Conditional Access, authentication details, device information and risk reports where available.</li>
+<li><strong>Verify identity and escalate.</strong> Ask the user through a trusted channel whether they recognize the activity. Escalate suspicious access to security rather than bypassing MFA or Conditional Access.</li>
+<li><strong>Contain the risk.</strong> Authorized administrators may revoke sessions, reset credentials and review MFA policy assignment as appropriate. In this case the security team revoked sessions and updated an MFA-related assignment.</li>
+<li><strong>Assist with recovery.</strong> Coordinate an approved password reset and MFA enrollment with the identity administrator. Use unique temporary credentials and an approved secure delivery process. The official security information page is <a href="https://aka.ms/mfasetup">aka.ms/mfasetup</a>. If registration remains blocked, return the case to security for risk remediation.</li>
+<li><strong>Verify the result.</strong> Ask the user to sign in again using a permitted device and browser. Confirm access to Teams and check the new sign-in result before recording a verified resolution.</li></ol>
+<aside><strong>Never weaken security controls just to make a sign-in work.</strong> Policy changes and risk decisions require the proper security authorization.</aside></section>
+<section id="outcome"><h2>4. Case outcome</h2>
+<p>Security-side containment and MFA-related changes were completed. Password-reset and MFA setup instructions were provided. Support followed up twice, but no confirmation of successful sign-in was received.</p>
+<p>The incident was marked resolved after follow-up. <strong>Actual restoration of Teams access and the exact root cause were not confirmed.</strong> Follow the organization's no-response closure policy and distinguish a solution provided from a user-verified resolution.</p></section>
+<section id="english"><h2>5. Professional IT English</h2>
+<details open><summary>Escalation to security</summary><blockquote>The sign-in error may be related to identity risk or MFA registration. Could you please review the sign-in logs and advise on the appropriate recovery steps?</blockquote></details>
+<details><summary>Follow-up with the user</summary><blockquote>We have provided password-reset and MFA setup instructions. Could you please confirm whether you can now sign in to Teams?</blockquote></details>
+<details><summary>Closure note when there is no response</summary><blockquote>Security remediation was performed and recovery instructions were provided. Two follow-ups were made, but successful sign-in has not been confirmed. Close in accordance with the no-response policy, and reopen if the issue persists.</blockquote></details>
+<details><summary>Remember the difference</summary><p><strong>Revoke sessions</strong> — invalidate existing sign-in sessions according to the service's token/session behavior.<br><strong>Reset password</strong> — replace compromised or unusable credentials.<br><strong>Register MFA</strong> — enroll an approved additional authentication method.<br><strong>Verify resolution</strong> — demonstrate that the affected service works again.</p></details></section>
+<footer><p>Official Microsoft references: <a href="https://learn.microsoft.com/en-us/entra/identity-platform/reference-error-codes">Authentication error codes</a> · <a href="https://learn.microsoft.com/en-us/entra/identity/conditional-access/troubleshoot-conditional-access">Conditional Access troubleshooting</a> · <a href="https://learn.microsoft.com/en-us/entra/id-protection/howto-identity-protection-investigate-risk">Investigate identity risk</a>.</p><p>Educational summary only; no personal identifiers, organizational identifiers, internal policies, sign-in identifiers, screenshots, or secrets are included.</p></footer>
+</main></body></html>
