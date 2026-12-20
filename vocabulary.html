@@ -468,6 +468,81 @@ h1{font-size:clamp(29px,4vw,45px);line-height:1.12;margin:13px 0 9px;letter-spac
   .tabs{display:grid;grid-template-columns:1fr}
   .stats,.finish-score{grid-template-columns:1fr 1fr}
 }
+/* Bilingual reference above the existing quiz */
+.pp{background:var(--card);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);margin-bottom:18px;scroll-margin-top:12px;overflow-wrap:anywhere}
+.pp summary{list-style:none;display:flex;align-items:center;gap:14px;padding:17px 22px;cursor:pointer;border-radius:20px}
+.pp summary::-webkit-details-marker{display:none}
+.pp summary:hover{background:#f8faff}
+.pp-book{width:44px;height:44px;flex:none;display:grid;place-items:center;color:var(--accent-dark);border-radius:13px;background:var(--accent-soft)}
+.pp-book svg{width:25px}
+.pp-label{flex:1;min-width:0}
+.pp-label b{font-size:19px;line-height:1.3;letter-spacing:-.02em}
+.pp-label b span{color:var(--accent-dark);font-size:15px;margin-left:4px;white-space:nowrap}
+.pp-label small{display:block;color:#52617c;font-size:14px}
+.pp-caret{width:11px;height:11px;flex:none;margin:0 6px 4px 0;border:solid var(--accent-dark);border-width:0 2px 2px 0;transform:rotate(45deg)}
+.pp[open] .pp-caret{transform:rotate(225deg);margin-bottom:-4px}
+.pp-body{border-top:1px solid var(--line);padding:18px 22px 20px}
+.pp-bar{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) auto auto;align-items:end;gap:12px}
+.pp-bar .field{min-width:0}
+.pp-bar .action{font-size:14px}
+.pp [lang="ko"]{word-break:keep-all;overflow-wrap:anywhere}
+.pp h2{margin:20px 0 12px;font-size:clamp(20px,3vw,25px);line-height:1.35;letter-spacing:-.025em;scroll-margin-top:20px}
+.pp h2:focus,.pp h3:focus{outline:none}
+.pp h2 span,.pp h3 span{display:inline-block;font-size:.84em;color:#4e5c75;font-weight:600;letter-spacing:0}
+.pp h3{font-size:16px;line-height:1.5;margin:21px 0 8px}
+.pp p{margin:0}
+.pp p+p{margin-top:5px}
+.pp-tip{background:#f2f5ff;padding:13px 16px;border-radius:12px;border-left:4px solid var(--accent);font-size:15px}
+.pp-tip [lang="ko"],.pp-row [lang="ko"],.pp-korean{color:#41516c;font-size:15px}
+.pp-list{border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.pp-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:baseline;gap:20px;padding:10px 15px}
+.pp-row:nth-child(even){background:#f7f9fc}
+.pp-row+.pp-row{border-top:1px solid #e8ecf5}
+.pp-row strong,.pp-sentence strong{color:var(--accent-dark);font-weight:850}
+.pp-row .pp-edit{color:#6a5260}
+.pp-row del{text-decoration-color:var(--bad)}
+.pp-shortcuts,.pp-options,.pp-foot,.pp-steps{display:flex;gap:9px;flex-wrap:wrap;align-items:center}
+.pp-shortcuts{margin-top:16px}
+.pp-shortcuts button{color:var(--accent-dark)}
+.pp-foot{justify-content:space-between;border-top:1px solid var(--line);padding-top:16px;margin-top:20px}
+.pp-steps{justify-content:space-between;margin:18px 0 8px;font-weight:700;color:var(--accent-dark)}
+.pp-sentence{font-size:clamp(18px,2.6vw,23px);font-weight:700;line-height:1.5}
+.pp-options{margin:18px 0 14px}
+.pp-options button{min-width:78px}
+.pp-options button:disabled{opacity:1;cursor:default;color:#596982}
+.pp-options button.pp-right{background:var(--good-bg);border-color:var(--good);color:var(--good)}
+.pp-options button.pp-wrong{background:var(--bad-bg);border-color:var(--bad);color:var(--bad)}
+.pp-outcome{font-weight:800;margin-bottom:6px}
+.pp-feedback{border-radius:12px;padding:14px 16px;background:var(--good-bg)}
+.pp-feedback.retry{background:var(--warn-bg)}
+.pp-find-group{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin:16px 0 8px}
+.pp-find-group h3{margin:0}
+.pp-empty{padding:18px 0}
+@media(max-width:910px){
+ .pp-bar{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:660px){
+ .pp summary{padding:15px;gap:10px}
+ .pp-body{padding:14px}
+ .pp-label b{font-size:17px}
+ .pp-label b span{margin:0;font-size:13px}
+ .pp-label small{font-size:12px;margin-top:4px}
+ .pp-book{height:35px;width:35px}
+ .pp-book svg{width:20px}
+ .pp-bar{gap:9px}
+ .pp-bar .field{grid-column:1/-1}
+ .pp-bar .action{padding:8px 5px;font-size:13px}
+ .pp-row{grid-template-columns:minmax(0,1fr);padding:10px 12px;gap:3px}
+ .pp-tip{padding:12px}
+ .pp-tip [lang="ko"],.pp-row [lang="ko"]{font-size:14px}
+ .pp-options{display:grid;grid-template-columns:1fr 1fr}
+ .pp-options button{min-width:0;padding:8px}
+ .pp-foot button{flex:1 1 40%}
+ .pp-foot [data-pp-close]{order:3;flex-basis:100%}
+}
+.pp-question{scroll-margin-top:24px}
+.pp-question:focus{outline:none}
+.pp-find-group+.pp-tip,.pp-find-group~.pp-list{margin-bottom:10px}
 </style>
 </head>
 <body>
@@ -479,6 +554,26 @@ h1{font-size:clamp(29px,4vw,45px);line-height:1.12;margin:13px 0 9px;letter-spac
     <p>Study five phrases, then type only the missing preposition or paired word inside a natural paragraph. Every phrase includes a simple rule, sentence pattern, example, memory hook, and comparison with related phrases.</p>
     <div class="quality-note"><b>Learning-quality note:</b> Nine entries from the original list are marked <b>Use with care</b> because they are not strong fixed pairings in standard English. They remain in the study list and can be included in practice with the checkbox below.</div>
   </header>
+
+  <details class="pp" id="prepositions">
+    <summary>
+      <span class="pp-book" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg></span>
+      <span class="pp-label"><b>Preposition review <span lang="ko">전치사 복습</span></b>
+        <small>English and Korean examples · 15 practice questions</small>
+      </span>
+      <span class="pp-caret" aria-hidden="true"></span>
+    </summary>
+    <div class="pp-body">
+      <div class="pp-bar">
+        <div class="field"><label for="pp-topic">Topic · <span lang="ko">주제</span></label><select id="pp-topic"></select></div>
+        <div class="field"><label for="pp-find">Search · <span lang="ko">영어 또는 한국어</span></label><input type="search" id="pp-find" placeholder="e.g. apply for, 지원하다" autocomplete="off"></div>
+        <button class="action dark" type="button" id="pp-test">15 questions · <span lang="ko">연습</span></button>
+        <button class="action ghost" type="button" data-pp-close>Quiz settings ↓</button>
+      </div>
+      <div id="pp-content"></div>
+      <div class="pp-foot"><button class="action small ghost" type="button" id="pp-prev">← Previous topic</button><button class="action small ghost" type="button" data-pp-close>Quiz settings ↓</button><button class="action small dark" type="button" id="pp-next">Next topic →</button></div>
+    </div>
+  </details>
 
   <section class="control-card">
     <nav class="tabs" aria-label="Study modes">
@@ -1742,6 +1837,207 @@ loadProgress();
 loadMistakes();
 updateStats();
 renderReview();
+</script>
+<script id="pp-script">
+(()=>{
+  const lessons=[
+    {"id":"start","title":"How to choose a preposition","ko":"전치사를 고르는 방법","tip":"Read the whole phrase. Start with the verb or adjective, then ask what the next words tell you. Korean particles can give you a clue, but the English pattern decides.","tipKo":"단어를 묶어서 읽어 보세요. 먼저 동사나 형용사를 찾고, 뒤에 오는 말이 어떤 역할을 하는지 생각하세요. 한국어 조사가 같아도 영어 표현은 달라질 수 있어요.","blocks":[{"title":"1. Does the verb take the object directly?","ko":"목적어가 동사 바로 뒤에 오나요?","rows":[["I *discussed the issue* with my manager.","저는 상사와 문제를 논의했어요. discuss 뒤에는 문제를 바로 써요."],["I *talked about the issue* with my manager.","저는 상사와 그 문제에 대해 이야기했어요. talk 뒤에 주제를 붙일 때는 about을 써요."]]},{"title":"2. What role does each phrase play?","ko":"각 표현은 무엇을 알려 주나요?","rows":[["I sent *the report* to Mina on Monday.","월요일에 미나에게 보고서를 보냈어요. 무엇을 보냈나요? the report가 목적어예요."],["I sent the report *to Mina* on Monday.","누구에게 보냈나요? to는 받는 사람을 나타내요."],["I sent the report to Mina *on Monday*.","언제 보냈나요? on은 요일 앞에 써요. 이 시간 표현은 생략할 수 있어요."]]},{"title":"3. Check the word pattern","ko":"단어와 함께 쓰이는 형태를 확인하세요","rows":[["We *depend on* the network.","우리는 네트워크에 의존해요. depend on을 한 덩어리로 익히세요."],["I’m *responsible for managing* accounts.","저는 계정 관리를 담당해요. 전치사 for 뒤에 동사가 오면 -ing형을 써요."],["I need *to manage* these accounts.","저는 이 계정들을 관리해야 해요. 여기서 to는 부정사를 만들기 때문에 동사원형이 와요."]]},{"title":"Try one sentence","ko":"한 문장으로 연습하기","rows":[["I *asked* my manager *for* help *with* the printer.","상사에게 프린터 문제를 도와 달라고 요청했어요. ask 바로 뒤에는 요청을 받는 사람, for 뒤에는 원하는 것, with 뒤에는 도움이 필요한 대상을 써요."]]}]},
+    {"id":"core","title":"16 prepositions at a glance","ko":"전치사 16개 한눈에 보기","tip":"Ask what the next phrase tells you. Is it a destination, a reason or a topic? Use that clue, then check which pattern fits the verb or adjective.","tipKo":"뒤에 오는 말이 목적지, 이유, 주제 중 무엇을 나타내는지 생각해 보세요. 그 의미를 단서로 삼고 동사나 형용사에 어울리는 표현을 확인하세요.","blocks":[{"title":"Meaning in context","ko":"예문으로 보는 핵심 의미","rows":[["*TO* · Direction or recipient — send an email *to* someone","방향·받는 사람 — 누군가에게 이메일을 보내다"],["*FOR* · Purpose, benefit or reason — apply *for* a job","목적·수혜자·이유 — 일자리에 지원하다"],["*WITH* · Connection, company or tool — communicate *with* someone","연결·동반·도구 — 누군가와 소통하다"],["*ABOUT* · Topic — talk *about* an issue","주제 — 문제에 대해 이야기하다"],["*ON* · Surface, focus or dependence — focus *on* a task","표면·집중 대상·의존 — 한 가지 업무에 집중하다"],["*IN* · Inside, involvement or field — participate *in* a meeting","내부·참여·분야 — 회의에 참여하다"],["*AT* · Point or target — look *at* the screen","지점·대상 — 화면을 보다"],["*FROM* · Source or separation — protect data *from* loss","출처·분리 — 데이터가 손실되지 않도록 보호하다"],["*OF* · Relationship, belonging or content — the cause *of* the problem","관계·소속·내용 — 문제의 원인"],["*BY* · Method, agent or deadline — resolve it *by* restarting","방법·행위자·기한 — 재시작해서 문제를 해결하다"],["*INTO* · Movement inside or change — convert data *into* a report","안쪽으로 이동·변화 — 데이터를 보고서 형태로 바꾸다"],["*THROUGH* · Channel or process — submit a request *through* the portal","경로·과정 — 포털을 통해 요청서를 제출하다"],["*AGAINST* · Opposition or protection — protect *against* threats","대립·방어 — 위협으로부터 보호하다"],["*BETWEEN* · Relationship or difference — the difference *between* systems","대상 간의 관계·차이 — 시스템 간의 차이"],["*OVER* · Position above, control or dispute — have control *over* resources","위쪽 위치·통제·분쟁의 대상 — 자원에 대한 통제권을 갖다"],["*UNDER* · Position below, authority or conditions — work *under* pressure","아래쪽 위치·감독·상황 — 압박을 받으며 일하다"]]}]},
+    {"id":"to","title":"TO · Direction and recipient","ko":"방향과 받는 사람","tip":"Where is the action going? Picture a message going to a person or a device connecting to a network. Learn fixed pairs like “listen to” together.","tipKo":"행동이 어디로 향하나요? 메시지가 사람에게 전달되거나 기기가 네트워크에 연결되는 모습을 떠올려 보세요. listen to처럼 짝이 정해진 표현은 통째로 익히세요.","blocks":[{"title":"Common pairings","ko":"자주 쓰는 표현","rows":[["send something *to* someone","누군가에게 무언가를 보내다"],["respond *to*","~에 응답하다"],["reply *to*","~에 답장하다"],["explain something *to* someone","누군가에게 무언가를 설명하다"],["provide something *to* someone","누군가에게 무언가를 제공하다"],["report *to*","~에게 보고하다"],["refer *to*","~을 참조하다, ~을 언급하다"],["transfer something *to*","무언가를 ~로 옮기다"],["connect *to*","~에 연결하다"],["contribute *to*","~에 기여하다"],["adapt *to*","~에 적응하다"],["listen *to*","~에 귀를 기울이다"]]},{"title":"Examples","ko":"예문","rows":[["I sent an email *to* my manager.","저는 상사에게 이메일을 보냈습니다."],["I responded *to* the customer’s request.","저는 고객의 요청에 응답했습니다."],["I connected the laptop *to* the network.","저는 노트북을 네트워크에 연결했습니다."],["I escalated the ticket *to* the infrastructure team.","저는 추가 지원을 받기 위해 해당 티켓을 인프라 팀으로 이관했습니다."]]}]},
+    {"id":"for","title":"FOR · Purpose and benefit","ko":"목적과 혜택","tip":"What do you need? Who benefits? In “ask for help”, you want help. In “order a laptop for someone”, that person will use it.","tipKo":"무엇을 얻고 싶나요? 누구를 위한 일인가요? ask for help에서 도움은 원하는 것이고, order a laptop for someone에서 그 사람은 노트북을 쓸 사람입니다.","blocks":[{"title":"Common pairings","ko":"자주 쓰는 표현","rows":[["apply *for*","~에 지원하다, ~을 신청하다"],["ask *for*","~을 요청하다"],["look *for*","~을 찾다"],["search *for*","~을 찾다, ~을 검색하다"],["prepare *for*","~을 준비하다"],["wait *for*","~을 기다리다"],["pay *for*","~의 값을 지불하다"],["apologize *for*","~에 대해 사과하다"],["account *for*","~을 설명하다, ~의 비중을 차지하다"],["be responsible *for*","~을 담당하다, ~에 책임이 있다"],["be eligible *for*","~을 받을 자격이 있다"],["be suitable *for*","~에 적합하다"]]},{"title":"Examples","ko":"예문","rows":[["I applied *for* an IT analyst position.","저는 IT 분석가 직무에 지원했습니다."],["I am preparing *for* the government written assessment.","저는 정부 기관 채용 필기시험을 준비하고 있습니다."],["I requested a replacement laptop *for* the employee.","저는 그 직원이 사용할 교체용 노트북을 요청했습니다."],["I am responsible *for* managing user accounts.","저는 사용자 계정 관리를 담당합니다."]]}]},
+    {"id":"with","title":"WITH · Connection and tools","ko":"연결과 도구","tip":"Who else is involved? What tool do you use? In “provide someone with something”, the person comes first.","tipKo":"누가 함께하나요? 어떤 도구를 쓰나요? provide someone with something에서는 받는 사람을 먼저 쓰고 제공하는 물건을 with 뒤에 씁니다.","blocks":[{"title":"Common pairings","ko":"자주 쓰는 표현","rows":[["communicate *with*","~와 소통하다"],["collaborate *with*","~와 협력하다"],["coordinate *with*","~와 일정을 조율하거나 업무를 협의하다"],["agree *with*","~의 의견에 동의하다"],["discuss something *with* someone","누군가와 무언가를 논의하다"],["share something *with* someone","누군가와 무언가를 공유하다"],["provide someone *with* something","누군가에게 무언가를 제공하다"],["assist someone *with* something","누군가의 일을 돕다"],["deal *with*","~을 처리하다, ~을 상대하다"],["comply *with*","~을 준수하다"],["be familiar *with*","~에 익숙하다"],["be compatible *with*","~와 호환되다"]]},{"title":"Examples","ko":"예문","rows":[["I communicated *with* the security team.","저는 보안 팀과 소통했습니다."],["I assisted the employee *with* the installation.","저는 그 직원의 설치 작업을 도왔습니다."],["I shared the information *with* my manager.","저는 상사와 정보를 공유했습니다."],["I am familiar *with* Microsoft Intune.","저는 Microsoft Intune에 익숙합니다."]]}]},
+    {"id":"about","title":"ABOUT · Topic","ko":"대화나 생각의 주제","tip":"What is the conversation or concern about? After talk, use about for the topic. After discuss, put the topic directly after the verb.","tipKo":"무엇에 대해 이야기하거나 걱정하나요? talk 뒤에서는 about으로 주제를 나타내고 discuss 뒤에는 주제를 바로 씁니다.","blocks":[{"title":"Common pairings","ko":"자주 쓰는 표현","rows":[["talk *about*","~에 대해 이야기하다"],["ask *about*","~에 대해 물어보다"],["think *about*","~에 대해 생각하다"],["learn *about*","~에 대해 배우다"],["complain *about*","~에 대해 불평하다"],["worry *about*","~을 걱정하다"],["inquire *about*","~에 대해 문의하다"],["inform someone *about* something","누군가에게 무언가를 알리다"],["be concerned *about*","~을 우려하다"],["be curious *about*","~이 궁금하다"]]},{"title":"Examples","ko":"예문","rows":[["I spoke to my manager *about* the incident.","저는 상사에게 그 사건에 대해 이야기했습니다."],["The employee complained *about* the network connection.","그 직원은 네트워크 연결 상태에 대해 불만을 제기했습니다."],["I am concerned *about* the security risk.","저는 보안 위험이 우려됩니다."]]},{"title":"Talk about or discuss?","ko":"주제를 연결하는 방법","rows":[["Avoid “We discussed about the issue.”","‘그 문제를 논의했다’라는 뜻이라면 discuss 뒤의 about을 빼세요."],["We *discussed the issue*.","우리는 그 문제를 논의했습니다."],["We *talked about the issue*.","우리는 그 문제에 관해 이야기했습니다."]]}]},
+    {"id":"on","title":"ON · Focus and dependence","ko":"집중 대상과 의존 관계","tip":"Which task has your attention? What does a decision depend on? Think of a report resting on a foundation of evidence.","tipKo":"어떤 업무에 집중하나요? 결정은 무엇에 달려 있나요? 증거를 토대로 보고서를 작성하는 모습을 떠올려 보세요.","blocks":[{"title":"Common pairings","ko":"자주 쓰는 표현","rows":[["focus *on*","~에 집중하다"],["concentrate *on*","~에 집중하다"],["depend *on*","~에 달려 있다, ~에 의존하다"],["rely *on*","~에 의지하다"],["work *on*","~을 작업하다, ~을 해결하고 있다"],["agree *on*","~에 합의하다"],["decide *on*","~으로 결정하다"],["follow up *on*","~의 진행 상황을 확인하다, ~에 후속 조치를 하다"],["be based *on*","~에 근거하다"],["impact *on*","~에 미치는 영향"],["effect *on*","~에 미치는 효과나 영향"],["advice *on*","~에 관한 조언"]]},{"title":"Examples","ko":"예문","rows":[["I am working *on* a network issue.","저는 네트워크 문제를 해결하고 있습니다."],["The solution depends *on* the configuration.","해결 방법은 설정에 따라 달라집니다."],["My recommendation is based *on* the findings.","제 권고안은 조사 결과를 바탕으로 합니다."],["I am following up *on* your previous request.","이전에 요청하신 건의 진행 상황을 확인하고 있습니다."]]}]},
+    {"id":"in","title":"IN · Involvement and fields","ko":"참여와 분야","tip":"What are you part of? Think of being in a room, taking part in an activity or working in a field.","tipKo":"어디에 속해 있나요? 방 안에 있거나, 어떤 활동에 참여하거나, 특정 분야에서 일하는 상황을 생각해 보세요.","blocks":[{"title":"Common pairings","ko":"자주 쓰는 표현","rows":[["participate *in*","~에 참여하다"],["engage *in*","~에 참여하다, ~에 종사하다"],["believe *in*","~의 가치나 존재를 믿다"],["succeed *in*","~에 성공하다"],["specialize *in*","~을 전문으로 하다"],["invest *in*","~에 투자하다"],["result *in*","~을 초래하다"],["be involved *in*","~에 관여하다"],["be interested *in*","~에 관심이 있다"],["be experienced *in*","~에 경험이 많다"],["be skilled *in*","~에 능숙하다"],["be proficient *in*","~에 능숙하다"]]},{"title":"Examples","ko":"예문","rows":[["I specialize *in* IT infrastructure.","저는 IT 인프라를 전문으로 합니다."],["I participated *in* a system migration.","저는 시스템 이전 작업에 참여했습니다."],["I am interested *in* cybersecurity.","저는 사이버 보안에 관심이 있습니다."],["The configuration error resulted *in* a network outage.","설정 오류로 네트워크 장애가 발생했습니다."]]}]},
+    {"id":"from","title":"FROM · Source and separation","ko":"출처와 분리","tip":"Where did it come from? What is being kept apart? Use result from before a cause and result in before an effect.","tipKo":"어디에서 비롯됐나요? 무엇으로부터 분리하거나 보호하나요? result from 뒤에는 원인을, result in 뒤에는 결과를 씁니다.","blocks":[{"title":"Common pairings","ko":"자주 쓰는 표현","rows":[["receive something *from*","~에게서 무언가를 받다"],["obtain something *from*","~에서 무언가를 얻다"],["recover *from*","~에서 회복하다"],["protect someone *from* something","누군가를 ~로부터 보호하다"],["prevent someone *from* doing something","누군가가 어떤 일을 하지 못하게 막다"],["remove something *from*","~에서 무언가를 제거하다"],["separate something *from*","~에서 무언가를 분리하다"],["differ *from*","~와 다르다"],["benefit *from*","~로부터 혜택을 받다"],["result *from*","~에서 비롯되다"],["suffer *from*","~로 고통받다"],["learn *from*","~에서 배우다"]]},{"title":"Examples","ko":"예문","rows":[["I received a request *from* the service desk.","서비스 데스크에서 보낸 요청을 받았습니다."],["The filter protects the equipment *from* dust.","필터가 먼지로부터 장비를 보호합니다."]]},{"title":"One event, two directions","ko":"같은 사건을 두 방향으로 설명하기","rows":[["Cause first · A configuration error resulted *in* a network outage.","원인부터 — 설정 오류로 네트워크 장애가 발생했습니다."],["Effect first · A network outage resulted *from* a configuration error.","결과부터 — 네트워크 장애는 설정 오류에서 비롯됐습니다."]]}]},
+    {"id":"of","title":"OF · Relationships and content","ko":"관계와 내용","tip":"In “the cause of the problem”, the words after of identify the problem you mean. Learn pairs like “aware of” together.","tipKo":"앞의 말이 무엇과 관련되나요? the cause of the problem에서 the problem은 무엇의 원인인지 알려 줍니다. aware of 같은 형용사 표현은 한 덩어리로 익히세요.","blocks":[{"title":"Common pairings","ko":"자주 쓰는 표현","rows":[["consist *of*","~로 구성되다"],["approve *of*","~을 좋게 여기다, ~에 찬성하다"],["think *of*","~을 떠올리다"],["remind someone *of* something","누군가에게 무언가를 떠올리게 하다"],["be aware *of*","~을 알고 있다"],["be capable *of*","~할 능력이 있다"],["be afraid *of*","~을 두려워하다"],["be proud *of*","~을 자랑스럽게 여기다"],["be accused *of*","~의 혐의를 받다"],["the cause *of*","~의 원인"],["the purpose *of*","~의 목적"],["the importance *of*","~의 중요성"]]},{"title":"Examples","ko":"예문","rows":[["I am aware *of* the issue.","저는 그 문제를 알고 있습니다."],["We identified the root cause *of* the problem.","우리는 문제의 근본 원인을 파악했습니다."],["The team consists *of* five analysts.","그 팀은 분석가 다섯 명으로 구성되어 있습니다."],["I understand the importance *of* maintaining confidentiality.","저는 기밀 유지가 얼마나 중요한지 알고 있습니다."]]}]},
+    {"id":"to-for","title":"TO or FOR?","ko":"받는 사람과 혜택을 받는 사람","tip":"Ask who receives the item (to) and who benefits from the action (for). Apply to an organization and apply for a position.","tipKo":"무언가를 누구에게 전달하는지 말할 때는 to를, 누구를 위해 행동하는지 말할 때는 for를 써요. 지원할 때는 기관 앞에 to를, 지원하는 직무 앞에 for를 써요.","blocks":[{"title":"Sending and buying","ko":"누구에게 보냈나요? 누구를 위해 샀나요?","rows":[["I sent a laptop *to* John.","존에게 노트북을 보냈어요."],["I purchased a laptop *for* John.","존이 쓸 노트북을 샀어요."]]},{"title":"Writing an email","ko":"메일을 받는 사람과 대신 써 준 상대","rows":[["I wrote an email *to* John.","존에게 이메일을 썼어요."],["I wrote an email *for* John.","존을 대신해서 이메일을 썼어요."]]},{"title":"Delivering and preparing","ko":"누구에게 전달했나요? 누구를 위해 준비했나요?","rows":[["I delivered the report *to* John.","존에게 보고서를 전달했어요."],["I prepared the report *for* John.","존을 위해 보고서를 준비했어요."]]},{"title":"Applying for a job","ko":"지원 기관과 희망 직무","rows":[["I applied *to* the government department.","그 정부 부처에 지원했어요."],["I applied *for* a government job.","정부 기관의 일자리에 지원했어요."]]}]},
+    {"id":"by-with","title":"BY or WITH?","ko":"방법과 도구","tip":"To explain how you solved a problem, try by + an action ending in -ing. To name the tool you used, try with + a noun.","tipKo":"어떤 행동으로 문제를 해결했는지 말할 때는 by 뒤에 동사의 -ing형을 써요. 어떤 도구를 썼는지 말할 때는 with 뒤에 도구 이름을 넣어요.","blocks":[{"title":"BY + action","ko":"어떻게 했나요?","rows":[["*By restarting* the computer","컴퓨터를 다시 시작해서"],["*By reviewing* the logs","로그를 검토해서"],["*By updating* the driver","드라이버를 업데이트해서"],["*By communicating* regularly","정기적으로 소통해서"]]},{"title":"WITH + tool","ko":"무엇을 사용했나요?","rows":[["*With* a recovery tool","복구 도구로"],["*With* PowerShell","PowerShell로"],["*With* a USB drive","USB 드라이브를 사용해서"],["*With* Microsoft Teams","Microsoft Teams를 사용해서"]]},{"title":"Describe a repair or a task","ko":"수리 방법과 업무 수행 방법","rows":[["I resolved the issue *by restarting* the computer.","컴퓨터를 다시 시작해서 문제를 해결했어요."],["I removed the screw *with a screwdriver*.","드라이버로 나사를 풀어 뺐어요."],["I automated the process *by using PowerShell*.","PowerShell을 사용해서 작업 절차를 자동화했어요."],["I automated the process *with PowerShell*.","PowerShell로 작업 절차를 자동화했어요."]]}]},
+    {"id":"at-on-in","title":"AT, ON or IN?","ko":"장소와 시간에 맞는 전치사","tip":"For place, picture a point (at), a surface (on) or an area (in). For time, think of a clock time (at), a day (on) or a longer period (in). Learn common expressions such as at night as a unit.","tipKo":"장소는 한 지점(at), 표면(on), 공간이나 지역 안(in)으로 떠올려 보세요. 시간은 시각(at), 요일이나 날짜(on), 더 긴 기간(in)으로 나눠 보세요. at night처럼 자주 쓰는 표현은 통째로 익혀 두세요.","blocks":[{"title":"Place · AT","ko":"특정 지점이나 활동 장소","rows":[["*At* the entrance","입구에서"],["*At* the station","역에서"],["*At* work","직장에서 또는 근무 중에"],["*At* the front desk","안내 데스크에서"]]},{"title":"Place · ON","ko":"표면이나 화면, 웹사이트","rows":[["*On* the desk","책상 위에"],["*On* the wall","벽에"],["*On* the screen","화면에"],["*On* the website","웹사이트에"]]},{"title":"Place · IN","ko":"공간이나 지역 안","rows":[["*In* the office","사무실 안에서"],["*In* Vancouver","밴쿠버에서"],["*In* Canada","캐나다에서"],["*In* the building","건물 안에서"]]},{"title":"Time · AT","ko":"시각과 관용 표현","rows":[["*At* 9 a.m.","오전 9시에"],["*At* noon","정오에"],["*At* midnight","자정에"],["*At* night","밤에"]]},{"title":"Time · ON","ko":"요일, 날짜, 특정한 날의 일부","rows":[["*On* Monday","월요일에"],["*On* December 15","12월 15일에"],["*On* Friday morning","금요일 아침에"],["*On* Christmas Day","크리스마스 당일에"]]},{"title":"Time · IN","ko":"월, 연도, 하루 중 시간대, 계절","rows":[["*In* December","12월에"],["*In* 2026","2026년에"],["*In* the morning","아침에"],["*In* winter","겨울에"]]},{"title":"Combine all three","ko":"세 전치사를 한 문장에 쓰기","rows":[["I have a meeting *at* 9 a.m. *on* the first Monday *in* December.","12월 첫째 월요일 오전 9시에 회의가 있어요."]]}]},
+    {"id":"same-verb","title":"One verb, different prepositions","ko":"같은 동사에 다른 전치사를 쓰는 이유","tip":"Look at what follows the verb. Is it a person, a topic, a task or a tool? Learn each pattern with an example. Sometimes the meanings overlap, as in talk to and talk with.","tipKo":"동사 뒤에 오는 말이 사람, 주제, 업무, 도구 중 무엇인지 살펴보세요. 예문과 함께 익히면 쉬워요. talk to와 talk with처럼 의미가 겹칠 때도 있어요.","blocks":[{"title":"Agree · person or opinion, shared decision, terms","ko":"사람이나 의견에 동의하기, 함께 결정하기, 조건을 받아들이기","rows":[["I agree *with* you.","당신의 의견에 동의해요."],["We agreed *on* a date.","우리는 날짜를 함께 정했어요."],["I agreed *to* the terms.","그 조건을 받아들였어요."]]},{"title":"Apply · job, organization or tool","ko":"직무나 기관에 지원하기, 도구로 칠하기","rows":[["I applied *for* a job.","일자리에 지원했어요."],["I applied *to* BC Hydro.","BC Hydro에 지원했어요."],["Apply the paint *with* a brush.","붓으로 페인트를 칠하세요. 여기서 apply는 ‘칠하다’라는 뜻이고 with는 도구를 나타내요."]]},{"title":"Talk · listener, conversation partner, topic","ko":"듣는 사람, 대화 상대, 주제","rows":[["I talked *to* John.","존에게 이야기했어요."],["I talked *with* John.","존과 대화를 나눴어요."],["I talked *about* the issue.","그 문제에 관해 이야기했어요."]]},{"title":"Work · employer, team, task and setting","ko":"고용주, 동료, 업무, 근무 환경","rows":[["I work *for* a local company.","저는 지역 업체에서 일해요."],["I work *with* the security team.","보안팀과 함께 일해요."],["I work *on* technical issues.","기술 문제를 해결하는 일을 해요."],["I work *in* IT.","IT 분야에서 일해요."],["I work *at* a hotel.","호텔에서 일해요."],["I work *from* home.","재택근무를 해요."],["I work *under* pressure.","압박을 받으며 일해요."]]},{"title":"Put it together","ko":"여러 관계를 한 문장에 담기","rows":[["I work *for* a local company *in* IT, *with* the infrastructure team, *on* technical issues, sometimes *from* home and often *under* pressure.","저는 지역 업체의 IT 부서에서 인프라 팀과 함께 기술 문제를 해결해요. 가끔은 재택근무를 하고 업무상 압박을 받을 때도 많아요."]]}]},
+    {"id":"ing","title":"After a preposition","ko":"전치사 뒤에 오는 말","tip":"A preposition can take a noun, a pronoun or an action in the -ing form. Compare “for the update”, “for it” and “for updating the file”.","tipKo":"전치사 뒤에는 명사나 대명사가 올 수 있어요. 그 자리에 동작을 넣으려면 동사에 -ing를 붙여 ‘~하는 것’이라는 뜻으로 써요.","blocks":[{"title":"Same preposition, three endings","ko":"같은 전치사 뒤에 세 가지 형태 넣기","rows":[["Thank you *for the update*.","진행 상황을 알려 주셔서 감사합니다. 명사구 the update가 와요."],["Who is responsible *for it*?","그 일은 누가 담당하나요? 대명사 it이 와요."],["Thank you *for updating the file*.","파일을 업데이트해 주셔서 감사합니다. 동작을 나타내는 updating the file이 와요."]]},{"title":"Fix the verb after the preposition","ko":"전치사 뒤의 동사를 고쳐 보세요","rows":[["interested in learn → interested *in learning*","배우는 데 관심이 있는"],["responsible for manage → responsible *for managing*","관리할 책임이 있는"],["good at solve → good *at solving*","문제 등을 해결하는 데 능숙한"],["capable of handle → capable *of handling*","처리할 능력이 있는"],["focus on improve → focus *on improving*","개선하는 데 집중하다"],["apologize for cause → apologize *for causing*","문제 등을 일으킨 데 대해 사과하다"],["prevent users from access the system → prevent users *from accessing* the system","사용자가 시스템에 접속하지 못하게 하다"],["succeed in complete → succeed *in completing*","일을 끝내는 데 성공하다"],["concerned about lose → concerned *about losing*","잃을까 봐 걱정하는"],["by restart the computer → *by restarting* the computer","컴퓨터를 다시 시작해서"],["without confirm → *without confirming*","확인하지 않고"],["before install → *before installing*","설치하기 전에"]]},{"title":"A full clause also works after before","ko":"before 뒤에는 주어와 동사가 있는 절도 올 수 있어요","rows":[["Check the version *before installing* the update.","업데이트를 설치하기 전에 버전을 확인하세요. 설치하는 사람은 문맥상 분명해요."],["Check the version *before you install* the update.","업데이트를 설치하기 전에 버전을 확인하세요. 주어 you를 쓰면 동사 install을 그대로 써요."]]}]},
+    {"id":"infinitive","title":"TO + base verb or TO + -ing?","ko":"to 뒤에 동사원형을 쓸까요, -ing를 쓸까요?","tip":"Try a noun in place of the action. “I look forward to the meeting” works, so this to is a preposition. For an action, say “I look forward to meeting you”. Learn the expression before to as a unit.","tipKo":"동작 자리에 명사를 넣어 보세요. ‘회의가 기대된다’는 뜻으로 look forward to the meeting이 되므로 여기서 to는 전치사예요. 동작을 넣을 때는 meeting you처럼 -ing를 써요. to 앞의 표현도 함께 익히세요.","blocks":[{"title":"Infinitive · to + base verb","ko":"부정사 · to + 동사원형","rows":[["want *to learn*","배우고 싶다"],["need *to improve*","개선할 필요가 있다"],["plan *to work*","일할 계획이다"],["decide *to change*","바꾸기로 결정하다"],["hope *to meet*","만나기를 바라다"],["agree *to help*","돕기로 동의하다"]]},{"title":"Preposition · to + noun or -ing","ko":"전치사 · to + 명사 또는 동명사","rows":[["look forward *to learning*","배우기를 기대하다"],["be committed *to improving*","개선하는 데 전념하다"],["be accustomed *to working*","일하는 데 익숙하다"],["adapt *to changing* roles frequently","역할을 자주 바꾸는 데 적응하다"],["look forward *to meeting* you","만나기를 기대하다"],["object *to helping*","돕는 것에 반대하다"]]},{"title":"Email closing","ko":"이메일 맺음말","rows":[["I look forward to hear from you. → I look forward *to hearing* from you.","답장 기다리겠습니다. look forward to 뒤에서 ‘소식을 듣다’라는 동작은 hearing으로 써요."]]}]},
+    {"id":"direct","title":"When to leave the preposition out","ko":"전치사 없이 목적어를 쓰는 경우","tip":"When a verb takes a direct object, put the person or thing straight after it. Say “discuss the issue with Sam”. The issue is the object. With Sam tells you who joined the discussion.","tipKo":"동사가 목적어를 바로 받는다면 그 사이에 전치사를 넣지 않아요. discuss the issue with Sam에서 the issue는 논의한 대상이고, with Sam은 함께 논의한 사람이에요.","blocks":[{"title":"Choose the wording on the right for the Korean meaning","ko":"제시된 뜻으로 쓰려면 화살표 뒤의 표현을 고르세요","rows":[["discuss about the issue → *discuss the issue*","그 문제를 논의하다"],["request for assistance → *request assistance*","도움을 요청하다. 여기서 request는 동사예요."],["contact with the customer → *contact the customer*","고객에게 연락하다"],["enter into the room → *enter the room*","방에 들어가다"],["attend to a meeting → *attend a meeting*","회의에 참석하다"],["access to the system → *access the system*","시스템에 접속하다. 여기서 access는 동사예요."],["investigate into the issue → *investigate the issue*","문제를 조사하다"],["approach to the manager → *approach the manager*","관리자에게 다가가다"],["reach to the office → *reach the office*","사무실에 도착하다"],["mention about the problem → *mention the problem*","문제를 언급하다"],["answer to the question → *answer the question*","질문에 답하다"],["emphasize on the importance → *emphasize the importance*","중요성을 강조하다"],["address to the issue → *address the issue*","문제를 다루다"],["solve for the problem → *solve the problem*","문제를 해결하다"],["consider about the proposal → *consider the proposal*","제안서를 검토하다"]]},{"title":"A different meaning can change the pattern","ko":"뜻이 바뀌면 전치사를 쓰기도 해요","rows":[["We *entered into an agreement* with the supplier.","공급업체와 계약을 체결했습니다. enter into는 계약이나 협의를 시작할 때 써요."],["Please *attend to the customer*.","고객을 응대해 주세요. attend to는 필요한 일을 처리하거나 누군가를 돌본다는 뜻이에요."],["I *answer to the director*.","저는 국장에게 업무를 보고하고 책임을 집니다."],["*Solve for x*.","미지수 x의 값을 구하세요. 수학에서는 구하려는 값을 for 뒤에 써요."],["Please *address the letter to* the director.","편지의 수신인을 국장으로 해 주세요. to 뒤에는 받는 사람이 와요."]]}]},
+    {"id":"nouns","title":"Verbs and their noun forms","ko":"동사형과 명사형 비교","tip":"First decide whether you need an action or a noun. You can request help or make a request for help. Some pairs keep the same preposition, as in respond to and a response to.","tipKo":"먼저 동사로 쓸지 명사로 쓸지 정하세요. ‘도움을 요청하다’는 request help, ‘도움 요청’은 a request for help예요. respond to와 a response to처럼 전치사가 그대로인 경우도 있어요.","blocks":[{"title":"Verb → noun","ko":"동사 표현 → 명사 표현","rows":[["access the system → access *to* the system","시스템에 접속하다 → 시스템 접근 권한"],["request assistance → a request *for* assistance","도움을 요청하다 → 지원 요청"],["discuss the issue → a discussion *about* the issue","문제를 논의하다 → 그 문제에 관한 논의"],["investigate the incident → an investigation *into* the incident","사건을 조사하다 → 그 사건에 대한 조사"],["respond *to* the request → a response *to* the request","요청에 답하다 → 요청에 대한 답변"],["contact the customer → contact *with* the customer","고객에게 연락하다 → 고객과의 연락"],["approve the proposal → approval *of* the proposal","제안서를 승인하다 → 제안서 승인"],["explain the problem → an explanation *of* the problem","문제를 설명하다 → 문제에 대한 설명"],["answer the question → an answer *to* the question","질문에 답하다 → 질문에 대한 답"]]}]},
+    {"id":"frames","title":"Learn a whole sentence pattern","ko":"문장 틀로 익히기","tip":"Say each pattern aloud, then replace the person, the task or both. Keep the prepositions in place.","tipKo":"문장 틀을 소리 내어 읽고 사람이나 업무를 바꿔 보세요. 전치사는 제자리에 두세요.","blocks":[{"title":"Three ways to study","ko":"표현에 따라 다르게 익히는 세 가지 방법","rows":[["Follow the direction · send *to*, receive *from*","방향을 떠올리세요. ~에게 보내다, ~에게서 받다"],["Learn the usual pairing · depend *on*, comply *with*","자주 쓰는 짝을 함께 외우세요. ~에 의존하다, ~을 준수하다"],["Learn the whole meaning · *give up*, *carry out*, *look into*","구동사는 전체 뜻을 익히세요. 포기하다, 수행하다, 조사하다"]]},{"title":"Ten patterns to reuse","ko":"바로 활용할 수 있는 문장 틀 10개","rows":[["provide someone *with* something","누군가에게 무언가를 제공하다"],["explain something *to* someone","누군가에게 무언가를 설명하다"],["prevent someone *from doing* something","누군가가 어떤 일을 하지 못하게 막다"],["inform someone *about* something","누군가에게 무언가에 대해 알리다"],["ask someone *for* something","누군가에게 무언가를 요청하다"],["discuss something *with* someone","누군가와 무언가를 논의하다"],["be responsible *for doing* something","어떤 일을 할 책임이 있다"],["assist someone *with* something","누군가가 어떤 일을 하도록 돕다"],["protect something *from* something","어떤 대상을 위험 등으로부터 보호하다"],["follow up *with* someone *on* something","누군가에게 어떤 일의 진행 상황을 다시 확인하다"]]},{"title":"Try the last pattern","ko":"마지막 문장 틀을 적용해 보세요","rows":[["I’ll follow up *with the vendor* *on the replacement request*.","교체 요청의 진행 상황을 공급업체에 다시 확인하겠습니다."],["I’ll follow up *with IT* *on your account*.","계정 처리 상황을 IT팀에 다시 확인하겠습니다."]]}]}
+  ];
+  const questions=[
+    ["I am responsible ___ managing user accounts.","저는 사용자 계정 관리를 담당합니다.","for","to|for|of|with","Learn responsible for as a pair. Use the -ing form for an action after for.","담당 업무는 responsible for로 나타내요. 전치사 for 뒤의 동사는 -ing형을 써요."],
+    ["I explained the issue ___ my manager.","저는 상사에게 문제를 설명했습니다.","to","for|with|to|on","Explain the issue to someone. The listener comes after to.","설명하는 내용을 먼저 쓰고 to 뒤에 설명을 듣는 사람을 써요."],
+    ["I discussed ___ the issue with my colleague.","저는 동료와 그 문제를 논의했습니다.","X","about|X|on|of","Discuss takes the topic directly. Compare talk about the issue.","discuss 뒤에는 주제가 바로 와요. talk를 쓸 때는 talk about the issue라고 해요."],
+    ["I am interested ___ working for the government.","저는 정부 기관에서 일하는 데 관심이 있습니다.","in","at|on|of|in","Interested in introduces the field or activity that interests you.","관심 있는 분야나 활동은 interested in 뒤에 써요."],
+    ["I applied ___ an IT Analyst position.","저는 IT 분석가 직무에 지원했습니다.","for","for|at|from|with","Apply for the position you want.","원하는 직무나 장학금 앞에는 for를 써요."],
+    ["I applied ___ BC Hydro.","저는 BC Hydro에 지원했습니다.","to","for|in|to|on","Apply to the organization that receives your application.","지원서를 받는 기관 앞에는 to를 써요."],
+    ["I communicated ___ the infrastructure team.","저는 인프라 팀과 소통했습니다.","with","by|with|of|in","Use with for the team taking part in the conversation.","함께 소통하는 상대 앞에는 with를 써요."],
+    ["The outage resulted ___ a configuration error.","설정 오류로 인해 서비스가 중단되었습니다.","from","in|on|for|from","Result from points back to the cause. The error came first.","result from 뒤에는 원인이 와요. 설정 오류가 먼저 발생했어요."],
+    ["A configuration error resulted ___ an outage.","설정 오류가 서비스 중단을 초래했습니다.","in","from|in|to|for","Result in points to the effect. The outage came second.","result in 뒤에는 결과가 와요. 서비스 중단이 그 결과예요."],
+    ["I resolved the issue ___ restarting the device.","저는 장치를 다시 시작해서 문제를 해결했습니다.","by","by|at|of|to","By plus an -ing form explains how you did something.","by와 -ing형을 함께 쓰면 어떤 방법으로 해결했는지 나타낼 수 있어요."],
+    ["I am following up ___ your previous request.","이전에 요청하신 건의 진행 상황을 확인하고 있습니다.","on","at|to|in|on","Follow up on a request. Follow up with a person.","확인할 사안에는 on을, 연락할 사람에게는 with를 써요."],
+    ["I am familiar ___ Active Directory.","저는 Active Directory에 익숙합니다.","with","for|with|from|by","Be familiar with something means you know it well.","어떤 대상에 익숙하다고 할 때는 be familiar with를 써요."],
+    ["I prevented the user ___ accessing the system.","저는 사용자가 시스템에 접근하지 못하도록 했습니다.","from","to|of|from|by","Use prevent someone from doing something.","누군가의 행동을 막을 때는 prevent + 사람 + from + 동사-ing를 써요."],
+    ["I requested ___ additional information.","저는 추가 정보를 요청했습니다.","X","X|for|to|with","The verb request takes a direct object. The noun takes for in a request for information.","동사 request 뒤에는 목적어가 바로 와요. 명사로 쓸 때는 a request for information이라고 해요."],
+    ["I look forward ___ hearing from you.","답변을 기다리겠습니다.","to","for|on|to|at","The to in look forward to is a preposition. Follow it with a noun or an -ing form.","look forward to의 to는 전치사예요. 뒤에는 명사나 동사의 -ing형이 와요."]
+  ];
+  const panel=document.getElementById('prepositions');
+  const byId=id=>document.getElementById('pp-'+id);
+  const topic=byId('topic'),search=byId('find'),content=byId('content');
+  const prev=byId('prev'),next=byId('next'),test=byId('test');
+  const groups=[
+    [0,'Getting started · 시작하기'],
+    [2,'Common pairings · 자주 쓰는 표현'],
+    [10,'Compare · 비교하기'],
+    [14,'Sentence patterns · 문장 구조']
+  ];
+  for(const [n,[start,label]] of groups.entries()){
+    const section=document.createElement('optgroup');
+    section.label=label;
+    lessons.slice(start,groups[n+1]?.[0]??lessons.length).forEach((x,i)=>{
+      section.append(new Option((start+i+1)+'. '+x.title+' · '+x.ko,x.id));
+    });
+    topic.append(section);
+  }
+  topic.add(new Option('Practice · 15문제 풀기','check'));
+  const escape=text=>text.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+  const mark=text=>escape(text).replace(/\*([^*]+)\*/g,'<strong>$1</strong>');
+  const bilingual=(en,ko)=>mark(en)+' <span lang="ko">'+escape(ko)+'</span>';
+  const tip=(en,ko)=>'<div class="pp-tip"><p>'+mark(en)+'</p><p lang="ko">'+escape(ko)+'</p></div>';
+  const button=(attr,label,kind='ghost')=>'<button type="button" class="action small '+kind+'" '+attr+'>'+label+'</button>';
+  const jump=(id,label)=>button('data-pp-go="'+id+'"',label);
+  const list=(rows,corrections=false)=>'<div class="pp-list">'+rows.map(([en,ko])=>{
+    const parts=en.split(' → ');
+    const left=corrections&&parts.length===2
+      ?'<span class="pp-edit"><del>'+mark(parts[0])+'</del> → </span>'+mark(parts[1])
+      :mark(en);
+    return '<div class="pp-row"><div>'+left+'</div><div lang="ko">'+escape(ko)+'</div></div>';
+  }).join('')+'</div>';
+  const needsEdit=(x,b)=>['direct','ing','infinitive'].includes(x.id)&&b.rows.some(r=>r[0].includes(' → '));
+  const block=(x,b)=>'<h3>'+bilingual(b.title,b.ko)+'</h3>'+list(b.rows,needsEdit(x,b));
+  let current=0,questionIndex=0,answers=[];
+  function goTo(id,scroll=true){
+    search.value='';
+    current=id==='check'?lessons.length:lessons.findIndex(x=>x.id===id);
+    if(current<0)current=0;
+    const x=lessons[current];
+    topic.value=x?x.id:'check';
+    prev.disabled=current===0;
+    next.hidden=!x;
+    next.textContent=current===lessons.length-1?'15 questions →':'Next topic →';
+    test.textContent=x?'15 questions · 연습':'Back to rules · 복습';
+    if(x){
+      content.innerHTML='<h2 tabindex="-1">'+bilingual(x.title,x.ko)+'</h2>'+tip(x.tip,x.tipKo)+
+        (current===0?'<div class="pp-shortcuts">'+jump('core','16 prepositions')+jump('to-for','TO / FOR')+
+         jump('at-on-in','AT / ON / IN')+jump('infinitive','TO + -ing?')+jump('direct','No preposition?')+'</div>':'')+
+        x.blocks.map(b=>block(x,b)).join('');
+    }else renderQuestion();
+    if(scroll)focusGuide();
+  }
+  function focusGuide(){
+    content.querySelector('h2').focus({preventScroll:true});
+    panel.scrollIntoView({block:'start'});
+  }
+  function searchGuide(){
+    const clean=s=>s.replaceAll('*','').toLowerCase().replace(/\s+/g,' ').trim();
+    const q=clean(search.value);
+    if(!q){goTo(topic.value,false);return;}
+    prev.disabled=true;
+    next.hidden=true;
+    test.textContent='15 questions · 연습';
+    const words=/^[a-z]+$/.test(q) && q.length<=3;
+    const matches=(...strings)=>strings.some(s=>words?clean(s).split(/[^a-z]+/).includes(q):clean(s).includes(q));
+    const ordered=lessons.slice().sort((a,b)=>Number(b.id===q)-Number(a.id===q));
+    const results=ordered.map(x=>{
+      const whole=x.id===q||matches(x.title,x.ko);
+      const includeTip=whole||matches(x.tip,x.tipKo);
+      const rows=x.blocks.map(b=>{
+        const selected=whole||matches(b.title,b.ko)?b.rows:b.rows.filter(r=>matches(...r));
+        return selected.length?list(selected,needsEdit(x,b)):'';
+      }).join('');
+      if(!rows&&!includeTip)return '';
+      return '<section><div class="pp-find-group"><h3>'+bilingual(x.title,x.ko)+'</h3>'+jump(x.id,'Open topic →')+
+        '</div>'+(includeTip?tip(x.tip,x.tipKo):'')+rows+'</section>';
+    }).filter(Boolean);
+    content.innerHTML='<div class="pp-find-group"><p role="status"><b>'+results.length+' topics</b> · 검색 결과</p>'+
+       button('data-pp-clear','Clear · 지우기')+'</div>'+(results.join('')||
+       '<p class="pp-empty">Try a shorter phrase, such as “apply” or “지원”. <span lang="ko">검색어를 짧게 입력해 보세요.</span></p>');
+  }
+  function renderQuestion(){
+    const total=questions.length;
+    const score=questions.filter((q,i)=>answers[i]===q[2]).length;
+    const heading='<h2 tabindex="-1">'+bilingual('Quick practice','전치사 연습')+'</h2>';
+    if(questionIndex===total){
+      const review=questions.flatMap(([sentence,ko,key,options,why,whyKo],i)=>answers[i]===key?[]:[
+        [completed(sentence,key),ko], [why,whyKo]
+      ]);
+      content.innerHTML=heading+tip(score+' / '+total+' correct. Your main quiz score is unchanged.',
+        total+'문제 중 '+score+'문제를 맞혔어요. 본 퀴즈 점수에는 반영되지 않아요.')+
+        '<div class="pp-shortcuts">'+button('data-pp-restart','Try again · 다시 풀기','dark')+jump('start','Review rules · 복습')+'</div>'+
+        (review.length?'<h3>Review missed answers <span lang="ko">틀린 문제 복습</span></h3>'+list(review):'');
+      return;
+    }
+    const [sentence,ko,key,choices,why,whyKo]=questions[questionIndex];
+    const answer=answers[questionIndex],correct=answer===key;
+    const buttons=choices.split('|').map(c=>{
+      const state=!answer?'':c===key?' pp-right':c===answer?' pp-wrong':'';
+      const label=c==='X'?'X · None':c;
+      return '<button type="button" data-pp-choice="'+c+'" class="action ghost'+state+'" '+(answer?'disabled':'')+'>'+
+        (state===' pp-right'?'✓ ':state?'✕ ':'')+label+'</button>';
+    }).join('');
+    const feedback=answer?'<div class="pp-feedback'+(correct?'':' retry')+'"><div class="pp-outcome">'+
+      (correct?'Correct · 정답입니다':'Answer · 정답 — '+(key==='X'?'No preposition · 전치사 없음':key))+
+      '</div><p>'+escape(why)+'</p><p lang="ko">'+escape(whyKo)+'</p></div>':'';
+    content.innerHTML=heading+tip('Choose the best fit for the Korean meaning. X means no preposition. This practice has its own score.',
+      '한국어 뜻에 맞는 답을 고르세요. 전치사가 필요 없으면 X를 선택하세요. 본 퀴즈와 점수는 별도로 계산해요.')+
+      '<div class="pp-steps pp-question" tabindex="-1"><span>Question '+(questionIndex+1)+' / '+total+'</span><span>'+score+' correct</span></div>'+
+      '<p class="pp-sentence">'+(answer?mark(completed(sentence,key)):escape(sentence))+'</p><p class="pp-korean" lang="ko">'+escape(ko)+'</p>'+
+      '<div class="pp-options">'+buttons+'</div><div role="status">'+feedback+'</div>'+
+      '<div class="pp-steps">'+(questionIndex?button('data-pp-back','← Previous question'):'<span></span>')+
+      (answer?button('data-pp-forward',questionIndex===total-1?'See results →':'Next question →','dark'):'')+'</div>';
+  }
+  function completed(sentence,key){
+    return key==='X'?sentence.replace(' ___ ',' '):sentence.replace('___','*'+key+'*');
+  }
+  topic.addEventListener('change',()=>goTo(topic.value,false));
+  search.addEventListener('input',searchGuide);
+  prev.addEventListener('click',()=>goTo(lessons[current-1].id));
+  next.addEventListener('click',()=>goTo(lessons[current+1]?.id||'check'));
+  test.addEventListener('click',()=>goTo(!search.value.trim()&&current===lessons.length?'start':'check'));
+  panel.addEventListener('click',event=>{
+    const control=event.target.closest('button');
+    if(!control)return;
+    const d=control.dataset;
+    if('ppClose' in d){
+      panel.open=false;
+      const controls=document.querySelector('.control-card');
+      controls.querySelector('.tab-btn.active').focus({preventScroll:true});
+      controls.scrollIntoView({block:'start'});
+    }else if(d.ppGo)goTo(d.ppGo);
+    else if('ppClear' in d)goTo(topic.value);
+    else if(d.ppChoice&&!answers[questionIndex]){
+      answers[questionIndex]=d.ppChoice;
+      renderQuestion();
+      content.querySelector('[data-pp-forward]').focus({preventScroll:true});
+      content.querySelector('[data-pp-forward]').scrollIntoView({block:'nearest'});
+    }else if('ppBack' in d||'ppForward' in d||'ppRestart' in d){
+      if('ppRestart' in d){answers=[];questionIndex=0;}
+      else questionIndex+=('ppBack' in d ? -1 : 1);
+      renderQuestion();
+      const question=content.querySelector('.pp-question');
+      if(question){
+        question.focus({preventScroll:true});
+        question.scrollIntoView({block:'start'});
+      }else focusGuide();
+    }
+  });
+  goTo('start',false);
+  function openLinkedGuide(){
+    if(location.hash==='#prepositions'){
+      panel.open=true;
+      panel.scrollIntoView({block:'start'});
+    }
+  }
+  window.addEventListener('hashchange',openLinkedGuide);
+  openLinkedGuide();
+})();
 </script>
 </body>
 </html>
