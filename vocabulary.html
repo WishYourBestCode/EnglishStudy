@@ -640,7 +640,7 @@ h1{font-size:clamp(29px,4vw,45px);line-height:1.12;margin:13px 0 9px;letter-spac
           <div class="detail"><h4>Guided</h4><p>The five complete phrases are listed above the paragraph. Match them to the correct sentences.</p></div>
           <div class="detail"><h4>Recall</h4><p>You see the five head words and meanings, but the paired words are hidden.</p></div>
           <div class="detail"><h4>Challenge</h4><p>The phrase bank is hidden. Answer from memory and context only.</p></div>
-          <div class="detail"><h4>Keyboard</h4><p>Press Enter to move to the next blank. Press Enter on the final blank to check the paragraph.</p></div>
+          <div class="detail"><h4>Keyboard</h4><p>Use ← and → for paragraphs. Press Enter to move to the next blank. Press Enter on the final blank to check the paragraph.</p></div>
         </div>
       </div>
 
@@ -1707,7 +1707,7 @@ function renderMistakePractice(){
       '<button id="nextReviewButton" class="action '+(correct?'dark':'ghost')+'" onclick="nextReviewMistake()">'+
         (reviewIndex===reviewQueue.length-1?'Finish Mistake Quiz':'Next →')+'</button>'+
     '</div><div class="button-row"><button class="action small ghost" onclick="stopMistakePractice()">Back to Mistake List</button></div>'+
-    '<p class="review-scope">Your paragraph quiz score stays the same. Unfinished phrases remain saved for another round.</p>';
+    '<p class="review-scope">Use ← and → for previous and next. Inside an answer, move to the edge first. Unfinished phrases stay saved.</p>';
 }
 function updateReviewInput(input){
   if(!reviewQueue.length||reviewFinished)return;
@@ -2037,6 +2037,54 @@ renderReview();
   }
   window.addEventListener('hashchange',openLinkedGuide);
   openLinkedGuide();
+})();
+</script>
+<script>
+// Use the lesson's own navigation so scoring and saved answers follow button behaviour.
+(() => {
+  const pairs = [
+    ['[onclick^="previousReviewMistake"]', '#nextReviewButton'],
+    ['#previousParagraphButton', '#nextParagraphButton'],
+    ['#previous-question', '#next-question'],
+    ['#previous-card', '#next-card'],
+    ['#previous', '#next'],
+    ['.quiz-navigation [data-action="previous"]', '.quiz-navigation [data-action="next"]'],
+    ['[data-action="session-prev"]', '[data-action="session-next"]'],
+    ['[data-action="list-prev"]', '[data-action="list-next"]'],
+    ['.viewer-buttons button:first-child', '.viewer-buttons button:nth-child(2)']
+  ];
+  function visible(el) {
+    return el && el.getClientRects().length && getComputedStyle(el).visibility === 'visible';
+  }
+  document.addEventListener('keydown', event => {
+    if (!['ArrowLeft','ArrowRight'].includes(event.key) || event.defaultPrevented ||
+        event.isComposing || event.keyCode === 229 || event.repeat ||
+        event.altKey || event.metaKey || event.ctrlKey || event.shiftKey) return;
+    const target = event.target;
+    if (target.isContentEditable || target.closest('select,textarea,[role="tablist"],[role="slider"],[role="radiogroup"],[role="menu"],.scan-scroll') ||
+        Array.from(document.querySelectorAll('dialog[open], [aria-modal="true"]')).some(visible)) return;
+    const right = event.key === 'ArrowRight';
+    if (target.matches('input')) {
+      if (!target.matches('.inline-blank, .cloze-input, #practice-answer') ||
+          target.selectionStart == null || target.selectionStart !== target.selectionEnd) return;
+      if (!target.readOnly && target.selectionStart !== (right ? target.value.length : 0)) return;
+    }
+    const guide = document.querySelector('#prepositions[open]');
+    let button;
+    if (guide && (guide.contains(target) || (target === document.body && guide.getBoundingClientRect().bottom > innerHeight / 2))) {
+      const question = guide.querySelector('.pp-question');
+      button = guide.querySelector(visible(question) ? (right ? '[data-pp-forward]' : '[data-pp-back]') : (right ? '#pp-next' : '#pp-prev'));
+    } else {
+      for (const pair of pairs) {
+        button = Array.from(document.querySelectorAll(pair[Number(right)])).find(visible);
+        if (button) break;
+      }
+    }
+    if (!visible(button) || button.disabled || button.getAttribute('aria-disabled') === 'true' ||
+        /^(finish|see results|new |refresh |submit|end )/i.test(button.textContent.trim())) return;
+    event.preventDefault();
+    button.click();
+  });
 })();
 </script>
 </body>
