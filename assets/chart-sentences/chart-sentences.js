@@ -195,7 +195,7 @@
   function focus(selector, scroll = false) {
     const el = document.querySelector(selector); if (!el) return;
     el.focus({ preventScroll: true });
-    if (scroll) (selector === '#practice-answer' ? el.closest('.quiz-card') || el : el.closest('.pattern-row') || el).scrollIntoView({ block: 'start', behavior: 'auto' });
+    if (scroll) (el.matches('#practice-answer, #question-title') ? el.closest('.quiz-card') || el : el.closest('.pattern-row') || el).scrollIntoView({ block: 'start', behavior: 'auto' });
   }
   function switchView(view, moveFocus = false) {
     if (!['list', 'practice', 'review'].includes(view)) return;
@@ -246,9 +246,9 @@
     const task = mode === 'phrase' ? `${cue}<p class="cloze-sentence">${esc(e.before)}<span class="blank" aria-label="missing phrase">${'_'.repeat(Math.max(8, Math.min(28, e.answer.length)))}</span>${esc(e.after)}</p>` : cue;
     return `${statsHTML(s)}<section class="quiz-card" aria-labelledby="question-title"><div class="quiz-meta"><span>${esc(TITLES[p.category].split(' — ')[0])} · Pattern ${p.id.slice(1)}</span><span>${esc(MODES[mode])}</span></div><p class="round-label">${esc(s.label)} · Example ${e.exampleNumber}/10 for this pattern</p>${navigationHTML('Top')}
       <div class="question-jump"><label for="question-jump">Go to sentence<select id="question-jump">${s.keys.map((k, i) => `<option value="${i}"${i === s.index ? ' selected' : ''}>${i + 1}${s.answers[k].first ? s.answers[k].first === 'correct' ? ' · matched' : ' · review' : ''}</option>`).join('')}</select></label></div>
-      <h3 class="question-title" id="question-title">${mode === 'phrase' ? 'Type the missing key phrase.' : 'Write the sentence from memory.'}</h3>${task}
+      <h3 class="question-title" id="question-title" tabindex="-1">${mode === 'phrase' ? 'Type the missing key phrase.' : 'Write the sentence from memory.'}</h3>${task}
       <form id="answer-form"><label for="practice-answer">${mode === 'phrase' ? 'Missing phrase' : 'Complete sentence'}</label>${mode === 'phrase' ? `<input class="answer-input" id="practice-answer" name="answer" type="text" value="${esc(a.value)}" placeholder="Type the highlighted wording from the list" autocomplete="off" spellcheck="false" maxlength="2000"${a.matched ? ' readonly' : ''}>` : `<textarea class="answer-input" id="practice-answer" name="answer" rows="3" placeholder="Use the model pattern you studied" autocomplete="off" spellcheck="false" maxlength="2000"${a.matched ? ' readonly' : ''}>${esc(a.value)}</textarea>`}
-      <p class="input-note">${mode === 'phrase' ? 'Press Enter to check. Type the missing part, not the underscores.' : 'Press Ctrl + Enter to check. Practise the wording from the sentence list.'}</p><div class="button-row"><button class="button button-primary" type="submit"${a.matched ? ' disabled' : ''}>Check pattern</button>${button(a.hint ? 'Hide hint' : 'Hint', 'hint', a.matched ? 'disabled' : '')}${button('Show model', 'show-model', a.matched ? 'disabled' : '')}</div><p class="input-message" id="input-message" role="status"></p></form>
+      <p class="input-note">${mode === 'phrase' ? 'Press Enter to check. Type the missing part, not the underscores.' : 'Press Ctrl + Enter to check. Practise the wording from the sentence list.'} Use ← at the start of your answer or → at the end to change sentences.</p><div class="button-row"><button class="button button-primary" type="submit"${a.matched ? ' disabled' : ''}>Check pattern</button>${button(a.hint ? 'Hide hint' : 'Hint', 'hint', a.matched ? 'disabled' : '')}${button('Show model', 'show-model', a.matched ? 'disabled' : '')}</div><p class="input-message" id="input-message" role="status"></p></form>
       ${a.hint ? `<p class="hint-box"><strong>Hint:</strong> ${esc(e.hint)}</p>` : ''}${feedbackHTML(e, p, a, mode)}${navigationHTML('Bottom')}<div class="button-row secondary-actions">${button('Return to this pattern', 'return-pattern', `data-pattern-id="${p.id}"`)}${button('Finish this round', 'finish')}</div></section>`;
   }
   function resultsHTML() {
@@ -283,7 +283,10 @@
   function navigate(index) {
     const s = state.session; if (!s) return;
     if (index >= s.keys.length) { s.complete = true; save(); renderPractice(); focus('#results-heading', true); return; }
-    s.index = Math.max(0, index); s.complete = false; save(); renderPractice(); focus('#practice-answer', true);
+    s.index = Math.max(0, index); s.complete = false; save(); renderPractice();
+    // Keep both arrows available when browsing saved drafts. Tab moves into the answer to edit it.
+    const answer = s.answers[s.keys[s.index]];
+    focus(answer.value && !answer.matched ? '#question-title' : '#practice-answer', true);
   }
   function submitAnswer() {
     const s = state.session; if (!s || s.complete) return;

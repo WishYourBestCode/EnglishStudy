@@ -19,11 +19,11 @@
         event.isComposing || event.keyCode === 229 || event.repeat ||
         event.altKey || event.metaKey || event.ctrlKey || event.shiftKey) return;
     const target = event.target;
-    if (target.isContentEditable || target.closest('select,textarea,[role="tablist"],[role="slider"],[role="radiogroup"],[role="menu"],.scan-scroll') ||
+    if (target.isContentEditable || target.closest('select,[role="tablist"],[role="slider"],[role="radiogroup"],[role="menu"],.scan-scroll') ||
         Array.from(document.querySelectorAll('dialog[open], [aria-modal="true"]')).some(visible)) return;
     const right = event.key === 'ArrowRight';
-    if (target.matches('input')) {
-      if (!target.matches('.inline-blank, .cloze-input, #practice-answer') ||
+    if (target.matches('input, textarea')) {
+      if (!target.matches('input.inline-blank, input.cloze-input, input#practice-answer, .chart-patterns textarea#practice-answer') ||
           target.selectionStart == null || target.selectionStart !== target.selectionEnd) return;
       if (!target.readOnly && target.selectionStart !== (right ? target.value.length : 0)) return;
     }
