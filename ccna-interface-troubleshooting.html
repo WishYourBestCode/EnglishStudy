@@ -1,0 +1,807 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#174f49">
+<title>Interface troubleshooting · CCNA · EnglishStudy</title>
+<link rel="stylesheet" href="study.css">
+<style>
+.shell{max-width:1060px}
+.masthead{min-height:64px}.masthead .back-link{align-self:center}
+.hero,.bar,.row,.controls,.stats,.view{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.hero,.bar,.row,.controls{justify-content:space-between}
+.hero{margin:28px 0 21px}
+.eyebrow{margin-bottom:5px}
+.reading-title{font-size:clamp(2.1rem,4.2vw,3.05rem)}
+.view{border-radius:8px;background:#e6e9df;padding:4px;gap:0}
+.view a{color:#42584f;font-size:.9rem;font-weight:650;padding:8px 16px;border-radius:5px;text-decoration:none}
+.view a[aria-current]{background:var(--teal);color:white}
+.bar,.controls,.minor,footer{font-size:.86rem}
+.bar{font-weight:650;color:var(--teal)}
+.stats{font-variant-numeric:tabular-nums;gap:14px}
+#misses{color:var(--rust)}
+.rail{display:grid;grid-template-columns:repeat(30,1fr);gap:4px;margin:5px 0 15px}
+.rail button{border:none;padding:0;position:relative;background:none;color:var(--muted);height:34px;font-size:.76rem;font-weight:600}
+.rail button::before{content:"";display:block;height:5px;background:#d6dbd0;border-radius:2px;margin-bottom:4px}
+.rail button.ok::before{background:#23715e}
+.rail button.bad::before{background:#b45127}
+.rail button[aria-current],.rail button:hover{background:var(--teal);color:white;border-radius:4px}
+.rail button[aria-current]::before,.rail button:hover::before{background:transparent}
+.case{display:grid;grid-template-columns:1.05fr 1fr;gap:26px;align-items:start}
+.case>*{min-width:0}
+.terminal{background:#142e2e;border-radius:9px;overflow:hidden;color:#f1f5ed}
+.terminal .row{padding:12px 17px;background:#204442;color:#e1f1e7;font-size:.83rem}
+.terminal strong{display:inline-flex;gap:9px;align-items:center}
+.terminal strong:before{content:">_";color:#9eddb9;font:700 1rem monospace}
+#hint{color:#fbebbf;border:1px solid #728b79;border-radius:5px;background:none;font-size:.81rem;padding:5px 10px;font-weight:650}
+#hint:hover{background:#31534d}
+pre{font:clamp(.78rem,1.25vw,.895rem)/1.65 ui-monospace,Consolas,monospace;margin:0;padding:16px 0 19px;white-space:pre-wrap;overflow-wrap:anywhere}
+pre span{display:block;padding:1px 18px;border-left:3px solid transparent}
+pre span:first-child{color:#a1e7cd}
+pre.reveal span.clue{background:#414b38;border-color:#efbe64;color:#ffdf94}
+.minor{color:var(--muted);margin:10px 0}
+#question{margin:0 0 16px;font-size:clamp(1.38rem,2.3vw,1.72rem);font-weight:550;letter-spacing:-.022em;line-height:1.2}
+#question:focus{outline:none}
+#answers{display:grid;gap:8px}
+.answer{font-size:.95rem;text-align:left;display:flex;align-items:center;gap:12px;border:1px solid var(--line);border-radius:7px;padding:11px;background:var(--paper);line-height:1.4}
+.letter{border:1px solid var(--line);border-radius:5px;display:grid;place-items:center;flex:0 0 28px;height:28px;color:var(--teal);font-weight:700;font-size:.83rem}
+.answer:enabled:hover{border-color:var(--teal);background:#ecf2eb}
+.answer:disabled{-webkit-text-fill-color:currentColor;cursor:default;opacity:1;color:var(--muted)}
+.answer.correct,.answer.wrong{font-weight:600}
+.answer.correct{background:#e2f1e7;border-color:#388065;color:#115140}
+.answer.wrong{background:#fbece3;border-color:#b26042;color:#87351d}
+.correct .letter,.wrong .letter{background:currentColor;border-color:transparent;font-size:0}
+.correct .letter:after,.wrong .letter:after{font-size:1.05rem;color:white;line-height:1}
+.correct .letter:after{content:"✓"}.wrong .letter{background:#87351d}.wrong .letter:after{content:"×"}
+#feedback{font-size:.93rem;line-height:1.5;margin:14px 0 0;padding-left:13px;border-left:3px solid var(--teal)}
+#feedback:empty{display:none}
+#feedback strong{color:var(--teal)}
+#feedback p{margin:.25rem 0}
+.controls{padding-top:16px;border-top:1px solid var(--line);margin-top:22px}
+.controls button,#retry,#reset{min-height:40px}
+.plain,.controls button{font-weight:650;border:1px solid var(--line);border-radius:5px;background:var(--paper);padding:8px 14px;color:var(--teal)}
+button:disabled{cursor:default;opacity:.5}
+button.plain:hover:enabled,.controls button:hover:enabled{border-color:var(--teal)}
+.controls #next{color:white;background:var(--teal);min-width:104px}
+.controls #next:hover{background:#0f3734}
+.secondary{font-size:.84rem;margin-top:18px;border-top:1px solid var(--line);padding-top:15px}
+#reset{border:0;background:none;text-decoration:underline;color:var(--muted)}
+#table h2{font-size:1.55rem;margin:0 0 6px}
+#table>p{margin:8px 0 16px}
+table{width:100%;border-collapse:collapse;background:var(--paper);font-size:.93rem}
+th,td{text-align:left;padding:8px 12px;border-bottom:1px solid var(--line)}
+thead th{background:var(--teal);color:white}
+tbody th{color:var(--teal);width:27%;font-weight:650}
+tbody tr:nth-child(even){background:#eff1e8}
+tbody tr.active>*{background:#ffedbf}
+td:last-child,thead th:last-child{text-align:right;width:15%}
+td a{display:inline-block;text-underline-offset:3px;font-weight:650;padding:2px 5px}
+#table .row{margin-bottom:12px}
+.end-mark{display:flex;flex-wrap:wrap;gap:8px 17px;font:normal .83rem var(--sans);margin-top:22px}
+#summary{padding:12px 18px;border-radius:6px;color:var(--teal);background:#e4eee1;font-size:.94rem;margin-top:16px}
+@media(max-width:790px){
+  .case{grid-template-columns:1fr;gap:11px}
+  .hero{margin:18px 0 15px}
+  .rail{grid-template-columns:repeat(15,1fr);margin:6px 0 12px;gap:3px}
+  .rail button{height:29px}
+  .rail button:before{margin-bottom:2px;height:3px}
+  .terminal .row{padding:8px 12px}
+  pre{padding:10px 0;font-size:.8rem;line-height:1.5}
+  pre span{padding:1px 10px}
+  .answer{padding:9px 10px}
+  .keys{display:none}
+  .controls{margin-top:14px;padding-top:12px}
+  .masthead .back-link{font-size:.8rem}
+  .terminal+.minor{margin:6px 0;font-size:.77rem}
+  th,td{padding:7px 6px;font-size:.84rem}
+  td a{padding:5px}
+}
+@media(max-width:480px){
+  .stats{gap:10px}
+  .bar{gap:5px;font-size:.81rem}
+  .reading-title{font-size:1.92rem}
+  .view{width:100%}.view a{flex:1;text-align:center}
+  .brand-mark{width:27px}
+  .brand{font-size:1.2rem;gap:6px}
+  .masthead{gap:4px}
+  .secondary .minor{width:100%;order:3}
+  #question{font-size:1.32rem}
+  .answer{font-size:.9rem}
+}
+@media print{
+  .site-header,.view,#practice,#table .row a,footer,.skip{display:none!important}
+  #table[hidden]{display:block!important}
+  .shell{width:100%}
+  th,td{font-size:9pt;padding:3px 5px}
+  thead th{color:black}
+  tr{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to lesson</a>
+<header class="site-header"><div class="shell masthead">
+<a class="brand" href="index.html" aria-label="EnglishStudy home">
+        <svg class="brand-mark" aria-hidden="true" width="36" height="36" viewBox="0 0 36 36" fill="none"><rect width="36" height="36" rx="9" fill="currentColor"/><path d="M7.5 9.5c3.8-.8 7.3.1 10.5 2.1 3.2-2 6.7-2.9 10.5-2.1v16.2c-3.8-.7-7.3 0-10.5 2-3.2-2-6.7-2.7-10.5-2zM18 11.6v16.1" stroke="#faf6e9" stroke-width="1.7" stroke-linejoin="round"/></svg>
+        <span>EnglishStudy</span>
+      </a>
+<a class="back-link" href="index.html#ccna">← CCNA lessons</a>
+</div></header>
+<main class="shell" id="main">
+  <div class="hero">
+    <div>
+      <p class="eyebrow">CCNA · Network fundamentals</p>
+      <h1 class="reading-title">Interface troubleshooting<span class="dot">.</span></h1>
+    </div>
+    <nav class="view" aria-label="Lesson view">
+      <a href="#practice" id="practiceLink">Practice</a>
+      <a href="#table" id="tableLink">Quick table</a>
+    </nav>
+  </div>
+  <noscript>Enable JavaScript to load the quiz and table.</noscript>
+  <section id="practice" aria-label="Practice">
+    <div class="bar">
+      <div id="position"></div>
+      <div class="stats"><span id="score"></span><span id="misses"></span></div>
+    </div>
+    <nav class="rail" id="rail" aria-label="Jump to a case"></nav>
+    <div class="case" id="case">
+      <div>
+        <div class="terminal">
+          <div class="row"><strong>Exhibit</strong><button id="hint" aria-controls="output">Show clue</button></div>
+          <pre id="output" aria-label="Simulated command output and observations"></pre>
+        </div>
+        <p class="minor" id="guide">Read the status, check both ends, then compare counters.</p>
+      </div>
+      <div>
+        <h2 id="question" tabindex="-1"></h2>
+        <div id="answers" role="group" aria-labelledby="question"></div>
+        <div id="feedback" role="status"></div>
+      </div>
+    </div>
+    <div class="controls">
+      <button id="prev">← Previous</button>
+      <span class="keys">A–D to answer &nbsp; · &nbsp; ← → to move</span>
+      <button id="next">Next →</button>
+    </div>
+    <div id="summary" hidden role="status"></div>
+    <div class="row secondary">
+      <button class="plain" id="retry">Retry missed</button>
+      <span id="save" class="minor">Progress saves in this browser.</span>
+      <button id="reset">Start over</button>
+    </div>
+  </section>
+  <section id="table" hidden aria-labelledby="tableTitle">
+    <div class="row">
+      <h2 id="tableTitle">Find the deciding clue</h2>
+      <a id="back" href="#practice">Return to practice →</a>
+    </div>
+    <p><strong>Check what changed.</strong> Compare two readings during the problem. Tap a case number to practise.</p>
+    <table>
+      <thead><tr><th scope="col">Clue</th><th scope="col">Meaning or first check</th><th scope="col">Case</th></tr></thead>
+      <tbody id="rules"></tbody>
+    </table>
+    <p class="minor">Examples use shortened Cisco-style output. Arrows show earlier and later readings. Exact labels and frame counters vary by platform.</p>
+    <a href="#practice">← Back to practice</a>
+  </section>
+</main>
+<footer class="shell end-mark">
+  <a href="ccna-ethernet-errors.html">Ethernet error chart</a>
+  <span>Cisco references</span>
+  <a href="https://www.cisco.com/c/en/us/support/docs/switches/catalyst-6500-series-switches/12027-53.html">Interface counters</a>
+  <a href="https://www.cisco.com/c/en/us/support/docs/lan-switching/ethernet/10561-3.html">Auto-negotiation</a>
+  <a href="https://www.cisco.com/c/en/us/support/docs/switches/catalyst-9300-series-switches/225791-frequently-asked-questions-output.html">Output drops</a>
+</footer>
+<script>
+const rules = {
+  time: ["Old totals", "Sample again during the fault. Look for increases."],
+  up: ["Up / up", "Link and protocol are up. Check VLANs, IP and mask."],
+  down: ["Down / down", "Check power, cable, peer and speed."],
+  admin: ["Administratively down", "Configured off. Use no shutdown if intended."],
+  protocol: ["Up / down", "Check Layer 2. On serial, compare PPP and HDLC."],
+  err: ["Err-disabled", "Find the shutdown reason in logs or port security."],
+  flap: ["Repeated up/down", "Link flapping. Check cable, connector and peer."],
+  speed: ["Fixed speeds differ", "No common rate. Match speeds."],
+  neg: ["a-full / a-1000", "Negotiated full duplex at 1 Gb/s."],
+  auto: ["Auto vs forced full", "On 10/100, auto may fall back to half."],
+  duplex: ["Half vs full", "Duplex mismatch. Check both ends."],
+  half: ["Half + collisions", "Some early collisions are normal on shared links."],
+  full: ["Full + collisions", "Check for new collisions and verify peer duplex."],
+  late: ["Late collisions", "Check duplex and segment length."],
+  excess: ["Excess-Col", "Frame abandoned after 16 collisions."],
+  out: ["Output drops rising", "Check a full exit queue and oversubscription."],
+  burst: ["Drops + low average", "Look for short traffic bursts."],
+  in: ["Input queue drops", "Check arrival bursts and processing capacity."],
+  aggregate: ["Input errors", "Summary counter. Inspect the individual errors."],
+  crc: ["CRC / FCS errors", "Damaged frames. Test cable, NIC and duplex."],
+  align: ["Align-Err", "Bad FCS and a partial byte. Check physical path."],
+  runt: ["Runt", "Too short. Under 64 bytes including FCS."],
+  giant: ["Giant / oversize", "Above the port limit. Check tags and jumbo support."],
+  overrun: ["Overrun", "Receiver cannot move incoming data fast enough."],
+  ignored: ["Ignored / no buffer", "Check available receive buffers."],
+  reset: ["Resets increasing", "Match interface restarts to system logs."],
+  loop: ["Broadcast surge + MAC flaps", "Check for a switching loop and verify spanning tree."]
+};
+// Each * marks a line to reveal when the learner asks for a clue or answers.
+const cases = [
+  {
+    name: "R19 at idle",
+    ask: "Users report slow transfers. What should you do before choosing a cause?",
+    output: `R19# show interfaces fa0/0
+FastEthernet0/0 is up, line protocol is up
+Full-duplex, 100Mb/s, 100BaseTX/FX
+*Last clearing of "show interface" counters never
+Total output drops: 135298429
+Output queue: 0/300 (size/max)
+*30 second output rate 0 bits/sec, 0 packets/sec
+4 CRC, 0 frame, 0 overrun, 0 ignored
+11 collisions, 0 interface resets`,
+    choices: ["Diagnose excessive collisions", "Compare both ends during a slow transfer", "Diagnose sustained port oversubscription", "Replace the cable because of four CRCs"],
+    key: 1, rule: "time",
+    why: "These are lifetime totals. The port is idle in this sample. Eleven collisions deserve a check on full duplex, but neither those nor the old drops prove what is happening now."
+  },
+  {
+    name: "Two backups",
+    ask: "Two 80 Mb/s backup streams share one outgoing port for ten minutes. Why do packets drop?",
+    output: `R19# show interfaces fa0/0
+FastEthernet0/0 is up, line protocol is up
+*Full-duplex, 100Mb/s
+*30 second output rate 99800000 bits/sec
+Output queue: 300/300 (size/max)
+0 CRC, 0 collisions
+*Total output drops: 4100 → 18700`,
+    choices: ["A damaged cable", "A duplex mismatch", "An incoming frame size limit", "Output port oversubscription"],
+    key: 3, rule: "out",
+    why: "The streams offer 160 Mb/s to a 100 Mb/s exit. The queue fills and drops increase. This is the evidence that the idle R19 sample lacked."
+  },
+  {
+    name: "Short spikes",
+    ask: "Calls break up when many cameras send at once. Why can drops rise with a low average rate?",
+    output: `SW1# show interfaces gi1/0/24
+Full-duplex, 1000Mb/s
+*5 minute output rate 92000000 bits/sec
+Total output drops: 85 → 260
+0 input errors, 0 CRC
+*Queue monitor: 100% full for 3 ms at a time`,
+    choices: ["Brief bursts fill the output queue", "The cable forces 10 Mb/s operation", "The link stays down for five minutes", "Full duplex creates collisions"],
+    key: 0, rule: "burst",
+    why: "A five-minute average hides millisecond peaks. When the queue briefly fills, the switch can discard packets even at low average utilization."
+  },
+  {
+    name: "A busy receiver",
+    ask: "Which queue is discarding packets on this router?",
+    output: `R4# show interfaces gi0/1
+GigabitEthernet0/1 is up, line protocol is up
+*Input queue: 75/75/926/0 (size/max/drops/flushes)
+*Total output drops: 0
+Output queue: 0/40 (size/max)
+0 input errors, 0 CRC`,
+    choices: ["The output queue", "The NIC transmit queue on the peer", "The input queue", "Neither queue"],
+    key: 2, rule: "in",
+    why: "Read the labels in order. The third input value is drops, here 926. The input queue is full. Check arrival bursts and processing capacity before blaming the CPU."
+  },
+  {
+    name: "A branch router",
+    ask: "The office is meant to be online. Which interface command enables this port?",
+    output: `R5# show ip interface brief
+Interface    Status                  Protocol
+*Gi0/0        administratively down   down
+R5# show running-config interface gi0/0
+interface GigabitEthernet0/0
+* shutdown`,
+    choices: ["speed auto", "no shutdown", "duplex full", "switchport mode access"],
+    key: 1, rule: "admin",
+    why: "The configuration disables the interface. Use no shutdown in interface configuration mode, then check whether the link comes up."
+  },
+  {
+    name: "Desk move",
+    ask: "The PC is powered on and both ports are enabled. What should you check first after a desk move?",
+    output: `SW6# show interfaces gi1/0/9
+*GigabitEthernet1/0/9 is down, line protocol is down (notconnect)
+Auto-duplex, Auto-speed
+SW6# show interfaces status
+Port       Status       Vlan  Duplex Speed
+*Gi1/0/9    notconnect   20    auto   auto`,
+    choices: ["The cable, wall jack and patch panel", "The default gateway", "The DNS suffix", "The access VLAN’s DHCP scope"],
+    key: 0, rule: "down",
+    why: "There is no physical link. Trace the patching and try a known-good cable. A wrong IP or VLAN can block traffic while the link light stays on."
+  },
+  {
+    name: "A serial WAN link",
+    ask: "Both ends have a physical signal. Which difference explains why the line protocol stays down?",
+    output: `R7# show interfaces serial0/0/0
+Serial0/0/0 is up, line protocol is down
+*Encapsulation PPP, keepalive set (10 sec)
+R8# show interfaces serial0/0/0
+Serial0/0/0 is up, line protocol is down
+*Encapsulation HDLC, keepalive set (10 sec)`,
+    choices: ["Different keepalive timers", "A missing physical signal", "An Ethernet duplex mismatch", "Mismatched Layer 2 encapsulation"],
+    key: 3, rule: "protocol",
+    why: "The first up means physical signal is present. PPP and HDLC frame the data differently. Use matching encapsulation at both ends of this serial link."
+  },
+  {
+    name: "A replacement PC",
+    ask: "A new PC replaces the only permitted PC. Why did this switch port stop forwarding?",
+    output: `SW8# show interfaces status
+Gi1/0/6    err-disabled    30    auto    auto
+SW8# show port-security interface gi1/0/6
+*Port Status                : Secure-shutdown
+Violation Mode             : Shutdown
+Maximum MAC Addresses      : 1
+*Security Violation Count   : 1`,
+    choices: ["A full output queue", "An inactive routing protocol", "A port security violation", "A duplex mismatch"],
+    key: 2, rule: "err",
+    why: "Secure-shutdown and a violation identify port security. Verify the authorized device and fix the violation before recovering the port. Other faults can also cause err-disabled."
+  },
+  {
+    name: "One unreachable printer",
+    ask: "These devices share one VLAN with no router. Why can the PC no longer reach the printer?",
+    output: `SW9# show interfaces status
+Gi1/0/2    connected   20    a-full    a-1000
+Gi1/0/3    connected   20    a-full    a-1000
+*PC       192.0.2.10/24     Gateway: none
+*Printer  192.0.3.20/24     Gateway: none
+Both ports: 0 CRC, 0 output drops`,
+    choices: ["Their IP addresses are in different subnets", "The switch ports use different VLANs", "The printer has a bad cable", "The PC port uses half duplex"],
+    key: 0, rule: "up",
+    why: "Both ports are connected to VLAN 20. With /24 masks the first three octets must match for direct delivery. These hosts need routing or corrected addressing."
+  },
+  {
+    name: "An unstable connection",
+    ask: "The connection drops whenever someone moves the cable. What do the logs show?",
+    output: `SW10# show logging
+*09:10:01 %LINK-3-UPDOWN: Interface Gi1/0/2, changed state to down
+*09:10:03 %LINK-3-UPDOWN: Interface Gi1/0/2, changed state to up
+*09:10:08 %LINK-3-UPDOWN: Interface Gi1/0/2, changed state to down
+09:10:11 %LINK-3-UPDOWN: Interface Gi1/0/2, changed state to up`,
+    choices: ["A VLAN mismatch", "A broadcast storm", "A full input queue", "Physical link flapping"],
+    key: 3, rule: "flap",
+    why: "Repeated link transitions are flapping. Because moving the cable triggers it, inspect the connector and swap the patch lead first."
+  },
+  {
+    name: "An old hub",
+    ask: "Four PCs share a legacy hub and performance is normal. Which reading is expected?",
+    output: `SW11# show interfaces fa0/8
+FastEthernet0/8 is up, line protocol is up
+*Half-duplex, 10Mb/s
+820000 packets output
+*0 output errors, 27 collisions, 0 interface resets
+0 late collision, 0 deferred`,
+    choices: ["A physical link outage", "Occasional collisions on shared Ethernet", "A confirmed duplex mismatch", "A failure after repeated retries"],
+    key: 1, rule: "half",
+    why: "On a half-duplex hub, two hosts can start sending together. They back off and retry. Occasional early collisions are expected here."
+  },
+  {
+    name: "The retry limit",
+    ask: "A shared 10 Mb/s segment is very busy. What does the rising Excess-Col counter mean?",
+    output: `SW12# show interfaces counters errors
+Time     Port    Late-Col   Excess-Col
+*08:10    Fa0/1          0            5
+*08:15    Fa0/1          0           47
+Link mode: 10 Mb/s half duplex`,
+    choices: ["A frame exceeded the MTU", "A collision occurred after the slot time", "Transmission failed after 16 collisions for a frame", "A frame arrived with a bad FCS"],
+    key: 2, rule: "excess",
+    why: "Excess-Col counts frames abandoned after the collision retry limit. A total of 16 collisions spread over different frames would not establish that."
+  },
+  {
+    name: "Two ends of a link",
+    ask: "File transfers are slow in both directions. What is the strongest diagnosis?",
+    output: `SW13# show interfaces fa0/2
+*Half-duplex, 100Mb/s
+128 late collision, 0 deferred
+R13# show interfaces fa0/0
+*Full-duplex, 100Mb/s
+97 input errors, 97 CRC`,
+    choices: ["A speed mismatch", "A duplex mismatch", "An IP address conflict", "An output queue bottleneck"],
+    key: 1, rule: "duplex",
+    why: "Both speeds are 100 Mb/s. One side uses half duplex and the other uses full. Late collisions on the half side and CRC errors on the full side support the diagnosis."
+  },
+  {
+    name: "An older Ethernet segment",
+    ask: "Both ends use 100 Mb/s half duplex. Which counter records a collision first detected after 80 bytes?",
+    output: `SW14# show interfaces fa0/5
+Half-duplex, 100Mb/s
+*Analyzer: collision first detected at byte 80
+Cable test: shared segment beyond design limit`,
+    choices: ["CRC", "Giants", "Output drops", "Late collisions"],
+    key: 3, rule: "late",
+    why: "On 10/100 Mb/s half duplex, a collision detected after the first 64 bytes is late. Excessive segment length can delay the signal even when duplex matches."
+  },
+  {
+    name: "An older camera",
+    ask: "A legacy 10/100 switch port uses auto. The camera is forced to 100/full with negotiation off. What will the switch typically select?",
+    output: `SW15# show running-config interface fa0/12
+interface FastEthernet0/12
+* speed auto
+* duplex auto
+*Camera: 100 Mb/s, full duplex, negotiation off`,
+    choices: ["100 Mb/s, half duplex", "100 Mb/s, full duplex", "10 Mb/s, full duplex", "1000 Mb/s, full duplex"],
+    key: 0, rule: "auto",
+    why: "Classic parallel detection can learn 100 Mb/s from the signal but cannot learn duplex. The auto end typically falls back to half, causing a mismatch."
+  },
+  {
+    name: "Two fixed ports",
+    ask: "A tested copper cable joins two FastEthernet ports. Which configuration issue prevents the link from coming up?",
+    output: `SW16# show running-config interface fa0/1
+* speed 100
+ duplex full
+SW17# show running-config interface fa0/2
+* speed 10
+ duplex full
+Link lights: off at both ends`,
+    choices: ["Both ends use full duplex", "Different native VLANs", "Incompatible forced speeds", "Both ports are negotiating"],
+    key: 2, rule: "speed",
+    why: "The fixed speeds differ. These ports cannot establish a common physical rate. Use auto at both ends when supported, or match both speed and duplex."
+  },
+  {
+    name: "A new gigabit switch",
+    ask: "Both modern copper ports support auto-negotiation. Which setup should you keep?",
+    output: `SW17# show interfaces status
+Port     Status    Vlan  Duplex Speed
+*Gi1/0/1  connected 10    a-full a-1000
+SW18# show interfaces status
+*Gi1/0/2  connected 10    a-full a-1000
+CRC and collision counters remain at zero`,
+    choices: ["Force one side to 100/full", "Set both sides to half duplex", "Disable one port", "Leave both ends on auto"],
+    key: 3, rule: "neg",
+    why: "The a- prefix shows a negotiated value. Both ports agree on full duplex and 1 Gb/s. Keep this working configuration."
+  },
+  {
+    name: "A repaired link",
+    ask: "The port was changed from half to full yesterday. What do today’s readings support?",
+    output: `SW18# show interfaces fa0/9
+Full-duplex, 100Mb/s
+Last clearing of "show interface" counters never
+*09:00   21000 packets output, 11 collisions
+*09:10  421000 packets output, 11 collisions
+Peer: Full-duplex, 100Mb/s`,
+    choices: ["No new collisions during this interval", "Eleven collisions per second", "A current duplex mismatch", "A speed mismatch"],
+    key: 0, rule: "full",
+    why: "Traffic increased by 400,000 packets and the collision count stayed at 11. Old collisions may predate the change. Investigate if the counter starts increasing."
+  },
+  {
+    name: "A workstation with errors",
+    ask: "Both ends agree on speed and duplex. Errors follow one cable when it is moved to another port. Which part should you replace first?",
+    output: `SW19# show interfaces gi1/0/3
+Full-duplex, 1000Mb/s
+*09:00    7 input errors,   7 CRC
+*09:05  905 input errors, 905 CRC
+0 late collision, 0 output drops
+*Known-good cable: no new CRCs`,
+    choices: ["The switch power supply", "The default gateway", "The suspect patch cable", "The VLAN configuration"],
+    key: 2, rule: "crc",
+    why: "CRC errors mean received frames failed their integrity check. The errors follow this lead and stop with a good one, which isolates the cable."
+  },
+  {
+    name: "A capture from a lab",
+    ask: "Which size-related label fits this damaged Ethernet frame?",
+    output: `Analyzer on Fa0/7
+Encapsulation: Ethernet II
+*Frame length including FCS: 52 bytes
+*FCS check: failed
+VLAN tag: none`,
+    choices: ["Giant", "Runt", "Late collision", "Overrun"],
+    key: 1, rule: "runt",
+    why: "A standard Ethernet frame is at least 64 bytes including its frame check sequence (FCS). This 52-byte frame is too short and has a bad FCS."
+  },
+  {
+    name: "A storage migration",
+    ask: "Which size counter would best explain the switch rejecting these frames?",
+    output: `SW21# show interfaces gi1/0/8
+Full-duplex, 1000Mb/s
+*Port frame limit including FCS: 1518 bytes
+*Captured untagged frame including FCS: 9018 bytes
+Jumbo frames disabled`,
+    choices: ["Giants", "Runts", "Collisions", "No buffer"],
+    key: 0, rule: "giant",
+    why: "The incoming frame exceeds this port’s supported size. Check jumbo support across the path. Some platforms use an oversize counter for large frames with a good FCS."
+  },
+  {
+    name: "A tagged frame",
+    ask: "Does this capture prove that the sender exceeded the allowed frame size?",
+    output: `SW22# show interfaces gi1/0/1
+MTU 1500 bytes
+*Port supports tagged frames up to 1522 bytes
+*Capture: 1500-byte IP packet, one 802.1Q tag
+*Total Ethernet frame including FCS: 1522 bytes
+0 giants, 0 CRC`,
+    choices: ["Yes, the limit is always 1500 bytes", "Yes, a tag always creates a giant", "Yes, full duplex reduces the limit", "No, the frame fits the tagged limit"],
+    key: 3, rule: "giant",
+    why: "Here 1500 bytes is the IP packet size. Add a 14-byte Ethernet header, a 4-byte tag and a 4-byte FCS. The port allows all 1522 bytes."
+  },
+  {
+    name: "A support report",
+    ask: "A colleague adds 80 input errors and 80 CRCs to report 160 damaged packets. What is the problem?",
+    output: `R23# show interfaces gi0/1
+100000 packets input
+0 runts, 0 giants, 0 throttles
+*80 input errors, 80 CRC, 0 frame, 0 overrun, 0 ignored
+0 output errors, 0 collisions`,
+    choices: ["CRC counts transmitted frames", "Input errors already include CRC errors", "CRC counts only oversized frames", "The counters measure bytes"],
+    key: 1, rule: "aggregate",
+    why: "Input errors is a summary. CRC is one component. Adding the summary to its components double-counts errors, and a frame may trigger several counters."
+  },
+  {
+    name: "A receive spike",
+    ask: "Which receive-side condition is directly indicated by this change?",
+    output: `R24# show interfaces gi0/0
+Full-duplex, 1000Mb/s
+*14:20  0 CRC, 0 frame,   2 overrun, 0 ignored
+*14:21  0 CRC, 0 frame, 338 overrun, 0 ignored
+Total output drops: 0`,
+    choices: ["The output queue filled", "Frames failed the FCS check", "Receive hardware could not move data fast enough", "The remote port shut down"],
+    key: 2, rule: "overrun",
+    why: "The overrun counter rose by 336. The receiver could not hand incoming data to a buffer fast enough. Check burst rates and interface capacity."
+  },
+  {
+    name: "A shortage on the router",
+    ask: "Which resource should you investigate first?",
+    output: `R25# show interfaces gi0/0
+*82000 packets input, 70110000 bytes, 164 no buffer
+*164 input errors, 0 CRC, 0 frame, 0 overrun, 164 ignored
+Total output drops: 0
+R25# show buffers
+*Small buffers: 0 free, failures increasing`,
+    choices: ["Available receive buffers", "The cable length", "The Ethernet duplex setting", "The output bandwidth"],
+    key: 0, rule: "ignored",
+    why: "Ignored packets plus buffer allocation failures point to a shortage of receive buffers. Check for sudden bursts or sustained resource pressure."
+  },
+  {
+    name: "A busy office LAN",
+    ask: "No one is moving devices. Which possibility should you check first when the LAN suddenly slows?",
+    output: `SW26# show interfaces gi1/0/2
+*Broadcasts received in 10 seconds: 890000
+0 CRC, 0 collisions
+SW26# show logging
+*MACFLAP: multiple addresses in VLAN 10 move
+*between Gi1/0/2 and Gi1/0/3 repeatedly
+Recent change: a second link between switches`,
+    choices: ["A bad DNS record", "A low MTU", "A disabled access port", "A Layer 2 loop causing a broadcast storm"],
+    key: 3, rule: "loop",
+    why: "A sudden broadcast surge and many moving MAC addresses after a redundant link was added suggest a loop. Inspect the topology and spanning-tree state for VLAN 10."
+  },
+  {
+    name: "A noisy receiver",
+    ask: "A frame ends partway through a byte and fails the FCS check. Which counter specifically identifies the alignment problem?",
+    output: `SW27# show interfaces counters errors
+Port       Align-Err   FCS-Err   Xmit-Err
+*Fa0/3             91         0          0
+*Analyzer: length is not a whole number of bytes
+Analyzer: FCS failed`,
+    choices: ["Excess-Col", "OutDiscards", "Align-Err", "Giants"],
+    key: 2, rule: "align",
+    why: "Alignment errors are damaged frames that do not end on a byte boundary. Check the physical path, NIC and duplex settings."
+  },
+  {
+    name: "A recurring interruption",
+    ask: "A monitoring tool reports that the interface hardware restarted three more times. What should you do next?",
+    output: `R28# show interfaces gi0/1
+GigabitEthernet0/1 is up, line protocol is up
+*08:00  0 output errors, 0 collisions, 2 interface resets
+*08:30  0 output errors, 0 collisions, 5 interface resets
+0 CRC, 0 frame, 0 overrun, 0 ignored`,
+    choices: ["Conclude the cable is broken", "Check system logs and hardware events for that interval", "Increase the MTU immediately", "Assume a duplex mismatch"],
+    key: 1, rule: "reset",
+    why: "The reset counter rose by three. It records reinitializations but does not explain their cause. Match times with device logs, administrative changes and hardware events."
+  },
+  {
+    name: "Two separated teams",
+    ask: "Two hosts in the same /24 should share VLAN 20. Both links are up. What prevents direct communication?",
+    output: `SW29# show interfaces status
+Port     Status    Vlan  Duplex Speed
+*Gi1/0/2  connected 20    a-full a-1000
+*Gi1/0/3  connected 30    a-full a-1000
+Host A: 192.0.2.40/24 on Gi1/0/2
+Host B: 192.0.2.41/24 on Gi1/0/3`,
+    choices: ["A speed mismatch", "A disconnected cable", "Incompatible subnet masks", "The access ports are in different VLANs"],
+    key: 3, rule: "up",
+    why: "The VLAN column shows 20 and 30. Host A’s ARP broadcast stays in VLAN 20, so host B never receives it. Verify the intended access VLAN."
+  },
+  {
+    name: "R19 during the slowdown",
+    ask: "R19 is now carrying a backup. Which evidence best supports investigating the outgoing queue first?",
+    output: `R19# show interfaces fa0/0
+Full-duplex, 100Mb/s
+               09:00         09:01
+*Output rate    98 Mb/s      99 Mb/s
+*Output drops   135298429    135301429
+*Output queue   299/300      300/300
+CRC            4            4
+Collisions     11           11`,
+    choices: ["Eleven historical collisions", "Four historical CRC errors", "3,000 new drops and a full queue", "An active link at full duplex"],
+    key: 2, rule: "out",
+    why: "Subtract the earlier count from the later one. Drops rose by 3,000 as the 100 Mb/s link neared capacity. CRCs and collisions stayed flat. Check the traffic competing for this exit."
+  }
+];
+const el = id => document.getElementById(id);
+const letters = "ABCD";
+const storageKey = "englishstudy.ccna.interfaces.v1";
+const all = cases.map((_, i) => i);
+const fresh = () => ({ index: 0, picks: all.map(() => null), mistakes: 0, retry: [] });
+let state = fresh();
+let hint = false;
+let focusRule = false;
+function unavailable() {
+  el("save").textContent = "Storage unavailable. Progress lasts until you leave.";
+}
+try {
+  const saved = JSON.parse(localStorage.getItem(storageKey));
+  if (saved && all.includes(saved.index) && Array.isArray(saved.picks) &&
+      saved.picks.length === cases.length && saved.picks.every(p => p === null || [0,1,2,3].includes(p)) &&
+      Array.isArray(saved.retry) && saved.retry.every(i => all.includes(i)) &&
+      (!saved.retry.length || saved.retry.includes(saved.index)) &&
+      Number.isInteger(saved.mistakes) && saved.mistakes >= 0) state = saved;
+} catch { unavailable(); }
+function save() {
+  try { localStorage.setItem(storageKey, JSON.stringify(state)); }
+  catch { unavailable(); }
+}
+function node(tag, text, className) {
+  const item = document.createElement(tag);
+  item.textContent = text;
+  if (className) item.className = className;
+  return item;
+}
+const isRight = i => state.picks[i] === cases[i].key;
+const missed = () => all.filter(i => state.picks[i] !== null && !isRight(i));
+const group = () => state.retry.length ? state.retry : all;
+const done = i => state.picks[i] !== null;
+const n = i => String(i+1).padStart(2,"0");
+
+function buildTable() {
+  for (const [id, [clue, check]] of Object.entries(rules)) {
+    const row = document.createElement("tr");
+    row.id = "rule-" + id;
+    const label = node("th", clue);
+    label.scope = "row";
+    const links = document.createElement("td");
+    cases.forEach((c, i) => {
+      if (c.rule !== id) return;
+      const a = node("a", n(i));
+      a.href = "#practice";
+      a.setAttribute("aria-label", "Practice case " + (i+1) + ", " + c.name);
+      a.onclick = () => { state.retry = []; state.index = i; save(); };
+      links.append(a);
+    });
+    row.append(label, node("td", check), links);
+    el("rules").append(row);
+  }
+}
+function updateView() {
+  const table = location.hash === "#table";
+  el("practice").hidden = table;
+  el("table").hidden = !table;
+  el(table ? "practiceLink" : "tableLink").removeAttribute("aria-current");
+  el(table ? "tableLink" : "practiceLink").setAttribute("aria-current","page");
+  hint = false;
+  render();
+  if (table && focusRule) el("rule-" + cases[state.index].rule).scrollIntoView({block:"center"});
+  else window.scrollTo(0,0);
+  focusRule = false;
+}
+function render() {
+  const i = state.index, c = cases[i], selected = state.picks[i];
+  const list = group(), place = list.indexOf(i), pending = list.filter(j => !done(j));
+  const retrying = state.retry.length > 0;
+  const right = all.filter(isRight).length;
+  const wrong = missed().length;
+  el("position").textContent = (retrying ? "Retry " + (place+1) + "/" + list.length + " · " : "") +
+    "Case " + n(i) + " · " + c.name;
+  el("score").textContent = right + "/" + cases.length + " correct";
+  el("misses").textContent = state.mistakes + (state.mistakes === 1 ? " mistake" : " mistakes");
+  el("rail").replaceChildren();
+  list.forEach(j => {
+    const status = isRight(j) ? "correct" : done(j) ? "missed" : "unanswered";
+    const b = node("button", j+1, isRight(j) ? "ok" : done(j) ? "bad" : "");
+    b.title = "Case " + (j+1) + " · " + cases[j].name + " · " + status;
+    b.setAttribute("aria-label", b.title);
+    if (i === j) b.setAttribute("aria-current", "step");
+    b.onclick = () => go(j);
+    el("rail").append(b);
+  });
+  el("output").replaceChildren();
+  for (const line of c.output.split("\n")) {
+    el("output").append(node("span",line.replace(/^\*/, ""),line.startsWith("*") ? "clue" : ""));
+  }
+  const show = hint || done(i);
+  el("output").classList.toggle("reveal",show);
+  el("hint").hidden = done(i);
+  el("hint").setAttribute("aria-pressed", String(show));
+  el("hint").textContent = hint ? "Hide clue" : "Show clue";
+  el("guide").textContent = show ? "Gold lines show the key evidence." :
+    "Compare status, speed and duplex. An arrow shows a change over time.";
+  el("question").textContent = c.ask;
+  el("answers").replaceChildren();
+  c.choices.forEach((choice, k) => {
+    const b = node("button","","answer");
+    b.append(node("span",letters[k],"letter"),node("span",choice));
+    b.disabled = done(i);
+    const correct = done(i) && k === c.key;
+    if (correct) b.classList.add("correct");
+    if (k === selected && !correct) b.classList.add("wrong");
+    b.setAttribute("aria-label",letters[k] + ". " + choice + (k === selected ? ", selected" : "") + (correct ? ", correct answer" : ""));
+    b.onclick = () => pick(k);
+    el("answers").append(b);
+  });
+  const feedback = el("feedback");
+  feedback.replaceChildren();
+  if (done(i)) {
+    feedback.append(node("strong", isRight(i) ? "Correct · " + letters[c.key] : "You chose " + letters[selected] + ". The answer is " + letters[c.key] + "."),
+      node("p", c.why));
+    const ruleLink = node("a", "Review “" + rules[c.rule][0] + "” in the table");
+    ruleLink.href = "#table";
+    ruleLink.onclick = () => { focusRule = true; };
+    feedback.append(ruleLink);
+  }
+  document.querySelectorAll("#rules tr").forEach(row => row.classList.toggle("active", row.id === "rule-" + c.rule));
+  el("back").textContent = "Return to case " + n(i) + " →";
+  el("prev").disabled = place === 0;
+  const last = place === list.length - 1;
+  el("next").textContent = !last ? "Next →" : pending.length ? "Unanswered →" : retrying ? "All cases →" : wrong ? "Retry missed →" : "Review →";
+  el("next").disabled = last && pending.length === 1 && !done(i);
+  el("retry").textContent = retrying ? "Back to all cases" : "Retry missed (" + wrong + ")";
+  el("retry").disabled = !retrying && !wrong;
+  el("summary").hidden = pending.length > 0;
+  el("summary").textContent = retrying ?
+    "Retry complete. You got " + list.filter(isRight).length + " of " + list.length + " right this round." :
+    "All 30 answered. " + (wrong ? wrong + " to retry." : "Every case is now correct.") +
+    " Total mistakes across attempts: " + state.mistakes + ".";
+}
+function go(i) {
+  state.index = i;
+  hint = false;
+  save();
+  render();
+  el("question").focus({preventScroll:true});
+  if (el("position").getBoundingClientRect().top < 0) el("position").scrollIntoView({block:"start"});
+}
+function pick(k) {
+  if (done(state.index)) return;
+  state.picks[state.index] = k;
+  if (!isRight(state.index)) state.mistakes++;
+  save();
+  render();
+  if (el("feedback").getBoundingClientRect().bottom > window.innerHeight)
+    el("feedback").scrollIntoView({block:"nearest"});
+}
+function toggleRetry() {
+  if (state.retry.length) {
+    state.retry = [];
+    const pending = all.find(i => !done(i));
+    go(pending ?? state.index);
+  } else if (missed().length) {
+    state.retry = missed();
+    state.retry.forEach(i => state.picks[i] = null);
+    go(state.retry[0]);
+  }
+}
+el("retry").onclick = toggleRetry;
+el("hint").onclick = () => { hint = !hint; render(); };
+el("prev").onclick = () => go(group()[group().indexOf(state.index)-1]);
+el("next").onclick = () => {
+  const list = group();
+  const next = list[list.indexOf(state.index)+1] ?? list.find(i => !done(i));
+  if (next !== undefined) go(next);
+  else if (state.retry.length || missed().length) toggleRetry();
+  else go(0);
+};
+el("reset").onclick = () => {
+  if (confirm("Clear your answers and mistake count for these 30 cases?")) {
+    state = fresh();
+    go(0);
+  }
+};
+document.addEventListener("keydown", event => {
+  if (el("practice").hidden || event.altKey || event.ctrlKey || event.metaKey || event.repeat) return;
+  if (event.key === "ArrowRight" || event.key === "ArrowLeft") {
+    event.preventDefault();
+    el(event.key === "ArrowRight" ? "next" : "prev").click();
+  } else if (/^[a-d]$/i.test(event.key)) pick(letters.indexOf(event.key.toUpperCase()));
+});
+window.addEventListener("hashchange", updateView);
+buildTable();
+updateView();
+</script>
+</body>
+</html>
